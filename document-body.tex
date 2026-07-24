@@ -87,12 +87,14 @@
 \setlist[denseitemize]{label=\textbullet,noitemsep,wide=0pt}
 
 \makeindex
+% Preserve \include's page breaks without writing shared auxiliary files.
+\newcommand{\includecontent}[1]{\clearpage\input{#1}\clearpage}
 
 \begin{document}
 
 \frontmatter
 \pagestyle{empty}
-\include{utils/titlepage}
+\input{utils/titlepage}
 \input{chapters/credits_\lang}
 
 \pagestyle{scrheadings}
@@ -110,46 +112,46 @@
 
 \mainmatter
 
-\include{chapters/introduction_\lang}
-\include{chapters/character_\lang}
-\include{chapters/create_\lang}
-\include{chapters/rolls_\lang}
-\include{chapters/combat_\lang}
-\include{chapters/gear_\lang}
-\include{chapters/wounds_\lang}
-\include{chapters/advancement_\lang}
+\includecontent{chapters/introduction_\lang}
+\includecontent{chapters/character_\lang}
+\includecontent{chapters/create_\lang}
+\includecontent{chapters/rolls_\lang}
+\includecontent{chapters/combat_\lang}
+\includecontent{chapters/gear_\lang}
+\includecontent{chapters/wounds_\lang}
+\includecontent{chapters/advancement_\lang}
 
 \wbif{nexus}{}{
-    \include{chapters/magic_\lang}
-    \include{chapters/brewing_\lang}
-    \include{chapters/pantheon_\lang}
+    \includecontent{chapters/magic_\lang}
+    \includecontent{chapters/brewing_\lang}
+    \includecontent{chapters/pantheon_\lang}
 }
 
 \wbif{tirakan}{}{
-    \include{chapters/body_modifications_\lang}
-    \include{chapters/horror_\lang}
+    \includecontent{chapters/body_modifications_\lang}
+    \includecontent{chapters/horror_\lang}
 }
 
 \appendix
 
-\include{appendix/latex/templates_\wbidentifier_\lang}
-\include{appendix/latex/weapons_\wbidentifier_\lang}
-\include{appendix/latex/weapon_modifications_\wbidentifier_\lang}
-\include{appendix/latex/riot_gear_\wbidentifier_\lang}
-\include{appendix/latex/items_\wbidentifier_\lang}
+\includecontent{appendix/latex/templates_\wbidentifier_\lang}
+\includecontent{appendix/latex/weapons_\wbidentifier_\lang}
+\includecontent{appendix/latex/weapon_modifications_\wbidentifier_\lang}
+\includecontent{appendix/latex/riot_gear_\wbidentifier_\lang}
+\includecontent{appendix/latex/items_\wbidentifier_\lang}
 \wbif{nexus}{
 }{
-    \include{appendix/latex/spells_\wbidentifier_\lang}
-    \include{appendix/latex/spell_templates_\wbidentifier_\lang}
-    \include{appendix/latex/recipes_\wbidentifier_\lang}
+    \includecontent{appendix/latex/spells_\wbidentifier_\lang}
+    \includecontent{appendix/latex/spell_templates_\wbidentifier_\lang}
+    \includecontent{appendix/latex/recipes_\wbidentifier_\lang}
 }
 \wbif{tirakan}{}{
-    \include{appendix/latex/quirks_\wbidentifier_\lang}
-    \include{appendix/latex/body_modifications_\wbidentifier_\lang}
+    \includecontent{appendix/latex/quirks_\wbidentifier_\lang}
+    \includecontent{appendix/latex/body_modifications_\wbidentifier_\lang}
 }
-\include{appendix/latex/foes_\wbidentifier_\lang}
+\includecontent{appendix/latex/foes_\wbidentifier_\lang}
 
-\include{chapters/license_\lang}
+\includecontent{chapters/license_\lang}
 
 \printindex
 

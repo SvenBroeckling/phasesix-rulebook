@@ -9,7 +9,7 @@
 
 <% for object in category.objects %>
 
-\subsection*{<< object.name >>}
+\subsection*{<< object.name|markdown_to_latex >>}
 
 \begin{tabular}{@{}ll@{}}
     \textbf{\trans{spell_points_label}:} & << object.spell_point_cost >>\\

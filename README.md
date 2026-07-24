@@ -43,7 +43,7 @@ To install the project dependencies, run `uv sync` in the project root directory
 To build the documents, the `build` script is invoked.
 
 ```shell
-usage: build [-h] [-i IDS] [-d] [-o] [-l LANGUAGES] [-m MEDIA] [-k] [-u] [-a] [-c] [-p]
+usage: build [-h] [-i IDS] [-d] [-o] [-l LANGUAGES] [-m MEDIA] [-u] [-a] [-c] [-p]
 
 Build the project
 
@@ -56,7 +56,6 @@ options:
                         Languages to build (['de en'])
   -m MEDIA, --media MEDIA
                         Media to build (['online print'])
-  -k, --keep-logs       Keep LaTeX logs
   -u, --update-appendix
                         Update appendix data
   -a, --appendix        Rebuild appendix files

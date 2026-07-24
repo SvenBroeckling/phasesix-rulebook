@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import json
 import os
 import re
+import shutil
 import subprocess
+import sys
 
 import dotenv
 import requests
@@ -44,6 +47,7 @@ def main():
     os.makedirs("output/chapters", exist_ok=True)
     os.makedirs("output/appendix/latex", exist_ok=True)
     os.makedirs("output/utils", exist_ok=True)
+    os.makedirs("logs", exist_ok=True)
 
     args = parse_arguments()
     preview_files = []
@@ -60,19 +64,34 @@ def main():
                     publish(id, language, media, debug=args.debug)
         return
 
-    for media in args.media[0].split():
-        for language in args.languages[0].split():
-            for id in args.ids[0].split():
-                build(id, language, media, args.character_sheets_only)
-                if args.preview:
-                    preview_files.extend(preview_paths(id, language, media, args.character_sheets_only))
+    variants = [
+        (id, language, media)
+        for media in args.media[0].split()
+        for language in args.languages[0].split()
+        for id in args.ids[0].split()
+    ]
+
+    run_parallel_jobs(
+        "Building character sheet",
+        variants,
+        lambda variant: build_character_sheets(*variant),
+        lambda variant: " ".join(variant),
+    )
+
+    if not args.character_sheets_only:
+        run_parallel_jobs(
+            "Building main document",
+            variants,
+            lambda variant: build_rulebook(*variant),
+            lambda variant: " ".join(variant),
+        )
+
+    if args.preview:
+        for id, language, media in variants:
+            preview_files.extend(preview_paths(id, language, media, args.character_sheets_only))
 
     if preview_files:
         preview(preview_files)
-
-    if not args.keep_logs:
-        clean()
-
 
 def publish(id, language, media, debug=False):
     if debug:
@@ -133,74 +152,110 @@ def preview(paths):
     subprocess.Popen(["firefox", *paths])
 
 
-def build(id, language, media, character_sheets_only=False):
+def run_parallel_jobs(action, jobs, worker, describe_job):
+    if not jobs:
+        return
+
+    with ThreadPoolExecutor(max_workers=len(jobs)) as executor:
+        futures = {
+            executor.submit(worker, job): job
+            for job in jobs
+        }
+        for completed, future in enumerate(as_completed(futures), start=1):
+            future.result()
+            message = f"{action} [{completed}/{len(jobs)}]: {describe_job(futures[future])}"
+            print_progress(message)
+
+    if sys.stdout.isatty():
+        print()
+
+
+def print_progress(message):
+    if sys.stdout.isatty():
+        print(f"\r\033[2K{message}", end="", flush=True)
+    else:
+        print(message, flush=True)
+
+
+def build_character_sheets(id, language, media):
     # Build character sheets (two passes), standalone per language
-    for _ in range(2):
-        subprocess.run(
+    character_sheet_jobname = f"charactersheet_{id}_{language}_{media}"
+    for run in range(2):
+        run_latex(
             [
                 "lualatex",
-                "--interaction=batchmode",
-                "--output-directory=output",
-                f"--jobname=charactersheet_{id}_{language}_{media}",
+                "--interaction=nonstopmode",
+                "--output-directory=logs",
+                f"--jobname={character_sheet_jobname}",
                 "sheets/charactersheet.tex",
                 f"--identifier={id}",
                 f"--lang={language}",
             ],
+            f"logs/{character_sheet_jobname}.lualatex-{run + 1}.log",
+        )
+    move_pdf(character_sheet_jobname)
+
+
+def build_rulebook(id, language, media):
+    # Build main rulebook. The final pass updates the front TOC after the index
+    # was generated and included in the previous pass.
+    jobname = f"{id}_{language}_{media}"
+    for run in range(3):
+        run_latex(
+            [
+                "lualatex",
+                "--interaction=nonstopmode",
+                "--output-directory=logs",
+                f"--jobname={jobname}",
+                f"main-{media}.tex",
+                f"--identifier={id}",
+                f"--lang={language}",
+            ],
+            f"logs/{jobname}.lualatex-{run + 1}.log",
+        )
+        if run == 0:
+            build_index(jobname, language)
+    move_pdf(jobname)
+
+
+def run_latex(command, log_path):
+    with open(log_path, "w") as log_file:
+        subprocess.run(
+            command,
+            stdout=log_file,
+            stderr=subprocess.STDOUT,
             check=False,
         )
 
-    # Build main rulebook. The final pass updates the front TOC after the index
-    # was generated and included in the previous pass.
-    if not character_sheets_only:
-        jobname = f"{id}_{language}_{media}"
-        for run in range(3):
-            subprocess.run(
-                [
-                    "lualatex",
-                    "--interaction=batchmode",
-                    "--output-directory=output",
-                    f"--jobname={jobname}",
-                    f"main-{media}.tex",
-                    f"--identifier={id}",
-                    f"--lang={language}",
-                ],
-                check=False,
-            )
-            if run == 0:
-                build_index(jobname, language)
+
+def move_pdf(jobname):
+    pdf_path = f"logs/{jobname}.pdf"
+    if os.path.exists(pdf_path):
+        shutil.move(pdf_path, f"output/{jobname}.pdf")
 
 
 def build_index(jobname, language):
-    idx_path = f"output/{jobname}.idx"
+    idx_path = f"logs/{jobname}.idx"
     if not os.path.exists(idx_path):
         return
     texindy_language = {"de": "german-duden", "en": "english"}.get(language, "english")
-    subprocess.run(
-        [
-            "texindy",
-            "-L",
-            texindy_language,
-            "-C",
-            "utf8",
-            "-o",
-            f"output/{jobname}.ind",
-            idx_path,
-        ],
-        check=False,
-    )
-
-
-def clean():
-    """Remove LaTeX working files recursively."""
-    for root, _, files in os.walk("."):
-        for f in files:
-            if (
-                f.endswith(".aux")
-                or f.endswith(".log")
-                or f.endswith(".out")
-                or f.endswith(".toc")
-            ):
-                os.remove(os.path.join(root, f))
+    command = [
+        "texindy",
+        "-L",
+        texindy_language,
+        "-C",
+        "utf8",
+        "-o",
+        f"logs/{jobname}.ind",
+        idx_path,
+    ]
+    with open(f"logs/{jobname}.texindy.log", "w") as log_file:
+        subprocess.run(
+            command,
+            stdout=log_file,
+            stderr=subprocess.STDOUT,
+            check=False,
+        )
 
 
 def update_appendix_json(debug=False):
@@ -221,12 +276,24 @@ def update_appendix_json(debug=False):
         return r.text
 
     os.makedirs("appendix/json", exist_ok=True)
-    for obj in APPENDIX_OBJECTS:
-        for language in ["en", "de"]:
-            for world in APPENDIX_WORLDS.get(obj, ["tirakan", "nexus", "phasesix"]):
-                print(f"Getting {obj} for {world}/{language}")
-                with open(f"appendix/json/{obj}_{world}_{language}.json", "w") as f:
-                    f.write(get(obj, language, world))
+    jobs = [
+        (obj, language, world)
+        for obj in APPENDIX_OBJECTS
+        for language in ["en", "de"]
+        for world in APPENDIX_WORLDS.get(obj, ["tirakan", "nexus", "phasesix"])
+    ]
+
+    def update(job):
+        obj, language, world = job
+        with open(f"appendix/json/{obj}_{world}_{language}.json", "w") as f:
+            f.write(get(obj, language, world))
+
+    run_parallel_jobs(
+        "Updating appendix",
+        jobs,
+        update,
+        lambda job: f"{job[0]} {job[2]} {job[1]}",
+    )
 
 
 def render_appendix():
@@ -250,13 +317,25 @@ def render_appendix():
         template = environment.get_template(template)
         return template.render(categories=data)
 
-    for obj in APPENDIX_OBJECTS:
-        for language in ["en", "de"]:
-            for world in APPENDIX_WORLDS.get(obj, ["tirakan", "nexus", "phasesix"]):
-                print(f"Rendering {obj} for {language}")
-                tex = render(f"appendix/templates/{obj}.tex", obj, language, world)
-                with open(f"appendix/latex/{obj}_{world}_{language}.tex", "w") as f:
-                    f.write(tex)
+    jobs = [
+        (obj, language, world)
+        for obj in APPENDIX_OBJECTS
+        for language in ["en", "de"]
+        for world in APPENDIX_WORLDS.get(obj, ["tirakan", "nexus", "phasesix"])
+    ]
+
+    def render_job(job):
+        obj, language, world = job
+        tex = render(f"appendix/templates/{obj}.tex", obj, language, world)
+        with open(f"appendix/latex/{obj}_{world}_{language}.tex", "w") as f:
+            f.write(tex)
+
+    run_parallel_jobs(
+        "Rendering appendix",
+        jobs,
+        render_job,
+        lambda job: f"{job[0]} {job[2]} {job[1]}",
+    )
 
 
 def markdown_to_latex(text):
@@ -352,9 +431,6 @@ def parse_arguments():
         nargs=1,
         type=str,
         default=MEDIA,
-    )
-    parser.add_argument(
-        "-k", "--keep-logs", help=f"Keep LaTeX logs", action="store_true", default=False
     )
     parser.add_argument(
         "-u",
