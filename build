@@ -57,19 +57,23 @@ def main():
     if api_key_present and args.appendix:
         render_appendix()
 
-    if args.publish:
-        for media in args.media[0].split():
-            for language in args.languages[0].split():
-                for id in args.ids[0].split():
-                    publish(id, language, media, debug=args.debug)
-        return
-
     variants = [
         (id, language, media)
         for media in args.media[0].split()
         for language in args.languages[0].split()
         for id in args.ids[0].split()
     ]
+
+    if args.publish:
+        print("Uploading")
+        run_parallel_jobs(
+            "Uploading rulebook",
+            variants,
+            lambda variant: publish(*variant, debug=args.debug),
+            lambda variant: " ".join(variant),
+            max_workers=3,
+        )
+        return
 
     run_parallel_jobs(
         "Building character sheet",
@@ -101,13 +105,11 @@ def publish(id, language, media, debug=False):
 
     api_key = os.environ.get("API_KEY")
     if not api_key:
-        print("[publish] API_KEY not set. Skipping upload.")
-        return
+        return "skipped: API key unavailable"
 
     pdf_path = f"output/{id}_{language}_{media}.pdf"
     if not os.path.exists(pdf_path):
-        print(f"[publish] File not found: {pdf_path}. Skipping upload.")
-        return
+        return "skipped: PDF missing"
 
     data = {
         "world_identifier": id,
@@ -119,26 +121,14 @@ def publish(id, language, media, debug=False):
         with open(pdf_path, "rb") as f:
             files = {"file": (os.path.basename(pdf_path), f, "application/pdf")}
             headers = {"Authorization": api_key}
-            print(f"[publish] Uploading {pdf_path} to {url} ...")
             resp = requests.post(url, data=data, files=files, headers=headers, timeout=120)
     except Exception as e:
-        print(f"[publish] Error while preparing or sending request: {e}")
-        return
+        return f"failed: {e}"
 
     status = resp.status_code
-    content_type = resp.headers.get("Content-Type", "")
-    try:
-        if "application/json" in content_type:
-            body = resp.json()
-        else:
-            body = resp.text
-    except Exception:
-        body = resp.text
-
     if 200 <= status < 300:
-        print(f"[publish] Upload successful (HTTP {status}). Response: {body}")
-    else:
-        print(f"[publish] Upload failed (HTTP {status}). Response: {body}")
+        return "uploaded"
+    return f"failed: HTTP {status}"
 
 
 def preview_paths(id, language, media, character_sheets_only=False):
@@ -152,18 +142,20 @@ def preview(paths):
     subprocess.Popen(["firefox", *paths])
 
 
-def run_parallel_jobs(action, jobs, worker, describe_job):
+def run_parallel_jobs(action, jobs, worker, describe_job, max_workers=None):
     if not jobs:
         return
 
-    with ThreadPoolExecutor(max_workers=len(jobs)) as executor:
+    with ThreadPoolExecutor(max_workers=max_workers or len(jobs)) as executor:
         futures = {
             executor.submit(worker, job): job
             for job in jobs
         }
         for completed, future in enumerate(as_completed(futures), start=1):
-            future.result()
+            outcome = future.result()
             message = f"{action} [{completed}/{len(jobs)}]: {describe_job(futures[future])}"
+            if outcome:
+                message = f"{message} ({outcome})"
             print_progress(message)
 
     if sys.stdout.isatty():
