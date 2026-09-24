@@ -3,59 +3,23 @@
 \input{utils/worldbook}
 \input{utils/fonts}
 \input{utils/colors}
-\input{utils/pdfformfields}
 \usepackage{xparse}
 
-\usepackage[left=3cm, right=3cm, top=2.5cm, bottom=2.5cm]{geometry}
+\usepackage[left=0.8cm, right=0.8cm, top=0.9cm, bottom=0.9cm]{geometry}
 \usepackage{microtype}
 \usepackage{graphicx}
 \usepackage{eso-pic}
 \usepackage{tikz}
-\usepackage{multicol}
-\usepackage{booktabs}
-\usepackage{array}
-\usepackage{enumitem}
+\usepackage{fontawesome5}
 \usepackage{hyperref}
 \usepackage{tcolorbox}
-\tcbuselibrary{skins}
+\tcbuselibrary{skins,raster,breakable}
 
 \newif\ifcharactersheetde
 \directlua{if LANG == "de" then tex.sprint("\\charactersheetdetrue") else tex.sprint("\\charactersheetdefalse") end}
 \newcommand{\tr}[2]{\ifcharactersheetde #2\else #1\fi}
 
-% Shared panel treatment; the background and accent adapt to each world book.
-\wbif{tirakan}{\definecolor{sheetaccent}{RGB}{92,67,35}}{}
-\wbif{phasesix}{\definecolor{sheetaccent}{RGB}{35,77,100}}{}
-\wbif{nexus}{\definecolor{sheetaccent}{RGB}{25,105,85}}{}
-
-\newcommand{\SheetSection}[1]{%
-    \par\medskip
-    \noindent\begin{tcolorbox}[
-        enhanced jigsaw,
-        colback=sheetaccent!90!black,
-        colframe=sheetaccent!90!black,
-        opacityback=0.88,
-        opacityframe=0,
-        boxrule=0pt,
-        arc=0pt,
-        left=5pt, right=5pt, top=2pt, bottom=2pt,
-    ]\color{white}\titlefont\large #1\end{tcolorbox}\nobreak
-}
-
-\newcommand{\SheetPageTitle}[1]{%
-    \noindent\begin{tcolorbox}[
-        enhanced jigsaw,
-        colback=white,
-        colframe=sheetaccent!85!black,
-        opacityback=0.74,
-        opacityframe=0.9,
-        boxrule=1pt,
-        arc=0pt,
-        left=8pt, right=8pt, top=5pt, bottom=5pt,
-    ]\centering\Huge\titlefont #1\end{tcolorbox}
-}
-
-\newcommand{\SkillField}[2]{\FormField[\linewidth][0.62cm]{#1}{#2}\par}
+\input{sheets/sheet-components}
 
 \ifstrequal{\lang}{de}{
     \hypersetup{
@@ -73,166 +37,344 @@
     }
 }
 
+% Crop the painted frame (left bottom right top, in image pixels) so only the
+% inner texture of the world background fills the page.
+\newcommand{\sheetbackground}[1]{%
+    \includegraphics[trim=#1, clip, width=\paperwidth, height=\paperheight]{images/\wbidentifier-background}%
+}
+% \wbif emits spaces, so pick the trim here rather than inside the picture.
+\wbif{phasesix}{\gdef\sheetbgtrim{100 140 120 90}}{}
+\wbif{nexus}{\gdef\sheetbgtrim{200 270 220 270}}{}
+\wbif{tirakan}{\gdef\sheetbgtrim{170 320 260 320}}{}
 \AddToShipoutPictureBG{%
     \AtPageLowerLeft{%
-        \includegraphics[width=\paperwidth,height=\paperheight]{images/\wbidentifier-background}%
+        \expandafter\sheetbackground\expandafter{\sheetbgtrim}%
     }%
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\tcbset{
+    sheetrow/.style={
+        raster equal height,
+        raster column skip=\sheetgap,
+        raster before skip=0pt,
+        raster after skip=\sheetgap,
+    }
+}
+
+% --- Module pages ------------------------------------------------------------
+\newcommand{\MagicPanel}{%
+    \begin{sheetpanel}{magic}{\tr{Magic}{Magie}}
+        \begin{tabular}{@{}l@{}}
+            {\scriptsize\titlefont\color{sheetmuted}\tr{Arcana}{Arkana}}\\[0.5mm]
+            {\Large\IconTrack{16}{solid}{magic}{sheetaccent!40}}
+        \end{tabular}\hfill
+        \BigValue{\trans{spell_points_label}}\hspace{3mm}%
+        \BigValue{\tr{Magic level}{Magieniveau}}
+        \par\medskip
+        \SheetTable{12}{0.22,0.14,0.08,0.08,0.1,0.09,0.11,0.06,0.12}{%
+            \tr{Spell}{Zauber},
+            \tr{Type / Variant}{Typ / Variante},
+            \tr{Arcana}{Arkana},
+            \tr{Power}{Stärke},
+            \trans{range_label},
+            \trans{actions_label},
+            \trans{duration_label},
+            \tr{Conc.}{Konz.},
+            \tr{Notes}{Notizen}}
+    \end{sheetpanel}
+}
+
+\newcommand{\PantheonPanel}{%
+    \begin{sheetpanel}[height fill]{pray}{\tr{Belief}{Glaube}}
+        \LabelLine{0.55\linewidth}{\tr{Deity}{Gottheit}}\hfill
+        \BigValue{\tr{Level of faith}{Glaubensniveau}}\hspace{3mm}%
+        \BigValue{\tr{Attitude (1--100)}{Gesinnung (1--100)}}\hspace{3mm}%
+        \BigValue{\tr{Grace}{Gunst}}
+        \par\medskip
+        \SheetTable{9}{0.3,0.1,0.6}{%
+            \tr{Invocation}{Anrufung},
+            \tr{Grace}{Gunst},
+            \tr{Effect}{Wirkung}}
+        \par\medskip
+        {\scriptsize\titlefont\color{sheetmuted}\tr{Relics}{Reliquien}}
+        \WriteLines{6}
+    \end{sheetpanel}
+}
+
+% \BodySlot{icon}{region}
+\newcommand{\BodySlot}[2]{%
+    \begin{tcolorbox}[
+        enhanced, width=0.315\linewidth, nobeforeafter, box align=top,
+        arc=1mm, boxrule=0.4pt, colframe=sheetaccent!70, colback=white,
+        opacityback=0.6, left=1.5mm, right=1.5mm, top=1mm, bottom=0.5mm,
+    ]
+        {\color{sheetaccent!85!black}\faIcon{#1}\hspace{0.4em}\titlefont\small #2}%
+        \hfill{\tiny\titlefont\color{sheetmuted}\tr{Slots}{Punkte}}\ \ValueBox[6mm]
+        \WriteLines{4}
+    \end{tcolorbox}%
+}
+
+\newcommand{\BodyModificationsPanel}{%
+    \begin{sheetpanel}{robot}{\trans{body_modifications_title}}
+        {\centering
+            \noindent\rlap{\begin{minipage}[t]{0.315\linewidth}
+                \vspace{0pt}
+                \BigValue[15mm]{\trans{biostrain_label}}\hfill
+                \BigValue[15mm]{\tr{Energy +}{Energie +}}\hfill
+                \BigValue[15mm]{\tr{Energy --}{Energie --}}
+                \par\vspace{4mm}
+                \scriptsize\color{sheetmuted}
+                \tr{Energy in mA. An overloaded body region doubles the biostrain of \emph{all} modifications.}%
+                   {Energie in mA. Eine überlastete Körperregion verdoppelt die Biolast \emph{aller} Modifikationen.}
+            \end{minipage}}\hspace*{\fill}%
+            \BodySlot{brain}{\tr{Head}{Kopf}}\hspace*{\fill}\null\par\vspace{\sheetgap}
+            \BodySlot{hand-paper}{\tr{Left arm}{Linker Arm}}\hfill
+            \BodySlot{heartbeat}{\tr{Torso}{Torso}}\hfill
+            \BodySlot{hand-paper}{\tr{Right arm}{Rechter Arm}}\par\vspace{\sheetgap}
+            \BodySlot{shoe-prints}{\tr{Left leg}{Linkes Bein}}\hspace{\sheetgap}%
+            \BodySlot{shoe-prints}{\tr{Right leg}{Rechtes Bein}}\par
+        }
+    \end{sheetpanel}
+}
+
+\newcommand{\HorrorPanel}{%
+    \begin{sheetpanel}[height fill]{ghost}{\tr{Horror}{Horror}}
+        \begin{tabular}{@{}l@{}}
+            {\scriptsize\titlefont\color{sheetmuted}\trans{stress_label}}\\[0.5mm]
+            \BoxTrack{12}
+        \end{tabular}\hfill
+        \BigValue{\tr{Base stress}{Basisstress}}\hspace{3mm}%
+        \BigValue{\tr{Max. stress}{Max. Stress}}
+        \par\medskip
+        \CheckItem{\tr{Consumed by dread}{Vom Grauen erfasst}}
+        \par\medskip
+        {\scriptsize\titlefont\color{sheetmuted}\trans{quirks_title}}
+        \WriteLines{14}
+    \end{sheetpanel}
 }
 
 \begin{document}
     \pagestyle{empty}
 
-    \SheetPageTitle{\tr{Character Sheet}{Charakterbogen}}
-    \smallskip
+    % =========================================================================
+    % Page 1: Character
+    % =========================================================================
+    \SheetHeader{\tr{Character Sheet}{Charakterbogen}}
 
-    \noindent
-    \begin{minipage}[t]{0.27\linewidth}
-        \vspace{0pt}
-        \FormField[\linewidth][2.4cm]{\tr{Portrait}{Porträt}}{portrait}
-    \end{minipage}\hfill
-    \begin{minipage}[t]{0.70\linewidth}
-        \vspace{0pt}
-        \FormField[\linewidth][1cm]{\tr{Name}{Name}}{name}\par\smallskip
-        \FormField[\linewidth][1cm]{\tr{Profession}{Beruf}}{profession}\par\smallskip
-        \begin{multicols}{2}
-            \FormField[\linewidth][0.7cm]{\tr{Player}{Spieler}}{player}
-            \FormField[\linewidth][0.7cm]{\tr{Campaign}{Kampagne}}{campaign}
-        \end{multicols}
-    \end{minipage}
-    \par\smallskip
+    \begin{tcbraster}[sheetrow, raster columns=4]
+        \begin{sheetpanel}{image}{\tr{Portrait}{Porträt}}\end{sheetpanel}
+        \begin{sheetpanel}[raster multicolumn=3]{user}{\tr{Character}{Charakter}}
+            \vspace{5mm}
+            \LabelLine{\linewidth}{\tr{Name}{Name}}\par\vspace{5.5mm}
+            \LabelLine{0.485\linewidth}{\tr{Lineage}{Abstammung}}\hfill
+            \LabelLine{0.485\linewidth}{\tr{Profession}{Beruf}}\par\vspace{5.5mm}
+            \LabelLine{0.485\linewidth}{\tr{Player}{Spieler}}\hfill
+            \LabelLine{0.485\linewidth}{\tr{Campaign}{Kampagne}}\par\vspace{5.5mm}
+            \LabelLine{0.485\linewidth}{\tr{Era}{Epoche}}\hfill
+            \LabelLine{0.235\linewidth}{\tr{Reputation}{Reputation}}\hfill
+            \LabelLine{0.235\linewidth}{\tr{Free reputation}{Freie Reputation}}
+        \end{sheetpanel}
+    \end{tcbraster}
 
-    \begin{multicols}{4}
-        \FormField[\linewidth][0.8cm]{\tr{Wounds}{Wunden}}{wounds}
-        \FormField[\linewidth][0.8cm]{\tr{Conditions}{Zustände}}{conditions}
-        \FormField[\linewidth][0.8cm]{\tr{Arcana}{Arkana}}{arcana}
-        \FormField[\linewidth][0.8cm]{\tr{Reputation}{Reputation}}{reputation}
-    \end{multicols}
+    \begin{tcbraster}[sheetrow, raster columns=7]
+        \begin{sheetpanel}[raster multicolumn=3]{heart}{\trans{wounds_label}}
+            {\large\IconTrack{10}{regular}{heart}{woundred}}\par\vspace{1.5mm}
+            {\normalsize\IconTrack{5}{regular}{heart}{boostcyan}}%
+            {\scriptsize\titlefont\color{sheetmuted}\ \tr{Boost}{Boost}}
+        \end{sheetpanel}
+        \begin{sheetpanel}[raster multicolumn=2]{shield-alt}{\trans{protection_label}}
+            \ShieldTrack{6}\par\vspace{1.5mm}
+            {\tiny\color{sheetmuted}\tr{N normal · C critical · H sticky · B bleeding · P poison · F fire · R reflection}%
+                {N normal · K kritisch · H haftend · B Blutung · G Gift · F Feuer · R Reflektion}}
+        \end{sheetpanel}
+        \begin{sheetpanel}[raster multicolumn=2]{fist-raised}{\tr{Combat}{Kampf}}
+            \centering
+            \BigValue[11mm]{\tr{Actions}{Aktionen}}\hfill
+            \BigValue[11mm]{\tr{Min. roll}{Mindestwurf}}\hfill
+            \BigValue[11mm]{\tr{Evade}{Ausweichen}}\par\vspace{2mm}
+        \end{sheetpanel}
+    \end{tcbraster}
 
-    \SheetSection{\tr{Attributes}{Attribute}}
-    \begin{multicols}{2}
-    \noindent{\titlefont \tr{Persona}{Persona}}
-        \par\smallskip
-        \FormField[\linewidth][0.62cm]{\tr{Education}{Bildung}}{attr_education}\par
-        \FormField[\linewidth][0.62cm]{\tr{Logic}{Logik}}{attr_logic}\par
-        \FormField[\linewidth][0.62cm]{\tr{Conscientiousness}{Gewissenhaftigkeit}}{attr_conscientiousness}\par
-        \FormField[\linewidth][0.62cm]{\tr{Willpower}{Willenskraft}}{attr_willpower}\par
-        \FormField[\linewidth][0.62cm]{\tr{Apprehension}{Wachsamkeit}}{attr_apprehension}\par
-        \FormField[\linewidth][0.62cm]{\tr{Charm}{Charme}}{attr_charm}\par
-        \columnbreak
-        \noindent{\titlefont \tr{Physis}{Physis}}\par\smallskip
-        \FormField[\linewidth][0.62cm]{\tr{Deftness}{Geschick}}{attr_deftness}\par
-        \FormField[\linewidth][0.62cm]{\tr{Strength}{Stärke}}{attr_strength}\par
-        \FormField[\linewidth][0.62cm]{\tr{Attractiveness}{Attraktivität}}{attr_attractiveness}\par
-        \FormField[\linewidth][0.62cm]{\tr{Endurance}{Ausdauer}}{attr_endurance}\par
-        \FormField[\linewidth][0.62cm]{\tr{Resistance}{Widerstand}}{attr_resistance}\par
-        \FormField[\linewidth][0.62cm]{\tr{Quickness}{Schnelligkeit}}{attr_quickness}\par
-    \end{multicols}
+    \begin{sheetpanel}{exclamation-triangle}{\tr{Conditions}{Zustände}}
+        \CheckItem{\tr{Dying}{Sterbend}}\hfill
+        \CheckItem{\tr{Unconscious}{Bewusstlos}}\hfill
+        \CheckItem{\tr{Shocked}{Geschockt}}\hfill
+        \CheckItem{\tr{Burning}{Brennend}}\hfill
+        \CheckItem{\tr{Bleeding}{Blutend}}\hfill
+        \CheckItem{\tr{Poisoned}{Vergiftet}}\hfill
+        \CheckItem{\tr{Hunkered}{In der Hocke}}
+    \end{sheetpanel}
 
-    \SheetSection{\tr{Skills}{Fertigkeiten}}
-    \begin{multicols}{3}
+    \begin{tcbraster}[sheetrow, raster columns=2]
+        \begin{sheetpanel}{brain}{\tr{Persona}{Persona}}
+            \offinterlineskip
+            \StatRow{\tr{Education}{Bildung}}{}
+            \StatRow{\tr{Logic}{Logik}}{}
+            \StatRow{\tr{Conscientiousness}{Gewissenhaftigkeit}}{}
+            \StatRow{\tr{Willpower}{Willenskraft}}{}
+            \StatRow{\tr{Apprehension}{Wachsamkeit}}{}
+            \StatRow{\tr{Charm}{Charme}}{}
+        \end{sheetpanel}
+        \begin{sheetpanel}{running}{\tr{Physis}{Physis}}
+            \offinterlineskip
+            \StatRow{\tr{Deftness}{Geschick}}{}
+            \StatRow{\tr{Strength}{Stärke}}{}
+            \StatRow{\tr{Attractiveness}{Attraktivität}}{}
+            \StatRow{\tr{Endurance}{Ausdauer}}{}
+            \StatRow{\tr{Resistance}{Widerstand}}{}
+            \StatRow{\tr{Quickness}{Schnelligkeit}}{}
+        \end{sheetpanel}
+    \end{tcbraster}
+
+    \begin{sheetpanel}{dice}{\tr{Skills}{Fertigkeiten}}
+        \offinterlineskip
         \ifcharactersheetde
-            \SkillField{Akrobatik}{skill_acrobatics}
-            \SkillField{Auftreten}{skill_performance}
-            \SkillField{Einschüchtern}{skill_intimidation}
-            \SkillField{Empathie}{skill_empathy}
-            \SkillField{Erste Hilfe}{skill_first_aid}
-            \SkillField{Fahren}{skill_driving}
-            \SkillField{Geschichte}{skill_history}
-            \SkillField{Heimlichkeit}{skill_stealth}
-            \SkillField{Kommunikation}{skill_communication}
-            \wbif{nexus}{}{\SkillField{Magiekunde}{skill_magic_knowledge}}
-            \SkillField{Mechanik}{skill_mechanics}
-            \SkillField{Mut}{skill_courage}
-            \SkillField{Nachforschung}{skill_investigation}
-            \SkillField{Nahkampf}{skill_hth}
-            \SkillField{Naturkunde}{skill_nature}
-            \SkillField{Orientierung}{skill_orientation}
-            \SkillField{Politik}{skill_politics}
-            \SkillField{Religion}{skill_religion}
-            \SkillField{Schusswaffen}{skill_shooting}
-            \SkillField{Täuschung}{skill_deception}
-            \SkillField{Überzeugung}{skill_persuasion}
-            \SkillField{Wahrnehmung}{skill_perception}
-            \SkillField{Werfen}{skill_throwing}
-            \wbif{nexus}{}{\SkillField{Zauberwirken}{skill_spell_casting}}
+            \begin{minipage}[t]{0.48\linewidth}
+                \StatRow{Akrobatik}{Geschick}
+                \StatRow{Auftreten}{Charme}
+                \StatRow{Einschüchtern}{Wachsamkeit}
+                \StatRow{Empathie}{Charme}
+                \StatRow{Erste Hilfe}{Gewissenhaftigkeit}
+                \StatRow{Fahren}{Geschick}
+                \StatRow{Geschichte}{Bildung}
+                \StatRow{Heimlichkeit}{Gewissenhaftigkeit}
+                \StatRow{Kommunikation}{Bildung}
+                \wbif{nexus}{}{\StatRow{Magiekunde}{Charme}}
+                \StatRow{Mechanik}{Logik}
+                \StatRow{Mut}{Willenskraft}
+            \end{minipage}\hfill
+            \begin{minipage}[t]{0.48\linewidth}
+                \StatRow{Nachforschung}{Wachsamkeit}
+                \StatRow{Nahkampf}{Stärke}
+                \StatRow{Naturkunde}{Bildung}
+                \StatRow{Orientierung}{Wachsamkeit}
+                \StatRow{Politik}{Charme}
+                \StatRow{Religion}{Gewissenhaftigkeit}
+                \StatRow{Schusswaffen}{Geschick}
+                \StatRow{Täuschung}{Charme}
+                \StatRow{Überzeugung}{Willenskraft}
+                \StatRow{Wahrnehmung}{Wachsamkeit}
+                \StatRow{Werfen}{Stärke}
+                \wbif{nexus}{}{\StatRow{Zauberwirken}{Willenskraft}}
+            \end{minipage}
         \else
-            \SkillField{Acrobatics}{skill_acrobatics}
-            \SkillField{Communication}{skill_communication}
-            \SkillField{Courage}{skill_courage}
-            \SkillField{Deception}{skill_deception}
-            \SkillField{Driving}{skill_driving}
-            \SkillField{Empathy}{skill_empathy}
-            \SkillField{First Aid}{skill_first_aid}
-            \SkillField{Hand To Hand Combat}{skill_hth}
-            \SkillField{History}{skill_history}
-            \SkillField{Intimidation}{skill_intimidation}
-            \SkillField{Investigation}{skill_investigation}
-            \wbif{nexus}{}{\SkillField{Magic Knowledge}{skill_magic_knowledge}}
-            \SkillField{Mechanics}{skill_mechanics}
-            \SkillField{Nature}{skill_nature}
-            \SkillField{Orientation}{skill_orientation}
-            \SkillField{Perception}{skill_perception}
-            \SkillField{Performance}{skill_performance}
-            \SkillField{Persuasion}{skill_persuasion}
-            \SkillField{Politics}{skill_politics}
-            \SkillField{Religion}{skill_religion}
-            \SkillField{Shooting}{skill_shooting}
-            \wbif{nexus}{}{\SkillField{Spell Casting}{skill_spell_casting}}
-            \SkillField{Stealth}{skill_stealth}
-            \SkillField{Throwing}{skill_throwing}
+            \begin{minipage}[t]{0.48\linewidth}
+                \StatRow{Acrobatics}{Deftness}
+                \StatRow{Communication}{Education}
+                \StatRow{Courage}{Willpower}
+                \StatRow{Deception}{Charm}
+                \StatRow{Driving}{Deftness}
+                \StatRow{Empathy}{Charm}
+                \StatRow{First Aid}{Conscientiousness}
+                \StatRow{Hand to Hand Combat}{Strength}
+                \StatRow{History}{Education}
+                \StatRow{Intimidation}{Apprehension}
+                \StatRow{Investigation}{Apprehension}
+                \wbif{nexus}{}{\StatRow{Magic Knowledge}{Charm}}
+            \end{minipage}\hfill
+            \begin{minipage}[t]{0.48\linewidth}
+                \StatRow{Mechanics}{Logic}
+                \StatRow{Nature}{Education}
+                \StatRow{Orientation}{Apprehension}
+                \StatRow{Perception}{Apprehension}
+                \StatRow{Performance}{Charm}
+                \StatRow{Persuasion}{Willpower}
+                \StatRow{Politics}{Charm}
+                \StatRow{Religion}{Conscientiousness}
+                \StatRow{Shooting}{Deftness}
+                \wbif{nexus}{}{\StatRow{Spell Casting}{Willpower}}
+                \StatRow{Stealth}{Conscientiousness}
+                \StatRow{Throwing}{Strength}
+            \end{minipage}
         \fi
-    \end{multicols}
+    \end{sheetpanel}
+
+    \begin{sheetpanel}[height fill]{user-secret}{\tr{Shadows \& Knowledge}{Schatten \& Wissen}}
+        \begin{minipage}[t]{0.48\linewidth}
+            {\scriptsize\titlefont\color{sheetmuted}\tr{Shadows}{Schatten}}
+            \WriteLines{3}
+        \end{minipage}\hfill
+        \begin{minipage}[t]{0.48\linewidth}
+            {\scriptsize\titlefont\color{sheetmuted}\tr{Knowledge (skill) and dice}{Wissen (Fertigkeit) und Würfel}}
+            \WriteLines{3}
+        \end{minipage}
+    \end{sheetpanel}
 
     \newpage
 
-    \SheetSection{\tr{Character Notes}{Charakternotizen}}
-    \begin{multicols}{2}
-        \FormField[\linewidth][2.4cm][multiline=true]{\tr{Shadows}{Schatten}}{shadows}
-        \FormField[\linewidth][2.4cm][multiline=true]{\tr{Knowledge}{Wissen}}{knowledge}
-    \end{multicols}
+    % =========================================================================
+    % Page 2: Combat & Gear
+    % =========================================================================
+    \SheetHeader{\tr{Combat \& Gear}{Kampf \& Ausrüstung}}
 
-    \SheetPageTitle{\tr{Combat Record}{Kampfprotokoll}}
+    \begin{sheetpanel}{crosshairs}{\trans{weapons_title}}
+        \SheetTable{6}{0.22,0.2,0.15,0.1,0.1,0.23}{%
+            \tr{Weapon / Type}{Waffe / Typ},
+            \tr{Mode \& dice}{Modus \& Würfel},
+            \tr{Damage}{Schaden},
+            \tr{Capacity}{Kapazität},
+            \trans{range_label},
+            \tr{Notes}{Notizen}}
+    \end{sheetpanel}
 
-    \SheetSection{\tr{Weapons}{Waffen}}
-    \setlength{\extrarowheight}{2pt}
-    \noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{0.30\linewidth}p{0.12\linewidth}p{0.12\linewidth}p{0.12\linewidth}p{0.12\linewidth}p{0.12\linewidth}}
-        \toprule
-        \tr{Name}{Name} & \tr{Piercing}{Durchdringung} & \tr{Range}{Reichweite} & \tr{Capacity}{Kapazität} & \tr{Ready}{Bereitmachen} & \tr{Notes}{Notizen} \\
-        \midrule
-        \FormField[\linewidth][0.6cm]{}{weapon_name_1} & \FormField[\linewidth][0.6cm]{}{weapon_piercing_1} & \FormField[\linewidth][0.6cm]{}{weapon_range_1} & \FormField[\linewidth][0.6cm]{}{weapon_capacity_1} & \FormField[\linewidth][0.6cm]{}{weapon_ready_1} & \FormField[\linewidth][0.6cm]{}{weapon_notes_1} \\
+    \begin{sheetpanel}{shield-alt}{\trans{riotgear_title}}
+        \SheetTable{4}{0.3,0.25,0.13,0.25,0.07}{%
+            \tr{Item}{Gegenstand},
+            \trans{protection_label},
+            \trans{encumbrance_label},
+            \tr{Notes}{Notizen},
+            \tr{Worn}{Getr.}}
+    \end{sheetpanel}
 
-        \FormField[\linewidth][0.6cm]{}{weapon_name_2} & \FormField[\linewidth][0.6cm]{}{weapon_piercing_2} & \FormField[\linewidth][0.6cm]{}{weapon_range_2} & \FormField[\linewidth][0.6cm]{}{weapon_capacity_2} & \FormField[\linewidth][0.6cm]{}{weapon_ready_2} & \FormField[\linewidth][0.6cm]{}{weapon_notes_2} \\
+    \begin{sheetpanel}{briefcase}{\trans{items_title}}
+        \wbif{tirakan}{%
+            \LabelLine{0.3\linewidth}{Gulden}\hspace{4mm}%
+            \LabelLine{0.3\linewidth}{Deut}%
+        }{%
+            \LabelLine{0.3\linewidth}{\tr{Money}{Geld}}\hspace{4mm}%
+            \LabelLine{0.3\linewidth}{\tr{Currency}{Währung}}%
+        }\par\vspace{3mm}
+        \begin{minipage}[t]{0.48\linewidth}\WriteLines{8}\end{minipage}\hfill
+        \begin{minipage}[t]{0.48\linewidth}\WriteLines{8}\end{minipage}
+    \end{sheetpanel}
 
-        \FormField[\linewidth][0.6cm]{}{weapon_name_3} & \FormField[\linewidth][0.6cm]{}{weapon_piercing_3} & \FormField[\linewidth][0.6cm]{}{weapon_range_3} & \FormField[\linewidth][0.6cm]{}{weapon_capacity_3} & \FormField[\linewidth][0.6cm]{}{weapon_ready_3} & \FormField[\linewidth][0.6cm]{}{weapon_notes_3} \\
+    \begin{tcbraster}[sheetrow, raster columns=2]
+        \begin{sheetpanel}{language}{\tr{Languages}{Sprachen}}
+            \WriteLines{4}
+        \end{sheetpanel}
+        \begin{sheetpanel}{address-book}{\tr{Contacts}{Kontakte}}
+            \WriteLines{4}
+        \end{sheetpanel}
+    \end{tcbraster}
 
-        \FormField[\linewidth][0.6cm]{}{weapon_name_4} & \FormField[\linewidth][0.6cm]{}{weapon_piercing_4} & \FormField[\linewidth][0.6cm]{}{weapon_range_4} & \FormField[\linewidth][0.6cm]{}{weapon_capacity_4} & \FormField[\linewidth][0.6cm]{}{weapon_ready_4} & \FormField[\linewidth][0.6cm]{}{weapon_notes_4} \\
-        \bottomrule
-    \end{tabular*}
+    \begin{sheetpanel}[height fill]{feather-alt}{\tr{Description \& Background}{Beschreibung \& Hintergrund}}
+        \vspace{5mm}
+        \LabelLine{0.235\linewidth}{\tr{Size}{Größe}}\hfill
+        \LabelLine{0.235\linewidth}{\tr{Weight}{Gewicht}}\hfill
+        \LabelLine{0.235\linewidth}{\tr{Birthdate}{Geburtsdatum}}\hfill
+        \LabelLine{0.235\linewidth}{\tr{Appearance}{Aussehen}}
+        \par\vspace{3mm}
+        \WriteLines{4}
+    \end{sheetpanel}
 
-    \medskip
-    \SheetSection{\tr{Armour}{Rüstung}}
-    \setlength{\extrarowheight}{2pt}
-    \noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{0.28\linewidth}p{0.24\linewidth}p{0.14\linewidth}p{0.11\linewidth}p{0.18\linewidth}}
-        \toprule
-        \tr{Item}{Gegenstand} & \tr{Protection}{Schutz} & \tr{Encumbrance}{Behinderung} & \tr{Weight}{Gewicht} & \tr{Notes}{Notizen} \\
-        \midrule
-        \FormField[\linewidth][0.6cm]{}{armour_item_1} & \FormField[\linewidth][0.6cm]{}{armour_protection_1} & \FormField[\linewidth][0.6cm]{}{armour_encumbrance_1} & \FormField[\linewidth][0.6cm]{}{armour_weight_1} & \FormField[\linewidth][0.6cm]{}{armour_notes_1} \\
+    % =========================================================================
+    % Module pages (follow the chapters included in document-body.tex)
+    % =========================================================================
+    \wbif{nexus}{}{
+        \newpage
+        \SheetHeader{\tr{Magic \& Faith}{Magie \& Glaube}}
+        \MagicPanel
+        \PantheonPanel
+    }
 
-        \FormField[\linewidth][0.6cm]{}{armour_item_2} & \FormField[\linewidth][0.6cm]{}{armour_protection_2} & \FormField[\linewidth][0.6cm]{}{armour_encumbrance_2} & \FormField[\linewidth][0.6cm]{}{armour_weight_2} & \FormField[\linewidth][0.6cm]{}{armour_notes_2} \\
-
-        \FormField[\linewidth][0.6cm]{}{armour_item_3} & \FormField[\linewidth][0.6cm]{}{armour_protection_3} & \FormField[\linewidth][0.6cm]{}{armour_encumbrance_3} & \FormField[\linewidth][0.6cm]{}{armour_weight_3} & \FormField[\linewidth][0.6cm]{}{armour_notes_3} \\
-        \bottomrule
-    \end{tabular*}
-
-    \medskip
-    \SheetSection{\tr{Equipment}{Ausrüstung}}
-    \FormField[\linewidth][4.8cm][multiline=true]{\tr{Equipment and Notes}{Ausrüstung und Notizen}}{equipment}
-
-    \newpage
-
-    \SheetPageTitle{\tr{Magic}{Magie}}
-    \FormField[\linewidth][1cm]{\tr{Arcana}{Arkana}}{arcana}
-    \wbif{nexus}{\par\small{\tr{Note: In NEXUS, magic may be unavailable; this page can be used for paranormal notes or left blank.}{Hinweis: In NEXUS kann Magie nicht verfügbar sein; diese Seite kann für paranormale Notizen genutzt oder leer gelassen werden.}}}{}
-    \FormField[\linewidth][8cm][multiline=true]{\tr{Spells}{Zauber}}{spells}
+    \wbif{tirakan}{}{
+        \newpage
+        \SheetHeader{\tr{Body \& Mind}{Körper \& Geist}}
+        \BodyModificationsPanel
+        \HorrorPanel
+    }
 
 \end{document}
