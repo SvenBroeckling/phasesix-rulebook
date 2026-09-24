@@ -52,6 +52,7 @@ LuaLaTeX reads `--lang=` and `--identifier=` from the process `arg` table inside
 - `\mediaonline` is not used anywhere yet, and it is broken in `main-print.tex`: it is defined after `document-body.tex` is included and refers to `#2` with only one argument. Fix it before relying on it.
 - Chapters live in `chapters/{name}_{de,en}.tex`. They always come in pairs, and a content change should normally be made in both languages. Each chapter starts with `\worldchapter[short]{Title}{imagekey}` (`utils/chapterpage.tex`), which renders a full-page image from `images/chapters/{world}-{imagekey}.png`. That image must exist for every world that includes the chapter. Chapter bodies are usually wrapped in `multicols`, and index terms are added with `\index{}`.
 - Custom environments are defined in `utils/environments.tex`: `pexample` (examples, in the world's `examplecolor`) and `pquote`.
+- The rulebook embeds the finished sheet PDF (`output/charactersheet_{id}_{lang}_{media}.pdf`) as full pages at the end of the Character chapter, through `\charactersheetpages` (`utils/charactersheetpages.tex`). `./build` builds the sheets first. If you run `lualatex` by hand, build the sheet first, or the book will show a "not found" note instead.
 - `sheets/charactersheet.tex` is a standalone `scrartcl` that reuses the same utils. It switches language inline with `\tr{en}{de}`, not with `\trans`.
 
 ### Appendix pipeline

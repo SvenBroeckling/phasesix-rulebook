@@ -1,0 +1,28 @@
+% Places every page of the matching character sheet PDF as a full page.
+% The sheet is built before the rulebook by ./build, into
+% output/charactersheet_{id}_{lang}_{media}.pdf.
+% Usage: \charactersheetpages
+\newcount\charactersheetpage
+\newcommand{\charactersheetpages}{%
+    \edef\charactersheetpdf{output/charactersheet_\wbidentifier_\lang_\directlua{tex.sprint(MEDIA)}.pdf}%
+    \IfFileExists{\charactersheetpdf}{%
+        \saveimageresource{\charactersheetpdf}%
+        \edef\charactersheetpagecount{\the\lastsavedimageresourcepages}%
+        \charactersheetpage=1
+        \loop
+            \clearpage
+            \thispagestyle{empty}%
+            \begin{tikzpicture}[remember picture, overlay]
+                \node at (current page.center) {%
+                    \includegraphics[page=\the\charactersheetpage, width=\paperwidth, height=\paperheight]{\charactersheetpdf}%
+                };
+            \end{tikzpicture}%
+            \null
+        \ifnum\charactersheetpage<\charactersheetpagecount
+            \advance\charactersheetpage by 1
+        \repeat
+        \clearpage
+    }{%
+        \par\textbf{\charactersheetpdf\ not found. Build it with ./build first.}\par
+    }%
+}
