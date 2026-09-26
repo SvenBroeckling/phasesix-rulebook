@@ -1,6 +1,8 @@
 \worldchapter{\trans{templates_title}}{appendix-templates}
 \label{ch:appendix-templates}
 
+\begingroup
+\raggedcolumns
 \begin{multicols}{2}
 
 <% for category in categories %>
@@ -11,7 +13,7 @@
 <% endif %>
 
 <% for object in category.objects %>
-\begin{tcolorbox}
+\begin{tcolorbox}[before skip=3mm, after skip=3mm]
     \subsection*{<< object.name|markdown_to_latex >> \hfill \small{<< object.cost >> \trans{reputation_label}}}
     \tcblower
 << object.rules|markdown_to_latex >>
@@ -46,3 +48,4 @@
 <% endfor %>
 <% endfor %>
 \end{multicols}
+\endgroup
