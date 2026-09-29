@@ -58,7 +58,8 @@
 \wbif{nexus}{
     % Dark HUD bar: detached accent block on the left, chamfered corners,
     % three slanted ticks in the right padding and a thin trace line below.
-    \newcommand{\hd@hudbar}[1]{%
+    % \hd@hudplate is the bar alone, the character sheet uses it for panel titles.
+    \newcommand{\hd@hudplate}[1]{%
         \fill[headingaccent] (sw) rectangle ([xshift=1mm]nw);
         \fill[headingcolor] ([xshift=1.6mm]sw) -- ([xshift=1.6mm]nw) -- ([xshift=-#1]ne)
             -- ([yshift=-#1]ne) -- (se) -- ([xshift=1.6mm+#1*0.6]sw) -- cycle;
@@ -66,6 +67,9 @@
             \fill[headingaccent] ([xshift=-#1-2mm-\i*1.8mm, yshift=-1mm]ne) -- ++(0.9mm,0)
                 -- ([xshift=-#1-2mm-\i*1.8mm+0.9mm-1.2mm, yshift=1mm]se) -- ++(-0.9mm,0) -- cycle;
         }
+    }
+    \newcommand{\hd@hudbar}[1]{%
+        \hd@hudplate{#1}
         \draw[headingcolor, line width=0.4pt] ([xshift=1.6mm, yshift=-0.8mm]sw) -- ([yshift=-0.8mm]se);
         \fill[headingcolor] ([yshift=-0.8mm]se) +(-4mm,-0.5pt) rectangle +(0,0.9mm);
     }

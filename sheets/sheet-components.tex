@@ -1,8 +1,11 @@
 % Visual building blocks for the character sheet.
-% Requires: tikz, tcolorbox (skins), fontawesome5, \titlefont, \tr, \wbif.
+% Requires: tikz, tcolorbox (skins), fontawesome5, \titlefont, \tr, \wbif,
+% utils/headings.tex.
 
 % --- Colours -----------------------------------------------------------------
-\wbif{tirakan}{\definecolor{sheetaccent}{RGB}{92,67,35}}{}
+% Panel titles and frames use the heading colours of the rulebook
+% (utils/colors.tex); sheetaccent is for the write-in elements.
+\wbif{tirakan}{\definecolor{sheetaccent}{RGB}{100,50,30}}{}
 \wbif{phasesix}{\definecolor{sheetaccent}{RGB}{35,77,100}}{}
 \wbif{nexus}{\definecolor{sheetaccent}{RGB}{25,105,85}}{}
 \colorlet{sheetink}{sheetaccent!35!black}
@@ -18,41 +21,99 @@
 \newlength{\statrowht}
 \setlength{\statrowht}{5.8mm}
 
+% --- Panel skins -------------------------------------------------------------
+% Each world dresses its panels like the subsection headings of its rulebook
+% (utils/headings.tex): the title plates reuse the \hd@... shapes, which draw
+% between the coordinates (sw), (nw), (ne) and (se).
+\makeatletter
+% \sheet@corners{node}: set the heading corner coordinates to a node's corners.
+\newcommand{\sheet@corners}[1]{%
+    \coordinate (sw) at (#1.south west);
+    \coordinate (nw) at (#1.north west);
+    \coordinate (ne) at (#1.north east);
+    \coordinate (se) at (#1.south east);
+}
+% \sheet@chamfer{node}{top right cut}{bottom left cut}: outline with cut corners.
+\newcommand{\sheet@chamfer}[3]{%
+    ([xshift=#3]#1.south west) -- ([yshift=#3]#1.south west)
+    -- (#1.north west) -- ([xshift=-#2]#1.north east) -- ([yshift=-#2]#1.north east)
+    -- (#1.south east) -- cycle
+}
+\newcommand{\sheet@backfill}{\fill[tcbcolback, fill opacity=\kvtcb@opacityback]}
+
+\wbif{phasesix}{
+    % Sharp panel with the cut top-right corner of the heading bar.
+    \tcbset{sheetskin/.style={
+        frame code={\fill[tcbcolframe] \sheet@chamfer{frame}{3mm}{0pt};},
+        interior code={\sheet@backfill \sheet@chamfer{interior}{2.9mm}{0pt};},
+        interior titled code={\sheet@backfill (interior.south west) rectangle (interior.north east);},
+        title code={\sheet@corners{title}\hd@cutbar{2.9mm}},
+        lefttitle=2mm,
+    }}
+    \newcommand{\sheet@titletext}[1]{#1}
+}{}
+
+\wbif{nexus}{
+    % HUD panel: chamfered top-right and bottom-left corners, the heading
+    % bar with its accent block and ticks as the title.
+    \tcbset{sheetskin/.style={
+        frame code={\fill[tcbcolframe] \sheet@chamfer{frame}{3mm}{2mm};},
+        interior code={\sheet@backfill \sheet@chamfer{interior}{2.9mm}{1.9mm};},
+        interior titled code={\sheet@backfill \sheet@chamfer{interior}{0pt}{1.9mm};},
+        title code={\sheet@corners{title}\hd@hudplate{2.9mm}},
+        lefttitle=3.5mm,
+        fonttitle=\titlefont\small,
+    }}
+    \newcommand{\sheet@titletext}[1]{\hd@hudtext{#1}}
+}{}
+
+\wbif{tirakan}{
+    % Plain panel with the heading flag as a tab riding on its top edge.
+    % Only the rim is filled, so the red does not tint the translucent
+    % interior; a touch of gold warms it instead.
+    \tcbset{sheetskin/.style={
+        arc=1mm,
+        frame code={\fill[tcbcolframe, even odd rule]
+            [rounded corners=1mm] (frame.south west) rectangle (frame.north east)
+            [rounded corners=0.8mm] (interior.south west) rectangle (interior.north east);},
+        colback=white!88!headingaccent,
+        attach boxed title to top left={xshift=2.5mm, yshift*=-\tcboxedtitleheight/2},
+        boxed title style={
+            frame code={},
+            interior code={\sheet@corners{frame}\hd@flag{2mm}},
+            left=2.2mm, right=6.5mm, top=0mm, bottom=0mm,
+        },
+        top=2.5mm,
+    }}
+    \newcommand{\sheet@titletext}[1]{#1}
+}{}
+
 % --- Panels ------------------------------------------------------------------
 % \begin{sheetpanel}[tcolorbox options]{fa icon}{Title} ... \end{sheetpanel}
 \NewTColorBox{sheetpanel}{O{} m m}{
     enhanced,
-    arc=1.5mm,
     boxrule=0.5pt,
-    colframe=sheetaccent!85!black,
+    colframe=headingcolor!85,
     colback=white,
     opacityback=0.82,
-    colbacktitle=sheetaccent!90!black,
+    colbacktitle=headingcolor,
     coltitle=white,
     fonttitle=\titlefont\normalsize,
-    title={\faIcon{#2}\hspace{0.5em}#3},
-    toptitle=0.3mm, bottomtitle=0.3mm,
+    title={\strut\faIcon{#2}\hspace{0.5em}\sheet@titletext{#3}},
+    toptitle=0mm, bottomtitle=0mm,
     left=2mm, right=2mm, top=1.5mm, bottom=1.5mm,
     before skip=0pt, after skip=\sheetgap,
     valign=top,
+    sheetskin,
     #1
 }
 
-% Page header band: book title left, page name right.
+% Page header: the section heading plate, book title left, page name right.
 \newcommand{\SheetHeader}[1]{%
-    \begin{tcolorbox}[
-        enhanced,
-        arc=1.5mm,
-        boxrule=0pt,
-        colback=sheetaccent!90!black,
-        opacityback=0.92,
-        left=4mm, right=4mm, top=1.2mm, bottom=1.2mm,
-        before skip=0pt, after skip=\sheetgap,
-    ]
-        \color{white}\titlefont
-        {\Large\trans{book_title}}\hfill{\large #1}%
-    \end{tcolorbox}%
+    {\titlefont\Large\hd@section{\trans{book_title}\hfill{\large #1}}\par}%
+    \vspace{\sheetgap}%
 }
+\makeatother
 
 % --- Writing aids ------------------------------------------------------------
 % Labelled line to write on: \LabelLine{width}{label}

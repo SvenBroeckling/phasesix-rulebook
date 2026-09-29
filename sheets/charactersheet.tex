@@ -14,6 +14,8 @@
 \usepackage{hyperref}
 \usepackage{tcolorbox}
 \tcbuselibrary{skins,raster,breakable}
+\usetikzlibrary{calc}
+\input{utils/headings}
 
 \newif\ifcharactersheetde
 \directlua{if LANG == "de" then tex.sprint("\\charactersheetdetrue") else tex.sprint("\\charactersheetdefalse") end}
