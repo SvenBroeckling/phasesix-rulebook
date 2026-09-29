@@ -1,681 +1,1570 @@
 \worldchapter{\trans{foes_title}}{appendix-foes}
 \label{ch:appendix-foes}
 
+\colorlet{foeaccent}{headingcolor}
+
+\newenvironment{foe}[1]{%
+    \subsection*{#1}%
+    \clubpenalty=10000\widowpenalty=10000%
+}{%
+    \par\nopagebreak\vspace{0.6ex}%
+    {\color{foeaccent}\hrule height 1pt}%
+    \addvspace{4mm}%
+}
+
+\newcommand{\foestat}[2]{%
+    \begin{tabular}[t]{@{}c@{}}
+        {\sffamily\scriptsize\color{foeaccent}\MakeUppercase{#1}} \\[-0.3ex]
+        {\sffamily\bfseries\large #2}
+    \end{tabular}%
+}
+
+\newcommand{\foerule}{\par\vspace{0.8ex}{\color{foeaccent}\hrule height 0.4pt}\nopagebreak\vspace{0.8ex}}
+
+\newcommand{\foetrait}[2]{%
+    \par\noindent{\sffamily\small\bfseries\color{foeaccent}#1}\enspace #2\par
+}
+
+\newcommand{\foeskill}[1]{%
+    \tikz[baseline=(n.base)]\node[fill=foeaccent, text=white, rounded corners=1.5pt,
+        inner xsep=2pt, inner ysep=1pt, minimum width=1.3em,
+        font=\sffamily\bfseries\footnotesize](n){#1};%
+}
+
+\newcommand{\foeaction}[3]{%
+    \par\noindent{\raggedright\hangindent=1em
+    {\bfseries #1}\enspace\foeskill{#2}\enspace #3\par}
+    \addvspace{0.4ex}%
+}
+
+\begingroup
+\raggedcolumns
+\setlength{\parskip}{0.4ex}
 \begin{multicols}{2}
 
 
-    \section{Untoter}
-
-
-
-    \subsection*{Vampirbrut}
-
-    Die Vampirbrut ist ein niederer Vampir. Ohne großen Einfluss ist dies eine Gestalt, welche nur begrenzte Kräfte hat, und vielleicht auf sich selbst gestellt ist.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{wounds_label}:} & 10 \\
-        \textbf{\trans{movement_label}:} & 4 \\
-        \textbf{\trans{strength_label}:} & 2 \\
-        \textbf{\trans{dexterity_label}:} & 2 \\
-        \textbf{\trans{mind_label}:} & 2 \\
-        \textbf{\trans{resistances_label}:} & ['Kälte', 'Wasser'] \\
-    \end{tabular}
-
-    \textbf{Biss} (8)\\
-    Bluten 1\\
-    \textbf{Schwarze Magie} (6)\\
-    Die Vampirbrut wirkt einen Zauber der Schwarzen Magie. Die Erfolge dieses Wurfs stellen die \textbf{Stärke} des Zaubers dar.\\
-
-
-    \subsection*{Zombie}
-
-    Der Zombie ist eine tragische Gestalt, welche in vielen Geschichten vorkommt. Ein Mensch, welcher auf besondere und unnatürliche Weise nach seinem Tod am Leben gehalten wird. Zombies haben ein Gehirn von der Größe einer Erbse, sie kennen nicht viel mehr als das Verlangen nach Blut. Und Gehirnen. Also, wenn man der Popkultur glauben darf.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{wounds_label}:} & 6 \\
-        \textbf{\trans{movement_label}:} & 3 \\
-        \textbf{\trans{strength_label}:} & 3 \\
-        \textbf{\trans{dexterity_label}:} & 1 \\
-        \textbf{\trans{mind_label}:} & 1 \\
-        \textbf{\trans{resistances_label}:} & ['Feuer', 'Gift'] \\
-    \end{tabular}
-
-    \textbf{Untoter Griff} (4)\\
-    Vergiftet 1\\
-    \textbf{Biss} (5)\\
-    Vergiftet 1\\
-
-
-    \subsection*{Mumie}
-
-    Die lebendige Mumie ist ein Untoter. Sie ist auf magische Weise zum Leben erweckt worden. Nichts ist von ihrem Geist erhalten geblieben, alles, wonach sie trachtet, ist das Leben ihrer Opfer zu nehmen. Sie ist in der Regel unbewaffnet, ihr Fluch vergiftet jedoch ihre Opfer.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{wounds_label}:} & 8 \\
-        \textbf{\trans{movement_label}:} & 3 \\
-        \textbf{\trans{strength_label}:} & 3 \\
-        \textbf{\trans{dexterity_label}:} & 1 \\
-        \textbf{\trans{mind_label}:} & 2 \\
-        \textbf{\trans{resistances_label}:} & ['Feuer', 'Gift'] \\
-    \end{tabular}
-
-    \textbf{Griff} (6)\\
-    Durchschlag 0\\
-    \textbf{Fluch} (4)\\
-    Durchschlag 3, Gift 2\\
-
-
-    \subsection*{Skelett}
-
-    Ein wandelndes Skelett, von dunkler Magie belebt.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{wounds_label}:} & 4 \\
-        \textbf{\trans{movement_label}:} & 3 \\
-        \textbf{\trans{strength_label}:} & 2 \\
-        \textbf{\trans{dexterity_label}:} & 2 \\
-        \textbf{\trans{mind_label}:} & 2 \\
-    \end{tabular}
-
-    \textbf{Knochengriff} (8)\\
-    Vergiftet 1\\
-    \textbf{Kalter Atem} (6)\\
-    Geschockt 2, 5 Meter Reichweite\\
-
-
-    \section{Tier}
-
-
-
-    \subsection*{Geier}
-
-    Auf aufsteigenden Luftströmen kreist der Geier geduldig und beobachtet jede Regung unter sich. Er jagt nicht im klassischen Sinne, sondern wartet auf das Unvermeidliche, angezogen von Tod, Verfall und leichter Beute. Seine Präsenz wirkt wie ein stummes Omen und erscheint oft schon, bevor das Ende vollständig eingetreten ist. Am Boden bewegt er sich unbeholfen, doch mit unerbittlicher Effizienz beim Reißen und Fressen. In düsteren Auslegungen wirkt er wie ein Vorbote des Schicksals, der überall dort erscheint, wo Leben schwindet – als würde ihn das Sterben selbst rufen.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{wounds_label}:} & 2 \\
-        \textbf{\trans{movement_label}:} & 6 \\
-        \textbf{\trans{strength_label}:} & 1 \\
-        \textbf{\trans{dexterity_label}:} & 3 \\
-        \textbf{\trans{mind_label}:} & 2 \\
-    \end{tabular}
-
-    \textbf{Schnabel} (7)\\
-    Durchschlag 1\\
-
-
-    \subsection*{Robbe}
-
-    An kalten Küsten und treibendem Eis bewegt sich die Robbe mühelos zwischen Wasser und Land. Im Meer ist sie schnell und schwer fassbar, taucht und wendet sich mit fließender Präzision; an Land wirkt sie langsamer, bleibt jedoch wachsam und vorsichtig. Robben sind keine von Natur aus aggressiven Tiere, doch in die Enge getrieben oder beim Schutz ihres Nachwuchses reagieren sie mit plötzlicher Heftigkeit – beißen und schlagen mit überraschender Kraft um sich. Ihr Auftreten weist oft auf reiche Jagdgründe hin, aber auch auf verborgene Gefahren unter der Oberfläche. In düsteren Auslegungen wirken sie wachsam und wissend, ihre Augen knapp über der Wasserlinie, bevor sie lautlos verschwinden.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{wounds_label}:} & 5 \\
-        \textbf{\trans{movement_label}:} & 5 \\
-        \textbf{\trans{strength_label}:} & 1 \\
-        \textbf{\trans{dexterity_label}:} & 2 \\
-        \textbf{\trans{mind_label}:} & 2 \\
-    \end{tabular}
-
-    \textbf{Biss} (5)\\
-    Durchschlag 0\\
-
-
-    \subsection*{Nashorn}
-
-    Ein massiger und reizbarer Gigant, der für rohe Wucht, unbeugsame Zähigkeit und plötzliche Aggression steht. Sein schwaches Sehvermögen wird durch feines Gehör und Geruchssinn ausgeglichen, sodass es auf jede wahrgenommene Bedrohung sofort reagiert. Hat es sich einmal entschieden, stürmt es mit unaufhaltsamer Kraft voran und spießt oder zertrampelt alles auf seinem Weg. Ein Nashorn weicht nicht aus und zögert nicht – es durchbricht. In düsteren Auslegungen wirkt es wie ein lebender Rammbock, getrieben von blinder Wucht und unerschütterlichem Instinkt.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{wounds_label}:} & 10 \\
-        \textbf{\trans{movement_label}:} & 4 \\
-        \textbf{\trans{strength_label}:} & 3 \\
-        \textbf{\trans{dexterity_label}:} & 3 \\
-        \textbf{\trans{mind_label}:} & 1 \\
-    \end{tabular}
-
-    \textbf{Ansturm} (10)\\
-    Durchschlag 2\\
-
-
-    \subsection*{Snake}
-
-    Ein lautloser und schwer fassbarer Jäger, der für Geduld, Präzision und verborgene Tödlichkeit steht. Die Giftschlange verlässt sich auf Tarnung und regungslose Ruhe, um blitzschnell zuzuschlagen, sobald sich Beute nähert. Ihr Gift übernimmt den eigentlichen Tod – es schwächt, lähmt oder zerstört das Opfer langsam von innen. Schlangen meiden offene Konfrontationen und setzen auf Hinterhalt und Rückzug, doch ein einziger Fehler kann tödlich sein. In düsteren Auslegungen wirken sie kalt und berechnend, als sei jede Bewegung geplant und jeder Biss unausweichlich.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{wounds_label}:} & 2 \\
-        \textbf{\trans{movement_label}:} & 5 \\
-        \textbf{\trans{strength_label}:} & 1 \\
-        \textbf{\trans{dexterity_label}:} & 3 \\
-        \textbf{\trans{mind_label}:} & 1 \\
-    \end{tabular}
-
-    \textbf{Biss} (8)\\
-    Vergiftet 1\\
-
-
-    \subsection*{Ratte}
-
-    In Dunkelheit und verborgenen Winkeln gedeiht die Ratte dort, wo andere scheitern. Sie zwängt sich durch kleinste Spalten, nistet sich in Wänden ein und tritt oft in solcher Zahl auf, dass aus einer Plage eine Bedrohung wird. Allein ist sie scheu und leicht zu vertreiben, doch im Schwarm wird sie kühn – sie nagt, beißt und überwältigt durch schiere Hartnäckigkeit. Ratten verbreiten Schmutz, vernichten Vorräte und bringen unsichtbare Gefahren mit sich. In düsteren Auslegungen wirken sie wie eine schleichende Verseuchung, ein lebendiges Zeichen des Verfalls, das stärker wird, je länger man es ignoriert.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{wounds_label}:} & 2 \\
-        \textbf{\trans{movement_label}:} & 5 \\
-        \textbf{\trans{strength_label}:} & 1 \\
-        \textbf{\trans{dexterity_label}:} & 3 \\
-        \textbf{\trans{mind_label}:} & 1 \\
-    \end{tabular}
-
-    \textbf{Biss} (5)\\
-    Blutend 1\\
-
-
-    \subsection*{Skorpion}
-
-    Unter Sand, Stein oder im Schatten verborgen, verharrt der Skorpion in unheimlicher Regungslosigkeit. Wird er gestört, reagiert er augenblicklich – sein Stachel trifft mit präziser, geübter Geschwindigkeit. Seine Stärke liegt nicht in roher Gewalt, sondern im Gift, das schwächt, lähmt oder den Kampf sofort beendet. Er verfolgt nicht – er bestraft das Eindringen. In düsteren Auslegungen wirkt er uralt und gleichgültig, perfekt angepasst an eine Welt, in der Zögern den Tod bedeutet.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{wounds_label}:} & 3 \\
-        \textbf{\trans{movement_label}:} & 5 \\
-        \textbf{\trans{strength_label}:} & 1 \\
-        \textbf{\trans{dexterity_label}:} & 3 \\
-        \textbf{\trans{mind_label}:} & 1 \\
-    \end{tabular}
-
-    \textbf{Biss} (6)\\
-    Vergiftet 1\\
-    \textbf{Stachel} (8)\\
-    Vergiftet 2\\
-
-
-    \subsection*{Frosch}
-
-    Leuchtende Farben im Unterholz warnen vor Gefahr, lange bevor sich der Frosch selbst bewegt. Klein und leicht zu übersehen, verlässt er sich nicht auf Stärke, sondern auf hochwirksame Gifte, die selbst eine unachtsame Berührung gefährlich machen. Er jagt nicht durch Verfolgung, sondern durch Nähe – seine bloße Anwesenheit kann bereits schaden. In dichten Dschungeln oder feuchten Umgebungen wird er Teil der Landschaft, eine verborgene Gefahr zwischen Blättern und Wasser. In düsteren Auslegungen wirkt er beinahe unnatürlich, seine grelle Erscheinung wie eine bewusste Warnung, dass unter der Oberfläche etwas nicht stimmt.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{wounds_label}:} & 2 \\
-        \textbf{\trans{movement_label}:} & 4 \\
-        \textbf{\trans{strength_label}:} & 1 \\
-        \textbf{\trans{dexterity_label}:} & 1 \\
-        \textbf{\trans{mind_label}:} & 1 \\
-    \end{tabular}
-
-    \textbf{Zunge} (3)\\
-    Vergiftet 1\\
-
-
-    \subsection*{Tiger}
-
-    Ein einzelgängerischer und schwer fassbarer Prädator, der für Heimlichkeit, Geduld und plötzliche, explosive Gewalt steht. Anders als Rudeljäger verlässt er sich auf den perfekten Moment: ungesehen anschleichen, lautlos nähern und die Jagd mit einem einzigen, entscheidenden Angriff beenden. Tiger sind territorial und unberechenbar, verschwinden in ihrer Umgebung ebenso mühelos, wie sie daraus hervortreten. In düsteren Auslegungen wirken sie beinahe geisterhaft – lautlos, unausweichlich und tödlich präzise.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{wounds_label}:} & 6 \\
-        \textbf{\trans{movement_label}:} & 4 \\
-        \textbf{\trans{strength_label}:} & 2 \\
-        \textbf{\trans{dexterity_label}:} & 3 \\
-        \textbf{\trans{mind_label}:} & 2 \\
-    \end{tabular}
-
-    \textbf{Biss} (10)\\
-    Durchschlag 1, Blutend 1\\
-    \textbf{Krallen} (10)\\
-    Durchschlag 1\\
-
-
-    \subsection*{Qualle}
-
-    Lautlos und beinahe anmutig treibt die Qualle durch das Wasser und wirkt zunächst harmlos – bis es zur Berührung kommt. Ihr durchscheinender Körper verbirgt lange Tentakel, die mit starkem Gift versehen sind und augenblicklich reagieren. Sie jagt nicht im klassischen Sinne, sondern macht ihre Umgebung selbst zur Gefahr, in der jede Bewegung riskant wird. In Gruppen bilden sie fast unsichtbare Barrieren, die oft erst bemerkt werden, wenn es zu spät ist. In düsteren Auslegungen wirken sie wie lebende Fallen des Meeres – still, gleichgültig und unausweichlich.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{wounds_label}:} & 2 \\
-        \textbf{\trans{movement_label}:} & 4 \\
-        \textbf{\trans{strength_label}:} & 1 \\
-        \textbf{\trans{dexterity_label}:} & 2 \\
-        \textbf{\trans{mind_label}:} & 1 \\
-    \end{tabular}
-
-    \textbf{Stachel} (4)\\
-    Vergiftet 1\\
-
-
-    \subsection*{Ochse}
-
-    Ein kräftiges und eigensinniges Tier, das für rohe Gewalt, Ausdauer und territoriale Wut steht. Ob wild oder in Rage versetzt, reagiert es mit plötzlichen, heftigen Angriffen und setzt seine Hörner ein, um Gegner aufzuschlitzen oder fortzuschleudern. Anders als Raubtiere jagt es nicht – es stellt sich entgegen und vertreibt Eindringlinge durch schiere Wucht und Einschüchterung. Ochsen sind zwar kontrollierter, verfügen jedoch über enorme Kraft und können unter Stress oder Überlastung gefährlich werden. In düsteren Auslegungen wird der Bulle zum Sinnbild blinder Raserei und unaufhaltsamer Wucht – eine lebende Kraft, die sich nicht aufhalten lässt.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{wounds_label}:} & 8 \\
-        \textbf{\trans{movement_label}:} & 4 \\
-        \textbf{\trans{strength_label}:} & 2 \\
-        \textbf{\trans{dexterity_label}:} & 3 \\
-        \textbf{\trans{mind_label}:} & 2 \\
-    \end{tabular}
-
-    \textbf{Rammen} (10)\\
-    Durchschlag 1\\
-
-
-    \subsection*{Elefant}
-
-    Ein gewaltiger Riese der Natur, der für enorme Stärke, Widerstandskraft und unaufhaltsame Wucht steht. Meist ruhig und bedacht, wird er bei Bedrohung oder Provokation zu einer verheerenden Macht – er stürmt mit erdrückendem Gewicht voran und fegt alles beiseite, was sich ihm in den Weg stellt. Schon seine Größe verändert das Schlachtfeld und macht das Gelände zu seinem Vorteil. Elefanten sind nicht von Natur aus aggressiv, doch einmal erzürnt oder in Panik, sind sie kaum aufzuhalten. In düsteren Auslegungen wirken sie wie lebende Zerstörungsmaschinen – schwerfällig im Zorn, aber vernichtend in ihrer Wirkung.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{wounds_label}:} & 10 \\
-        \textbf{\trans{movement_label}:} & 4 \\
-        \textbf{\trans{strength_label}:} & 4 \\
-        \textbf{\trans{dexterity_label}:} & 2 \\
-        \textbf{\trans{mind_label}:} & 2 \\
-    \end{tabular}
-
-    \textbf{Würgen} (8)\\
-    Der Elefant würgt das Opfer mit seinem Rüssel.\\
-    \textbf{Stampfen} (16)\\
-    Das ganze Gewicht des Elefanten lastet auf dem Opfer. Der Angriff verursacht Durchschlag 2, kann aber nur ausgeführt werden ,wenn der Elefant bereits eine Runde neben dem Opfer steht.\\
-
-
-    \subsection*{Sumpfechse}
-
-    Ein massiger und widerstandsfähiger Lauerjäger, der in den dichten Wäldern und feuchten Sumpfgebieten beheimatet ist. Ausgewachsen kann sie 2-3 Schritt lang werden. Sie lebt in kleinen sozialen Gruppen von 1-3 Tieren, mit einem Männchen und mehreren Weibchen.
+\section{Außerirdisch}
+
+
+\begin{foe}{Höllischer Berserker}
+{\small\itshape Der Höllische Berserker ist ein entfernt humanoid anmutendes außerirdisches Wesen unbekannten Ursprungs. Bullig von der Statur geht die Kreatur aufrecht, und ist in der Lage schnell eine große Distanz zu überwinden.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{8} &
+    \foestat{\trans{movement_label}}{10} &
+    \foestat{\trans{stress_label}}{1\,/\,3} \\[0.6ex]
+    \foestat{\trans{strength_label}}{4} &
+    \foestat{\trans{dexterity_label}}{3} &
+    \foestat{\trans{mind_label}}{2}
+\end{tabular*}
+\foerule
+\foeaction{Ansturm}{8}{Der Berserker stürmt auf ein Opfer zu und rammt es. Beim Aufprall verursacht es Durchschlag 1 und rammt das Opfer 1W6 Meter zurück.}
+\foeaction{Beissen}{6}{Durchschlag 1, Blutend 1}
+\end{foe}
+
+\begin{foe}{Brain}
+{\small\itshape Das Brain ist ein fliegendes, kugelförmiges Wesen von etwa einem Meter Durchmesser. Seine Haut wirkt, als würde sie aus einem dunklen Metall bestehen. An der Vorderseite des Kopfes befindet sich eine Öffnung, die wie heisse Lava glüht und den Inhalt des Brains erahnen lässt.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{10} &
+    \foestat{\trans{movement_label}}{7} &
+    \foestat{\trans{stress_label}}{1\,/\,2} \\[0.6ex]
+    \foestat{\trans{strength_label}}{2} &
+    \foestat{\trans{dexterity_label}}{1} &
+    \foestat{\trans{mind_label}}{4}
+\end{tabular*}
+\foerule
+\foeaction{Aura}{6}{Erzeugt eine Aura von Erfolge*W6 Metern, in der alle Aliens 4 Würfel zusätzlich auf alle Würfe haben.}
+\foeaction{Selbstzerstörung}{8}{Das Brain explodiert in einer Feuerwolke und verspritzt magmaartige Schlacke in alle Richtungen. Für jeden Erfolg trifft es einen Charakter im Umkreis von zehn Metern mit einer großen Portion Schlacke. Diese verursacht beim Aufprall zwei Treffer und den Zustand Brennend 1. Am Ende jeder Spielerkampfrunde verursacht sie erneut zwei Treffer, falls sie nicht entfernt wurde.}
+\end{foe}
+
+\begin{foe}{Nok}
+{\small\itshape Das Nok ist ein fliegendes Alien, ähnlich dem Brain. Es bewegt sich ebenso schwebend in der Luft. Seine Haut ist, ebenso wie beim Brain, eine metallene, aber lebendige Oberfläche. An der Vorderseite hat es eine schmale, hochkante Öffnung, die rot glühendes Magma offenbart.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{4} &
+    \foestat{\trans{movement_label}}{6} &
+    \foestat{\trans{stress_label}}{1\,/\,3} \\[0.6ex]
+    \foestat{\trans{strength_label}}{2} &
+    \foestat{\trans{dexterity_label}}{3} &
+    \foestat{\trans{mind_label}}{2}
+\end{tabular*}
+\foerule
+\foetrait{\trans{resistances_label}}{Feuer}
+\foerule
+\foeaction{Feuerball}{6}{Verursacht im Radius von W6 Metern an jedem Teilnehmer am Kampf 3 Treffer mit je zwei Wunden und Durchschlag 1.}
+\end{foe}
+
+\begin{foe}{Medusa}
+{\small\itshape Diese großen, schwebenden Wesen tauchen vermehrt um die über der Jupiteroberfläche errichtete Dante Station auf. Sie haben einen Durchmesser von mindestens 2 Metern und bewegen sich schwebend, sowohl im All als auch in der Atmosphäre einer Raumstation.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{15} &
+    \foestat{\trans{movement_label}}{8} &
+    \foestat{\trans{stress_label}}{2\,/\,4} \\[0.6ex]
+    \foestat{\trans{strength_label}}{2} &
+    \foestat{\trans{dexterity_label}}{4} &
+    \foestat{\trans{mind_label}}{4}
+\end{tabular*}
+\foerule
+\foetrait{\trans{resistances_label}}{Feuer, Aktionen stehlen}
+\foerule
+\foeaction{Feuerstrahl}{8}{Aus dem, was man bei der Medusa wohl Maul nennen könnte, ergiesst sich ein Strahl aus Feuer. Die Treffer verursachen Durchschlag 1 und können in einer geraden Linie auf Opfer aufgeteilt werden. Jedes Opfer, das mindestens eine Wunde hingenommen hat, erhält den Zustand Brennend 1.}
+\foeaction{Aufladen}{6}{Die Medusa wirft W6 entsprechend dieser Fähigkeit. Für jeden Erfolg erhält sie eine Ladung, welcher beim nächsten Feuerstrahl zusätzlich als Würfel verwendet werden können. Ab dem Zeitpunkt des Aufladens hat die Medusa eine Deckung von 6+ bis zum Beginn ihrer nächsten Kampfrunde.}
+\end{foe}
+
+\begin{foe}{Vorbote}
+{\small\itshape Der Harbinger ist ein fliegendes außerirdisches Wesen, dessen Aussehen sich von allem bisher Dagewesenen unterscheidet. Er schwebt in der Luft mit Flügeln, die denen eines Vogels ähneln, aber aus einem ungewöhnlichen Material bestehen. Seine Haut ist eine glatte und reflektierende goldene Oberfläche, die im Sonnenlicht leuchtet.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{25} &
+    \foestat{\trans{movement_label}}{6} &
+    \foestat{\trans{stress_label}}{3\,/\,5} \\[0.6ex]
+    \foestat{\trans{strength_label}}{3} &
+    \foestat{\trans{dexterity_label}}{4} &
+    \foestat{\trans{mind_label}}{5}
+\end{tabular*}
+\foerule
+\foetrait{\trans{resistances_label}}{Feuer, Schock, Aktionen stehlen}
+\foerule
+\foeaction{Energiestrahl}{9}{Ein Strahl aus Energie aus den Augen des Vorboten verursacht Durchschlag 2. Die Treffer können in einer geraden Linie auf Opfer aufgeteilt werden und können kritische Treffer verursachen.}
+\foeaction{Energieschild}{5}{Der Vorbote kann ein Energieschild als Reaktion aufbauen, welches eine 5+ Deckung bietet.}
+\foeaction{Schock}{8}{Dar Vorbote verursacht um ihn herum eine Schockwelle mit einem Radius von 1W6 Metern. Die Schockwelle hat Durchschlag 1. Sie verursacht bei jedem Opfer, welches eine Wunde hingenommen hat, den Zustand geschockt 1. Sie kann keine Kritischen Treffer verursachen.}
+\end{foe}
+
+
+\section{Untoter}
+
+
+\begin{foe}{Vampirbrut}
+{\small\itshape Die Vampirbrut ist ein niederer Vampir. Ohne großen Einfluss ist dies eine Gestalt, welche nur begrenzte Kräfte hat, und vielleicht auf sich selbst gestellt ist.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{10} &
+    \foestat{\trans{movement_label}}{4} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{2} &
+    \foestat{\trans{dexterity_label}}{2} &
+    \foestat{\trans{mind_label}}{2}
+\end{tabular*}
+\foerule
+\foetrait{\trans{resistances_label}}{Kälte, Wasser}
+\foerule
+\foeaction{Biss}{8}{Bluten 1}
+\foeaction{Schwarze Magie}{6}{Die Vampirbrut wirkt einen Zauber der Schwarzen Magie. Die Erfolge dieses Wurfs stellen die \textbf{Stärke} des Zaubers dar.}
+\end{foe}
+
+\begin{foe}{Zombie}
+{\small\itshape Der Zombie ist eine tragische Gestalt, welche in vielen Geschichten vorkommt. Ein Mensch, welcher auf besondere und unnatürliche Weise nach seinem Tod am Leben gehalten wird. Zombies haben ein Gehirn von der Größe einer Erbse, sie kennen nicht viel mehr als das Verlangen nach Blut. Und Gehirnen. Also, wenn man der Popkultur glauben darf.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{6} &
+    \foestat{\trans{movement_label}}{3} &
+    \foestat{\trans{stress_label}}{0\,/\,1} \\[0.6ex]
+    \foestat{\trans{strength_label}}{3} &
+    \foestat{\trans{dexterity_label}}{1} &
+    \foestat{\trans{mind_label}}{1}
+\end{tabular*}
+\foerule
+\foetrait{\trans{resistances_label}}{Feuer, Gift}
+\foerule
+\foeaction{Untoter Griff}{4}{Vergiftet 1}
+\foeaction{Biss}{5}{Vergiftet 1}
+\end{foe}
+
+\begin{foe}{Mumie}
+{\small\itshape Die lebendige Mumie ist ein Untoter. Sie ist auf magische Weise zum Leben erweckt worden. Nichts ist von ihrem Geist erhalten geblieben, alles, wonach sie trachtet, ist das Leben ihrer Opfer zu nehmen. Sie ist in der Regel unbewaffnet, ihr Fluch vergiftet jedoch ihre Opfer.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{8} &
+    \foestat{\trans{movement_label}}{3} &
+    \foestat{\trans{stress_label}}{0\,/\,2} \\[0.6ex]
+    \foestat{\trans{strength_label}}{3} &
+    \foestat{\trans{dexterity_label}}{1} &
+    \foestat{\trans{mind_label}}{2}
+\end{tabular*}
+\foerule
+\foetrait{\trans{resistances_label}}{Feuer, Gift}
+\foerule
+\foeaction{Griff}{6}{Durchschlag 0}
+\foeaction{Fluch}{4}{Durchschlag 3, Gift 2}
+\end{foe}
+
+\begin{foe}{Früherer Offizier}
+{\small\itshape Dieser Offizier der Abteilung S oder V hat ein schlimmeres Schicksal erlitten als den Tod. Eine unnatürliche, außerirdische Macht hat ihn davor bewahrt, an seinen Wunden zu sterben. Statt dessen fristet er ein ungewisses, ewiges Dasein als lebende Leiche.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{8} &
+    \foestat{\trans{movement_label}}{6} &
+    \foestat{\trans{stress_label}}{1\,/\,2} \\[0.6ex]
+    \foestat{\trans{strength_label}}{3} &
+    \foestat{\trans{dexterity_label}}{2} &
+    \foestat{\trans{mind_label}}{2}
+\end{tabular*}
+\foerule
+\foeaction{Pistole}{6}{Durchschlag 1}
+\end{foe}
+
+\begin{foe}{Minaos Torq, der erste Wächter}
+{\small\itshape Einst eine strahlende Gestalt und Wächter des ersten Schlosses, ist Minaos Torq nun nur noch ein skelettierter Schatten seiner selbst. Durch die Magie seiner Krone gebannt, sitzt er auf seinem Thron und wartet auf eine glückliche Fügung, welche ihn wieder zum Leben erweckt.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{30} &
+    \foestat{\trans{movement_label}}{4} &
+    \foestat{\trans{stress_label}}{2\,/\,4} \\[0.6ex]
+    \foestat{\trans{strength_label}}{4} &
+    \foestat{\trans{dexterity_label}}{2} &
+    \foestat{\trans{mind_label}}{4}
+\end{tabular*}
+\foerule
+\foetrait{\trans{resistances_label}}{Feuer, Schock, Aktionen stehlen}
+\foerule
+\foeaction{Kalter Griff}{6}{Durchschlag 0}
+\foeaction{Blitzschlag}{10}{Minaos wirft den Angriffswurf und verteilt die Treffer über beliebig viele Gegner in seiner Sicht. Jeder Getroffene darf auf seine Resistenz werfen. Zeigt dieser Wurf einen Erfolg, so wird eine Wunde verhindert. Durchschlag 1, Schock 1.}
+\foeaction{Schock}{6}{Durchschlag 0, Schock 1}
+\foeaction{Diener erwecken}{8}{In Sichtweite werden 1W3 Minoische Statuen von Minaos zum Leben erweckt.}
+\end{foe}
+
+\begin{foe}{Vogelscheuche}
+{\small\itshape Zur Erntezeit, wenn der Tod in die dämmernde Welt zurückkehrt und die Sommerblüten ihre verwelkten Köpfe neigen, ragen unheimliche Vogelscheuchen in stiller Wache über leeren Feldern auf. Mit unsterblicher Geduld halten diese stoischen Wächter ihre Posten trotz Wind, Sturm und Flut, gebunden an die Befehle ihres Herrn, begierig darauf, Beute mit ihrem Sackleinengesicht zu erschrecken und Opfer mit ihren messerscharfen Klauen zu zerreißen.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{8} &
+    \foestat{\trans{movement_label}}{0} &
+    \foestat{\trans{stress_label}}{1\,/\,3} \\[0.6ex]
+    \foestat{\trans{strength_label}}{2} &
+    \foestat{\trans{dexterity_label}}{0} &
+    \foestat{\trans{mind_label}}{4}
+\end{tabular*}
+\foerule
+\foetrait{\trans{resistances_label}}{Feuer}
+\foerule
+\foeaction{Klaue}{6}{Blutend 1}
+\end{foe}
+
+\begin{foe}{Fleischgolem}
+{\small\itshape Ein Fleischgolem ist eine grausige Ansammlung humanoider Körperteile, die zu einem muskulösen Ungetüm mit ungeheurer Kraft zusammengenäht und zusammengeschraubt wurden. Mächtige Verzauberungen schützen ihn und wehren Zauber sowie alle Waffen bis auf die stärksten ab.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{10} &
+    \foestat{\trans{movement_label}}{4} &
+    \foestat{\trans{stress_label}}{1\,/\,3} \\[0.6ex]
+    \foestat{\trans{strength_label}}{2} &
+    \foestat{\trans{dexterity_label}}{2} &
+    \foestat{\trans{mind_label}}{2}
+\end{tabular*}
+\foerule
+\foetrait{\trans{resistances_label}}{Feuer}
+\foerule
+\foeaction{Klaue}{6}{Blutend 1, Vergifted 1}
+\end{foe}
+
+\begin{foe}{Skelett}
+{\small\itshape Ein wandelndes Skelett, von dunkler Magie belebt.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{4} &
+    \foestat{\trans{movement_label}}{3} &
+    \foestat{\trans{stress_label}}{1\,/\,2} \\[0.6ex]
+    \foestat{\trans{strength_label}}{2} &
+    \foestat{\trans{dexterity_label}}{2} &
+    \foestat{\trans{mind_label}}{2}
+\end{tabular*}
+\foerule
+\foeaction{Knochengriff}{8}{Vergiftet 1}
+\foeaction{Kalter Atem}{6}{Geschockt 2, 5 Meter Reichweite}
+\end{foe}
+
+
+\section{Tier}
+
+
+\begin{foe}{Nashorn}
+{\small\itshape Ein massiger und reizbarer Gigant, der für rohe Wucht, unbeugsame Zähigkeit und plötzliche Aggression steht. Sein schwaches Sehvermögen wird durch feines Gehör und Geruchssinn ausgeglichen, sodass es auf jede wahrgenommene Bedrohung sofort reagiert. Hat es sich einmal entschieden, stürmt es mit unaufhaltsamer Kraft voran und spießt oder zertrampelt alles auf seinem Weg. Ein Nashorn weicht nicht aus und zögert nicht – es durchbricht. In düsteren Auslegungen wirkt es wie ein lebender Rammbock, getrieben von blinder Wucht und unerschütterlichem Instinkt.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{10} &
+    \foestat{\trans{movement_label}}{4} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{3} &
+    \foestat{\trans{dexterity_label}}{3} &
+    \foestat{\trans{mind_label}}{1}
+\end{tabular*}
+\foerule
+\foeaction{Ansturm}{10}{Durchschlag 2}
+\end{foe}
+
+\begin{foe}{Weiterschnatterer}
+{\small\itshape Im 7. Jahrhundert wird man durch die Gnome auf diesen seltsamen Vogel, der auf kleinen Inseln im Felsenmeer lebt auch militärisch aufmerksam. Gelb und grün ist sein Federvieh und seltsam krumm sein kurzer Schnabel. Das besondere an ihnen ist, das wenn mehrere von ihnen nebeinander sind und man dem einen ein Wort zuflüstert, es automatisch alle anderen Vögel mit dem Angesprochenen wiederholen.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{2} &
+    \foestat{\trans{movement_label}}{11} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{1} &
+    \foestat{\trans{dexterity_label}}{4} &
+    \foestat{\trans{mind_label}}{7}
+\end{tabular*}
+\end{foe}
+
+\begin{foe}{Hochseeschlange}
+{\small\itshape Eine widerliche Schlangenart, die vor allem an der Ostküste, um die Echseninsel herum auftritt und dort beinahe die komplette Wasserlandschaft übernommen hat. Sie ist etwa 3-6 Schritt lang und schimmert leicht grünlich. Sie hat Kiemen an ihrem sonst schlangenartigen Kopf, das Maul zieren sich ineinander verhakende Fangzähne.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{15} &
+    \foestat{\trans{movement_label}}{8} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{5} &
+    \foestat{\trans{dexterity_label}}{4} &
+    \foestat{\trans{mind_label}}{2}
+\end{tabular*}
+\foerule
+\foeaction{Biss}{10}{Durchschlag 1, Blutend 1}
+\end{foe}
+
+\begin{foe}{Sumpfturtoll}
+{\small\itshape So werden 2 Schritt große, gelbäugige Kröten genannt. Diese mystischen Tiere sind genauso selten wie gefährlich. In ihrem unersättlichem Hunger stürzen sie sich auf jegliche Lebensform, die ihnen über den Weg läuft und nicht doppelt so massig wie sie selbst ist. Um sein Opfer zu töten bespeiht der Sumpfturtoll es mit einer dickflüssigen, stark ätzenden Säure, welche es selbst vermag das Eisen der Rüstungen zu zerstören.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{4} &
+    \foestat{\trans{movement_label}}{2} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{1} &
+    \foestat{\trans{dexterity_label}}{3} &
+    \foestat{\trans{mind_label}}{5}
+\end{tabular*}
+\foerule
+\foetrait{\trans{resistances_label}}{Gift}
+\foerule
+\foeaction{Spucken}{8}{Die Kröte spuckt eine gelbliche ätzende Flüssigkeit in einem Winkel von 90 Grad 5 Schritt weit. Die Flüssigkeit verursacht eine Wunde pro Kampfrunde bis sie abgewaschen wurde. Zudem verringert sie den Zustand aller betroffenen Rüstungsteile um 1 Schutz.}
+\end{foe}
+
+\begin{foe}{Snake}
+{\small\itshape Ein lautloser und schwer fassbarer Jäger, der für Geduld, Präzision und verborgene Tödlichkeit steht. Die Giftschlange verlässt sich auf Tarnung und regungslose Ruhe, um blitzschnell zuzuschlagen, sobald sich Beute nähert. Ihr Gift übernimmt den eigentlichen Tod – es schwächt, lähmt oder zerstört das Opfer langsam von innen. Schlangen meiden offene Konfrontationen und setzen auf Hinterhalt und Rückzug, doch ein einziger Fehler kann tödlich sein. In düsteren Auslegungen wirken sie kalt und berechnend, als sei jede Bewegung geplant und jeder Biss unausweichlich.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{2} &
+    \foestat{\trans{movement_label}}{5} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{1} &
+    \foestat{\trans{dexterity_label}}{3} &
+    \foestat{\trans{mind_label}}{1}
+\end{tabular*}
+\foerule
+\foeaction{Biss}{8}{Vergiftet 1}
+\end{foe}
+
+\begin{foe}{Silbermondfisch}
+{\small\itshape Diese Fischart ist extrem selten, einzelgängerisch und nur auf hoher See anzutreffen. Der Leib dieses Fisches ist seltsam scheibenartig gestaltet, mit einem Durchmesser von bis zu zwei Schritt, die Flossen sind rund. Seine Schuppen haben eine hellblaue Farbe, sind aber fast durchsichtig.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{4} &
+    \foestat{\trans{movement_label}}{7} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{1} &
+    \foestat{\trans{dexterity_label}}{5} &
+    \foestat{\trans{mind_label}}{1}
+\end{tabular*}
+\end{foe}
+
+\begin{foe}{Frosch}
+{\small\itshape Leuchtende Farben im Unterholz warnen vor Gefahr, lange bevor sich der Frosch selbst bewegt. Klein und leicht zu übersehen, verlässt er sich nicht auf Stärke, sondern auf hochwirksame Gifte, die selbst eine unachtsame Berührung gefährlich machen. Er jagt nicht durch Verfolgung, sondern durch Nähe – seine bloße Anwesenheit kann bereits schaden. In dichten Dschungeln oder feuchten Umgebungen wird er Teil der Landschaft, eine verborgene Gefahr zwischen Blättern und Wasser. In düsteren Auslegungen wirkt er beinahe unnatürlich, seine grelle Erscheinung wie eine bewusste Warnung, dass unter der Oberfläche etwas nicht stimmt.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{2} &
+    \foestat{\trans{movement_label}}{4} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{1} &
+    \foestat{\trans{dexterity_label}}{1} &
+    \foestat{\trans{mind_label}}{1}
+\end{tabular*}
+\foerule
+\foeaction{Zunge}{3}{Vergiftet 1}
+\end{foe}
+
+\begin{foe}{Tiger}
+{\small\itshape Ein einzelgängerischer und schwer fassbarer Prädator, der für Heimlichkeit, Geduld und plötzliche, explosive Gewalt steht. Anders als Rudeljäger verlässt er sich auf den perfekten Moment: ungesehen anschleichen, lautlos nähern und die Jagd mit einem einzigen, entscheidenden Angriff beenden. Tiger sind territorial und unberechenbar, verschwinden in ihrer Umgebung ebenso mühelos, wie sie daraus hervortreten. In düsteren Auslegungen wirken sie beinahe geisterhaft – lautlos, unausweichlich und tödlich präzise.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{6} &
+    \foestat{\trans{movement_label}}{4} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{2} &
+    \foestat{\trans{dexterity_label}}{3} &
+    \foestat{\trans{mind_label}}{2}
+\end{tabular*}
+\foerule
+\foeaction{Biss}{10}{Durchschlag 1, Blutend 1}
+\foeaction{Krallen}{10}{Durchschlag 1}
+\end{foe}
+
+\begin{foe}{Baumreisser}
+{\small\itshape Ein ausgewachsenes Tier misst etwa drei Schritt Länge und wiegt etwa fünf Zentner. Seine kräftigen Beine machen es zu einem hervoragenden Kletterer und schnellen Läufer. Der Baumreisser ernährt sich hauptsächlich von Kleintieren und Aas, schreckt in schlechten Zeiten aber auch nicht vor Angriffen auf andere Kreaturen zurück. Grundsätzlich ist jedes Wesen, das kleiner ist als es selbst, eine mögliche Erweiterung des Speiseplans.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{10} &
+    \foestat{\trans{movement_label}}{6} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{4} &
+    \foestat{\trans{dexterity_label}}{2} &
+    \foestat{\trans{mind_label}}{2}
+\end{tabular*}
+\foerule
+\foeaction{Krallen}{5}{Durchschlag 1}
+\foeaction{Würgen}{10}{Mit seinen starken Armen ist der Baumreisser in der Lage sein Opfer zu würgen und sich zudem noch zu bewegen. Das Würgen hat Durchschlag 0. Es bedarf einer schweren Kraftprobe, um sich aus dem Griff zu befreien.}
+\end{foe}
+
+\begin{foe}{Höllentaipan}
+{\small\itshape Der Höllentaipan ist eine schlanke Schlange von bis zu 3 Schritt Länge, von dunkelbrauner, seltener olivgrüner, Farbe. Er kommt in den südlichen Gebieten von Yadosien, über Al Bah JiRa bis hin zu den Landen der O'Grut und den Ancatir vor.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{3} &
+    \foestat{\trans{movement_label}}{2} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{2} &
+    \foestat{\trans{dexterity_label}}{4} &
+    \foestat{\trans{mind_label}}{4}
+\end{tabular*}
+\foerule
+\foetrait{\trans{resistances_label}}{Gift}
+\foerule
+\foeaction{Biss}{8}{Durchschlag 4, Vergiften 2}
+\end{foe}
+
+\begin{foe}{Große Höhlenspinne}
+{\small\itshape Die große Höhlenspinne kommt in allen Gebieten des zentralen Tirakans vor. Sie erreicht eine Höhe von 3 Schritt, und sie ist trotz ihres Gewichtes äußerst geschickt dabei, sich durch Gänge zu bewegen.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{10} &
+    \foestat{\trans{movement_label}}{4} &
+    \foestat{\trans{stress_label}}{2\,/\,4} \\[0.6ex]
+    \foestat{\trans{strength_label}}{2} &
+    \foestat{\trans{dexterity_label}}{4} &
+    \foestat{\trans{mind_label}}{3}
+\end{tabular*}
+\foerule
+\foetrait{\trans{resistances_label}}{Feuer, Gift}
+\foerule
+\foeaction{Biss}{8}{Vergiftet 1}
+\foeaction{Netz}{8}{Geschockt 1}
+\end{foe}
+
+\begin{foe}{Schaf}
+{\small\itshape Schafe sind meist wollige, manchmal bis knapp über ein Schritt hohe Nutztiere. Ihre Farbe schwankt von weiß über grau bis schwarz. Neben den Wollrassen gibt es auch Rassen mit weniger Wolle welche in erster Linie zur Fleischproduktion gezüchtet werden.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{5} &
+    \foestat{\trans{movement_label}}{4} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{2} &
+    \foestat{\trans{dexterity_label}}{1} &
+    \foestat{\trans{mind_label}}{2}
+\end{tabular*}
+\foerule
+\foeaction{Blöken}{10}{Das Blöken einer ganzen Herde Schafe kann für einen Charakter eine ziemliche Verwirrung bedeuten.}
+\foeaction{Treten}{6}{Durchschlag 0}
+\foeaction{Biss}{8}{Durchschlag 0}
+\end{foe}
+
+\begin{foe}{Nahrz'gu}
+{\small\itshape Die Nahrz'gu sind Pflanzenfresser, die in den nördlichen Ebenen und Wäldern vorkommen. Sie erreichen ein Schulterhöhe von knapp 1,7 Schritt und sind eine kräftige Abart des Auerochsens. Sie haben ein langes struppiges Fell und dicke nach vorn gebogene Hörner.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{10} &
+    \foestat{\trans{movement_label}}{7} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{4} &
+    \foestat{\trans{dexterity_label}}{2} &
+    \foestat{\trans{mind_label}}{2}
+\end{tabular*}
+\foerule
+\foeaction{Ansturm}{10}{Schock 1}
+\end{foe}
+
+\begin{foe}{Ochse}
+{\small\itshape Ein kräftiges und eigensinniges Tier, das für rohe Gewalt, Ausdauer und territoriale Wut steht. Ob wild oder in Rage versetzt, reagiert es mit plötzlichen, heftigen Angriffen und setzt seine Hörner ein, um Gegner aufzuschlitzen oder fortzuschleudern. Anders als Raubtiere jagt es nicht – es stellt sich entgegen und vertreibt Eindringlinge durch schiere Wucht und Einschüchterung. Ochsen sind zwar kontrollierter, verfügen jedoch über enorme Kraft und können unter Stress oder Überlastung gefährlich werden. In düsteren Auslegungen wird der Bulle zum Sinnbild blinder Raserei und unaufhaltsamer Wucht – eine lebende Kraft, die sich nicht aufhalten lässt.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{8} &
+    \foestat{\trans{movement_label}}{4} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{2} &
+    \foestat{\trans{dexterity_label}}{3} &
+    \foestat{\trans{mind_label}}{2}
+\end{tabular*}
+\foerule
+\foeaction{Rammen}{10}{Durchschlag 1}
+\end{foe}
+
+\begin{foe}{Augura}
+{\small\itshape Die Augura sind eulenartige, riesenhafte Vögel. Obwohl sie nicht magisch sind, können sie aufgrund ihrer Größe mit ihren Krallen und ihrem Schnabel beängstigende Wunden reißen. Sie leben in den schneebedeckten Ebenen Bitrheimrs. Augura haben sehr feine Sinne und werden bei der kleinsten Störung ihrer Ruhe aufgescheucht. Sie werden sehr schnell aggressiv.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{4} &
+    \foestat{\trans{movement_label}}{7} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{2} &
+    \foestat{\trans{dexterity_label}}{5} &
+    \foestat{\trans{mind_label}}{4}
+\end{tabular*}
+\foerule
+\foeaction{Biss}{6}{Durchschlag 1}
+\foeaction{Krallen}{7}{Durchschlag 1, Blutend 1}
+\foeaction{Ausweichen}{4}{Siehe Ausweichen Spielerregel}
+\end{foe}
+
+\begin{foe}{Dreihörniges Nashorn}
+{\small\itshape Angeblich, wenn man diesen neumodischen jungen Scholaren glaubt, welche sich mit eigenartigen Fächern wie Zoologie beschäftigen, ist das dreihörnige Nashorn ein Verwandter des Elefanten und des Mammuts. Doch seht Euch dieses Tier an! Kein Rüssel! Wesentliches Merkmal der Tiere sind die 3 Hörner. Das vordere Horn entwächst dem Nasenbein, das mittlere und das hintere dem Vorderschädel.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{12} &
+    \foestat{\trans{movement_label}}{8} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{4} &
+    \foestat{\trans{dexterity_label}}{2} &
+    \foestat{\trans{mind_label}}{2}
+\end{tabular*}
+\foerule
+\foeaction{Ansturm}{10}{Durchschlag 1}
+\foeaction{Trampeln}{10}{Durchschlag 0}
+\end{foe}
+
+\begin{foe}{Gorilla}
+{\small\itshape Ein massiger und intelligenter Primat, der für kontrollierte Stärke, soziale Dominanz und plötzliche, explosive Gewalt steht. Innerhalb seiner Gruppe meist ruhig, reagiert er bei Bedrohung mit furchteinflößender Kraft und verteidigt Revier und Gefährten mit überwältigender physischer Gewalt. Dominanzgesten – Brusttrommeln, Brüllen, Scheinangriffe – dienen oft als Warnung, doch wenn er angreift, geschieht dies schnell und brutal. Ein Gorilla jagt nicht wie ein Raubtier; er stellt sich der Gefahr und zerschmettert sie. In düsteren Auslegungen wirkt er beinahe bewusst in seinem Zorn – berechnend, beschützend und unaufhaltsam, wenn er entfesselt wird.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{6} &
+    \foestat{\trans{movement_label}}{4} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{2} &
+    \foestat{\trans{dexterity_label}}{3} &
+    \foestat{\trans{mind_label}}{3}
+\end{tabular*}
+\foerule
+\foeaction{Griff}{8}{Das Opfer wird festgehalten und kann sich nur mit einer Kraft Probe befreien.}
+\end{foe}
+
+\begin{foe}{Gelber Tiger}
+{\small\itshape Wie sein Name sagt, ist sein Fell zwischen den Streifen gelblich und heller als das der anderen Tiger. Die tropischen, von zahlreichen Flüssen durchzogenen Länder der Ancatir und der O'Grut sind seine Heimat.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{8} &
+    \foestat{\trans{movement_label}}{8} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{3} &
+    \foestat{\trans{dexterity_label}}{5} &
+    \foestat{\trans{mind_label}}{2}
+\end{tabular*}
+\foerule
+\foeaction{Krallen}{8}{Durchschlag 1, Blutend 1}
+\foeaction{Biss}{10}{Durchschlag 1, Blutend 1}
+\end{foe}
+
+\begin{foe}{Gans}
+{\small\itshape An stillen Gewässern und auf offenen Flächen behauptet die Gans ihr Revier mit unerwarteter Entschlossenheit. Was zunächst harmlos wirkt, wird bei Annäherung schnell konfrontativ – sie zischt, breitet die Flügel aus und geht ohne Zögern nach vorn. Mit überraschender Kühnheit verteidigt sie ihr Gebiet und ihren Nachwuchs, hackt mit dem Schnabel zu und schlägt mit kräftigen Flügeln. Rückzug ist nicht ihr erster Impuls – sondern Angriff. In düsteren Auslegungen wirkt sie fast unerbittlich, eine kleine, aber wütende Wächterin, die sich unter keinen Umständen vertreiben lässt.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{2} &
+    \foestat{\trans{movement_label}}{6} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{1} &
+    \foestat{\trans{dexterity_label}}{2} &
+    \foestat{\trans{mind_label}}{3}
+\end{tabular*}
+\foerule
+\foeaction{Biss}{8}{Blutend 1}
+\end{foe}
+
+\begin{foe}{Wilder Hund}
+{\small\itshape Ein unerbittlicher Rudeljäger, der von Koordination, Ausdauer und Instinkt lebt. Wilde Hunde verlassen sich nicht auf reine Stärke – sie siegen durch Zusammenarbeit, Kommunikation und das Zermürben ihrer Beute. Über lange Strecken treiben sie ihr Ziel vor sich her, erzwingen Fehler und isolieren Schwache, bevor sie gemeinsam zuschlagen. Einzelne sind beherrschbar, doch als Rudel werden sie zu einer schnellen, disziplinierten Bedrohung. In düsteren Auslegungen wirken sie unheimlich synchron – wie ein einziger Wille, verteilt auf viele Körper.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{6} &
+    \foestat{\trans{movement_label}}{4} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{2} &
+    \foestat{\trans{dexterity_label}}{2} &
+    \foestat{\trans{mind_label}}{2}
+\end{tabular*}
+\foerule
+\foeaction{Biss}{6}{Blutend 1}
+\foeaction{Ruf nach dem Rudel}{6}{Der wilde Hund ruft nach seinem Rudel. Nach 1W3 Kampfrunden erscheinen weitere wilde Hunde entsprechend der Erfolge dieses Wurfs.}
+\end{foe}
+
+\begin{foe}{Stollenmule}
+{\small\itshape Das Stollenmule ist ein stämmiges, ausdauerndes Lasttier, das vor allem im Grenzgebiet zwischen den Bergbauzonen der Xordai und den feuchten Senken der Duigoshz eingesetzt wird. Es ist etwas kleiner und gedrungener als ein gewöhnliches Lastpferd, verfügt jedoch über breitere Hufe, ausgeprägte Muskelmasse und ein bemerkenswert hohes Schmerzempfinden. Sein Fell ist meist stumpf-dunkelbraun oder rußgrau. Stollenmule sind an die Enge von Minenschächten, das Zischen von Dampfventilen und den stechenden Geruch von Schwefel gewöhnt. Sie bewegen sich langsam, aber mit unerschütterlicher Gleichgültigkeit durch Morast und Dunkelheit. Wird ein Stollenmule gereizt oder stur verweigert, schlägt es mit seinen schweren Hufen unerbittlich nach hinten aus oder giert nach allem, was essbar aussieht.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{5} &
+    \foestat{\trans{movement_label}}{3} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{4} &
+    \foestat{\trans{dexterity_label}}{2} &
+    \foestat{\trans{mind_label}}{2}
+\end{tabular*}
+\foerule
+\foetrait{\trans{resistances_label}}{Kälte}
+\foetrait{\trans{weaknesses_label}}{Feuer, Gift}
+\foerule
+\foeaction{Hufschlag}{8}{Das Stollenmule tritt gezielt und mit roher Wucht nach hinten oder vorne aus.}
+\foeaction{Sturheit (Passiv)}{3}{Gegen Effekte, die Angst, Verwirrung oder Panik auslösen (z. B. durch laute Detonationen oder Erschütterungen im Stollen), erhält das Stollenmule einen Vorteil auf seine Geist-Proben.}
+\end{foe}
+
+\begin{foe}{Wolf}
+{\small\itshape Ein räuberischer Jäger der Wildnis, der für Geduld, Instinkt und Zusammenarbeit steht. Wölfe treten selten allein auf, sondern jagen im Rudel, prüfen ihre Beute auf Schwäche und schlagen erst dann zu. Sie meiden unnötige Risiken, kreisen ihr Ziel ein, zermürben es und greifen an, wenn der Vorteil sicher ist. In düsteren Auslegungen wirken sie unnatürlich klug, unerbittlich oder beunruhigend furchtlos.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{4} &
+    \foestat{\trans{movement_label}}{5} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{2} &
+    \foestat{\trans{dexterity_label}}{3} &
+    \foestat{\trans{mind_label}}{2}
+\end{tabular*}
+\foerule
+\foeaction{Biss}{7}{Blutend 1}
+\end{foe}
+
+\begin{foe}{Reitdrachen}
+{\small\itshape Beim Reitdrachen handelt es sich um keinen echten Drachen, lediglich um eine große Flugechse mit gekörntem Kopf. Diese seltenen Tiere können, wenn sie als Jungtier gefangen werden, oder wenn man ein Gelege entdeckt und es sichern kann, zu treuen Reittieren abgerichtet werden.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{8} &
+    \foestat{\trans{movement_label}}{8} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{4} &
+    \foestat{\trans{dexterity_label}}{4} &
+    \foestat{\trans{mind_label}}{3}
+\end{tabular*}
+\foerule
+\foetrait{\trans{resistances_label}}{Feuer}
+\foerule
+\foeaction{Krallen}{8}{Durchschlag 1, Blutend 1}
+\foeaction{Feuerstrahl}{10}{Reitdrachen sind in der Lage, einen Feuerstrahl von etwa 10 Schritt Länge zu spucken. Jeder im Bereich dieses Strahls erhält die Treffer dieses Wurfs mit Durchschlag 0.}
+\end{foe}
+
+\begin{foe}{Streifenpferd}
+{\small\itshape Dem Pferde der nördlichen Steppen gleich, besiedeln die Streifenpferde die Steppen der Barbaren. Die Farbe des Körpers unterteilt sich in weisse und dunkelbraune Streifen, die dem Streifenpferd sein unverwechselbares Aussehen geben.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{8} &
+    \foestat{\trans{movement_label}}{8} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{2} &
+    \foestat{\trans{dexterity_label}}{3} &
+    \foestat{\trans{mind_label}}{2}
+\end{tabular*}
+\foerule
+\foeaction{Biss}{8}{Durchschlag 0}
+\foeaction{Hufe}{8}{Geschockt 1}
+\end{foe}
+
+\begin{foe}{Löwe}
+{\small\itshape Ein ausgewachsenes Löwenmännchen kann im ausgewachsenen Zustand gut 1,5 Schritt Schulterhöhe erreichen und sein Maul zieren zwei mächtige Säbelzähne.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{8} &
+    \foestat{\trans{movement_label}}{6} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{3} &
+    \foestat{\trans{dexterity_label}}{3} &
+    \foestat{\trans{mind_label}}{2}
+\end{tabular*}
+\foerule
+\foeaction{Biss}{8}{Durchschlag 1, Blutend 1}
+\foeaction{Krallen}{6}{Durchschlag 1, Blutend 2}
+\end{foe}
+
+\begin{foe}{Spinne}
+{\small\itshape Ein geduldiger und methodischer Jäger, der für Regungslosigkeit, Präzision und das Einfangen steht. Die giftige Spinne wartet verborgen in Netzen oder dunklen Winkeln und schlägt nur zu, wenn ihre Beute gefangen oder wehrlos ist. Ihr Gift schwächt oder lähmt, sodass ein Entkommen kaum möglich ist. Anders als verfolgenden Jägern gehört ihr die Umgebung selbst – sie macht den Raum zur Falle. In düsteren Auslegungen wirkt sie berechnend und fremdartig, eine lautlose Architektin des Todes, deren Präsenz oft erst bemerkt wird, wenn es zu spät ist.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{2} &
+    \foestat{\trans{movement_label}}{2} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{1} &
+    \foestat{\trans{dexterity_label}}{3} &
+    \foestat{\trans{mind_label}}{1}
+\end{tabular*}
+\foerule
+\foeaction{Biss}{4}{Vergiftet 1, Durchschlag 1}
+\end{foe}
+
+\begin{foe}{Mammut}
+{\small\itshape Mammut bezeichnet eine Gattung von Elefanten, die in den kälteren Regionen Tirakans weit verbreitet sind. Die Scholaren unter dem jungen leicht verrückten Zoologen Bernhard von Yavon nehmen an das sie sich aus einer Elefantengruppe über mehrere Zwischenformen entwickelten, die sich zunehmend auf Grasnahrung spezialisierten und an die Kälte anpassten.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{18} &
+    \foestat{\trans{movement_label}}{6} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{6} &
+    \foestat{\trans{dexterity_label}}{2} &
+    \foestat{\trans{mind_label}}{2}
+\end{tabular*}
+\foerule
+\foeaction{Trampeln}{12}{Durchschlag 0}
+\foeaction{Ansturm}{8}{Durchschlag 0}
+\end{foe}
+
+\begin{foe}{Riesenkraken}
+{\small\itshape Aus der Tiefe entfaltet sich etwas Großes und Geduldiges. Der Riesenkalmar ist ein Meister der Tarnung, verschmilzt mit Fels und Riff, bis er sich entscheidet zu handeln. Seine Intelligenz wirkt beunruhigend – prüfend, tastend, lernend. Wenn er zuschlägt, dann mit plötzlicher Reichweite, umschlingt seine Beute mit kraftvollen Armen und zieht sie in einen erdrückenden, unausweichlichen Griff. Das Wasser selbst wird zur Waffe, verschleiert Sicht und Orientierung. In düsteren Auslegungen wirkt er uralt und wachsam, ein lauernder Verstand in der Tiefe, der auf den richtigen Moment wartet.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{10} &
+    \foestat{\trans{movement_label}}{4} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{3} &
+    \foestat{\trans{dexterity_label}}{3} &
+    \foestat{\trans{mind_label}}{2}
+\end{tabular*}
+\foerule
+\foeaction{Würgegriff}{10}{Das Opfer ist gegriffen und erleidet jede Kampfrunde 2 Wunden. Es kann sich in seiner Kampfrunde mit einer Kraft Probe befreien.}
+\end{foe}
+
+\begin{foe}{Bär}
+{\small\itshape Eine gewaltige und widerstandsfähige Naturgewalt, die für rohe Stärke, Ausdauer und territoriale Wut steht. Anders als schnelle Jäger verlässt sich der Bär nicht auf Geschwindigkeit oder Heimlichkeit – einmal aufgebracht, überwältigt er seine Gegner durch schiere Kraft und unerbittliche Härte. Meist wirkt er gleichgültig, doch bei Bedrohung oder zur Verteidigung seines Reviers wird er zu einer verheerenden Macht. In düsteren Auslegungen erscheint er nahezu unaufhaltsam – die Verkörperung urtümlicher Raserei.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{8} &
+    \foestat{\trans{movement_label}}{3} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{3} &
+    \foestat{\trans{dexterity_label}}{2} &
+    \foestat{\trans{mind_label}}{2}
+\end{tabular*}
+\foerule
+\foeaction{Biss}{8}{Blutend 2}
+\foeaction{Krallen}{8}{Blutend 1}
+\end{foe}
+
+\begin{foe}{Hai}
+{\small\itshape Unter der Oberfläche bewegt sich der Hai mit lautloser Sicherheit und nimmt wahr, was unsichtbar bleibt. Er stürzt sich nicht blind auf seine Beute – er kreist, prüft und nähert sich mit kalkulierter Entschlossenheit. Ein plötzlicher Angriff beendet die Begegnung in einem Augenblick aus Bewegung und Blut, bevor er wieder in der Tiefe verschwindet. In seinem Element gibt es keinen festen Halt und kaum ein Entkommen. In düsteren Auslegungen wirkt er wie eine unsichtbare Macht der Tiefe, angezogen von Schwäche und Unruhe – als hätte sich das Wasser selbst gegen seine Beute gewandt.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{8} &
+    \foestat{\trans{movement_label}}{6} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{2} &
+    \foestat{\trans{dexterity_label}}{3} &
+    \foestat{\trans{mind_label}}{1}
+\end{tabular*}
+\foerule
+\foeaction{Biss}{10}{Durchschlag 1}
+\end{foe}
+
+\begin{foe}{Löwe}
+{\small\itshape Ein dominanter Jäger, der für Stärke, Autorität und tödliche Präzision steht. Anders als ausdauernde Rudeljäger verlässt er sich auf kurze, überwältigende Angriffe, oft aus dem Hinterhalt, oder behauptet sein Revier allein durch seine Präsenz. Ein Löwe jagt nicht endlos – er entscheidet, wann die Jagd beginnt und endet. In düsteren Auslegungen wirkt er königlich und furchteinflößend, ein Sinnbild von Macht, das keinen Widerspruch duldet.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{6} &
+    \foestat{\trans{movement_label}}{4} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{3} &
+    \foestat{\trans{dexterity_label}}{2} &
+    \foestat{\trans{mind_label}}{2}
+\end{tabular*}
+\foerule
+\foeaction{Biss}{8}{Durchschlag 1, Blutend 1}
+\foeaction{Krallen}{6}{Piercing 1, Bleeding 2}
+\end{foe}
+
+\begin{foe}{Geier}
+{\small\itshape Auf aufsteigenden Luftströmen kreist der Geier geduldig und beobachtet jede Regung unter sich. Er jagt nicht im klassischen Sinne, sondern wartet auf das Unvermeidliche, angezogen von Tod, Verfall und leichter Beute. Seine Präsenz wirkt wie ein stummes Omen und erscheint oft schon, bevor das Ende vollständig eingetreten ist. Am Boden bewegt er sich unbeholfen, doch mit unerbittlicher Effizienz beim Reißen und Fressen. In düsteren Auslegungen wirkt er wie ein Vorbote des Schicksals, der überall dort erscheint, wo Leben schwindet – als würde ihn das Sterben selbst rufen.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{2} &
+    \foestat{\trans{movement_label}}{6} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{1} &
+    \foestat{\trans{dexterity_label}}{3} &
+    \foestat{\trans{mind_label}}{2}
+\end{tabular*}
+\foerule
+\foeaction{Schnabel}{7}{Durchschlag 1}
+\end{foe}
+
+\begin{foe}{Robbe}
+{\small\itshape An kalten Küsten und treibendem Eis bewegt sich die Robbe mühelos zwischen Wasser und Land. Im Meer ist sie schnell und schwer fassbar, taucht und wendet sich mit fließender Präzision; an Land wirkt sie langsamer, bleibt jedoch wachsam und vorsichtig. Robben sind keine von Natur aus aggressiven Tiere, doch in die Enge getrieben oder beim Schutz ihres Nachwuchses reagieren sie mit plötzlicher Heftigkeit – beißen und schlagen mit überraschender Kraft um sich. Ihr Auftreten weist oft auf reiche Jagdgründe hin, aber auch auf verborgene Gefahren unter der Oberfläche. In düsteren Auslegungen wirken sie wachsam und wissend, ihre Augen knapp über der Wasserlinie, bevor sie lautlos verschwinden.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{5} &
+    \foestat{\trans{movement_label}}{5} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{1} &
+    \foestat{\trans{dexterity_label}}{2} &
+    \foestat{\trans{mind_label}}{2}
+\end{tabular*}
+\foerule
+\foeaction{Biss}{5}{Durchschlag 0}
+\end{foe}
+
+\begin{foe}{Dragsberger Scheunenteufel}
+{\small\itshape Die Dragsberger Scheunenteufel sind wohl größte Hauskatzenart Tirakans und stammen aus dem gleichnamigen Herzogtum Dragsberg in Asgoran. Ein Dragsberger Scheunenteufel wird 1 bis 1,40 Schritt lang. Sie haben ein 3-4 Finger langes Fell von unterschiedlichsten Farben, 2 und 3-farbige Tiere gehören zur Regel, und einen langen buschigen Schwanz.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{3} &
+    \foestat{\trans{movement_label}}{6} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{2} &
+    \foestat{\trans{dexterity_label}}{4} &
+    \foestat{\trans{mind_label}}{3}
+\end{tabular*}
+\foerule
+\foetrait{\trans{resistances_label}}{Feuer, Schock}
+\foerule
+\foeaction{Kratzen}{4}{Die Krallen des Scheunenteufels sind sehr unangenehm, bekommt man sie durch das Gesicht gezogen.}
+\foeaction{Beissen}{5}{Durchschlag 0}
+\end{foe}
+
+\begin{foe}{Brauner Tiger}
+{\small\itshape Weit entfernt von seinem Vetter, dem gelben Tiger, lebt der braune Tiger im höchsten Norden Tirakans. Ihn unterscheidet vorallem das insgesamt dunkle Fell von allen anderen Tigern. Weiterhin besitzt er gewaltige Eckzähne, welche die größten im Reich der Raubkatzen sind.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{8} &
+    \foestat{\trans{movement_label}}{7} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{2} &
+    \foestat{\trans{dexterity_label}}{4} &
+    \foestat{\trans{mind_label}}{4}
+\end{tabular*}
+\foerule
+\foetrait{\trans{resistances_label}}{Kälte}
+\foerule
+\foeaction{Krallen}{10}{Durchschlag 1}
+\foeaction{Beissen}{10}{Durchschlag 1, Blutend 1}
+\end{foe}
+
+\begin{foe}{Ziege}
+{\small\itshape Dieses Tier, dass die Scholaren in die Familie der sogenannten Huftiere eingeordnet haben (erste Erwähnung im alten Codex Bestiarius im ersten Jahrtausend vor dem neuen Zeitalter) ist verwandt mit dem im Norden bekannteren Schaf. Forschungen neuester Zeit zeigen daß sich die Ziege wohl im Süden Tirakans aus eben jenen Schafen zu entwickelt haben scheint (eine These die besonders bei den religiösen Scholaren hart umstritten ist).\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{4} &
+    \foestat{\trans{movement_label}}{4} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{3} &
+    \foestat{\trans{dexterity_label}}{2} &
+    \foestat{\trans{mind_label}}{2}
+\end{tabular*}
+\foerule
+\foeaction{Treten}{6}{Durchschlag 0}
+\foeaction{Biss}{8}{Durchschlag 0}
+\end{foe}
+
+\begin{foe}{Steinbeisser}
+{\small\itshape Echsenartige Wesen mit Säureartigen Speichel\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{6} &
+    \foestat{\trans{movement_label}}{4} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{2} &
+    \foestat{\trans{dexterity_label}}{3} &
+    \foestat{\trans{mind_label}}{2}
+\end{tabular*}
+\foerule
+\foeaction{Biss}{5}{Durchschlag 1, Vergiftet 1}
+\foeaction{Schwanzhieb}{7}{Durchschlag 1}
+\foeaction{Spuckangriff}{3}{Säure anhand der Erfolge, ignoriert Rüstung}
+\end{foe}
+
+\begin{foe}{Ratte}
+{\small\itshape In Dunkelheit und verborgenen Winkeln gedeiht die Ratte dort, wo andere scheitern. Sie zwängt sich durch kleinste Spalten, nistet sich in Wänden ein und tritt oft in solcher Zahl auf, dass aus einer Plage eine Bedrohung wird. Allein ist sie scheu und leicht zu vertreiben, doch im Schwarm wird sie kühn – sie nagt, beißt und überwältigt durch schiere Hartnäckigkeit. Ratten verbreiten Schmutz, vernichten Vorräte und bringen unsichtbare Gefahren mit sich. In düsteren Auslegungen wirken sie wie eine schleichende Verseuchung, ein lebendiges Zeichen des Verfalls, das stärker wird, je länger man es ignoriert.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{2} &
+    \foestat{\trans{movement_label}}{5} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{1} &
+    \foestat{\trans{dexterity_label}}{3} &
+    \foestat{\trans{mind_label}}{1}
+\end{tabular*}
+\foerule
+\foeaction{Biss}{5}{Blutend 1}
+\end{foe}
+
+\begin{foe}{Skorpion}
+{\small\itshape Unter Sand, Stein oder im Schatten verborgen, verharrt der Skorpion in unheimlicher Regungslosigkeit. Wird er gestört, reagiert er augenblicklich – sein Stachel trifft mit präziser, geübter Geschwindigkeit. Seine Stärke liegt nicht in roher Gewalt, sondern im Gift, das schwächt, lähmt oder den Kampf sofort beendet. Er verfolgt nicht – er bestraft das Eindringen. In düsteren Auslegungen wirkt er uralt und gleichgültig, perfekt angepasst an eine Welt, in der Zögern den Tod bedeutet.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{3} &
+    \foestat{\trans{movement_label}}{5} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{1} &
+    \foestat{\trans{dexterity_label}}{3} &
+    \foestat{\trans{mind_label}}{1}
+\end{tabular*}
+\foerule
+\foeaction{Biss}{6}{Vergiftet 1}
+\foeaction{Stachel}{8}{Vergiftet 2}
+\end{foe}
+
+\begin{foe}{Hadidim-Echse}
+{\small\itshape Die Hadidim-Echsen sind große Flugechsen mit bis zu 2 Schritt Spannweite. Sie ernähren sich vor allem von Fischen, sind aber auch dem einen oder anderen Meeresvogel nicht abgeneigt. Hadidim-Echsen kommen nur am schmalen Küstenstreifen und an den Seen und Oasen Al Bah JiRas vor. Menschen werden sie nur sehr selten gefährlich,es sei denn jemand ist so töricht und versucht einer Hadidim-Mutter die Eier aus dem Nest zu stehlen.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{14} &
+    \foestat{\trans{movement_label}}{12} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{3} &
+    \foestat{\trans{dexterity_label}}{3} &
+    \foestat{\trans{mind_label}}{2}
+\end{tabular*}
+\foerule
+\foeaction{Biss}{8}{Durchschlag 1}
+\end{foe}
+
+\begin{foe}{Qualle}
+{\small\itshape Lautlos und beinahe anmutig treibt die Qualle durch das Wasser und wirkt zunächst harmlos – bis es zur Berührung kommt. Ihr durchscheinender Körper verbirgt lange Tentakel, die mit starkem Gift versehen sind und augenblicklich reagieren. Sie jagt nicht im klassischen Sinne, sondern macht ihre Umgebung selbst zur Gefahr, in der jede Bewegung riskant wird. In Gruppen bilden sie fast unsichtbare Barrieren, die oft erst bemerkt werden, wenn es zu spät ist. In düsteren Auslegungen wirken sie wie lebende Fallen des Meeres – still, gleichgültig und unausweichlich.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{2} &
+    \foestat{\trans{movement_label}}{4} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{1} &
+    \foestat{\trans{dexterity_label}}{2} &
+    \foestat{\trans{mind_label}}{1}
+\end{tabular*}
+\foerule
+\foeaction{Stachel}{4}{Vergiftet 1}
+\end{foe}
+
+\begin{foe}{Sumpfkrähe}
+{\small\itshape Dies ist eine außergewöhnlich großwüchsige Variante der weithin bekannten gemeinen Krähe. Ihre Heimat sind die Sümpfe im Osten Yadosiens. Wanderer, die an diesem Ort unterwegs sind sollten auf ihr Gepäck achtgeben, denn es kann leicht passieren, dass in einem unachtsamen Moment eine Sumpfkrähe vom Himmel herabgleitet, es an sich reisst und in ihr Versteck trägt.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{2} &
+    \foestat{\trans{movement_label}}{7} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{1} &
+    \foestat{\trans{dexterity_label}}{4} &
+    \foestat{\trans{mind_label}}{4}
+\end{tabular*}
+\foerule
+\foeaction{Stehlen}{8}{Gelingt der Krähe der Wurf, so kann der Bestohlene einen Wahrnehmungswurf machen, dessen Mindestwurf um die Anzahl der Erfolge der Krähe angehoben ist. Bei Gelingen des Wahrnehmungswurfs wird die Krähe auf frischer Tat ertappt, ansonsten gelingt ihr der Diebstahl unbemerkt.}
+\foeaction{Picken}{6}{Blutend 1}
+\end{foe}
+
+\begin{foe}{Sandviper}
+{\small\itshape Diese garstigen Schlangen bewohnen die große Wüste Al Bah JiRa. Zumeist liegen sie verborgen im Sand, wo sie vorbeigehenden Tieren oder auch Menschen auflauern. Wenn dann tatsächlich ein Unglücklicher in Reichweite einer lauernden Sandviper geraten sollte, so wird er erleben, wie scheinbar aus dem nichts ein schuppiges, gehörntes Gräuel mit einer Länge von 2 Schritt und 1 Fuß Dicke emporschnellen und sich an ihm festbeißen wird. Das hochwirksame Gift wird ihn innerhalb von vier Stunden töten, sollte es ihm bis dahin nicht gelingen ein Gegengift zu bekommen.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{3} &
+    \foestat{\trans{movement_label}}{2} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{1} &
+    \foestat{\trans{dexterity_label}}{5} &
+    \foestat{\trans{mind_label}}{4}
+\end{tabular*}
+\foerule
+\foeaction{Biss}{8}{Vergiften 2}
+\end{foe}
+
+\begin{foe}{Wolf}
+{\small\itshape Überall in den gemäßigten Regionen Tirakans gibt es Wölfe. Diese Rudeltiere sind in der Regel zurückhaltend, und halten sich von Menschen fern. Wenn sie in die Enge getrieben oder bedroht werden, werden sie aggresiv und können auch Menschen angreifen.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{5} &
+    \foestat{\trans{movement_label}}{7} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{2} &
+    \foestat{\trans{dexterity_label}}{2} &
+    \foestat{\trans{mind_label}}{2}
+\end{tabular*}
+\foerule
+\foeaction{Biss}{7}{Bluten 1}
+\foeaction{Ruf nach dem Rudel}{4}{Der Wolf heult laut auf. Für jeden Erfolg dieser Aktion erscheinen in 1W3 Kampfrunden weitere Wölfe in Anzahl der Erfolge des Wurfes, falls weitere Wölfe in der Nähe sind.}
+\end{foe}
+
+\begin{foe}{Schwarmfresser}
+{\small\itshape Der Schwarmfresser ist vor allem in den flachen Regionen des großen Binnensees von Yavon heimisch. Doch auch in anderen Bereichen des langen Flusses findet man einzelne Exemplare. Ausgewachsen erreichen diese Fische etwa die Länge von einem Schritt. Sie kennzeichnen sich durch eine grün-braun gestreifte Oberseite und eine silbrige Unterseite. Die Heckflosse ist oben leicht abgerundet.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{3} &
+    \foestat{\trans{movement_label}}{6} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{2} &
+    \foestat{\trans{dexterity_label}}{3} &
+    \foestat{\trans{mind_label}}{1}
+\end{tabular*}
+\end{foe}
+
+\begin{foe}{Kinstarchel}
+{\small\itshape Kinstarchel werden in Hadewald wild lebende Zwergrinder genannt. Die größten Exemplare dieser Art erreichen selten eine Schulterhöhe von mehr als 2 Ellen. Die kleinen stämmigen Tiere sind silbergrau bis pechschwarz gefärbt und ziehen in Rudeln durch menschenabgelegene Waldstücke. Kinstarchel sind allzeit beliebte Jagdziele. Weil sie immer seltener werden, sind in letzter Zeit Bemühungen gemacht worden, Kinstarchel zu domestizieren. Dies erweist sich jedoch bisher als schwierig, da die gefangenen Exemplare oft nach wenigen Monaten an einer seltsamen Krankheit sterben.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{6} &
+    \foestat{\trans{movement_label}}{3} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{2} &
+    \foestat{\trans{dexterity_label}}{1} &
+    \foestat{\trans{mind_label}}{2}
+\end{tabular*}
+\end{foe}
+
+\begin{foe}{Elefant}
+{\small\itshape Ein gewaltiger Riese der Natur, der für enorme Stärke, Widerstandskraft und unaufhaltsame Wucht steht. Meist ruhig und bedacht, wird er bei Bedrohung oder Provokation zu einer verheerenden Macht – er stürmt mit erdrückendem Gewicht voran und fegt alles beiseite, was sich ihm in den Weg stellt. Schon seine Größe verändert das Schlachtfeld und macht das Gelände zu seinem Vorteil. Elefanten sind nicht von Natur aus aggressiv, doch einmal erzürnt oder in Panik, sind sie kaum aufzuhalten. In düsteren Auslegungen wirken sie wie lebende Zerstörungsmaschinen – schwerfällig im Zorn, aber vernichtend in ihrer Wirkung.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{10} &
+    \foestat{\trans{movement_label}}{4} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{4} &
+    \foestat{\trans{dexterity_label}}{2} &
+    \foestat{\trans{mind_label}}{2}
+\end{tabular*}
+\foerule
+\foeaction{Würgen}{8}{Der Elefant würgt das Opfer mit seinem Rüssel.}
+\foeaction{Stampfen}{16}{Das ganze Gewicht des Elefanten lastet auf dem Opfer. Der Angriff verursacht Durchschlag 2, kann aber nur ausgeführt werden ,wenn der Elefant bereits eine Runde neben dem Opfer steht.}
+\end{foe}
+
+\begin{foe}{Sumpfechse}
+{\small\itshape Ein massiger und widerstandsfähiger Lauerjäger, der in den dichten Wäldern und feuchten Sumpfgebieten beheimatet ist. Ausgewachsen kann sie 2-3 Schritt lang werden. Sie lebt in kleinen sozialen Gruppen von 1-3 Tieren, mit einem Männchen und mehreren Weibchen.
 
 Die Echse vertraut auf ihre dicke, rindenartige Schuppenpanzerung und die spitzen Dornen auf ihrem Rücken, um sich vor Angreifern zu schützen. Meist verharrt sie völlig reglos auf moosbedeckten Stämmen, getarnt durch ihre unregelmäßige Färbung. 
 Wenn sie in die Enge getrieben wird oder Beute in Reichweite kommt, agiert sie jedoch mit unerwarteter Brutalität. Mit ihren kräftigen Kiefern und scharfen Krallen reißt sie ihre Feinde nieder. Sie ist keine flinke Jägerin, gleicht dies aber durch schiere Körperkraft und absolute Zähigkeit aus.
 
-In der Alchemie werden verschiedene Teile der Sumpfechse geschätzt. Ihre Schuppen können zu einem Pulver verarbeitet werden, das die Haut stärkt und vor Verletzungen schützt. Ihr Fett findet Verwendung in Salben, die Entzündungen lindern und die Wundheilung fördern. Und ihr Gift, in geringen Dosen verabreicht, kann als Schmerzmittel wirken.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{wounds_label}:} & 6 \\
-        \textbf{\trans{movement_label}:} & 4 \\
-        \textbf{\trans{strength_label}:} & 3 \\
-        \textbf{\trans{dexterity_label}:} & 3 \\
-        \textbf{\trans{mind_label}:} & 1 \\
-        \textbf{\trans{resistances_label}:} & ['Wasser', 'Gift'] \\
-        \textbf{\trans{weaknesses_label}:} & ['Feuer'] \\
-    \end{tabular}
-
-    \textbf{Biss} (5)\\
-    Bluten 1, Durchschlag 1\\
-    \textbf{Klauenhieb} (4)\\
-    Wucht 1\\
-
-
-    \subsection*{Adler}
-
-    Hoch über dem Land zieht der Adler seine Kreise und überblickt mit scharfem Blick jede Bewegung unter sich. Er verschwendet keine Kraft – er wartet auf den richtigen Moment, bevor er in einem schnellen, tödlichen Sturzflug angreift. Seine Fänge treffen mit Präzision und Wucht und greifen die Beute, bevor sie reagieren kann. Selbst ohne Angriff beherrscht seine Präsenz den Himmel, ein ständiger Beobachter, dem man sich kaum entziehen kann. In düsteren Auslegungen wirkt er wie ein unerbittliches Auge des Himmels – fern, geduldig und absolut entschlossen, wenn er zuschlägt.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{wounds_label}:} & 2 \\
-        \textbf{\trans{movement_label}:} & 10 \\
-        \textbf{\trans{strength_label}:} & 1 \\
-        \textbf{\trans{dexterity_label}:} & 4 \\
-        \textbf{\trans{mind_label}:} & 2 \\
-    \end{tabular}
-
-    \textbf{Krallen} (7)\\
-    Blutend 1\\
-    \textbf{Schnabel} (7)\\
-    Durchschlag 1\\
-
-
-    \subsection*{Fledermaus}
-
-    Von Dachsparren und Höhlendecken stoßen Fledermäuse in rastloser Bewegung herab, geleitet eher von Klang als von Sicht. In unberechenbaren Schwärmen wirbeln sie durch die Luft, verwirren und beunruhigen, und ihre plötzliche Nähe kann selbst Erfahrene erschrecken. Allein sind sie zerbrechlich, doch in der Masse überwältigen sie – kratzen, beißen und erfüllen die Luft mit chaotischer Bewegung. Ihr Auftreten kündet oft von Verfall, Dunkelheit oder vergessenen Orten. In düsteren Auslegungen wirken sie wie lebendige Schatten, die aus der Finsternis hervorbrechen und ebenso schnell wieder verschwinden.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{wounds_label}:} & 2 \\
-        \textbf{\trans{movement_label}:} & 5 \\
-        \textbf{\trans{strength_label}:} & 1 \\
-        \textbf{\trans{dexterity_label}:} & 4 \\
-        \textbf{\trans{mind_label}:} & 1 \\
-    \end{tabular}
-
-    \textbf{Biss} (2)\\
-    Durchschlag 2\\
-
-
-    \subsection*{Wildschwein}
-
-    Eine brutale und furchtlose Naturgewalt, die für Aggression, Zähigkeit und territoriale Dominanz steht. Wird ein Wildschwein bedroht oder in die Enge getrieben, greift es mit explosiver Geschwindigkeit an und setzt seine Hauer ein, um Gegner aufzuschlitzen und niederzuwalzen. Wildschweine weichen kaum zurück – sie kämpfen kompromisslos weiter, selbst verletzt und im Schmerz. In düsteren Auslegungen wirken sie nahezu unaufhaltsam, getrieben von blinder Wut und dem unerbittlichen Instinkt, Eindringlinge zu vernichten.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{wounds_label}:} & 8 \\
-        \textbf{\trans{movement_label}:} & 4 \\
-        \textbf{\trans{strength_label}:} & 3 \\
-        \textbf{\trans{dexterity_label}:} & 1 \\
-        \textbf{\trans{mind_label}:} & 2 \\
-    \end{tabular}
-
-    \textbf{Rammen} (10)\\
-    Durchschlag 1\\
-
-
-    \subsection*{Klamm-Ziege}
-
-    Die Klamm-Ziege ist ein überaus trittsicheres Huftier der steilen Felsmassive und schlammigen Bergpässe im Klammgebirge. Sie besitzt ein kurzes, extrem dichtes, fettiges Fell von grauer bis rotbrauner Färbung, das selbst unerbittlichsten Dauerregen trotzt. Ihre hufeisenförmigen, an den Rändern weichen Klauen krallen sich selbst in nassen, rutschigen Fels, sodass sie mühelos fast senkrechte Hänge erklimmen kann. Zwar gilt sie nicht als von Natur aus aggressiv, zeigt sich im gebirgigen Territorium aber stur und eigensinnig. Bedroht oder in die Enge getrieben, senkt sie ihren wuchtigen Schädel mit den nach hinten geschwungenen Hörnern und stürmt entschlossen nach vorn, um den Eindringling vom Pfad zu stoßen. Für Wanderer und Karawanen der Zwerge ist sie ein unverzichtbares Pack- und Klettertier.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{wounds_label}:} & 4 \\
-        \textbf{\trans{movement_label}:} & 4 \\
-        \textbf{\trans{strength_label}:} & 3 \\
-        \textbf{\trans{dexterity_label}:} & 3 \\
-        \textbf{\trans{mind_label}:} & 2 \\
-        \textbf{\trans{resistances_label}:} & ['Kälte'] \\
-        \textbf{\trans{weaknesses_label}:} & ['Feuer', 'Gift'] \\
-    \end{tabular}
-
-    \textbf{Stoß} (8)\\
-    Durchschlag 0, Geschockt
-
-Die Klamm-Ziege rammt ihr Ziel mit ihren massiven Hörnern. Es muss eine Probe auf Geschick (MW 8+) gelingen, um nicht den Halt zu verlieren oder ins Straucheln zu geraten.\\
-    \textbf{Trittsicherheit (Passiv)} (0)\\
-    Die Klamm-Ziege erleidet keine Abzüge oder Erschwert-Mali auf Bewegungen durch morastigen Boden, Geröllfeld oder steile Felsabschnitte.\\
-
-
-    \subsection*{Kamel}
-
-    Ein widerstandsfähiges Tier rauer Landschaften, das in eine aggressive und gefährliche Form umschlägt. Kamele sind normalerweise zäh und bedächtig, können jedoch unter Stress oder in ihrem Revier äußerst unberechenbar werden und mit kräftigen Bissen, Tritten und plötzlichen Angriffen reagieren. Ihre Ausdauer erlaubt es ihnen, Gegner zu überdauern und Angriffe länger aufrechtzuerhalten, als man erwarten würde. Einmal erzürnt, lassen sie sich kaum einschüchtern – ihre Sturheit schlägt in unerbittliche Feindseligkeit um. In düsteren Auslegungen wirken sie unheimlich – zäh, nachtragend und beunruhigend hartnäckig, als würde die Wüste selbst sich wehren.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{wounds_label}:} & 8 \\
-        \textbf{\trans{movement_label}:} & 4 \\
-        \textbf{\trans{strength_label}:} & 2 \\
-        \textbf{\trans{dexterity_label}:} & 2 \\
-        \textbf{\trans{mind_label}:} & 2 \\
-    \end{tabular}
-
-    \textbf{Biss} (6)\\
-    Durchschlag 1\\
-
-
-    \subsection*{Gorilla}
-
-    Ein massiger und intelligenter Primat, der für kontrollierte Stärke, soziale Dominanz und plötzliche, explosive Gewalt steht. Innerhalb seiner Gruppe meist ruhig, reagiert er bei Bedrohung mit furchteinflößender Kraft und verteidigt Revier und Gefährten mit überwältigender physischer Gewalt. Dominanzgesten – Brusttrommeln, Brüllen, Scheinangriffe – dienen oft als Warnung, doch wenn er angreift, geschieht dies schnell und brutal. Ein Gorilla jagt nicht wie ein Raubtier; er stellt sich der Gefahr und zerschmettert sie. In düsteren Auslegungen wirkt er beinahe bewusst in seinem Zorn – berechnend, beschützend und unaufhaltsam, wenn er entfesselt wird.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{wounds_label}:} & 6 \\
-        \textbf{\trans{movement_label}:} & 4 \\
-        \textbf{\trans{strength_label}:} & 2 \\
-        \textbf{\trans{dexterity_label}:} & 3 \\
-        \textbf{\trans{mind_label}:} & 3 \\
-    \end{tabular}
-
-    \textbf{Griff} (8)\\
-    Das Opfer wird festgehalten und kann sich nur mit einer Kraft Probe befreien.\\
-
-
-    \subsection*{Eule}
-
-    In den stillen Stunden bewegt sich die Eule dort, wo selbst Geräusche zu verschwinden scheinen. Ihr Flug ist nahezu lautlos, die Schwingen gleiten ohne Vorwarnung durch die Dunkelheit. Geleitet von außergewöhnlichem Gehör nimmt sie Bewegungen wahr, die anderen entgehen, und schlägt mit plötzlicher Präzision von oben zu. Sie verweilt nicht – erscheint nur kurz, um zu greifen, und verschwindet ebenso schnell wieder im Schatten. In düsteren Auslegungen wirkt sie wie eine Beobachterin der Nacht, ungesehen und doch stets präsent, ein Flüstern von Bewegung jenseits der Wahrnehmung.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{wounds_label}:} & 2 \\
-        \textbf{\trans{movement_label}:} & 8 \\
-        \textbf{\trans{strength_label}:} & 1 \\
-        \textbf{\trans{dexterity_label}:} & 3 \\
-        \textbf{\trans{mind_label}:} & 4 \\
-    \end{tabular}
-
-    \textbf{Schnabel} (6)\\
-    Durchschlag 0\\
-
-
-    \subsection*{Gans}
-
-    An stillen Gewässern und auf offenen Flächen behauptet die Gans ihr Revier mit unerwarteter Entschlossenheit. Was zunächst harmlos wirkt, wird bei Annäherung schnell konfrontativ – sie zischt, breitet die Flügel aus und geht ohne Zögern nach vorn. Mit überraschender Kühnheit verteidigt sie ihr Gebiet und ihren Nachwuchs, hackt mit dem Schnabel zu und schlägt mit kräftigen Flügeln. Rückzug ist nicht ihr erster Impuls – sondern Angriff. In düsteren Auslegungen wirkt sie fast unerbittlich, eine kleine, aber wütende Wächterin, die sich unter keinen Umständen vertreiben lässt.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{wounds_label}:} & 2 \\
-        \textbf{\trans{movement_label}:} & 6 \\
-        \textbf{\trans{strength_label}:} & 1 \\
-        \textbf{\trans{dexterity_label}:} & 2 \\
-        \textbf{\trans{mind_label}:} & 3 \\
-    \end{tabular}
-
-    \textbf{Biss} (8)\\
-    Blutend 1\\
-
-
-    \subsection*{Wilder Hund}
-
-    Ein unerbittlicher Rudeljäger, der von Koordination, Ausdauer und Instinkt lebt. Wilde Hunde verlassen sich nicht auf reine Stärke – sie siegen durch Zusammenarbeit, Kommunikation und das Zermürben ihrer Beute. Über lange Strecken treiben sie ihr Ziel vor sich her, erzwingen Fehler und isolieren Schwache, bevor sie gemeinsam zuschlagen. Einzelne sind beherrschbar, doch als Rudel werden sie zu einer schnellen, disziplinierten Bedrohung. In düsteren Auslegungen wirken sie unheimlich synchron – wie ein einziger Wille, verteilt auf viele Körper.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{wounds_label}:} & 6 \\
-        \textbf{\trans{movement_label}:} & 4 \\
-        \textbf{\trans{strength_label}:} & 2 \\
-        \textbf{\trans{dexterity_label}:} & 2 \\
-        \textbf{\trans{mind_label}:} & 2 \\
-    \end{tabular}
-
-    \textbf{Biss} (6)\\
-    Blutend 1\\
-    \textbf{Ruf nach dem Rudel} (6)\\
-    Der wilde Hund ruft nach seinem Rudel. Nach 1W3 Kampfrunden erscheinen weitere wilde Hunde entsprechend der Erfolge dieses Wurfs.\\
-
-
-    \subsection*{Stollenmule}
-
-    Das Stollenmule ist ein stämmiges, ausdauerndes Lasttier, das vor allem im Grenzgebiet zwischen den Bergbauzonen der Xordai und den feuchten Senken der Duigoshz eingesetzt wird. Es ist etwas kleiner und gedrungener als ein gewöhnliches Lastpferd, verfügt jedoch über breitere Hufe, ausgeprägte Muskelmasse und ein bemerkenswert hohes Schmerzempfinden. Sein Fell ist meist stumpf-dunkelbraun oder rußgrau. Stollenmule sind an die Enge von Minenschächten, das Zischen von Dampfventilen und den stechenden Geruch von Schwefel gewöhnt. Sie bewegen sich langsam, aber mit unerschütterlicher Gleichgültigkeit durch Morast und Dunkelheit. Wird ein Stollenmule gereizt oder stur verweigert, schlägt es mit seinen schweren Hufen unerbittlich nach hinten aus oder giert nach allem, was essbar aussieht.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{wounds_label}:} & 5 \\
-        \textbf{\trans{movement_label}:} & 3 \\
-        \textbf{\trans{strength_label}:} & 4 \\
-        \textbf{\trans{dexterity_label}:} & 2 \\
-        \textbf{\trans{mind_label}:} & 2 \\
-        \textbf{\trans{resistances_label}:} & ['Kälte'] \\
-        \textbf{\trans{weaknesses_label}:} & ['Feuer', 'Gift'] \\
-    \end{tabular}
-
-    \textbf{Hufschlag} (8)\\
-    Das Stollenmule tritt gezielt und mit roher Wucht nach hinten oder vorne aus.\\
-    \textbf{Sturheit (Passiv)} (3)\\
-    Gegen Effekte, die Angst, Verwirrung oder Panik auslösen (z. B. durch laute Detonationen oder Erschütterungen im Stollen), erhält das Stollenmule einen Vorteil auf seine Geist-Proben.\\
-
-
-    \subsection*{Riesenkrabbe}
-
-    Über Gezeitenflächen und entlang zerklüfteter Küsten bewegt sich die Riesenkrabbe mit beunruhigender Zielstrebigkeit. Ihr schwerer Panzer hält selbst kräftige Schläge ab, während ihre gewaltigen Scheren mit zermalmender Kraft zuschnappen und Knochen wie Rüstung brechen können. Sie stürmt nicht blind voran – jede Bewegung ist bedacht, während sie sich nähert und sich zugleich mit erhobenen Scheren schützt. In ihrem Revier ist der Untergrund tückisch, und die Flucht wird durch das Gelände erschwert, das sie bestens kennt. In düsteren Auslegungen wirkt sie wie eine lebende Bastion der Küste – unnachgiebig, fremdartig und darauf ausgelegt, Unvorsichtige einem langsamen, unausweichlichen Ende entgegenzuführen.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{wounds_label}:} & 6 \\
-        \textbf{\trans{movement_label}:} & 6 \\
-        \textbf{\trans{strength_label}:} & 2 \\
-        \textbf{\trans{dexterity_label}:} & 2 \\
-        \textbf{\trans{mind_label}:} & 1 \\
-    \end{tabular}
-
-    \textbf{Klauen} (10)\\
-    \textit{Dad-a-chum? Dum-a-chum? Ded-a-chek? Did-a-chick?}\\
-
-
-    \subsection*{Wolf}
-
-    Ein räuberischer Jäger der Wildnis, der für Geduld, Instinkt und Zusammenarbeit steht. Wölfe treten selten allein auf, sondern jagen im Rudel, prüfen ihre Beute auf Schwäche und schlagen erst dann zu. Sie meiden unnötige Risiken, kreisen ihr Ziel ein, zermürben es und greifen an, wenn der Vorteil sicher ist. In düsteren Auslegungen wirken sie unnatürlich klug, unerbittlich oder beunruhigend furchtlos.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{wounds_label}:} & 4 \\
-        \textbf{\trans{movement_label}:} & 5 \\
-        \textbf{\trans{strength_label}:} & 2 \\
-        \textbf{\trans{dexterity_label}:} & 3 \\
-        \textbf{\trans{mind_label}:} & 2 \\
-    \end{tabular}
-
-    \textbf{Biss} (7)\\
-    Blutend 1\\
-
-
-    \subsection*{Frettchen}
-
-    Frettchen
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{wounds_label}:} & 6 \\
-        \textbf{\trans{movement_label}:} & 6 \\
-        \textbf{\trans{strength_label}:} & 1 \\
-        \textbf{\trans{dexterity_label}:} & 5 \\
-        \textbf{\trans{mind_label}:} & 1 \\
-    \end{tabular}
-
-    \textbf{Frettchen sucht} (6)\\
-    Das Frettchen rennt 3 dimensional durch den Raum und sucht irgendwas. Ggf. brint es auch irgendwas\\
-    \textbf{Frettchen Attacke} (6)\\
-    Das Frettchen attakiert eine zufällige Person\\
-
-
-    \subsection*{Spinne}
-
-    Ein geduldiger und methodischer Jäger, der für Regungslosigkeit, Präzision und das Einfangen steht. Die giftige Spinne wartet verborgen in Netzen oder dunklen Winkeln und schlägt nur zu, wenn ihre Beute gefangen oder wehrlos ist. Ihr Gift schwächt oder lähmt, sodass ein Entkommen kaum möglich ist. Anders als verfolgenden Jägern gehört ihr die Umgebung selbst – sie macht den Raum zur Falle. In düsteren Auslegungen wirkt sie berechnend und fremdartig, eine lautlose Architektin des Todes, deren Präsenz oft erst bemerkt wird, wenn es zu spät ist.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{wounds_label}:} & 2 \\
-        \textbf{\trans{movement_label}:} & 2 \\
-        \textbf{\trans{strength_label}:} & 1 \\
-        \textbf{\trans{dexterity_label}:} & 3 \\
-        \textbf{\trans{mind_label}:} & 1 \\
-    \end{tabular}
-
-    \textbf{Biss} (4)\\
-    Vergiftet 1, Durchschlag 1\\
-
-
-    \subsection*{Riesenkraken}
-
-    Aus der Tiefe entfaltet sich etwas Großes und Geduldiges. Der Riesenkalmar ist ein Meister der Tarnung, verschmilzt mit Fels und Riff, bis er sich entscheidet zu handeln. Seine Intelligenz wirkt beunruhigend – prüfend, tastend, lernend. Wenn er zuschlägt, dann mit plötzlicher Reichweite, umschlingt seine Beute mit kraftvollen Armen und zieht sie in einen erdrückenden, unausweichlichen Griff. Das Wasser selbst wird zur Waffe, verschleiert Sicht und Orientierung. In düsteren Auslegungen wirkt er uralt und wachsam, ein lauernder Verstand in der Tiefe, der auf den richtigen Moment wartet.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{wounds_label}:} & 10 \\
-        \textbf{\trans{movement_label}:} & 4 \\
-        \textbf{\trans{strength_label}:} & 3 \\
-        \textbf{\trans{dexterity_label}:} & 3 \\
-        \textbf{\trans{mind_label}:} & 2 \\
-    \end{tabular}
-
-    \textbf{Würgegriff} (10)\\
-    Das Opfer ist gegriffen und erleidet jede Kampfrunde 2 Wunden. Es kann sich in seiner Kampfrunde mit einer Kraft Probe befreien.\\
-
-
-    \subsection*{Bär}
-
-    Eine gewaltige und widerstandsfähige Naturgewalt, die für rohe Stärke, Ausdauer und territoriale Wut steht. Anders als schnelle Jäger verlässt sich der Bär nicht auf Geschwindigkeit oder Heimlichkeit – einmal aufgebracht, überwältigt er seine Gegner durch schiere Kraft und unerbittliche Härte. Meist wirkt er gleichgültig, doch bei Bedrohung oder zur Verteidigung seines Reviers wird er zu einer verheerenden Macht. In düsteren Auslegungen erscheint er nahezu unaufhaltsam – die Verkörperung urtümlicher Raserei.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{wounds_label}:} & 8 \\
-        \textbf{\trans{movement_label}:} & 3 \\
-        \textbf{\trans{strength_label}:} & 3 \\
-        \textbf{\trans{dexterity_label}:} & 2 \\
-        \textbf{\trans{mind_label}:} & 2 \\
-    \end{tabular}
-
-    \textbf{Biss} (8)\\
-    Blutend 2\\
-    \textbf{Krallen} (8)\\
-    Blutend 1\\
-
-
-    \subsection*{Krokodil}
-
-    Ein geduldiger, urtümlicher Lauerjäger, der für Regungslosigkeit, Präzision und plötzliche, überwältigende Gewalt steht. Halb im Wasser verborgen, nahezu unsichtbar, schlägt er in einem Augenblick zu, wenn Beute dem Ufer zu nahe kommt. Sein Griff ist unerbittlich – einmal gepackt, gibt es kaum ein Entkommen. Krokodile verfolgen ihre Beute nicht weit; sie beherrschen die Grenze zwischen Land und Wasser und verwandeln sicheren Boden in eine tödliche Falle. In düsteren Auslegungen wirken sie uralt und berechnend, als hätte das Wasser selbst Zähne.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{wounds_label}:} & 6 \\
-        \textbf{\trans{movement_label}:} & 4 \\
-        \textbf{\trans{strength_label}:} & 2 \\
-        \textbf{\trans{dexterity_label}:} & 2 \\
-        \textbf{\trans{mind_label}:} & 2 \\
-    \end{tabular}
-
-    \textbf{Biss} (10)\\
-    Das Opfer kann sich nur mit einer Kraft Probe aus dem Biss befreien. Das Krokodil zieht gerne Opfer unter Wasser, wenn dies möglich ist.\\
-
-
-    \subsection*{Hai}
-
-    Unter der Oberfläche bewegt sich der Hai mit lautloser Sicherheit und nimmt wahr, was unsichtbar bleibt. Er stürzt sich nicht blind auf seine Beute – er kreist, prüft und nähert sich mit kalkulierter Entschlossenheit. Ein plötzlicher Angriff beendet die Begegnung in einem Augenblick aus Bewegung und Blut, bevor er wieder in der Tiefe verschwindet. In seinem Element gibt es keinen festen Halt und kaum ein Entkommen. In düsteren Auslegungen wirkt er wie eine unsichtbare Macht der Tiefe, angezogen von Schwäche und Unruhe – als hätte sich das Wasser selbst gegen seine Beute gewandt.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{wounds_label}:} & 8 \\
-        \textbf{\trans{movement_label}:} & 6 \\
-        \textbf{\trans{strength_label}:} & 2 \\
-        \textbf{\trans{dexterity_label}:} & 3 \\
-        \textbf{\trans{mind_label}:} & 1 \\
-    \end{tabular}
-
-    \textbf{Biss} (10)\\
-    Durchschlag 1\\
-
-
-    \subsection*{Hyene}
-
-    Ein listiger Aasfresser und Gelegenheitsjäger, der dort überlebt, wo andere scheitern. Die Hyäne lebt von Anpassungsfähigkeit, Ausdauer und rücksichtsloser Zweckmäßigkeit und meidet oft den direkten Angriff, bis sich eine Schwäche zeigt. Sie prüfen ihre Beute unermüdlich, zermürben sie und nutzen jede Gelegenheit aus. Ihre unheimlichen Laute und ihr verstörendes Auftreten verleihen ihnen einen beinahe widernatürlichen Ruf. In düsteren Auslegungen wirken sie spöttisch und grausam – Kreaturen, die sich am Verfall und am Untergang anderer laben.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{wounds_label}:} & 4 \\
-        \textbf{\trans{movement_label}:} & 4 \\
-        \textbf{\trans{strength_label}:} & 1 \\
-        \textbf{\trans{dexterity_label}:} & 3 \\
-        \textbf{\trans{mind_label}:} & 2 \\
-    \end{tabular}
-
-    \textbf{Biss} (8)\\
-    Blutend 1\\
-
-
-    \subsection*{Löwe}
-
-    Ein dominanter Jäger, der für Stärke, Autorität und tödliche Präzision steht. Anders als ausdauernde Rudeljäger verlässt er sich auf kurze, überwältigende Angriffe, oft aus dem Hinterhalt, oder behauptet sein Revier allein durch seine Präsenz. Ein Löwe jagt nicht endlos – er entscheidet, wann die Jagd beginnt und endet. In düsteren Auslegungen wirkt er königlich und furchteinflößend, ein Sinnbild von Macht, das keinen Widerspruch duldet.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{wounds_label}:} & 6 \\
-        \textbf{\trans{movement_label}:} & 4 \\
-        \textbf{\trans{strength_label}:} & 3 \\
-        \textbf{\trans{dexterity_label}:} & 2 \\
-        \textbf{\trans{mind_label}:} & 2 \\
-    \end{tabular}
-
-    \textbf{Biss} (8)\\
-    Durchschlag 1, Blutend 1\\
-    \textbf{Krallen} (6)\\
-    Piercing 1, Bleeding 2\\
-
-
-    \section{Magisch}
-
-
-
-    \subsection*{Werwolf}
-
-    Der Werwolf ist ein Lebewesen, halb Wolf, halb Mensch. Bei Vollmond verwandelt sich der bis dahin normale Mensch in einen Wolf, welcher jedoch bis zu zwei Schritt groß werden kann und äußerst aggressiv ist. Jeder kann ein Werwolf werden, sobald er von einem bereits infizierten Werfolf gebissen wird.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{wounds_label}:} & 12 \\
-        \textbf{\trans{movement_label}:} & 8 \\
-        \textbf{\trans{strength_label}:} & 5 \\
-        \textbf{\trans{dexterity_label}:} & 3 \\
-        \textbf{\trans{mind_label}:} & 3 \\
-    \end{tabular}
-
-    \textbf{Biss} (8)\\
-    Durchschlag 1, Blutend 1\\
-    \textbf{Krallen} (8)\\
-    Blutend 1\\
-
-
-    \subsection*{Kompostfee}
-
-    Die Kompostfee ist ein sonderbares, magisches Wesen. Sie lebte einst im Kompost der Hexe Mare, im Mittelalter auf der Erde, unweit der Stadt Aquisgrani. Mare und sie verbinden ein besonderes Band, welches auch auf magische Weise geprägt ist.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{wounds_label}:} & 2 \\
-        \textbf{\trans{movement_label}:} & 8 \\
-        \textbf{\trans{strength_label}:} & 2 \\
-        \textbf{\trans{dexterity_label}:} & 5 \\
-        \textbf{\trans{mind_label}:} & 3 \\
-        \textbf{\trans{resistances_label}:} & ['Magie'] \\
-    \end{tabular}
-
-    \textbf{Energiekugel} (2)\\
-    Durchschlag 2, Geschockt 1\\
-
-
-    \subsection*{Schillerwal (Leviatan)}
-
-    Der Schillerwal ähnelt in seiner Form einem irdischen Blauwal, ist jedoch schlanker und besitzt längere, fast flügelartige Seitenflossen. Das Besondere ist seine Haut: Sie ist nicht grau, sondern besitzt eine perlmuttartige, semitransparente Oberfläche.
+In der Alchemie werden verschiedene Teile der Sumpfechse geschätzt. Ihre Schuppen können zu einem Pulver verarbeitet werden, das die Haut stärkt und vor Verletzungen schützt. Ihr Fett findet Verwendung in Salben, die Entzündungen lindern und die Wundheilung fördern. Und ihr Gift, in geringen Dosen verabreicht, kann als Schmerzmittel wirken.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{6} &
+    \foestat{\trans{movement_label}}{4} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{3} &
+    \foestat{\trans{dexterity_label}}{3} &
+    \foestat{\trans{mind_label}}{1}
+\end{tabular*}
+\foerule
+\foetrait{\trans{resistances_label}}{Wasser, Gift}
+\foetrait{\trans{weaknesses_label}}{Feuer}
+\foerule
+\foeaction{Biss}{5}{Bluten 1, Durchschlag 1}
+\foeaction{Klauenhieb}{4}{Wucht 1}
+\end{foe}
+
+\begin{foe}{Adler}
+{\small\itshape Hoch über dem Land zieht der Adler seine Kreise und überblickt mit scharfem Blick jede Bewegung unter sich. Er verschwendet keine Kraft – er wartet auf den richtigen Moment, bevor er in einem schnellen, tödlichen Sturzflug angreift. Seine Fänge treffen mit Präzision und Wucht und greifen die Beute, bevor sie reagieren kann. Selbst ohne Angriff beherrscht seine Präsenz den Himmel, ein ständiger Beobachter, dem man sich kaum entziehen kann. In düsteren Auslegungen wirkt er wie ein unerbittliches Auge des Himmels – fern, geduldig und absolut entschlossen, wenn er zuschlägt.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{2} &
+    \foestat{\trans{movement_label}}{10} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{1} &
+    \foestat{\trans{dexterity_label}}{4} &
+    \foestat{\trans{mind_label}}{2}
+\end{tabular*}
+\foerule
+\foeaction{Krallen}{7}{Blutend 1}
+\foeaction{Schnabel}{7}{Durchschlag 1}
+\end{foe}
+
+\begin{foe}{Fledermaus}
+{\small\itshape Von Dachsparren und Höhlendecken stoßen Fledermäuse in rastloser Bewegung herab, geleitet eher von Klang als von Sicht. In unberechenbaren Schwärmen wirbeln sie durch die Luft, verwirren und beunruhigen, und ihre plötzliche Nähe kann selbst Erfahrene erschrecken. Allein sind sie zerbrechlich, doch in der Masse überwältigen sie – kratzen, beißen und erfüllen die Luft mit chaotischer Bewegung. Ihr Auftreten kündet oft von Verfall, Dunkelheit oder vergessenen Orten. In düsteren Auslegungen wirken sie wie lebendige Schatten, die aus der Finsternis hervorbrechen und ebenso schnell wieder verschwinden.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{2} &
+    \foestat{\trans{movement_label}}{5} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{1} &
+    \foestat{\trans{dexterity_label}}{4} &
+    \foestat{\trans{mind_label}}{1}
+\end{tabular*}
+\foerule
+\foeaction{Biss}{2}{Durchschlag 2}
+\end{foe}
+
+\begin{foe}{Wildschwein}
+{\small\itshape Eine brutale und furchtlose Naturgewalt, die für Aggression, Zähigkeit und territoriale Dominanz steht. Wird ein Wildschwein bedroht oder in die Enge getrieben, greift es mit explosiver Geschwindigkeit an und setzt seine Hauer ein, um Gegner aufzuschlitzen und niederzuwalzen. Wildschweine weichen kaum zurück – sie kämpfen kompromisslos weiter, selbst verletzt und im Schmerz. In düsteren Auslegungen wirken sie nahezu unaufhaltsam, getrieben von blinder Wut und dem unerbittlichen Instinkt, Eindringlinge zu vernichten.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{8} &
+    \foestat{\trans{movement_label}}{4} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{3} &
+    \foestat{\trans{dexterity_label}}{1} &
+    \foestat{\trans{mind_label}}{2}
+\end{tabular*}
+\foerule
+\foeaction{Rammen}{10}{Durchschlag 1}
+\end{foe}
+
+\begin{foe}{Klamm-Ziege}
+{\small\itshape Die Klamm-Ziege ist ein überaus trittsicheres Huftier der steilen Felsmassive und schlammigen Bergpässe im Klammgebirge. Sie besitzt ein kurzes, extrem dichtes, fettiges Fell von grauer bis rotbrauner Färbung, das selbst unerbittlichsten Dauerregen trotzt. Ihre hufeisenförmigen, an den Rändern weichen Klauen krallen sich selbst in nassen, rutschigen Fels, sodass sie mühelos fast senkrechte Hänge erklimmen kann. Zwar gilt sie nicht als von Natur aus aggressiv, zeigt sich im gebirgigen Territorium aber stur und eigensinnig. Bedroht oder in die Enge getrieben, senkt sie ihren wuchtigen Schädel mit den nach hinten geschwungenen Hörnern und stürmt entschlossen nach vorn, um den Eindringling vom Pfad zu stoßen. Für Wanderer und Karawanen der Zwerge ist sie ein unverzichtbares Pack- und Klettertier.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{4} &
+    \foestat{\trans{movement_label}}{4} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{3} &
+    \foestat{\trans{dexterity_label}}{3} &
+    \foestat{\trans{mind_label}}{2}
+\end{tabular*}
+\foerule
+\foetrait{\trans{resistances_label}}{Kälte}
+\foetrait{\trans{weaknesses_label}}{Feuer, Gift}
+\foerule
+\foeaction{Stoß}{8}{Durchschlag 0, Geschockt
+
+Die Klamm-Ziege rammt ihr Ziel mit ihren massiven Hörnern. Es muss eine Probe auf Geschick (MW 8+) gelingen, um nicht den Halt zu verlieren oder ins Straucheln zu geraten.}
+\foeaction{Trittsicherheit (Passiv)}{0}{Die Klamm-Ziege erleidet keine Abzüge oder Erschwert-Mali auf Bewegungen durch morastigen Boden, Geröllfeld oder steile Felsabschnitte.}
+\end{foe}
+
+\begin{foe}{Kamel}
+{\small\itshape Ein widerstandsfähiges Tier rauer Landschaften, das in eine aggressive und gefährliche Form umschlägt. Kamele sind normalerweise zäh und bedächtig, können jedoch unter Stress oder in ihrem Revier äußerst unberechenbar werden und mit kräftigen Bissen, Tritten und plötzlichen Angriffen reagieren. Ihre Ausdauer erlaubt es ihnen, Gegner zu überdauern und Angriffe länger aufrechtzuerhalten, als man erwarten würde. Einmal erzürnt, lassen sie sich kaum einschüchtern – ihre Sturheit schlägt in unerbittliche Feindseligkeit um. In düsteren Auslegungen wirken sie unheimlich – zäh, nachtragend und beunruhigend hartnäckig, als würde die Wüste selbst sich wehren.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{8} &
+    \foestat{\trans{movement_label}}{4} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{2} &
+    \foestat{\trans{dexterity_label}}{2} &
+    \foestat{\trans{mind_label}}{2}
+\end{tabular*}
+\foerule
+\foeaction{Biss}{6}{Durchschlag 1}
+\end{foe}
+
+\begin{foe}{Zwarl}
+{\small\itshape Eine ausgesprochen großwüchsige, fettleibige Fellbestie, die sich auf zwei Beinen fortbewegt. Sie kann bis zu 4 Schritt in die Höhe missen, ist aber auch nicht minder stark in die Breite gebaut. Ein ausgewachsener Zwarl wiegt an die 2 Fuhren.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{12} &
+    \foestat{\trans{movement_label}}{6} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{4} &
+    \foestat{\trans{dexterity_label}}{2} &
+    \foestat{\trans{mind_label}}{4}
+\end{tabular*}
+\foerule
+\foeaction{Hieb}{10}{Der Schlag trifft bis zu drei Gegner in einer Reichweite von 2 Metern. Er verursacht Geschockt 1.}
+\foeaction{Wälzen}{8}{Wenn der Zwarl in Bedrängnis ist, wälzt er sich über seine Gegner. Er kommt dabei bis zu drei Gegner weit, wenn diese in einer Linie bis zu fünf Schritt entfern stehen. Er verursacht an jedem Gegner die Wunden dieses Wurfs.}
+\end{foe}
+
+\begin{foe}{Eule}
+{\small\itshape In den stillen Stunden bewegt sich die Eule dort, wo selbst Geräusche zu verschwinden scheinen. Ihr Flug ist nahezu lautlos, die Schwingen gleiten ohne Vorwarnung durch die Dunkelheit. Geleitet von außergewöhnlichem Gehör nimmt sie Bewegungen wahr, die anderen entgehen, und schlägt mit plötzlicher Präzision von oben zu. Sie verweilt nicht – erscheint nur kurz, um zu greifen, und verschwindet ebenso schnell wieder im Schatten. In düsteren Auslegungen wirkt sie wie eine Beobachterin der Nacht, ungesehen und doch stets präsent, ein Flüstern von Bewegung jenseits der Wahrnehmung.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{2} &
+    \foestat{\trans{movement_label}}{8} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{1} &
+    \foestat{\trans{dexterity_label}}{3} &
+    \foestat{\trans{mind_label}}{4}
+\end{tabular*}
+\foerule
+\foeaction{Schnabel}{6}{Durchschlag 0}
+\end{foe}
+
+\begin{foe}{Grottenwurm}
+{\small\itshape Diese bis zu drei Schritt langen Würmer leben in Gängen und Gruben vornehmlich unter der Oberfläche Tirakans. Ihre Mäuler sind mit scharfen, langen Zähnen gespickt. Zwar sind die Würmer blind, doch verfügen sie über einen hervorragenden Geruchs- und Hörsinn. Morgalas Anführer sind dafür bekannt abgerichtete Würmer als Reittiere und im Kampf zu verwenden und diese beim Graben von Tunneln zum Einsatz zu bringen.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{24} &
+    \foestat{\trans{movement_label}}{5} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{5} &
+    \foestat{\trans{dexterity_label}}{1} &
+    \foestat{\trans{mind_label}}{3}
+\end{tabular*}
+\foerule
+\foeaction{Biss}{12}{Durchschlag 2, Blutend 1}
+\foeaction{Überwalzen}{14}{Ist der Wurm in Bedrängnis, so wird er in einer geraden Linie auf 10 Schritt alles überwalzen, was ihm im Weg steht. Die Treffer dieses Wurfs werden auf alle überrollten Opfer aufgeteilt und verursachen Durchschlag 1.}
+\end{foe}
+
+\begin{foe}{Riesenkrabbe}
+{\small\itshape Über Gezeitenflächen und entlang zerklüfteter Küsten bewegt sich die Riesenkrabbe mit beunruhigender Zielstrebigkeit. Ihr schwerer Panzer hält selbst kräftige Schläge ab, während ihre gewaltigen Scheren mit zermalmender Kraft zuschnappen und Knochen wie Rüstung brechen können. Sie stürmt nicht blind voran – jede Bewegung ist bedacht, während sie sich nähert und sich zugleich mit erhobenen Scheren schützt. In ihrem Revier ist der Untergrund tückisch, und die Flucht wird durch das Gelände erschwert, das sie bestens kennt. In düsteren Auslegungen wirkt sie wie eine lebende Bastion der Küste – unnachgiebig, fremdartig und darauf ausgelegt, Unvorsichtige einem langsamen, unausweichlichen Ende entgegenzuführen.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{6} &
+    \foestat{\trans{movement_label}}{6} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{2} &
+    \foestat{\trans{dexterity_label}}{2} &
+    \foestat{\trans{mind_label}}{1}
+\end{tabular*}
+\foerule
+\foeaction{Klauen}{10}{\textit{Dad-a-chum? Dum-a-chum? Ded-a-chek? Did-a-chick?}}
+\end{foe}
+
+\begin{foe}{Krokodil}
+{\small\itshape Ein geduldiger, urtümlicher Lauerjäger, der für Regungslosigkeit, Präzision und plötzliche, überwältigende Gewalt steht. Halb im Wasser verborgen, nahezu unsichtbar, schlägt er in einem Augenblick zu, wenn Beute dem Ufer zu nahe kommt. Sein Griff ist unerbittlich – einmal gepackt, gibt es kaum ein Entkommen. Krokodile verfolgen ihre Beute nicht weit; sie beherrschen die Grenze zwischen Land und Wasser und verwandeln sicheren Boden in eine tödliche Falle. In düsteren Auslegungen wirken sie uralt und berechnend, als hätte das Wasser selbst Zähne.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{6} &
+    \foestat{\trans{movement_label}}{4} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{2} &
+    \foestat{\trans{dexterity_label}}{2} &
+    \foestat{\trans{mind_label}}{2}
+\end{tabular*}
+\foerule
+\foeaction{Biss}{10}{Das Opfer kann sich nur mit einer Kraft Probe aus dem Biss befreien. Das Krokodil zieht gerne Opfer unter Wasser, wenn dies möglich ist.}
+\end{foe}
+
+\begin{foe}{Hyene}
+{\small\itshape Ein listiger Aasfresser und Gelegenheitsjäger, der dort überlebt, wo andere scheitern. Die Hyäne lebt von Anpassungsfähigkeit, Ausdauer und rücksichtsloser Zweckmäßigkeit und meidet oft den direkten Angriff, bis sich eine Schwäche zeigt. Sie prüfen ihre Beute unermüdlich, zermürben sie und nutzen jede Gelegenheit aus. Ihre unheimlichen Laute und ihr verstörendes Auftreten verleihen ihnen einen beinahe widernatürlichen Ruf. In düsteren Auslegungen wirken sie spöttisch und grausam – Kreaturen, die sich am Verfall und am Untergang anderer laben.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{4} &
+    \foestat{\trans{movement_label}}{4} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{1} &
+    \foestat{\trans{dexterity_label}}{3} &
+    \foestat{\trans{mind_label}}{2}
+\end{tabular*}
+\foerule
+\foeaction{Biss}{8}{Blutend 1}
+\end{foe}
+
+
+\section{Mensch}
+
+
+\begin{foe}{Kultist}
+{\small\itshape Ein Kultist, Angehöriger irgendeines dunklen Kultes. Sie verehren eine dunkle Gottheit, einen mächtigen Außerirdischen, oder einfach ein Lamm. Sie sind nicht besonders klug, dafür sind sie viele. Und sie können mit einer Uzi umgehen. Vermutlich essen sie auch Kinder!\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{10} &
+    \foestat{\trans{movement_label}}{4} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{2} &
+    \foestat{\trans{dexterity_label}}{2} &
+    \foestat{\trans{mind_label}}{2}
+\end{tabular*}
+\foerule
+\foeaction{Ritualdolch}{8}{Blutend 1}
+\foeaction{Pistole}{6}{Durchschlag 0}
+\end{foe}
+
+
+\section{Mechanisch}
+
+
+\begin{foe}{Alienspinne}
+{\small\itshape Die Spinne ist ein mechanisches Wesen in Form einer Spinne, welches von einer unbekannten Macht erschaffen wurde. Die Spinnen treten in der Regel in Gruppen auf und sind größtenteils harmlos, können allerdings mit einem mechanischen Gebiss beissen.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{3} &
+    \foestat{\trans{movement_label}}{7} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{1} &
+    \foestat{\trans{dexterity_label}}{3} &
+    \foestat{\trans{mind_label}}{2}
+\end{tabular*}
+\foerule
+\foetrait{\trans{resistances_label}}{Feuer, Schock}
+\foerule
+\foeaction{Biss}{3}{Geschockt 1}
+\end{foe}
+
+\begin{foe}{Minoische Statue}
+{\small\itshape Die Statue eines Minotaurenwächters, fein gearbeitet und lebensgroß. Sie kann durch Minaos Torq zum Leben erweckt werden.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{8} &
+    \foestat{\trans{movement_label}}{2} &
+    \foestat{\trans{stress_label}}{0\,/\,1} \\[0.6ex]
+    \foestat{\trans{strength_label}}{3} &
+    \foestat{\trans{dexterity_label}}{1} &
+    \foestat{\trans{mind_label}}{2}
+\end{tabular*}
+\foerule
+\foetrait{\trans{resistances_label}}{Magie, Feuer, Gift, Schock}
+\foerule
+\foeaction{Schwerthieb}{6}{Durchschlag 1}
+\end{foe}
+
+\begin{foe}{Ultra Bot 5000}
+{\small\itshape Der Ultra Bot 5000 wurde als Kampfroboter in viktorianischer Zeit vom NEXUS erforscht. Das Projekt wurde jedoch später fallen gelassen. Nicht nur war der Roboter sehr behäbig und langsam, sein elektronischer Antrieb war der Zeit weit voraus, und die Batterie reichte nicht lange genug, um im Kampfeinsatz tauglich zu sein.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{12} &
+    \foestat{\trans{movement_label}}{3} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{5} &
+    \foestat{\trans{dexterity_label}}{1} &
+    \foestat{\trans{mind_label}}{2}
+\end{tabular*}
+\foerule
+\foetrait{\trans{resistances_label}}{Feuer, Schock}
+\foerule
+\foeaction{Bajonett}{8}{Durchschlag 1}
+\foeaction{12mm Kanone}{8}{Durchschlag 1}
+\end{foe}
+
+
+\section{Magisch}
+
+
+\begin{foe}{Kompostfee}
+{\small\itshape Die Kompostfee ist ein sonderbares, magisches Wesen. Sie lebte einst im Kompost der Hexe Mare, im Mittelalter auf der Erde, unweit der Stadt Aquisgrani. Mare und sie verbinden ein besonderes Band, welches auch auf magische Weise geprägt ist.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{2} &
+    \foestat{\trans{movement_label}}{8} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{2} &
+    \foestat{\trans{dexterity_label}}{5} &
+    \foestat{\trans{mind_label}}{3}
+\end{tabular*}
+\foerule
+\foetrait{\trans{resistances_label}}{Magie}
+\foerule
+\foeaction{Energiekugel}{2}{Durchschlag 2, Geschockt 1}
+\end{foe}
+
+\begin{foe}{Fel'war}
+{\small\itshape Diese magischen Wesen kommen vermehrt in den Steppen der Quitaron vor. Der Raubvogel jagt hauptsächlich kleine Nagetiere, mitunter stehen allerdings auch größere Tiere auf seinem Speiseplan.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{3} &
+    \foestat{\trans{movement_label}}{8} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{1} &
+    \foestat{\trans{dexterity_label}}{4} &
+    \foestat{\trans{mind_label}}{2}
+\end{tabular*}
+\foerule
+\foetrait{\trans{resistances_label}}{Magie}
+\foerule
+\foeaction{Krallen}{6}{Blutend 1}
+\foeaction{Schnabel}{5}{Blutend 1}
+\foeaction{Luftstoss}{5}{Ein magischer Schwall Luft stößt das Opfer W6 Meter nach hinten und verursacht \textbf{Stärke} Wunden und Schock 1.}
+\end{foe}
+
+\begin{foe}{Baumplage}
+{\small\itshape Erwachte Pflanzen, ausgestattet mit den Kräften der Intelligenz und der Beweglichkeit, überfallen die von der Finsternis verdorbenen Länder. Indem sie die Finsternis aus dem Boden trinken, erfüllen sie den Willen eines uralten Bösen und versuchen, dieses Böse zu verbreiten, wo immer sie können.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{6} &
+    \foestat{\trans{movement_label}}{2} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{4} &
+    \foestat{\trans{dexterity_label}}{1} &
+    \foestat{\trans{mind_label}}{2}
+\end{tabular*}
+\foerule
+\foetrait{\trans{resistances_label}}{Wasser, Feuer}
+\foerule
+\foeaction{Wurzelpeitsche}{7}{Vergiftet 1}
+\end{foe}
+
+\begin{foe}{Wasserelementar}
+{\small\itshape Das Wasserelementar ist ein elementares Wesen welches entweder unter der Gunst der Ginae oder des Duglaraan steht. Wasserelementare existieren nur auf der Elementarebene natürlich und können nur von Elementarmagier auf diese Welt gerufen werden.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{14} &
+    \foestat{\trans{movement_label}}{8} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{2} &
+    \foestat{\trans{dexterity_label}}{5} &
+    \foestat{\trans{mind_label}}{2}
+\end{tabular*}
+\foerule
+\foetrait{\trans{resistances_label}}{Wasser, Magie, Feuer, Physikalischer Schaden}
+\foerule
+\foeaction{Spiegelbild}{8}{Ist der Wurf auf Spiegelbild gelungen  so erzeugt das Wasserelementar einen genauen Klon von sich, welcher alle seine Werte erhält. Die Fähigkeit kostet 1W6 Arkana, welche VOR dem Klonen abgezogen werden.}
+\foeaction{Schlag}{8}{Durchschlag 1}
+\foeaction{Wuchs}{6}{Das Wasserelementar wächst und verdoppelt sowohl seine maximalen, als auch seine aktuellen Wunden. Sobald die maximalen Wunden 100 erreichen wächst es nicht weiter.}
+\foeaction{Greifen}{8}{Greift das Wasserelementar ein Opfer, so zieht es dieses in seinen Körper. Das Opfer bekommt in jeder seiner Kampfrunden zwei Wunden Erstickungsschaden, kann sich jedoch mit einer Kraft oder Akrobatkprobe nach dem Schaden befreien.}
+\end{foe}
+
+\begin{foe}{Sethlarn}
+{\small\itshape Die Sethlarn sind eine magische Art von drachenartigen Wesen. Ihre Gestalt ist die von Drachen, jedoch ist ihre ledrige Haut grob und schwarz. Ihre Augen schimmern in einem fahlen Gelb. Sie erreichen eine Größe von drei Schritt, und eine Flügelspannweite von fünf Schritt.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{18} &
+    \foestat{\trans{movement_label}}{10} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{3} &
+    \foestat{\trans{dexterity_label}}{4} &
+    \foestat{\trans{mind_label}}{3}
+\end{tabular*}
+\foerule
+\foetrait{\trans{resistances_label}}{Magie, Feuer, Schock}
+\foerule
+\foeaction{Krallen}{10}{Durchschlag 1, Bleeding 1}
+\foeaction{Dunkle Magie}{8}{Die Sethlarn beherrschen die Zauber der Schwarzen und der Echsenmagie, die sie intuitiv einsetzen. Gelingt dieser Wurf, so tritt der Effekt eines Zaubers mit \textbf{Stärke} entsprechend den Erfolgen in Kraft.}
+\end{foe}
+
+\begin{foe}{Steinelementar}
+{\small\itshape Das Steinelementar als Diener des Tador erwächst, so es erwacht, aus einem Fels oder Stein. Steinelementare treten in der Regel als bullige humanoide Gestalten auf, welche durchaus 4 Schritt groß werden können.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{30} &
+    \foestat{\trans{movement_label}}{4} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{6} &
+    \foestat{\trans{dexterity_label}}{1} &
+    \foestat{\trans{mind_label}}{1}
+\end{tabular*}
+\foerule
+\foetrait{\trans{resistances_label}}{Feuer, Gift}
+\foerule
+\foeaction{Steinschlag}{8}{Wenn das Steinelementar angreift, kann es Teile seiner eigenen Substanz auf seine Gegner schleudern. Für je drei Wunden, die es sich dabei selbst zufügt, erleiden alle Gegner in einem Kegel von 45° 1W6 Treffer. Der Kegel reicht Glaubensniveau*2 Schritte weit. Gelingt der Angriff nicht, erleidet nur das Steinelementar Schaden, die Gegner bleiben unversehrt.}
+\foeaction{Felsschlag}{6}{Das Steinelementar kann einen großen Felsbrocken aus seiner eigenen Substanz werfen. Der Brocken trifft ein Ziel in bis zu 20 Schritten Entfernung und verursacht 3 Treffer pro Erfolg. Dabei fügt sich das Steinelementar selbst 2W6 Wunden zu. Misslingt der Wurf, erleidet nur das Steinelementar den Schaden und das Ziel bleibt unversehrt.}
+\foeaction{Felswuchs}{6}{Das Steinelementar lässt in einem Kreis mit \textbf{Glaubensniveau} Schritt Radius spitze Felsen aus dem Boden wachsen. Dieser Kreis kann bis zu 20 Schritt vom Steinelementar entfernt sein. Beendet ein Gegner seine Kampfrunde auf den Spitzen, so erleidet er drei Treffer.
+
+Will sich ein Gegner durch die Spitzen bewegen, muss er einen Geschickwurf machen. Gelingt ihm dieser Wurf nicht, so muss er drei Treffer hinnehmen.}
+\end{foe}
+
+\begin{foe}{Schattenkriecher}
+{\small\itshape Erschaffen vom Schwarzmagier Ortan sind die Schattenkriecher humanoide Wesen. Sie leben in den nördlichen Wäldern Asgorans, wo sie künstlich durch Magie erschaffen wurden.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{8} &
+    \foestat{\trans{movement_label}}{5} &
+    \foestat{\trans{stress_label}}{2\,/\,3} \\[0.6ex]
+    \foestat{\trans{strength_label}}{2} &
+    \foestat{\trans{dexterity_label}}{4} &
+    \foestat{\trans{mind_label}}{2}
+\end{tabular*}
+\foerule
+\foetrait{\trans{resistances_label}}{Magie, Licht}
+\foerule
+\foeaction{Krallen}{6}{Durchschlag 1}
+\foeaction{Schattenwolke}{8}{Der Schattenkriecher spuckt eine Wolke aus reinem Schatten, die alles Licht in einer Sphäre mit einem Radius entsprechend der Erfolge des Wurfs verschlingt. Diese vollkommene Finsternis erhöht den Mindestwurf aller Charaktere außer dem Schattenkriecher um 4.
+
+Die Sphäre bleibt für 2 Kampfrunden bestehen und richtet keinen Schaden an. Nachtsicht verhindert den Malus auf den Mindestwurf nicht.}
+\end{foe}
+
+\begin{foe}{Schleimhüpfer}
+{\small\itshape Die Gestalt eines Schleimhüpfers ist am ehesten mit der eines kleinen Boldes, welcher sich gedrungen und dem Boden nahe fortbewegt. Der Name rührt von der Art der Fortbewegung her, der Schleimhüpfer bewegt sich mit einem hüpfenden, fast taumelnden Gang fort. Sein dunkler Körper ist bedeckt mit einem Schleim, den der Schleimhüpfer selbst erzeugt. Der Schleim brennt auf der Haut, und verursacht eine deutliche Rötung.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{4} &
+    \foestat{\trans{movement_label}}{3} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{2} &
+    \foestat{\trans{dexterity_label}}{2} &
+    \foestat{\trans{mind_label}}{3}
+\end{tabular*}
+\foerule
+\foeaction{Brennender Schleim}{6}{Wird man von dem Schleim des Schleimhüpfers benetzt, so verursacht der Schleim eine Wunde pro Kampfrunde, bis er abgewischt wird. Dabei brennt die benetzte Stelle fürchterlich.}
+\foeaction{Ersticken}{4}{Kommt der Schleimhüpfer in Bedrängnis, so versucht er, dem Angreifer ins Gesicht zu springen. Gelingt ihm dies (ein Erfolg auf dieser Aktion), so nimmt das Opfer zwei Wunden pro Kampfrunde hin, bis es sich mit einer Kraftprobe von dem Schleimhüpfer befreit hat.}
+\end{foe}
+
+\begin{foe}{Werwolf}
+{\small\itshape Der Werwolf ist ein Lebewesen, halb Wolf, halb Mensch. Bei Vollmond verwandelt sich der bis dahin normale Mensch in einen Wolf, welcher jedoch bis zu zwei Schritt groß werden kann und äußerst aggressiv ist. Jeder kann ein Werwolf werden, sobald er von einem bereits infizierten Werfolf gebissen wird.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{12} &
+    \foestat{\trans{movement_label}}{8} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{5} &
+    \foestat{\trans{dexterity_label}}{3} &
+    \foestat{\trans{mind_label}}{3}
+\end{tabular*}
+\foerule
+\foeaction{Biss}{8}{Durchschlag 1, Blutend 1}
+\foeaction{Krallen}{8}{Blutend 1}
+\end{foe}
+
+\begin{foe}{Bolde}
+{\small\itshape Nur selten sieht man Bolde in den Wäldern und Städten Tirakans. Begabte sprechen ihnen einen Ursprung in den Feenwelten zu, während das normale Volk Bolde als Unglücksbringer und Scharlatane verächtet. Ob jemals geklärt wird, wo der Ursprung der Bolde liegt, mag bezweifelt werden. Tatsächlich gibt es in der Feenwelt viele Bolde.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{4} &
+    \foestat{\trans{movement_label}}{3} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{1} &
+    \foestat{\trans{dexterity_label}}{3} &
+    \foestat{\trans{mind_label}}{5}
+\end{tabular*}
+\foerule
+\foetrait{\trans{resistances_label}}{Magie}
+\foerule
+\foeaction{Wilde Magie}{8}{Der Bold wirkt einen Zauber der Elementarmagie, der Zauberei oder des Schamanismus. Die Erfolge dieses Wurfs stellen die \textbf{Stärke} des Zaubers dar.}
+\end{foe}
+
+\begin{foe}{Einhorn}
+{\small\itshape Das Einhorn (von silk. licorne - das Reine) ist ein Tier, welches dem Pferd in Gestalt und Größe ähnelt, jedoch schlanker gebaut ist und auf seiner Stirn ein Horn trägt.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{14} &
+    \foestat{\trans{movement_label}}{8} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{3} &
+    \foestat{\trans{dexterity_label}}{3} &
+    \foestat{\trans{mind_label}}{8}
+\end{tabular*}
+\foerule
+\foetrait{\trans{resistances_label}}{Magie}
+\foerule
+\foeaction{Wilde Magie}{12}{Das Einhorn kann Zauber der Elementarmagie, der Weissen Magie und des Schamanismus wirken. Die Erfolge dieses Wurfs werden die \textbf{Stäke} des Zaubers.}
+\end{foe}
+
+\begin{foe}{Babas Haus}
+{\small\itshape Baba baute eine Hütte auf dem verrottenden Baumstumpf eines riesigen Baumes, der vor langer Zeit gefällt wurde. Erst nachdem sie einen magischen Edelstein in die Hütte eingebettet hatte, wurde das Ganze mit einem Anschein von Leben erfüllt. Wenn sie es will, reißt die Hütte ihre riesigen Wurzeln aus der Erde und schlurft wie ein spinnenartiges Ungetüm umher, wobei sie bei jedem Schritt den Boden erschüttert. Die Hütte greift mit ihren um sich schlagenden und stampfenden Wurzeln an. Mit seinen Wurzeln kann er auch große Steine ​​schleudern.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{20} &
+    \foestat{\trans{movement_label}}{4} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{5} &
+    \foestat{\trans{dexterity_label}}{1} &
+    \foestat{\trans{mind_label}}{4}
+\end{tabular*}
+\foerule
+\foetrait{\trans{resistances_label}}{Feuer, Aktionen stehlen}
+\foerule
+\foeaction{Wurzelangriff}{10}{Angriff der Wurzel}
+\foeaction{Steinwurf}{8}{Steinwurf}
+\end{foe}
+
+\begin{foe}{Schillerwal}
+{\small\itshape Der Schillerwal ist ein 50 Schritt langer massiger Wal, welcher in der Lage ist in Gefahrensituationen seine Hautfarbe der Umgebung anzupassen. Durch das Schillern wie es die Walfänger nennen kann der Wal kaum noch geortet werden. Es handelt sich hier um ein Tier, welches wohl instinktiv Magie anwenden kann.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{40} &
+    \foestat{\trans{movement_label}}{8} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{5} &
+    \foestat{\trans{dexterity_label}}{3} &
+    \foestat{\trans{mind_label}}{4}
+\end{tabular*}
+\foerule
+\foetrait{\trans{resistances_label}}{Kälte, Magie, Feuer}
+\foerule
+\foeaction{Rammen}{10}{Der Wal vermag seine Opfer, mitunter ganze Schiffe, zu rammen. Der Wurf verursacht Durchschlag 2. Gelingt der Wurf mit mehr als 5 Erfolgen, so verschlingt der Wal sein Opfer.}
+\foeaction{Wilde Magie}{10}{Der Wal wirkt einen Zauber der Elementarmagie, ein Wirken der Ginae oder des Duglaraan. Der Zauber wird intuitiv gewirkt und tritt mit einer \textbf{Stärke} gemäß den Erfolgen dieses Wurfs in Erscheinung.}
+\end{foe}
+
+\begin{foe}{Imps}
+{\small\itshape Die Imps sind kleine 30cm hohe humanoide Wesen von dürrer knorriger Gestalt und kleinen roten funkelnden Augen. Ihre runzelige Haut ist von kleinen Knötchen bedeckt und von grauer bis brauner Farbe. Auch wenn es so scheint, sind nicht mit den Bolden verwandt.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{4} &
+    \foestat{\trans{movement_label}}{3} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{2} &
+    \foestat{\trans{dexterity_label}}{3} &
+    \foestat{\trans{mind_label}}{4}
+\end{tabular*}
+\foerule
+\foeaction{Krallen}{5}{Blutend 1}
+\foeaction{Elementarmagie}{10}{Der Imp spricht einen Zauber der Elementarmagie, der seinem Element zugetan ist. Die Erfolge dieses Wurfs ergeben die \textbf{Stärke} des Zaubers.}
+\end{foe}
+
+\begin{foe}{Nymphen}
+{\small\itshape Nymphen sind Diener der Titanin Ginae, eineinhalb Schritt hohe Frauengestalten, die Merkmale von Wasserbewohnern an ihrem Leibe tragen. Ihre liebste Beschäftigung ist das Spiel mit der Harfe oder der Seemuschelflöte und das Verabreichen von feuchten Küssen.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{6} &
+    \foestat{\trans{movement_label}}{4} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{2} &
+    \foestat{\trans{dexterity_label}}{2} &
+    \foestat{\trans{mind_label}}{3}
+\end{tabular*}
+\foerule
+\foetrait{\trans{resistances_label}}{Magie}
+\foerule
+\foeaction{Ginaes Wirken}{6}{Nymphen können die Titanin Ginae anrufen und ihr Wirken erbitten.}
+\foeaction{Wassermagie}{10}{Nymphen können Zauber der Elementarmagie und Zauberei sprechen, die in Verbindung mit dem Wasser stehen. Die Erfolge dieses Wurfs geben die \textbf{Stärke} des Zaubers an.}
+\end{foe}
+
+\begin{foe}{Schillerwal (Leviatan)}
+{\small\itshape Der Schillerwal ähnelt in seiner Form einem irdischen Blauwal, ist jedoch schlanker und besitzt längere, fast flügelartige Seitenflossen. Das Besondere ist seine Haut: Sie ist nicht grau, sondern besitzt eine perlmuttartige, semitransparente Oberfläche.
 
 Je nach Lichteinfall und magischer Sättigung der Umgebung bricht seine Haut das Licht in alle Farben des Spektrums. Daher der Name. Wenn ein Schillerwal an der Oberfläche bricht, sieht es aus, als würde ein lebender Regenbogen aus dem Wasser steigen.
 Gelehrte glauben, dass diese Wale sich nicht nur von Krill ernähren, sondern auch das Licht des Mondes und der Sterne absorbieren, wenn sie nachts an die Oberfläche kommen.
@@ -695,31 +1584,230 @@ Der Schillerwal gehört zu den faszinierendsten und friedliebendsten Giganten de
 Schillerwale greifen niemals zuerst an. Wird er getötet, erleiden alle Beteiligten einen Fluch des Meeres (+2 Erschöpfung pro Tag auf See).
 
 Wir sahen ihn bei Neumond. Er leuchtete unter dem Kiel wie eine versunkene Stadt. Als wir die Harpunen warfen, schrie das Biest nicht. Es fing an zu singen. Ein Ton, so tief, dass das Holz meines Schiffs splitterte und zwei meiner Männer einfach ins Wasser sprangen, mit einem Lächeln im Gesicht. Wir haben ihn erlegt, ja. Aber das Öl... es brennt in den Lampen meiner Kajüte, und ich schwöre, in den Schatten sehe ich die Gesichter derer, die gesprungen sind.
-Aus dem Logbuch des Walfängers 'Haken-Ulf'
+Aus dem Logbuch des Walfängers 'Haken-Ulf'\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{80} &
+    \foestat{\trans{movement_label}}{20} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{16} &
+    \foestat{\trans{dexterity_label}}{12} &
+    \foestat{\trans{mind_label}}{11}
+\end{tabular*}
+\foerule
+\foeaction{Sonarstoß}{16}{Der Wal stößt einen extrem lauten, gerichteten Schallimpuls aus.
 
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{wounds_label}:} & 80 \\
-        \textbf{\trans{movement_label}:} & 20 \\
-        \textbf{\trans{strength_label}:} & 16 \\
-        \textbf{\trans{dexterity_label}:} & 12 \\
-        \textbf{\trans{mind_label}:} & 11 \\
-    \end{tabular}
+Die Ziele müssen eine Resistenz-Probe (WI) bestehen. Bei Misserfolg sind sie für 1W6 Runden betäubt und erleiden einen Malus von +4 auf alle Proben.}
+\foeaction{Gewaltiger Flossenschlag}{14}{Ein Schlag mit der massiven Schwanzflosse, der das Wasser peitscht.
 
-    \textbf{Sonarstoß} (16)\\
-    Der Wal stößt einen extrem lauten, gerichteten Schallimpuls aus.
+3W6+16 Schaden. Trifft alle Ziele in einem 5-Meter-Radius hinter dem Wal.}
+\foeaction{Irisierendes Leuchten}{14}{Der Wal lässt seine Haut in einem blendenden Farbspektrum aufblitzen.
 
-Die Ziele müssen eine Resistenz-Probe (WI) bestehen. Bei Misserfolg sind sie für 1W6 Runden betäubt und erleiden einen Malus von +4 auf alle Proben.\\
-    \textbf{Gewaltiger Flossenschlag} (14)\\
-    Ein Schlag mit der massiven Schwanzflosse, der das Wasser peitscht.
+Alle Angreifer im Nahbereich müssen eine Wahrnehmungs-Probe bestehen. Bei Misserfolg sind sie für die nächste Runde geblendet und können keine Angriffe ausführen.}
+\foeaction{Abtauchen}{12}{Der Wal zieht sich in die Tiefe zurück.
 
-3W6+16 Schaden. Trifft alle Ziele in einem 5-Meter-Radius hinter dem Wal.\\
-    \textbf{Irisierendes Leuchten} (14)\\
-    Der Wal lässt seine Haut in einem blendenden Farbspektrum aufblitzen.
+Erhöht den RS für eine Runde um weitere +4 Schilde, während er sich aus dem Kampfbereich entfernt.}
+\end{foe}
 
-Alle Angreifer im Nahbereich müssen eine Wahrnehmungs-Probe bestehen. Bei Misserfolg sind sie für die nächste Runde geblendet und können keine Angriffe ausführen.\\
-    \textbf{Abtauchen} (12)\\
-    Der Wal zieht sich in die Tiefe zurück.
+\begin{foe}{Bork}
+{\small\itshape Diese riesenhaften Schweine sind eigentlich von gutmütiger Natur. Wird ihr Lebensraum jedoch eingeschränkt oder sie in eine Falle getrieben, so wehren sie sich. Sie sind magische Wesen, und beherrschen das magische Rammen von Gegnern.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{8} &
+    \foestat{\trans{movement_label}}{6} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{3} &
+    \foestat{\trans{dexterity_label}}{3} &
+    \foestat{\trans{mind_label}}{3}
+\end{tabular*}
+\foerule
+\foeaction{Magisches Rammen}{7}{Das Bork stürmt auf sein Opfer zu und verbindet Bewegung mit Angriff. Durchschlag 2}
+\foeaction{Rammen}{6}{Durchschlag 1}
+\foeaction{Beissen}{5}{Durchschlag 1}
+\end{foe}
 
-Erhöht den RS für eine Runde um weitere +4 Schilde, während er sich aus dem Kampfbereich entfernt.\\
+\begin{foe}{Ganark}
+{\small\itshape Ganark ist ein Wesen, welches in verzauberten Wäldern anzutreffen ist. Vom Habitus her ähnelt er einem Kobold, es bereitet ihm Unterhaltung, Fremde zu verwirren.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{4} &
+    \foestat{\trans{movement_label}}{6} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{2} &
+    \foestat{\trans{dexterity_label}}{3} &
+    \foestat{\trans{mind_label}}{5}
+\end{tabular*}
+\foerule
+\foetrait{\trans{resistances_label}}{Magie, Aktionen stehlen}
+\foerule
+\foeaction{Verwirren}{8}{Das Opfer ist für 1W3 Kampfrunden verwirrt. Der Mindestwurf aller Würfe ist um die Anzahl der Erfolge angehoben, die Ganark bei diesem Verwirren Wurf erzielt.}
+\foeaction{Kratzen}{4}{Ganark kratzt das Opfer (Durchschlag 1)}
+\foeaction{Verschwimmen}{6}{Ganark bricht das Licht um sich und lässt sein Form verschwimmen. Für \textit{Zauberstärke} Runden sind Angriffe gegen ihn erschwert (Mindestwurf +1).}
+\end{foe}
+
+\begin{foe}{Gemeine Flugechse}
+{\small\itshape Die gemeine Flugechse hat zwei Beine und zwei ledrige Flügel. Auf dem Boden müßen sie sich mit ihren Flügeln abstützen, in der Luft aber sind diese schlanken Echsen flinkge und schnelle Flieger. Ihre mit kleinen grünen Schuppen bedeckte Haut, bietet ihr einen recht guten Schutz, und besonders kräftigen Flugechsen kann man auch noch eine leichte metallverstärkte Lederrüstung anlegen.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{10} &
+    \foestat{\trans{movement_label}}{10} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{3} &
+    \foestat{\trans{dexterity_label}}{2} &
+    \foestat{\trans{mind_label}}{4}
+\end{tabular*}
+\foerule
+\foeaction{Biss}{8}{Durchschlag 1, Blutend 1}
+\foeaction{Krallen}{8}{Durchschlag 2}
+\end{foe}
+
+\begin{foe}{Basilisk}
+{\small\itshape Von allen uns bekannten Wesen und Geschöpfen ist keines gefährlicher und todbringender als der Basilisk - anders auch genannt der König der Schlangen. Jenes Wesen wird aus einem Hühnerei geboren, dass von einer Krähe ausgebrütet wird. Das Gift des Basiliken ist tödlich.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{12} &
+    \foestat{\trans{movement_label}}{4} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{3} &
+    \foestat{\trans{dexterity_label}}{4} &
+    \foestat{\trans{mind_label}}{5}
+\end{tabular*}
+\foerule
+\foetrait{\trans{resistances_label}}{Magie, Feuer, Schock, Aktionen stehlen}
+\foerule
+\foeaction{Biss}{10}{Durchschlag 1, Vergiften 6}
+\foeaction{Tödlicher Blick}{10}{Der Blick des Basilisken ist gleichermaßen paralysierend als auch tödlich. Trifft der Blick jemanden direkt verursacht er 20 Treffer. Trifft er jemanden über eine Reflektion so verursacht er 2W6 Treffer und paralysiert das Opfer auf unbestimmte Zeit.}
+\end{foe}
+
+\begin{foe}{Beseelte Statue}
+{\small\itshape Manchmal wird ein Geist oder eine magische Präsenz in eine Statue gebannt. Diese Statuen sind aus Stein, von ihrem Schöpfer gemeißelt. Aber der Geist der Vergangenheit lebt in ihnen und erweckt sie zu geisterhaftem Leben. Die Seele ihres Vorbildes verbindet sich mit dem steinernen Körper und wird lebendig.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{12} &
+    \foestat{\trans{movement_label}}{2} &
+    \foestat{\trans{stress_label}}{1\,/\,2} \\[0.6ex]
+    \foestat{\trans{strength_label}}{5} &
+    \foestat{\trans{dexterity_label}}{1} &
+    \foestat{\trans{mind_label}}{2}
+\end{tabular*}
+\foerule
+\foetrait{\trans{resistances_label}}{Magie, Feuer, Gift, Schock}
+\foerule
+\foeaction{Temporaler Griff}{5}{Die Statue greift nach dem Opfer. Ist der Wurf gelungen, legt sie ihre kalten Hände auf den Körper des Opfers und blickt ihm in die Augen.
+
+In diesem Moment scheint das Opfer für den Betrachter zu verschwinden. Es ist jedoch nicht tot, sondern in eine Zeit vor 200 Jahren zurückversetzt. 
+
+Einmal pro Stunde darf das Opfer auf seinen Widerstand werfen. Gelingt der Wurf, so wird das Opfer in die heutige Zeit zurückversetzt. Misslingt der Wurf, bleibt das Opfer in der Zeit.}
+\foeaction{Blinzeln}{8}{Die beseelte Statue teleportiert sich an den gewünschten Zielort. Dieser kann bis zu \textbf{Stärke} Meter entfernt sein. Die Aktion ist nur möglich, wenn niemand auf die Statue schaut.}
+\end{foe}
+
+\begin{foe}{Chronars Segen}
+{\small\itshape Dieser als Chronars Segen bekannter Falter kommt nur sehr selten auf Tirakan vor. Man sagt ihm nach er lande nachts auf dem Haupt von schwer Kranken oder Verwundeten, heilt diese oder begleitet sie schmerzlindernd in das Reich der Toten.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{1} &
+    \foestat{\trans{movement_label}}{2} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{1} &
+    \foestat{\trans{dexterity_label}}{2} &
+    \foestat{\trans{mind_label}}{4}
+\end{tabular*}
+\end{foe}
+
+\begin{foe}{Riesen}
+{\small\itshape Sowohl in den nördlichen Wäldern nahe des Tal des Vergessens, als auch im Süden unweit der Gebiete der Xordai gibt es Riesen. Diese gigantischen, menschenartigen Wesen leben ihre eigene Kultur, haben ihre eigene Sprache, und halten sich von den Menschen fern.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{25} &
+    \foestat{\trans{movement_label}}{8} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{6} &
+    \foestat{\trans{dexterity_label}}{2} &
+    \foestat{\trans{mind_label}}{2}
+\end{tabular*}
+\foerule
+\foeaction{Hieb}{12}{Schock 1}
+\end{foe}
+
+\begin{foe}{Ventrikulum}
+{\small\itshape Eines der wohl seltsamsten Wesen Tirakans ist das Ventrikulum. Wenngleich Beobachter der vergangenen Jahrhunderte es als untotes Wesen klassifizierten muss es doch eher als rein magische Entität gelten. Trotzdem besteht das Ventrikulum aus den toten Überresten eines Menschen, welche magisch zum Leben erweckt wurden.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{15} &
+    \foestat{\trans{movement_label}}{6} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{1} &
+    \foestat{\trans{dexterity_label}}{3} &
+    \foestat{\trans{mind_label}}{5}
+\end{tabular*}
+\foerule
+\foetrait{\trans{resistances_label}}{Kälte, Magie, Gift, Schock}
+\foerule
+\foeaction{Telekinese}{8}{Mittels Konzentration vermag das Ventrikulum Objekte im Umkreis von 10 Schritt bis zu einem Gewicht von 50 Stein zu bewegen. Für je ein Arkana pro 3 Stein kann das Gewicht diese 50 Stein auch überschreiten.
+
+Der Gegenstand kann mit beliebiger Geschwindigkeit bewegt werden, so dass auch Gegenstände mit großer Geschwindigkeit gegen ein Opfer geschleudert werden können. Der Schaden hierbei wird vom Spielleiter festgelegt und richtet sich nach Art und Geschwindigkeit des Gegenstands. Es können auch Lebende Wesen bewegt werden.}
+\foeaction{Geistkontrolle}{6}{Das Ventrikulum kontrolliert den Geist eines intelligenten Wesens. Hierbei kann das Ventrikulum die Handlungen des Opfers komplett kontrollieren, muss jedoch jede Kampfrunde eine seiner Aktionen dafür aufwenden die Kontrolle aufrecht zu erhalten.}
+\foeaction{Dyspnoe}{6}{Das Ventrikulum vermag es ein Opfer magisch zu würgen. Um das Würgen aufrecht zu erhalten muss jede Kampfrunde eine Aktion aufgewendet werden. Das gewürgte Opfer nimmt in der ersten Kampfrunde eine Wunde. Der Schaden verdoppelt sich jede Kampfrunde.}
+\foeaction{Sprung}{8}{Innerhalb einer Aktion vermag das Ventrikulum zu einer beliebigen sichtbaren Position im Umkreis von 10 Schritt zu springen.}
+\foeaction{Blitzgewitter}{12}{Aus den Nervenenden des Ventrikulums strömen Blitze, welche in einem Kegel von 90 Grad bei einer Reichweite von 10 Schritt an allen darin befindlichen Lebewesen Treffer entsprechend der Erfolge dieses Wurfs pro Kampfrunde macht. Um das Blitzgewitter aufrecht zu erhalten muss das Ventrikulum eine Aktion pro Runde aufwenden.}
+\end{foe}
+
+
+\section{Paranormal}
+
+
+\begin{foe}{Spectre}
+{\small\itshape Das Spectre ist eine geisterartige Erscheinung, welche sich frei im Raum bewegen kann. Das Wesen kann durch Wände gleiten. Sein Griff und sein Atem sind eiskalt, und können einem Opfer ernsthaften Schaden zufügen.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{4} &
+    \foestat{\trans{movement_label}}{8} &
+    \foestat{\trans{stress_label}}{1\,/\,2} \\[0.6ex]
+    \foestat{\trans{strength_label}}{2} &
+    \foestat{\trans{dexterity_label}}{3} &
+    \foestat{\trans{mind_label}}{2}
+\end{tabular*}
+\foerule
+\foetrait{\trans{resistances_label}}{Magie, Physikalischer Schaden}
+\foerule
+\foeaction{Kalter Atem}{3}{Durchschlag 4, Schock 2, Desorientiert 1}
+\foeaction{Untertauchen}{4}{Der Specter kann aus der realen Welt verschwinden und zu Beginn der nächsten Runde an einem beliebigen Ort wieder auftauchen. Unter- und Auftauchen verbraucht jeweils eine Aktion.}
+\foeaction{Kalter Griff}{7}{Schock 2}
+\end{foe}
+
+\begin{foe}{Stalker}
+{\small\itshape Der Stalker ist ein seltsames, paranormales Wesen. Er verschwimmt fast mit dem Hintergrund, und bewegt sich langsam, ohne Schritte zu machen. Wenn er ein Opfer erreicht würgt er es, dies scheint seine einzige Interaktion mit der Welt zu sein.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{8} &
+    \foestat{\trans{movement_label}}{6} &
+    \foestat{\trans{stress_label}}{1\,/\,3} \\[0.6ex]
+    \foestat{\trans{strength_label}}{3} &
+    \foestat{\trans{dexterity_label}}{1} &
+    \foestat{\trans{mind_label}}{2}
+\end{tabular*}
+\foerule
+\foetrait{\trans{resistances_label}}{Magie, Physikalischer Schaden}
+\foerule
+\foeaction{Würgen}{7}{Schock 1}
+\end{foe}
+
+\begin{foe}{Phantomkrieger}
+{\small\itshape Ein Phantomkrieger ist der untote Geist eines Soldaten oder eines anderen fähigen Waffenträgers (d. h. eines Berufskillers), der in einem gewaltsamen Konflikt oder vor Erledigung einer zugewiesenen Aufgabe gestorben ist. Obwohl er körperlos ist, trägt ein Phantomkrieger eine geisterhafte Rüstung, einen Schild und eine Waffe. Die Erinnerung eines Phantomkriegers an die Tage vor seinem Tod ist bestenfalls verschwommen.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{10} &
+    \foestat{\trans{movement_label}}{4} &
+    \foestat{\trans{stress_label}}{1\,/\,3} \\[0.6ex]
+    \foestat{\trans{strength_label}}{3} &
+    \foestat{\trans{dexterity_label}}{3} &
+    \foestat{\trans{mind_label}}{2}
+\end{tabular*}
+\foerule
+\foetrait{\trans{resistances_label}}{Magie, Physikalischer Schaden}
+\foerule
+\foeaction{Schwerthieb}{10}{Durchschlag 1}
+\end{foe}
 
 \end{multicols}
+\endgroup

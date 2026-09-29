@@ -13,19 +13,14 @@
 <% endif %>
 
 <% for object in category.objects %>
-\begin{tcolorbox}[before skip=3mm, after skip=3mm]
-    \subsection*{<< object.name|markdown_to_latex >> \hfill \small{<< object.cost >> \trans{reputation_label}}}
-    \tcblower
+\subsection*{<< object.name|markdown_to_latex >> \hfill \small{<< object.cost >> \trans{reputation_label}}}
+
 << object.rules|markdown_to_latex >>
 
 <% if object.quote %>
 \begin{pquote}{<< object.quote_author >>}
 << object.quote >>
 \end{pquote}
-<% endif %>
-
-<% if object.quote or object.rules %>
-\vspace{3mm}
 <% endif %>
 
 <% if object.modifiers.items() %>
@@ -39,11 +34,8 @@
 <% endif %>
 
 \wbif{phasesix}{
-    \vspace{3mm}
     <% for ext in object.extensions %>\faIcon{<< ext.icon >>}\hspace{0.5em}<% endfor %>
 }{}
-
-\end{tcolorbox}
 
 <% endfor %>
 <% endfor %>

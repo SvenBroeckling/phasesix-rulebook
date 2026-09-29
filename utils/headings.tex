@@ -1,0 +1,130 @@
+% World-specific heading plates for \section, \subsection and \subsubsection.
+% Hooks into KOMA's \sectionlinesformat, so every heading in the book
+% (chapters and appendices) is styled without touching the content files.
+% Colours: headingcolor, headingaccent (utils/colors.tex). Needs tikz.
+
+\usetikzlibrary{backgrounds}
+
+\makeatletter
+
+% \hd@plate{left pad}{right pad}{vertical pad}{shape}{text}
+% Sets #5 in white on a \linewidth-wide plate. The shape code is drawn
+% behind the text and can use the corners (nw), (ne), (sw), (se).
+% Anything drawn outside the plate does not take up space.
+% The plate is centred on the capitals: the vertical pad is measured from
+% the cap height of the first line and from the baseline of the last line,
+% so descenders reach into the bottom pad.
+\newdimen\hd@capheight
+\newdimen\hd@pad
+\newcommand{\hd@plate}[5]{%
+    % measured here, inside tikzpicture the font is \nullfont
+    \hd@capheight=\fontcharht\font`H\relax
+    \hd@pad=\dimexpr#3+0.2\baselineskip\relax
+    \noindent\begin{tikzpicture}
+        % a multi-line node has its base anchor on the first baseline;
+        % the trailing strut fixes the last line's depth to \dp\strutbox
+        \node[anchor=base west, inner sep=0pt, outer sep=0pt, text=white,
+            text width=\dimexpr\linewidth-#1-#2\relax, align=flush left,
+            execute at begin node={\hyphenpenalty=5000\exhyphenpenalty=5000}]
+            (hdtext) at (#1,0) {#5\strut};
+        \coordinate (nw) at (0,\hd@capheight+\hd@pad);
+        \path (hdtext.south) ++(0,\dp\strutbox-\hd@pad) coordinate (hdbottom);
+        \coordinate (sw) at (nw |- hdbottom);
+        \coordinate (ne) at ([xshift=\linewidth]nw);
+        \coordinate (se) at ([xshift=\linewidth]sw);
+        \useasboundingbox (sw) rectangle (ne);
+        \begin{pgfonlayer}{background}#4\end{pgfonlayer}
+    \end{tikzpicture}%
+}
+
+% Small inline marker for \subsubsection, drawn on the baseline.
+\newcommand{\hd@marker}[1]{%
+    \tikz[baseline=0pt]{#1}\hspace{0.5em}%
+}
+
+\wbif{phasesix}{
+    % Solid bar with a cut top-right corner.
+    \newcommand{\hd@cutbar}[1]{%
+        \fill[headingcolor] (sw) -- (nw) -- ([xshift=-#1]ne) -- ([yshift=-#1]ne) -- (se) -- cycle;
+    }
+    \newcommand{\hd@section}[1]{\hd@plate{2.5mm}{6mm}{1.2mm}{\hd@cutbar{3.5mm}}{#1}}
+    \newcommand{\hd@subsection}[1]{\hd@plate{1.5mm}{4mm}{0.8mm}{\hd@cutbar{2.5mm}}{#1}}
+    \newcommand{\hd@subsubsection}[1]{%
+        \hd@marker{\fill[headingcolor] (0,0) -- (0,0.6em) -- (0.4em,0.6em) -- (0.6em,0.4em) -- (0.6em,0) -- cycle;}%
+        \textcolor{headingcolor}{#1}%
+    }
+}{}
+
+\wbif{nexus}{
+    % Dark HUD bar: detached accent block on the left, chamfered corners,
+    % three slanted ticks in the right padding and a thin trace line below.
+    \newcommand{\hd@hudbar}[1]{%
+        \fill[headingaccent] (sw) rectangle ([xshift=1mm]nw);
+        \fill[headingcolor] ([xshift=1.6mm]sw) -- ([xshift=1.6mm]nw) -- ([xshift=-#1]ne)
+            -- ([yshift=-#1]ne) -- (se) -- ([xshift=1.6mm+#1*0.6]sw) -- cycle;
+        \foreach \i in {0,1,2} {
+            \fill[headingaccent] ([xshift=-#1-2mm-\i*1.8mm, yshift=-1mm]ne) -- ++(0.9mm,0)
+                -- ([xshift=-#1-2mm-\i*1.8mm+0.9mm-1.2mm, yshift=1mm]se) -- ++(-0.9mm,0) -- cycle;
+        }
+        \draw[headingcolor, line width=0.4pt] ([xshift=1.6mm, yshift=-0.8mm]sw) -- ([yshift=-0.8mm]se);
+        \fill[headingcolor] ([yshift=-0.8mm]se) +(-4mm,-0.5pt) rectangle +(0,0.9mm);
+    }
+    \newcommand{\hd@hudtext}[1]{%
+        \addfontfeature{LetterSpace=4}\MakeUppercase{#1}%
+    }
+    \newcommand{\hd@section}[1]{\hd@plate{4mm}{14mm}{1.3mm}{\hd@hudbar{3.5mm}}{\hd@hudtext{#1}}}
+    \newcommand{\hd@subsection}[1]{\hd@plate{3mm}{12mm}{0.9mm}{\hd@hudbar{2.5mm}}{\hd@hudtext{#1}}}
+    \newcommand{\hd@subsubsection}[1]{%
+        \hd@marker{
+            \fill[headingcolor] (0,0) -- (0.25em,0.65em) -- (0.45em,0.65em) -- (0.2em,0) -- cycle;
+            \fill[headingcolor] (0.35em,0) -- (0.6em,0.65em) -- (0.8em,0.65em) -- (0.55em,0) -- cycle;
+        }%
+        \textcolor{headingcolor}{\hd@hudtext{#1}}%
+    }
+}{}
+
+\wbif{tirakan}{
+    % Flag: straight left edge, swallowtail on the right, gilded inner
+    % frame open towards the tail and a diamond ornament before the notch.
+    \newcommand{\hd@diamond}[2]{%
+        \fill[headingaccent] #1 +(-#2,0) -- +(0,#2) -- +(#2,0) -- +(0,-#2) -- cycle;
+    }
+    \newcommand{\hd@flag}[1]{%
+        \coordinate (hde) at ($(se)!0.5!(ne)$);
+        \fill[headingcolor] (sw) -- (nw) -- (ne) -- ([xshift=-#1]hde) -- (se) -- cycle;
+        \draw[headingaccent, line width=0.5pt]
+            ([xshift=-#1-1mm, yshift=0.7mm]se) -- ([xshift=0.9mm, yshift=0.7mm]sw)
+            -- ([xshift=0.9mm, yshift=-0.7mm]nw) -- ([xshift=-#1-1mm, yshift=-0.7mm]ne);
+        \hd@diamond{([xshift=-#1-1.8mm]hde)}{0.9mm}
+    }
+    \newcommand{\hd@section}[1]{\hd@plate{3mm}{9mm}{1.6mm}{\hd@flag{3mm}}{#1}}
+    \newcommand{\hd@subsection}[1]{\hd@plate{2.5mm}{7mm}{1.2mm}{\hd@flag{2.2mm}}{#1}}
+    \newcommand{\hd@subsubsection}[1]{%
+        \hd@marker{
+            \fill[headingcolor] (0,0.3em) -- (0.3em,0.65em) -- (0.6em,0.3em) -- (0.3em,-0.05em) -- cycle;
+            \fill[headingaccent] (0.3em,0.3em) circle (0.08em);
+        }%
+        \textcolor{headingcolor}{#1}%
+    }
+}{}
+
+\renewcommand*{\sectionlinesformat}[4]{%
+    \ifcsname hd@#1\endcsname
+        \csname hd@#1\endcsname{#3#4}%
+    \else
+        \@hangfrom{\hskip #2#3}{#4}%
+    \fi
+}
+
+\makeatother
+
+\RedeclareSectionCommand[afterskip=1ex plus .2ex]{section}
+\RedeclareSectionCommand[afterskip=0.8ex plus .1ex]{subsection}
+\RedeclareSectionCommand[afterskip=0.5ex plus .1ex]{subsubsection}
+
+\setkomafont{section}{\Large}
+\setkomafont{subsection}{\normalsize}
+\setkomafont{subsubsection}{\normalsize}
+\setkomafont{paragraph}{\color{headingcolor}}
+% Metamorphous has no bold face
+\wbif{tirakan}{\setkomafont{disposition}{\sffamily}}{}

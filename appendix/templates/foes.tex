@@ -1,48 +1,90 @@
 \worldchapter{\trans{foes_title}}{appendix-foes}
 \label{ch:appendix-foes}
 
+<# Stat block: name as \subsection* (heading plate, utils/headings.tex), attribute strip, traits, actions with skill badges #>
+\colorlet{foeaccent}{headingcolor}
+
+\newenvironment{foe}[1]{%
+    \subsection*{#1}%
+    \clubpenalty=10000\widowpenalty=10000%
+}{%
+    \par\nopagebreak\vspace{0.6ex}%
+    {\color{foeaccent}\hrule height 1pt}%
+    \addvspace{4mm}%
+}
+
+\newcommand{\foestat}[2]{%
+    \begin{tabular}[t]{@{}c@{}}
+        {\sffamily\scriptsize\color{foeaccent}\MakeUppercase{#1}} \\[-0.3ex]
+        {\sffamily\bfseries\large #2}
+    \end{tabular}%
+}
+
+\newcommand{\foerule}{\par\vspace{0.8ex}{\color{foeaccent}\hrule height 0.4pt}\nopagebreak\vspace{0.8ex}}
+
+\newcommand{\foetrait}[2]{%
+    \par\noindent{\sffamily\small\bfseries\color{foeaccent}#1}\enspace #2\par
+}
+
+\newcommand{\foeskill}[1]{%
+    \tikz[baseline=(n.base)]\node[fill=foeaccent, text=white, rounded corners=1.5pt,
+        inner xsep=2pt, inner ysep=1pt, minimum width=1.3em,
+        font=\sffamily\bfseries\footnotesize](n){#1};%
+}
+
+\newcommand{\foeaction}[3]{%
+    \par\noindent{\raggedright\hangindent=1em
+    {\bfseries #1}\enspace\foeskill{#2}\enspace #3\par}
+    \addvspace{0.4ex}%
+}
+
+\begingroup
+\raggedcolumns
+\setlength{\parskip}{0.4ex}
 \begin{multicols}{2}
 
-    <% for category in categories %>
-    <% if category.objects %>
+<% for category in categories %>
+<% if category.objects %>
 
-    \section{<< category.name|markdown_to_latex >>}
+\section{<< category.name|markdown_to_latex >>}
 
-    <% if category.description %>
-    << category.description|markdown_to_latex >>
-    <% endif %>
+<% if category.description %>
+<< category.description|markdown_to_latex >>
+<% endif %>
 
-    <% for object in category.objects %>
+<% for object in category.objects %>
+\begin{foe}{<< object.name|markdown_to_latex >>}
+<% if object.short_description %>
+{\small\itshape << object.short_description|markdown_to_latex >>\par}
+\foerule
+<% endif %>
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{<< object.health >>} &
+    \foestat{\trans{movement_label}}{<< object.movement >>} &
+    \foestat{\trans{stress_label}}{<% if object.stress_test_failed_stress %><< object.stress_test_succeeded_stress >>\,/\,<< object.stress_test_failed_stress >><% else %>--<% endif %>} \\[0.6ex]
+    \foestat{\trans{strength_label}}{<< object.strength >>} &
+    \foestat{\trans{dexterity_label}}{<< object.dexterity >>} &
+    \foestat{\trans{mind_label}}{<< object.mind >>}
+\end{tabular*}
+<% if object.resistances or object.weaknesses %>
+\foerule
+<% if object.resistances %>
+\foetrait{\trans{resistances_label}}{<< object.resistances|join(', ')|markdown_to_latex >>}
+<% endif %>
+<% if object.weaknesses %>
+\foetrait{\trans{weaknesses_label}}{<< object.weaknesses|join(', ')|markdown_to_latex >>}
+<% endif %>
+<% endif %>
+<% if object.actions %>
+\foerule
+<% for action in object.actions %>
+\foeaction{<< action.name|markdown_to_latex >>}{<< action.skill >>}{<< action.effect|markdown_to_latex >>}
+<% endfor %>
+<% endif %>
+\end{foe}
 
-    \subsection*{<< object.name|markdown_to_latex >>}
-
-    <% if object.short_description %>
-    << object.short_description|markdown_to_latex >>
-    <% endif %>
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{wounds_label}:} & << object.health >> \\
-        \textbf{\trans{movement_label}:} & << object.movement >> \\
-        \textbf{\trans{strength_label}:} & << object.strength >> \\
-        \textbf{\trans{dexterity_label}:} & << object.dexterity >> \\
-        \textbf{\trans{mind_label}:} & << object.mind >> \\
-        <% if object.stress_test_reduced_test %>
-        \textbf{\trans{stress_label}:} & << object.stress_test_reduced_test >> / << object.stress_test_failed_stress >> \\
-        <% endif %>
-        <% if object.resistances %>
-        \textbf{\trans{resistances_label}:} & << object.resistances >> \\
-        <% endif %>
-        <% if object.weaknesses %>
-        \textbf{\trans{weaknesses_label}:} & << object.weaknesses >> \\
-        <% endif %>
-    \end{tabular}
-
-    <% for action in object.actions %>
-    \textbf{<< action.name|markdown_to_latex >>} (<< action.skill >>)\\
-    << action.effect|markdown_to_latex >>\\
-    <% endfor %>
-
-    <% endfor %>
-    <% endif %>
-    <% endfor %>
+<% endfor %>
+<% endif %>
+<% endfor %>
 \end{multicols}
+\endgroup
