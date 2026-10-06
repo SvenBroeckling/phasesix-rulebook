@@ -100,9 +100,10 @@ $ uv run ./build -u
 
 #### Uploading existing PDFs
 
-The publish option uploads existing PDFs from the `output` directory. It does not
-run LaTeX or create new PDFs.
+The publish option uploads the existing online rulebook and character sheet PDFs
+from the `output` directory. It ignores `-m` and does not run LaTeX or create new
+PDFs.
 
 ```shell
-$ uv run ./build --publish -i phasesix -l de -m online
+$ uv run ./build --publish -i phasesix -l de
 ```

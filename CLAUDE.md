@@ -20,7 +20,7 @@ uv run ./build -p ...                            # open results in firefox after
 uv run ./build -u                                # fetch appendix JSON from phasesix.org API → appendix/json/
 uv run ./build -a                                # re-render appendix/latex/*.tex from JSON via Jinja2
 uv run ./build -u -a -d                          # -d: use http://localhost:8000 instead of phasesix.org
-uv run ./build --publish -i phasesix -l de -m online   # upload existing output/*.pdf (and, for online, the character sheet), no LaTeX run
+uv run ./build --publish -i phasesix -l de       # upload the existing online rulebook and character sheet from output/, no LaTeX run (-m is ignored)
 ```
 
 - `-u`, `-a` and `--publish` do nothing unless `API_KEY` is set in `.env` (see `.env.example`). `-a` also needs `appendix/json/`, which is gitignored and only created by `-u`.

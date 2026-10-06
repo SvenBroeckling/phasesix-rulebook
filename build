@@ -65,10 +65,17 @@ def main():
     ]
 
     if args.publish:
+        # Only the online rulebook and its character sheet are published, so
+        # --media is ignored here.
+        publish_variants = [
+            (id, language)
+            for language in args.languages[0].split()
+            for id in args.ids[0].split()
+        ]
         print("Uploading")
         run_parallel_jobs(
             "Uploading rulebook",
-            variants,
+            publish_variants,
             lambda variant: publish(*variant, debug=args.debug),
             lambda variant: " ".join(variant),
             max_workers=3,
@@ -97,38 +104,34 @@ def main():
     if preview_files:
         preview(preview_files)
 
-def publish(id, language, media, debug=False):
-    # Upload the rulebook and, once per language, the character sheet. The
-    # online and print sheets are the same, so only the online one is sent.
+def publish(id, language, debug=False):
+    # Upload the online rulebook and the online character sheet.
     if not os.environ.get("API_KEY"):
         return "skipped: API key unavailable"
 
     outcomes = [
         "rulebook "
         + upload_pdf(
-            f"output/{id}_{language}_{media}.pdf",
+            f"output/{id}_{language}_online.pdf",
             {
                 "world_identifier": id,
                 "document": "rulebook",
-                "variant": media,  # print | online
+                "variant": "online",
                 "language": language,
             },
             debug,
-        )
+        ),
+        "character sheet "
+        + upload_pdf(
+            f"output/charactersheet_{id}_{language}_online.pdf",
+            {
+                "world_identifier": id,
+                "document": "character_sheet",
+                "language": language,
+            },
+            debug,
+        ),
     ]
-    if media == "online":
-        outcomes.append(
-            "character sheet "
-            + upload_pdf(
-                f"output/charactersheet_{id}_{language}_{media}.pdf",
-                {
-                    "world_identifier": id,
-                    "document": "character_sheet",
-                    "language": language,
-                },
-                debug,
-            )
-        )
     return ", ".join(outcomes)
 
 
