@@ -115,61 +115,88 @@
 }
 \makeatother
 
+% --- Form fields -------------------------------------------------------------
+% The write-in elements take an optional form field name in angle brackets,
+% e.g. \LabelLine<name>{...}{...}. The fields have no border or background, so
+% the printed sheet looks the same, but the PDF can be filled in a viewer, and
+% phasesix.org fills the fields with the values of a character. Keep the field
+% names stable: the website addresses the fields by these names.
+\renewcommand*{\LayoutTextField}[2]{#2}
+\renewcommand*{\LayoutCheckField}[2]{#2}
+% \SheetField[extra options]{name}{width}{height}
+\newcommand{\SheetField}[4][]{%
+    \TextField[name=#2, width=#3, height=#4, charsize=8pt, color=sheetink,
+        borderwidth=0, bordercolor={}, backgroundcolor={}, #1]{}%
+}
+% \SheetFieldNode[extra options]{name}{width}{height}{position}: a field whose
+% lower left corner sits at position, for use inside a tikzpicture.
+\newcommand{\SheetFieldNode}[5][]{%
+    \node[overlay, anchor=south west, inner sep=0pt, outer sep=0pt] at (#5) {\SheetField[#1]{#2}{#3}{#4}};
+}
+
 % --- Writing aids ------------------------------------------------------------
-% Labelled line to write on: \LabelLine{width}{label}
-\newcommand{\LabelLine}[2]{%
+% Labelled line to write on: \LabelLine<field>{width}{label}
+\NewDocumentCommand{\LabelLine}{D<>{} m m}{%
     \begin{tikzpicture}[baseline=0pt]
-        \draw[sheetaccent!80!black, line width=0.45pt] (0,0) -- (#1,0);
+        \draw[sheetaccent!80!black, line width=0.45pt] (0,0) -- (#2,0);
+        \ifstrempty{#1}{}{\SheetFieldNode[charsize=9pt]{#1}{#2}{4.2mm}{0,0.4mm}}
         \node[anchor=north west, inner sep=0pt, font=\tiny\titlefont, text=sheetmuted]
-            at (0,-0.7mm) {#2};
+            at (0,-0.7mm) {#3};
     \end{tikzpicture}%
 }
 
-% n dotted write-in lines across the current line width.
-\newcommand{\WriteLines}[1]{%
+% n dotted write-in lines across the current line width: \WriteLines<field>{n}
+% The lines get the fields field_1 ... field_n.
+\NewDocumentCommand{\WriteLines}{D<>{} m}{%
     \par\noindent
     \begin{tikzpicture}
-        \useasboundingbox (0,0) rectangle (\linewidth,-#1\sheetlinesep);
-        \foreach \i in {1,...,#1}
+        \useasboundingbox (0,0) rectangle (\linewidth,-#2\sheetlinesep);
+        \foreach \i in {1,...,#2} {
             \draw[sheetline, densely dotted, line width=0.5pt]
                 (0,-\i\sheetlinesep+1mm) -- (\linewidth,-\i\sheetlinesep+1mm);
+            \ifstrempty{#1}{}{\SheetFieldNode{#1-\i}{\linewidth}{4.6mm}{0,-\i\sheetlinesep+1.3mm}}
+        }
     \end{tikzpicture}\par
 }
 
-% Box for a number: \ValueBox[width]
-\newcommand{\ValueBox}[1][7mm]{%
+% Box for a number: \ValueBox<field>[width]
+\NewDocumentCommand{\ValueBox}{D<>{} O{7mm}}{%
     \tikz[baseline=-0.8ex]\node[
         draw=sheetaccent!80!black, fill=white, rounded corners=1pt,
-        line width=0.5pt, minimum width=#1, minimum height=5mm, inner sep=0pt
-    ]{};%
+        line width=0.5pt, minimum width=#2, minimum height=5mm, inner sep=0pt
+    ]{\ifstrempty{#1}{}{\SheetField[align=1, charsize=9pt]{#1}{#2}{5mm}}};%
 }
 
-% Large labelled value box: \BigValue{label}
-\newcommand{\BigValue}[2][14mm]{%
+% Large labelled value box: \BigValue<field>[width]{label}
+\NewDocumentCommand{\BigValue}{D<>{} O{14mm} m}{%
     \begin{tikzpicture}[baseline=-1ex]
         \node[draw=sheetaccent!80!black, fill=white, rounded corners=1.5pt,
-              line width=0.6pt, minimum width=#1, minimum height=9mm] (v) {};
+              line width=0.6pt, minimum width=#2, minimum height=9mm, inner sep=0pt] (v)
+            {\ifstrempty{#1}{}{\SheetField[align=1, charsize=14pt]{#1}{#2}{9mm}}};
         \node[anchor=north, inner sep=0.8mm, font=\tiny\titlefont, text=sheetmuted,
-              align=center] at (v.south) {#2};
+              align=center] at (v.south) {#3};
     \end{tikzpicture}%
 }
 
-% Attribute/skill row: \StatRow{name}{governing attribute}
-\newcommand{\StatRow}[2]{%
+% Attribute/skill row: \StatRow<field>{name}{governing attribute}
+\NewDocumentCommand{\StatRow}{D<>{} m m}{%
     \hbox to \linewidth{%
         \vrule height 0.68\statrowht depth 0.32\statrowht width 0pt%
-        \color{sheetink}#1%
-        \ifstrempty{#2}{}{\,{\scriptsize\color{sheetmuted}(#2)}}%
+        \color{sheetink}#2%
+        \ifstrempty{#3}{}{\,{\scriptsize\color{sheetmuted}(#3)}}%
         \ \leaders\hbox to 0.7em{\hss{\color{sheetline}.}\hss}\hfill\ %
-        \ValueBox}%
+        \ValueBox<#1>}%
 }
 
-% Checkbox with label.
+% Checkbox with label: \CheckItem<field>{label}
 \newcommand{\SheetCheckBox}{%
     \tikz[baseline=-0.6ex]\draw[sheetaccent!80!black, fill=white, line width=0.5pt,
         rounded corners=0.5pt] (0,-1.5mm) rectangle (3mm,1.5mm);%
 }
-\newcommand{\CheckItem}[1]{\mbox{\SheetCheckBox\,{\small\color{sheetink}#1}}}
+\NewDocumentCommand{\CheckItem}{D<>{} m}{\mbox{%
+    \ifstrempty{#1}{}{\rlap{\raisebox{-1.5mm}[0pt][0pt]{\CheckBox[name=#1, width=3mm, height=3mm,
+        charsize=8pt, color=sheetink, borderwidth=0, bordercolor={}, backgroundcolor={}]{}}}}%
+    \SheetCheckBox\,{\small\color{sheetink}#2}}}
 
 % --- Tracks ------------------------------------------------------------------
 % Row of n font awesome icons: \IconTrack{n}{fa options}{icon}{colour}
@@ -177,14 +204,16 @@
     {\color{#4}\foreach \i in {1,...,#1}{\faIcon[#2]{#3}\hspace{0.25em}}}%
 }
 
-% Row of n empty shields to write protection letters into.
-\newcommand{\ShieldTrack}[1]{%
+% Row of n empty shields to write protection letters into:
+% \ShieldTrack<field>{n}, with the fields field_1 ... field_n.
+\NewDocumentCommand{\ShieldTrack}{D<>{} m}{%
     \begin{tikzpicture}[baseline=-1ex, x=1mm, y=1mm]
-        \foreach \i in {1,...,#1} {
+        \foreach \i in {1,...,#2} {
             \draw[sheetaccent!80!black, fill=white, line width=0.5pt, shift={(\i*7.2,0)}]
                 (-2.8,2.6) -- (0,3.4) -- (2.8,2.6) -- (2.8,0)
                 .. controls (2.8,-2) and (1.4,-3) .. (0,-3.8)
                 .. controls (-1.4,-3) and (-2.8,-2) .. (-2.8,0) -- cycle;
+            \ifstrempty{#1}{}{\SheetFieldNode[align=1, charsize=9pt]{#1-\i}{5mm}{4.6mm}{\i*7.2-2.5,-2.6}}
         }
     \end{tikzpicture}%
 }
@@ -202,27 +231,36 @@
 
 % --- Tables ------------------------------------------------------------------
 % Ruled write-in table.
-% \SheetTable{rows}{widths as fractions of \linewidth}{headers}
-% e.g. \SheetTable{5}{0.4,0.3,0.3}{Name,Type,Notes}
+% \SheetTable<field>{rows}{widths as fractions of \linewidth}{headers}
+% e.g. \SheetTable<gear>{5}{0.4,0.3,0.3}{Name,Type,Notes}
+% Each cell gets the field field_row_column, counted from 1.
 \makeatletter
-\newcommand{\SheetTable}[3]{%
+\newlength{\sheet@cellwd}
+\NewDocumentCommand{\SheetTable}{D<>{} m m m}{%
     \par\noindent
     \begin{tikzpicture}[x=\linewidth]
         \def\sheet@rowh{6.8mm}
         \def\sheet@head{4.5mm}
-        \useasboundingbox (0,0.2mm) rectangle (1,-\sheet@head-#1*\sheet@rowh);
-        \foreach \w [count=\c, remember=\sheet@x as \lastx (initially 0)] in {#2} {
+        \useasboundingbox (0,0.2mm) rectangle (1,-\sheet@head-#2*\sheet@rowh);
+        \foreach \w [count=\c, remember=\sheet@x as \lastx (initially 0)] in {#3} {
             \pgfmathsetmacro{\sheet@x}{\lastx+\w}
             \node[anchor=base west, inner sep=0pt, xshift=0.8mm,
                   font=\scriptsize\titlefont, text=sheetaccent!85!black]
-                at (\lastx,-\sheet@head+1.3mm) {\sheet@nth{\c}{#3}};
+                at (\lastx,-\sheet@head+1.3mm) {\sheet@nth{\c}{#4}};
             \ifnum\c>1
                 \draw[sheetline, line width=0.3pt]
-                    (\lastx,-\sheet@head) -- (\lastx,-\sheet@head-#1*\sheet@rowh);
+                    (\lastx,-\sheet@head) -- (\lastx,-\sheet@head-#2*\sheet@rowh);
             \fi
+            \ifstrempty{#1}{}{
+                \pgfmathsetlength{\sheet@cellwd}{\w*\linewidth-1.6mm}
+                \foreach \r in {1,...,#2} {
+                    \SheetFieldNode{#1-\r-\c}{\sheet@cellwd}{5.2mm}
+                        {[xshift=0.8mm]\lastx,-\sheet@head-\r*\sheet@rowh+0.8mm}
+                }
+            }
         }
         \draw[sheetaccent!85!black, line width=0.7pt] (0,-\sheet@head) -- (1,-\sheet@head);
-        \foreach \r in {1,...,#1}
+        \foreach \r in {1,...,#2}
             \draw[sheetline, line width=0.4pt]
                 (0,-\sheet@head-\r*\sheet@rowh) -- (1,-\sheet@head-\r*\sheet@rowh);
     \end{tikzpicture}\par

@@ -1066,21 +1066,55 @@ The Klamm Goat rams its target with its massive horns. You must pass a Dexterity
 \section{Magical}
 
 
-\begin{foe}{Compost fairy}
-{\small\itshape The Compost Fairy is a strange, magical creature. She once lived in the compost of the witch Mare, in the Middle Ages on earth, not far from the town of Aquisgrani. Mare and she share a special bond, which is also magical.\par}
+\begin{foe}{Werewolf}
+{\small\itshape The werewolf is a creature that is half wolf, half human. At full moon, the normal human transforms into a wolf, which can grow up to two steps tall and is extremely aggressive. Anyone can become a werewolf as soon as they are bitten by an already infected werewolf.\par}
 \foerule
 \noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{2} &
+    \foestat{\trans{wounds_label}}{12} &
     \foestat{\trans{movement_label}}{8} &
     \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{2} &
-    \foestat{\trans{dexterity_label}}{5} &
+    \foestat{\trans{strength_label}}{5} &
+    \foestat{\trans{dexterity_label}}{3} &
     \foestat{\trans{mind_label}}{3}
 \end{tabular*}
 \foerule
-\foetrait{\trans{resistances_label}}{Magic}
+\foeaction{Bite}{8}{Piercing 1, Bleeding 1}
+\foeaction{Claws}{8}{Bleeding 1}
+\end{foe}
+
+\begin{foe}{Shimmer whale}
+{\small\itshape The shimmer whale is a 50-step long massive whale that is able to adapt its skin colour to its surroundings in dangerous situations. Due to the shimmering as the whalers call it, the whale can hardly be located. This is an animal that can use magic instinctively.\par}
 \foerule
-\foeaction{Energy Orb}{2}{Piercing 2, Shocked 1}
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{40} &
+    \foestat{\trans{movement_label}}{8} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{5} &
+    \foestat{\trans{dexterity_label}}{3} &
+    \foestat{\trans{mind_label}}{4}
+\end{tabular*}
+\foerule
+\foetrait{\trans{resistances_label}}{Cold, Magic, Fire}
+\foerule
+\foeaction{Ram}{10}{The whale is able to ram its victims, sometimes entire ships. The roll causes piercing 2. If the roll succeeds with more than 5 successes, the whale devours its victim.}
+\foeaction{Wild Magic}{10}{The whale casts a spell of elemental magic, a casting of the Ginae or the Duglaraan. The spell is cast intuitively and appears with a \textbf{power} according to the successes of this roll.}
+\end{foe}
+
+\begin{foe}{Bork}
+{\small\itshape These giant pigs are actually of a good-natured nature. However, if their habitat is restricted or they are driven into a trap, they fight back. They are magical creatures, and are proficient in magically ramming enemies.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{8} &
+    \foestat{\trans{movement_label}}{6} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{3} &
+    \foestat{\trans{dexterity_label}}{3} &
+    \foestat{\trans{mind_label}}{3}
+\end{tabular*}
+\foerule
+\foeaction{Magic ramming}{7}{The Bork charges at its victim, combining movement with attack. Piercing 2}
+\foeaction{Ram}{6}{Piercing 1}
+\foeaction{Bite}{5}{Piercing 1}
 \end{foe}
 
 \begin{foe}{Fel'war}
@@ -1100,61 +1134,6 @@ The Klamm Goat rams its target with its massive horns. You must pass a Dexterity
 \foeaction{Talons}{6}{Bleeding 1}
 \foeaction{Beak}{5}{Bleeding 1}
 \foeaction{Air Blast}{5}{A magical gush of air pushes the victim D6 metres backwards and causes \textbf{power} wounds and shock 1.}
-\end{foe}
-
-\begin{foe}{Tree Blight}
-{\small\itshape Awakened plants gifted with the powers of intelligence and mobility, blights plague lands tainted by darkness. Drinking the darkness from the soil, a blight carries out the will of an ancient evil and seeks to spread that evil wherever it can.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{6} &
-    \foestat{\trans{movement_label}}{2} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{4} &
-    \foestat{\trans{dexterity_label}}{1} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
-\foerule
-\foetrait{\trans{resistances_label}}{Water, Fire}
-\foerule
-\foeaction{Root Whip}{7}{Poison 1}
-\end{foe}
-
-\begin{foe}{Water elemental}
-{\small\itshape The water elemental is an elemental being that is under the favour of either the Ginae or the Duglaraan. Water elementals only exist naturally on the elemental plane and can only be summoned to this world by elementalists.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{14} &
-    \foestat{\trans{movement_label}}{8} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{2} &
-    \foestat{\trans{dexterity_label}}{5} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
-\foerule
-\foetrait{\trans{resistances_label}}{Water, Magic, Fire, Physical Damage}
-\foerule
-\foeaction{Mirror image}{8}{If the roll for Mirror Image is successful, the water elemental creates an exact clone of itself, which retains all its stats. The ability costs 1D6 arcana, which is subtracted BEFORE cloning.}
-\foeaction{Blow}{8}{Piercing 1}
-\foeaction{Growth}{6}{The water elemental grows and doubles both its maximum and its current wounds. Once the maximum wounds reach 100, it stops growing.}
-\foeaction{Grip}{8}{If the water elemental attacks a victim, it pulls the victim into its body. The victim receives two wounds of suffocation damage in each of his combat rounds, but can free himself with a Strength or Acrobatics check after the damage.}
-\end{foe}
-
-\begin{foe}{Sethlarn}
-{\small\itshape The Sethlarn are a magical kind of dragon-like beings. Their shape is that of Dragons, but their leathery skin is coarse and black. Their eyes gleam a pale yellow. They reach a height of three steps, and a wingspan of five steps.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{18} &
-    \foestat{\trans{movement_label}}{10} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{3} &
-    \foestat{\trans{dexterity_label}}{4} &
-    \foestat{\trans{mind_label}}{3}
-\end{tabular*}
-\foerule
-\foetrait{\trans{resistances_label}}{Magic, Fire, Shock}
-\foerule
-\foeaction{Claws}{10}{Piercing 1, Bleeding 1}
-\foeaction{Dark Magic}{8}{The Sethlarn are proficient in the spells of Black and Lizard magic, which they use intuitively. If this roll succeeds, the effect of a spell with \textbf{power} corresponding to the successes takes effect.}
 \end{foe}
 
 \begin{foe}{Stone Elemental}
@@ -1178,56 +1157,94 @@ The Klamm Goat rams its target with its massive horns. You must pass a Dexterity
 If an opponent tries to move through the spikes, he must make a Deftness roll. If they fail, they take three hits.}
 \end{foe}
 
-\begin{foe}{Shadow Crawler}
-{\small\itshape Created by the black magician Ortan, the Shadow Crawlers are humanoid creatures. They live in the northern forests of Asgoran, where they were artificially created by magic.\par}
+\begin{foe}{Water elemental}
+{\small\itshape The water elemental is an elemental being that is under the favour of either the Ginae or the Duglaraan. Water elementals only exist naturally on the elemental plane and can only be summoned to this world by elementalists.\par}
 \foerule
 \noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{8} &
-    \foestat{\trans{movement_label}}{5} &
-    \foestat{\trans{stress_label}}{2\,/\,3} \\[0.6ex]
+    \foestat{\trans{wounds_label}}{14} &
+    \foestat{\trans{movement_label}}{8} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
     \foestat{\trans{strength_label}}{2} &
-    \foestat{\trans{dexterity_label}}{4} &
+    \foestat{\trans{dexterity_label}}{5} &
     \foestat{\trans{mind_label}}{2}
 \end{tabular*}
 \foerule
-\foetrait{\trans{resistances_label}}{Magic, Light}
+\foetrait{\trans{resistances_label}}{Water, Magic, Fire, Physical Damage}
 \foerule
-\foeaction{Claws}{6}{Piercing 1}
-\foeaction{Shadow Cloud}{8}{The Shadow Crawler spits a cloud of pure shadow that engulfs all light in a sphere with a radius equal to the success of the roll. This total darkness increases the minimum roll of all characters except the Shadow Crawler by 4.
-
-The sphere remains in place for 2 combat rounds and does no damage. Night vision does not prevent the penalty to the minimum roll.}
+\foeaction{Mirror image}{8}{If the roll for Mirror Image is successful, the water elemental creates an exact clone of itself, which retains all its stats. The ability costs 1D6 arcana, which is subtracted BEFORE cloning.}
+\foeaction{Blow}{8}{Piercing 1}
+\foeaction{Growth}{6}{The water elemental grows and doubles both its maximum and its current wounds. Once the maximum wounds reach 100, it stops growing.}
+\foeaction{Grip}{8}{If the water elemental attacks a victim, it pulls the victim into its body. The victim receives two wounds of suffocation damage in each of his combat rounds, but can free himself with a Strength or Acrobatics check after the damage.}
 \end{foe}
 
-\begin{foe}{Slimehopper}
-{\small\itshape The shape of a slimy hopper is most similar to that of a small bold, which moves stoutly and close to the ground. The name comes from the way it moves, the slime hopper moves with a hopping, almost staggering gait. Its dark body is covered with a slime that the slimehopper produces itself. The slime burns on the skin and causes a distinct reddening.\par}
+\begin{foe}{Compost fairy}
+{\small\itshape The Compost Fairy is a strange, magical creature. She once lived in the compost of the witch Mare, in the Middle Ages on earth, not far from the town of Aquisgrani. Mare and she share a special bond, which is also magical.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{2} &
+    \foestat{\trans{movement_label}}{8} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{2} &
+    \foestat{\trans{dexterity_label}}{5} &
+    \foestat{\trans{mind_label}}{3}
+\end{tabular*}
+\foerule
+\foetrait{\trans{resistances_label}}{Magic}
+\foerule
+\foeaction{Energy Orb}{2}{Piercing 2, Shocked 1}
+\end{foe}
+
+\begin{foe}{Sethlarn}
+{\small\itshape The Sethlarn are a magical kind of dragon-like beings. Their shape is that of Dragons, but their leathery skin is coarse and black. Their eyes gleam a pale yellow. They reach a height of three steps, and a wingspan of five steps.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{18} &
+    \foestat{\trans{movement_label}}{10} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{3} &
+    \foestat{\trans{dexterity_label}}{4} &
+    \foestat{\trans{mind_label}}{3}
+\end{tabular*}
+\foerule
+\foetrait{\trans{resistances_label}}{Magic, Fire, Shock}
+\foerule
+\foeaction{Claws}{10}{Piercing 1, Bleeding 1}
+\foeaction{Dark Magic}{8}{The Sethlarn are proficient in the spells of Black and Lizard magic, which they use intuitively. If this roll succeeds, the effect of a spell with \textbf{power} corresponding to the successes takes effect.}
+\end{foe}
+
+\begin{foe}{Imps}
+{\small\itshape The Imps are small 30cm high humanoid beings of scrawny gnarled shape and small red sparkling eyes. Their wrinkled skin is covered with small nodules and is grey to brown in colour. Even though they seem to be, they are not related to the Bolden.\par}
 \foerule
 \noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
     \foestat{\trans{wounds_label}}{4} &
     \foestat{\trans{movement_label}}{3} &
     \foestat{\trans{stress_label}}{--} \\[0.6ex]
     \foestat{\trans{strength_label}}{2} &
-    \foestat{\trans{dexterity_label}}{2} &
-    \foestat{\trans{mind_label}}{3}
+    \foestat{\trans{dexterity_label}}{3} &
+    \foestat{\trans{mind_label}}{4}
 \end{tabular*}
 \foerule
-\foeaction{Burning slime}{6}{If one is covered in the slime of the slimehopper, the slime causes a wound per combat round until it is wiped off. The affected area burns terribly.}
-\foeaction{Suffocation}{4}{If the slime hop is in distress, it tries to jump into the face of the attacker. If it succeeds (a success on this action), the victim takes two wounds per combat round until it has freed itself from the slimehopper with a test of strength.}
+\foeaction{Claws}{5}{Bleeding 1}
+\foeaction{Elemental magic}{10}{The Imp casts a spell of elemental magic that is suited to his element. The successes of this casting yield the \textbf{power} of the spell.}
 \end{foe}
 
-\begin{foe}{Werewolf}
-{\small\itshape The werewolf is a creature that is half wolf, half human. At full moon, the normal human transforms into a wolf, which can grow up to two steps tall and is extremely aggressive. Anyone can become a werewolf as soon as they are bitten by an already infected werewolf.\par}
+\begin{foe}{Ganark}
+{\small\itshape Ganark is a creature that can be found in enchanted forests. In terms of habitus he resembles a goblin, it gives him entertainment to confuse strangers.\par}
 \foerule
 \noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{12} &
-    \foestat{\trans{movement_label}}{8} &
+    \foestat{\trans{wounds_label}}{4} &
+    \foestat{\trans{movement_label}}{6} &
     \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{5} &
+    \foestat{\trans{strength_label}}{2} &
     \foestat{\trans{dexterity_label}}{3} &
-    \foestat{\trans{mind_label}}{3}
+    \foestat{\trans{mind_label}}{5}
 \end{tabular*}
 \foerule
-\foeaction{Bite}{8}{Piercing 1, Bleeding 1}
-\foeaction{Claws}{8}{Bleeding 1}
+\foetrait{\trans{resistances_label}}{Magic, Steal Actions}
+\foerule
+\foeaction{Confuse}{8}{The victim is confused for 1d3 combat rounds. The minimum roll of all rolls is raised by the number of successes Ganark achieves on this Confuse roll.}
+\foeaction{Scratch}{4}{Ganark scratches the victim (piercing 1)}
+\foeaction{Blur}{6}{Ganark refracts the light around him and blurs his form. For \textit{Power} rounds, attacks against him are difficult rolls (minimum roll +1).}
 \end{foe}
 
 \begin{foe}{Bolds}
@@ -1247,21 +1264,89 @@ The sphere remains in place for 2 combat rounds and does no damage. Night vision
 \foeaction{Wild Magic}{8}{The Bold casts a spell of elemental magic, wizardry or shamanism. The successes of this roll represent the \textbf{power} of the spell.}
 \end{foe}
 
-\begin{foe}{Unicorn}
-{\small\itshape The unicorn (from silk. licorne - the pure) is an animal that resembles the horse in shape and size, but is more slenderly built and wears a horn on its forehead.\par}
+\begin{foe}{Nymphs}
+{\small\itshape Nymphs are servants of the Titaness Ginae, one-and-a-half-step-tall female figures who bear the characteristics of aquatic creatures on their bodies. Their favourite pastime is playing the harp or the sea shell flute and giving wet kisses.\par}
 \foerule
 \noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{14} &
-    \foestat{\trans{movement_label}}{8} &
+    \foestat{\trans{wounds_label}}{6} &
+    \foestat{\trans{movement_label}}{4} &
     \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{3} &
-    \foestat{\trans{dexterity_label}}{3} &
-    \foestat{\trans{mind_label}}{8}
+    \foestat{\trans{strength_label}}{2} &
+    \foestat{\trans{dexterity_label}}{2} &
+    \foestat{\trans{mind_label}}{3}
 \end{tabular*}
 \foerule
 \foetrait{\trans{resistances_label}}{Magic}
 \foerule
-\foeaction{Wild Magic}{12}{The unicorn can cast spells of elemental magic, white magic and shamanism. The successes of this roll become the \textbf{power} of the spell.}
+\foeaction{Ginaes Influence}{6}{Nymphs can call upon the Titaness Ginae and request her intervention.}
+\foeaction{Water Magic}{10}{Nymphs can cast spells of elemental magic and sorcery related to water. The successes of this casting indicate the \textbf{power} of the spell.}
+\end{foe}
+
+\begin{foe}{Slimehopper}
+{\small\itshape The shape of a slimy hopper is most similar to that of a small bold, which moves stoutly and close to the ground. The name comes from the way it moves, the slime hopper moves with a hopping, almost staggering gait. Its dark body is covered with a slime that the slimehopper produces itself. The slime burns on the skin and causes a distinct reddening.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{4} &
+    \foestat{\trans{movement_label}}{3} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{2} &
+    \foestat{\trans{dexterity_label}}{2} &
+    \foestat{\trans{mind_label}}{3}
+\end{tabular*}
+\foerule
+\foeaction{Burning slime}{6}{If one is covered in the slime of the slimehopper, the slime causes a wound per combat round until it is wiped off. The affected area burns terribly.}
+\foeaction{Suffocation}{4}{If the slime hop is in distress, it tries to jump into the face of the attacker. If it succeeds (a success on this action), the victim takes two wounds per combat round until it has freed itself from the slimehopper with a test of strength.}
+\end{foe}
+
+\begin{foe}{Giants}
+{\small\itshape There are giants both in the northern forests near the Valley of Oblivion and in the south near the Xordai territories. These gigantic, human-like beings live their own culture, have their own language, and keep away from Humans.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{25} &
+    \foestat{\trans{movement_label}}{8} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{6} &
+    \foestat{\trans{dexterity_label}}{2} &
+    \foestat{\trans{mind_label}}{2}
+\end{tabular*}
+\foerule
+\foeaction{Blow}{12}{Shocked 1}
+\end{foe}
+
+\begin{foe}{Ventriculum}
+{\small\itshape One of the strangest creatures in Tirakan is the ventriculum. Although observers of the past centuries classified it as an undead being, it must be considered a purely magical entity. Nevertheless, the ventriculum consists of the dead remains of a human being that have been magically brought to life.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{15} &
+    \foestat{\trans{movement_label}}{6} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{1} &
+    \foestat{\trans{dexterity_label}}{3} &
+    \foestat{\trans{mind_label}}{5}
+\end{tabular*}
+\foerule
+\foetrait{\trans{resistances_label}}{Cold, Magic, Poison, Shock}
+\foerule
+\foeaction{Telekinesis}{8}{By means of concentration, the ventriculum is able to move objects within a radius of 10 steps up to a weight of 50 stones. For every one arcana per 3 stones, the weight can also exceed this 50 stones.
+
+The object can be moved at any speed, so that objects with great speed can also be hurled against a victim. The damage is determined by the game master and depends on the type and speed of the object. Living beings can also be moved.}
+\foeaction{Mind control}{6}{The ventriculum controls the mind of an intelligent being. Here the ventriculum can completely control the actions of the victim, but must spend one of its actions each combat round to maintain control.}
+\foeaction{Dyspnoe}{6}{The ventriculum is capable of magically strangling a victim. To maintain the strangle, an action must be expended each combat round. The strangled victim takes a wound in the first combat round. The damage doubles every combat round.}
+\foeaction{Jump}{8}{Within one action, the ventriculum may jump to any visible position within 10 steps.}
+\foeaction{Lightning storm}{12}{Lightning streams from the nerve endings of the ventriculum, which in a cone of 90 degrees at a range of 10 paces strikes all living creatures within it according to the successes of this throw per round of combat. To maintain the lightning storm, the ventriculum must expend one action per round.}
+\end{foe}
+
+\begin{foe}{Chronar's blessing}
+{\small\itshape This butterfly, known as Chronar's Blessing, is very rare on Tirakan. It is said to land at night on the heads of the seriously ill or wounded, heal them or accompany them into the realm of the dead to relieve their pain.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{1} &
+    \foestat{\trans{movement_label}}{2} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{1} &
+    \foestat{\trans{dexterity_label}}{2} &
+    \foestat{\trans{mind_label}}{4}
+\end{tabular*}
 \end{foe}
 
 \begin{foe}{Baba's Creeping Hut}
@@ -1282,56 +1367,114 @@ The sphere remains in place for 2 combat rounds and does no damage. Night vision
 \foeaction{Rockthrow}{8}{Rocktoss}
 \end{foe}
 
-\begin{foe}{Shimmer whale}
-{\small\itshape The shimmer whale is a 50-step long massive whale that is able to adapt its skin colour to its surroundings in dangerous situations. Due to the shimmering as the whalers call it, the whale can hardly be located. This is an animal that can use magic instinctively.\par}
+\begin{foe}{Basilisk}
+{\small\itshape Of all the creatures known to us, none is more dangerous and deadly than the basilisk - otherwise known as the king of snakes. This creature is born from a chicken egg hatched by a crow. The venom of the basilisk is deadly.\par}
 \foerule
 \noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{40} &
-    \foestat{\trans{movement_label}}{8} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{5} &
-    \foestat{\trans{dexterity_label}}{3} &
-    \foestat{\trans{mind_label}}{4}
-\end{tabular*}
-\foerule
-\foetrait{\trans{resistances_label}}{Cold, Magic, Fire}
-\foerule
-\foeaction{Ram}{10}{The whale is able to ram its victims, sometimes entire ships. The roll causes piercing 2. If the roll succeeds with more than 5 successes, the whale devours its victim.}
-\foeaction{Wild Magic}{10}{The whale casts a spell of elemental magic, a casting of the Ginae or the Duglaraan. The spell is cast intuitively and appears with a \textbf{power} according to the successes of this roll.}
-\end{foe}
-
-\begin{foe}{Imps}
-{\small\itshape The Imps are small 30cm high humanoid beings of scrawny gnarled shape and small red sparkling eyes. Their wrinkled skin is covered with small nodules and is grey to brown in colour. Even though they seem to be, they are not related to the Bolden.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{4} &
-    \foestat{\trans{movement_label}}{3} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{2} &
-    \foestat{\trans{dexterity_label}}{3} &
-    \foestat{\trans{mind_label}}{4}
-\end{tabular*}
-\foerule
-\foeaction{Claws}{5}{Bleeding 1}
-\foeaction{Elemental magic}{10}{The Imp casts a spell of elemental magic that is suited to his element. The successes of this casting yield the \textbf{power} of the spell.}
-\end{foe}
-
-\begin{foe}{Nymphs}
-{\small\itshape Nymphs are servants of the Titaness Ginae, one-and-a-half-step-tall female figures who bear the characteristics of aquatic creatures on their bodies. Their favourite pastime is playing the harp or the sea shell flute and giving wet kisses.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{6} &
+    \foestat{\trans{wounds_label}}{12} &
     \foestat{\trans{movement_label}}{4} &
     \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{2} &
-    \foestat{\trans{dexterity_label}}{2} &
-    \foestat{\trans{mind_label}}{3}
+    \foestat{\trans{strength_label}}{3} &
+    \foestat{\trans{dexterity_label}}{4} &
+    \foestat{\trans{mind_label}}{5}
+\end{tabular*}
+\foerule
+\foetrait{\trans{resistances_label}}{Magic, Fire, Shock, Steal Actions}
+\foerule
+\foeaction{Bite}{10}{Piercing 1, Poison 6}
+\foeaction{Deadly gaze}{10}{The gaze of the basilisk is both paralysing and deadly. If the gaze hits someone directly, it causes 20 hits. If it hits someone via a reflection, it causes 2D6 hits and paralyses the victim indefinitely.}
+\end{foe}
+
+\begin{foe}{Unicorn}
+{\small\itshape The unicorn (from silk. licorne - the pure) is an animal that resembles the horse in shape and size, but is more slenderly built and wears a horn on its forehead.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{14} &
+    \foestat{\trans{movement_label}}{8} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{3} &
+    \foestat{\trans{dexterity_label}}{3} &
+    \foestat{\trans{mind_label}}{8}
 \end{tabular*}
 \foerule
 \foetrait{\trans{resistances_label}}{Magic}
 \foerule
-\foeaction{Ginaes Influence}{6}{Nymphs can call upon the Titaness Ginae and request her intervention.}
-\foeaction{Water Magic}{10}{Nymphs can cast spells of elemental magic and sorcery related to water. The successes of this casting indicate the \textbf{power} of the spell.}
+\foeaction{Wild Magic}{12}{The unicorn can cast spells of elemental magic, white magic and shamanism. The successes of this roll become the \textbf{power} of the spell.}
+\end{foe}
+
+\begin{foe}{Common flying lizard}
+{\small\itshape The common flying lizard has two legs and two leathery wings. On the ground they have to support themselves with their wings, but in the air these slender lizards are nimble and fast flyers. Their skin, covered with small green scales, offers them quite good protection, and particularly strong flying lizards can also be clad in light metal-reinforced leather armour.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{10} &
+    \foestat{\trans{movement_label}}{10} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{3} &
+    \foestat{\trans{dexterity_label}}{2} &
+    \foestat{\trans{mind_label}}{4}
+\end{tabular*}
+\foerule
+\foeaction{Bite}{8}{Piercing 1, Bleeding 1}
+\foeaction{Claws}{8}{Durchschlag 2}
+\end{foe}
+
+\begin{foe}{Shadow Crawler}
+{\small\itshape Created by the black magician Ortan, the Shadow Crawlers are humanoid creatures. They live in the northern forests of Asgoran, where they were artificially created by magic.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{8} &
+    \foestat{\trans{movement_label}}{5} &
+    \foestat{\trans{stress_label}}{2\,/\,3} \\[0.6ex]
+    \foestat{\trans{strength_label}}{2} &
+    \foestat{\trans{dexterity_label}}{4} &
+    \foestat{\trans{mind_label}}{2}
+\end{tabular*}
+\foerule
+\foetrait{\trans{resistances_label}}{Magic, Light}
+\foerule
+\foeaction{Claws}{6}{Piercing 1}
+\foeaction{Shadow Cloud}{8}{The Shadow Crawler spits a cloud of pure shadow that engulfs all light in a sphere with a radius equal to the success of the roll. This total darkness increases the minimum roll of all characters except the Shadow Crawler by 4.
+
+The sphere remains in place for 2 combat rounds and does no damage. Night vision does not prevent the penalty to the minimum roll.}
+\end{foe}
+
+\begin{foe}{Tree Blight}
+{\small\itshape Awakened plants gifted with the powers of intelligence and mobility, blights plague lands tainted by darkness. Drinking the darkness from the soil, a blight carries out the will of an ancient evil and seeks to spread that evil wherever it can.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{6} &
+    \foestat{\trans{movement_label}}{2} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{4} &
+    \foestat{\trans{dexterity_label}}{1} &
+    \foestat{\trans{mind_label}}{2}
+\end{tabular*}
+\foerule
+\foetrait{\trans{resistances_label}}{Water, Fire}
+\foerule
+\foeaction{Root Whip}{7}{Poison 1}
+\end{foe}
+
+\begin{foe}{Ensouled Statue}
+{\small\itshape Sometimes a spirit or magical presence is banished into a statue. These statues are made of stone, chiselled by their creator. But the spirit of the past lives in them and awakens them to ghostly life. The soul of their model connects with the stone body and comes to life.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{12} &
+    \foestat{\trans{movement_label}}{2} &
+    \foestat{\trans{stress_label}}{1\,/\,2} \\[0.6ex]
+    \foestat{\trans{strength_label}}{5} &
+    \foestat{\trans{dexterity_label}}{1} &
+    \foestat{\trans{mind_label}}{2}
+\end{tabular*}
+\foerule
+\foetrait{\trans{resistances_label}}{Magic, Fire, Poison, Shock}
+\foerule
+\foeaction{Temporal Grip}{5}{The statue grabs the victim. If the throw is successful, it places its cold hands on the victim's body and looks into the victim's eyes.
+
+At that moment, the victim seems to disappear. However, the victim is not dead, but has been transported back 200 years. 
+
+The victim is allowed to throw at the resistance once per hour. If the throw is successful, the victim is transported back to the present. If the throw fails, the victim remains in time.}
+\foeaction{Blink}{8}{The animated statue teleports to the desired destination. This can be up to \textbf{Power} metres away. The action is only possible if no one is looking at the statue.}
 \end{foe}
 
 \begin{foe}{Shimmer whale (leviatan)}
@@ -1378,149 +1521,6 @@ All attackers in close range must pass a Perception check. If they fail, they ar
 \foeaction{Deep dive}{12}{The whale retreats into the depths.
 
 Increases the RS by an additional +4 shields for one round while it leaves the combat area.}
-\end{foe}
-
-\begin{foe}{Bork}
-{\small\itshape These giant pigs are actually of a good-natured nature. However, if their habitat is restricted or they are driven into a trap, they fight back. They are magical creatures, and are proficient in magically ramming enemies.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{8} &
-    \foestat{\trans{movement_label}}{6} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{3} &
-    \foestat{\trans{dexterity_label}}{3} &
-    \foestat{\trans{mind_label}}{3}
-\end{tabular*}
-\foerule
-\foeaction{Magic ramming}{7}{The Bork charges at its victim, combining movement with attack. Piercing 2}
-\foeaction{Ram}{6}{Piercing 1}
-\foeaction{Bite}{5}{Piercing 1}
-\end{foe}
-
-\begin{foe}{Ganark}
-{\small\itshape Ganark is a creature that can be found in enchanted forests. In terms of habitus he resembles a goblin, it gives him entertainment to confuse strangers.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{4} &
-    \foestat{\trans{movement_label}}{6} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{2} &
-    \foestat{\trans{dexterity_label}}{3} &
-    \foestat{\trans{mind_label}}{5}
-\end{tabular*}
-\foerule
-\foetrait{\trans{resistances_label}}{Magic, Steal Actions}
-\foerule
-\foeaction{Confuse}{8}{The victim is confused for 1d3 combat rounds. The minimum roll of all rolls is raised by the number of successes Ganark achieves on this Confuse roll.}
-\foeaction{Scratch}{4}{Ganark scratches the victim (piercing 1)}
-\foeaction{Blur}{6}{Ganark refracts the light around him and blurs his form. For \textit{Power} rounds, attacks against him are difficult rolls (minimum roll +1).}
-\end{foe}
-
-\begin{foe}{Common flying lizard}
-{\small\itshape The common flying lizard has two legs and two leathery wings. On the ground they have to support themselves with their wings, but in the air these slender lizards are nimble and fast flyers. Their skin, covered with small green scales, offers them quite good protection, and particularly strong flying lizards can also be clad in light metal-reinforced leather armour.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{10} &
-    \foestat{\trans{movement_label}}{10} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{3} &
-    \foestat{\trans{dexterity_label}}{2} &
-    \foestat{\trans{mind_label}}{4}
-\end{tabular*}
-\foerule
-\foeaction{Bite}{8}{Piercing 1, Bleeding 1}
-\foeaction{Claws}{8}{Durchschlag 2}
-\end{foe}
-
-\begin{foe}{Basilisk}
-{\small\itshape Of all the creatures known to us, none is more dangerous and deadly than the basilisk - otherwise known as the king of snakes. This creature is born from a chicken egg hatched by a crow. The venom of the basilisk is deadly.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{12} &
-    \foestat{\trans{movement_label}}{4} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{3} &
-    \foestat{\trans{dexterity_label}}{4} &
-    \foestat{\trans{mind_label}}{5}
-\end{tabular*}
-\foerule
-\foetrait{\trans{resistances_label}}{Magic, Fire, Shock, Steal Actions}
-\foerule
-\foeaction{Bite}{10}{Piercing 1, Poison 6}
-\foeaction{Deadly gaze}{10}{The gaze of the basilisk is both paralysing and deadly. If the gaze hits someone directly, it causes 20 hits. If it hits someone via a reflection, it causes 2D6 hits and paralyses the victim indefinitely.}
-\end{foe}
-
-\begin{foe}{Ensouled Statue}
-{\small\itshape Sometimes a spirit or magical presence is banished into a statue. These statues are made of stone, chiselled by their creator. But the spirit of the past lives in them and awakens them to ghostly life. The soul of their model connects with the stone body and comes to life.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{12} &
-    \foestat{\trans{movement_label}}{2} &
-    \foestat{\trans{stress_label}}{1\,/\,2} \\[0.6ex]
-    \foestat{\trans{strength_label}}{5} &
-    \foestat{\trans{dexterity_label}}{1} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
-\foerule
-\foetrait{\trans{resistances_label}}{Magic, Fire, Poison, Shock}
-\foerule
-\foeaction{Temporal Grip}{5}{The statue grabs the victim. If the throw is successful, it places its cold hands on the victim's body and looks into the victim's eyes.
-
-At that moment, the victim seems to disappear. However, the victim is not dead, but has been transported back 200 years. 
-
-The victim is allowed to throw at the resistance once per hour. If the throw is successful, the victim is transported back to the present. If the throw fails, the victim remains in time.}
-\foeaction{Blink}{8}{The animated statue teleports to the desired destination. This can be up to \textbf{Power} metres away. The action is only possible if no one is looking at the statue.}
-\end{foe}
-
-\begin{foe}{Chronar's blessing}
-{\small\itshape This butterfly, known as Chronar's Blessing, is very rare on Tirakan. It is said to land at night on the heads of the seriously ill or wounded, heal them or accompany them into the realm of the dead to relieve their pain.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{1} &
-    \foestat{\trans{movement_label}}{2} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{1} &
-    \foestat{\trans{dexterity_label}}{2} &
-    \foestat{\trans{mind_label}}{4}
-\end{tabular*}
-\end{foe}
-
-\begin{foe}{Giants}
-{\small\itshape There are giants both in the northern forests near the Valley of Oblivion and in the south near the Xordai territories. These gigantic, human-like beings live their own culture, have their own language, and keep away from Humans.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{25} &
-    \foestat{\trans{movement_label}}{8} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{6} &
-    \foestat{\trans{dexterity_label}}{2} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
-\foerule
-\foeaction{Blow}{12}{Shocked 1}
-\end{foe}
-
-\begin{foe}{Ventriculum}
-{\small\itshape One of the strangest creatures in Tirakan is the ventriculum. Although observers of the past centuries classified it as an undead being, it must be considered a purely magical entity. Nevertheless, the ventriculum consists of the dead remains of a human being that have been magically brought to life.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{15} &
-    \foestat{\trans{movement_label}}{6} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{1} &
-    \foestat{\trans{dexterity_label}}{3} &
-    \foestat{\trans{mind_label}}{5}
-\end{tabular*}
-\foerule
-\foetrait{\trans{resistances_label}}{Cold, Magic, Poison, Shock}
-\foerule
-\foeaction{Telekinesis}{8}{By means of concentration, the ventriculum is able to move objects within a radius of 10 steps up to a weight of 50 stones. For every one arcana per 3 stones, the weight can also exceed this 50 stones.
-
-The object can be moved at any speed, so that objects with great speed can also be hurled against a victim. The damage is determined by the game master and depends on the type and speed of the object. Living beings can also be moved.}
-\foeaction{Mind control}{6}{The ventriculum controls the mind of an intelligent being. Here the ventriculum can completely control the actions of the victim, but must spend one of its actions each combat round to maintain control.}
-\foeaction{Dyspnoe}{6}{The ventriculum is capable of magically strangling a victim. To maintain the strangle, an action must be expended each combat round. The strangled victim takes a wound in the first combat round. The damage doubles every combat round.}
-\foeaction{Jump}{8}{Within one action, the ventriculum may jump to any visible position within 10 steps.}
-\foeaction{Lightning storm}{12}{Lightning streams from the nerve endings of the ventriculum, which in a cone of 90 degrees at a range of 10 paces strikes all living creatures within it according to the successes of this throw per round of combat. To maintain the lightning storm, the ventriculum must expend one action per round.}
 \end{foe}
 
 

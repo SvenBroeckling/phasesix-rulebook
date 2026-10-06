@@ -73,10 +73,10 @@
             {\scriptsize\titlefont\color{sheetmuted}\tr{Arcana}{Arkana}}\\[0.5mm]
             {\Large\IconTrack{16}{solid}{magic}{sheetaccent!40}}
         \end{tabular}\hfill
-        \BigValue{\trans{spell_points_label}}\hspace{3mm}%
-        \BigValue{\tr{Magic level}{Magieniveau}}
+        \BigValue<spell-points>{\trans{spell_points_label}}\hspace{3mm}%
+        \BigValue<magic-level>{\tr{Magic level}{Magieniveau}}
         \par\medskip
-        \SheetTable{12}{0.22,0.14,0.08,0.08,0.1,0.09,0.11,0.06,0.12}{%
+        \SheetTable<spells>{12}{0.22,0.14,0.08,0.08,0.1,0.09,0.11,0.06,0.12}{%
             \tr{Spell}{Zauber},
             \tr{Type / Variant}{Typ / Variante},
             \tr{Arcana}{Arkana},
@@ -91,31 +91,31 @@
 
 \newcommand{\PantheonPanel}{%
     \begin{sheetpanel}[height fill]{pray}{\tr{Belief}{Glaube}}
-        \LabelLine{0.55\linewidth}{\tr{Deity}{Gottheit}}\hfill
-        \BigValue{\tr{Level of faith}{Glaubensniveau}}\hspace{3mm}%
-        \BigValue{\tr{Attitude (1--100)}{Gesinnung (1--100)}}\hspace{3mm}%
-        \BigValue{\tr{Grace}{Gunst}}
+        \LabelLine<deity>{0.55\linewidth}{\tr{Deity}{Gottheit}}\hfill
+        \BigValue<faith-level>{\tr{Level of faith}{Glaubensniveau}}\hspace{3mm}%
+        \BigValue<attitude>{\tr{Attitude (1--100)}{Gesinnung (1--100)}}\hspace{3mm}%
+        \BigValue<grace>{\tr{Grace}{Gunst}}
         \par\medskip
-        \SheetTable{9}{0.3,0.1,0.6}{%
+        \SheetTable<invocations>{9}{0.3,0.1,0.6}{%
             \tr{Invocation}{Anrufung},
             \tr{Grace}{Gunst},
             \tr{Effect}{Wirkung}}
         \par\medskip
         {\scriptsize\titlefont\color{sheetmuted}\tr{Relics}{Reliquien}}
-        \WriteLines{6}
+        \WriteLines<relics>{6}
     \end{sheetpanel}
 }
 
-% \BodySlot{icon}{region}
-\newcommand{\BodySlot}[2]{%
+% \BodySlot{icon}{region}{field}
+\newcommand{\BodySlot}[3]{%
     \begin{tcolorbox}[
         enhanced, width=0.315\linewidth, nobeforeafter, box align=top,
         arc=1mm, boxrule=0.4pt, colframe=sheetaccent!70, colback=white,
         opacityback=0.6, left=1.5mm, right=1.5mm, top=1mm, bottom=0.5mm,
     ]
         {\color{sheetaccent!85!black}\faIcon{#1}\hspace{0.4em}\titlefont\small #2}%
-        \hfill{\tiny\titlefont\color{sheetmuted}\tr{Slots}{Punkte}}\ \ValueBox[6mm]
-        \WriteLines{4}
+        \hfill{\tiny\titlefont\color{sheetmuted}\tr{Slots}{Punkte}}\ \ValueBox<#3-slots>[6mm]
+        \WriteLines<#3>{4}
     \end{tcolorbox}%
 }
 
@@ -124,20 +124,20 @@
         {\centering
             \noindent\rlap{\begin{minipage}[t]{0.315\linewidth}
                 \vspace{0pt}
-                \BigValue[15mm]{\trans{biostrain_label}}\hfill
-                \BigValue[15mm]{\tr{Energy +}{Energie +}}\hfill
-                \BigValue[15mm]{\tr{Energy --}{Energie --}}
+                \BigValue<biostrain>[15mm]{\trans{biostrain_label}}\hfill
+                \BigValue<energy-produced>[15mm]{\tr{Energy +}{Energie +}}\hfill
+                \BigValue<energy-consumed>[15mm]{\tr{Energy --}{Energie --}}
                 \par\vspace{4mm}
                 \scriptsize\color{sheetmuted}
                 \tr{Energy in mA. An overloaded body region doubles the biostrain of \emph{all} modifications.}%
                    {Energie in mA. Eine überlastete Körperregion verdoppelt die Biolast \emph{aller} Modifikationen.}
             \end{minipage}}\hspace*{\fill}%
-            \BodySlot{brain}{\tr{Head}{Kopf}}\hspace*{\fill}\null\par\vspace{\sheetgap}
-            \BodySlot{hand-paper}{\tr{Left arm}{Linker Arm}}\hfill
-            \BodySlot{heartbeat}{\tr{Torso}{Torso}}\hfill
-            \BodySlot{hand-paper}{\tr{Right arm}{Rechter Arm}}\par\vspace{\sheetgap}
-            \BodySlot{shoe-prints}{\tr{Left leg}{Linkes Bein}}\hspace{\sheetgap}%
-            \BodySlot{shoe-prints}{\tr{Right leg}{Rechtes Bein}}\par
+            \BodySlot{brain}{\tr{Head}{Kopf}}{bodymod-head}\hspace*{\fill}\null\par\vspace{\sheetgap}
+            \BodySlot{hand-paper}{\tr{Left arm}{Linker Arm}}{bodymod-left-arm}\hfill
+            \BodySlot{heartbeat}{\tr{Torso}{Torso}}{bodymod-torso}\hfill
+            \BodySlot{hand-paper}{\tr{Right arm}{Rechter Arm}}{bodymod-right-arm}\par\vspace{\sheetgap}
+            \BodySlot{shoe-prints}{\tr{Left leg}{Linkes Bein}}{bodymod-left-leg}\hspace{\sheetgap}%
+            \BodySlot{shoe-prints}{\tr{Right leg}{Rechtes Bein}}{bodymod-right-leg}\par
         }
     \end{sheetpanel}
 }
@@ -148,18 +148,19 @@
             {\scriptsize\titlefont\color{sheetmuted}\trans{stress_label}}\\[0.5mm]
             \BoxTrack{12}
         \end{tabular}\hfill
-        \BigValue{\tr{Base stress}{Basisstress}}\hspace{3mm}%
-        \BigValue{\tr{Max. stress}{Max. Stress}}
+        \BigValue<base-stress>{\tr{Base stress}{Basisstress}}\hspace{3mm}%
+        \BigValue<max-stress>{\tr{Max. stress}{Max. Stress}}
         \par\medskip
-        \CheckItem{\tr{Consumed by dread}{Vom Grauen erfasst}}
+        \CheckItem<consumed-by-dread>{\tr{Consumed by dread}{Vom Grauen erfasst}}
         \par\medskip
         {\scriptsize\titlefont\color{sheetmuted}\trans{quirks_title}}
-        \WriteLines{14}
+        \WriteLines<quirks>{14}
     \end{sheetpanel}
 }
 
 \begin{document}
     \pagestyle{empty}
+    \begin{Form}
 
     % =========================================================================
     % Page 1: Character
@@ -170,14 +171,14 @@
         \begin{sheetpanel}{image}{\tr{Portrait}{Porträt}}\end{sheetpanel}
         \begin{sheetpanel}[raster multicolumn=3]{user}{\tr{Character}{Charakter}}
             \vspace{5mm}
-            \LabelLine{\linewidth}{\tr{Name}{Name}}\par\vspace{5.5mm}
-            \LabelLine{0.485\linewidth}{\tr{Lineage}{Abstammung}}\hfill
-            \LabelLine{0.485\linewidth}{\tr{Profession}{Beruf}}\par\vspace{5.5mm}
-            \LabelLine{0.485\linewidth}{\tr{Player}{Spieler}}\hfill
-            \LabelLine{0.485\linewidth}{\tr{Campaign}{Kampagne}}\par\vspace{5.5mm}
-            \LabelLine{0.485\linewidth}{\tr{Era}{Epoche}}\hfill
-            \LabelLine{0.235\linewidth}{\tr{Reputation}{Reputation}}\hfill
-            \LabelLine{0.235\linewidth}{\tr{Free reputation}{Freie Reputation}}
+            \LabelLine<name>{\linewidth}{\tr{Name}{Name}}\par\vspace{5.5mm}
+            \LabelLine<lineage>{0.485\linewidth}{\tr{Lineage}{Abstammung}}\hfill
+            \LabelLine<profession>{0.485\linewidth}{\tr{Profession}{Beruf}}\par\vspace{5.5mm}
+            \LabelLine<player>{0.485\linewidth}{\tr{Player}{Spieler}}\hfill
+            \LabelLine<campaign>{0.485\linewidth}{\tr{Campaign}{Kampagne}}\par\vspace{5.5mm}
+            \LabelLine<era>{0.485\linewidth}{\tr{Era}{Epoche}}\hfill
+            \LabelLine<reputation>{0.235\linewidth}{\tr{Reputation}{Reputation}}\hfill
+            \LabelLine<free-reputation>{0.235\linewidth}{\tr{Free reputation}{Freie Reputation}}
         \end{sheetpanel}
     \end{tcbraster}
 
@@ -188,46 +189,46 @@
             {\scriptsize\titlefont\color{sheetmuted}\ \tr{Boost}{Boost}}
         \end{sheetpanel}
         \begin{sheetpanel}[raster multicolumn=2]{shield-alt}{\trans{protection_label}}
-            \ShieldTrack{6}\par\vspace{1.5mm}
+            \ShieldTrack<protection>{6}\par\vspace{1.5mm}
             {\tiny\color{sheetmuted}\tr{N normal · C critical · H sticky · B bleeding · P poison · F fire · R reflection}%
                 {N normal · K kritisch · H haftend · B Blutung · G Gift · F Feuer · R Reflektion}}
         \end{sheetpanel}
         \begin{sheetpanel}[raster multicolumn=2]{fist-raised}{\tr{Combat}{Kampf}}
             \centering
-            \BigValue[11mm]{\tr{Actions}{Aktionen}}\hfill
-            \BigValue[11mm]{\tr{Min. roll}{Mindestwurf}}\hfill
-            \BigValue[11mm]{\tr{Evade}{Ausweichen}}\par\vspace{2mm}
+            \BigValue<actions>[11mm]{\tr{Actions}{Aktionen}}\hfill
+            \BigValue<minimum-roll>[11mm]{\tr{Min. roll}{Mindestwurf}}\hfill
+            \BigValue<evasion>[11mm]{\tr{Evade}{Ausweichen}}\par\vspace{2mm}
         \end{sheetpanel}
     \end{tcbraster}
 
     \begin{sheetpanel}{exclamation-triangle}{\tr{Conditions}{Zustände}}
-        \CheckItem{\tr{Dying}{Sterbend}}\hfill
-        \CheckItem{\tr{Unconscious}{Bewusstlos}}\hfill
-        \CheckItem{\tr{Shocked}{Geschockt}}\hfill
-        \CheckItem{\tr{Burning}{Brennend}}\hfill
-        \CheckItem{\tr{Bleeding}{Blutend}}\hfill
-        \CheckItem{\tr{Poisoned}{Vergiftet}}\hfill
-        \CheckItem{\tr{Hunkered}{In der Hocke}}
+        \CheckItem<condition-dying>{\tr{Dying}{Sterbend}}\hfill
+        \CheckItem<condition-unconscious>{\tr{Unconscious}{Bewusstlos}}\hfill
+        \CheckItem<condition-shocked>{\tr{Shocked}{Geschockt}}\hfill
+        \CheckItem<condition-burning>{\tr{Burning}{Brennend}}\hfill
+        \CheckItem<condition-bleeding>{\tr{Bleeding}{Blutend}}\hfill
+        \CheckItem<condition-poisoned>{\tr{Poisoned}{Vergiftet}}\hfill
+        \CheckItem<condition-hunkered>{\tr{Hunkered}{In der Hocke}}
     \end{sheetpanel}
 
     \begin{tcbraster}[sheetrow, raster columns=2]
         \begin{sheetpanel}{brain}{\tr{Persona}{Persona}}
             \offinterlineskip
-            \StatRow{\tr{Education}{Bildung}}{}
-            \StatRow{\tr{Logic}{Logik}}{}
-            \StatRow{\tr{Conscientiousness}{Gewissenhaftigkeit}}{}
-            \StatRow{\tr{Willpower}{Willenskraft}}{}
-            \StatRow{\tr{Apprehension}{Wachsamkeit}}{}
-            \StatRow{\tr{Charm}{Charme}}{}
+            \StatRow<attribute-education>{\tr{Education}{Bildung}}{}
+            \StatRow<attribute-logic>{\tr{Logic}{Logik}}{}
+            \StatRow<attribute-conscientiousness>{\tr{Conscientiousness}{Gewissenhaftigkeit}}{}
+            \StatRow<attribute-willpower>{\tr{Willpower}{Willenskraft}}{}
+            \StatRow<attribute-apprehension>{\tr{Apprehension}{Wachsamkeit}}{}
+            \StatRow<attribute-charm>{\tr{Charm}{Charme}}{}
         \end{sheetpanel}
         \begin{sheetpanel}{running}{\tr{Physis}{Physis}}
             \offinterlineskip
-            \StatRow{\tr{Deftness}{Geschick}}{}
-            \StatRow{\tr{Strength}{Stärke}}{}
-            \StatRow{\tr{Attractiveness}{Attraktivität}}{}
-            \StatRow{\tr{Endurance}{Ausdauer}}{}
-            \StatRow{\tr{Resistance}{Widerstand}}{}
-            \StatRow{\tr{Quickness}{Schnelligkeit}}{}
+            \StatRow<attribute-deftness>{\tr{Deftness}{Geschick}}{}
+            \StatRow<attribute-strength>{\tr{Strength}{Stärke}}{}
+            \StatRow<attribute-attractiveness>{\tr{Attractiveness}{Attraktivität}}{}
+            \StatRow<attribute-endurance>{\tr{Endurance}{Ausdauer}}{}
+            \StatRow<attribute-resistance>{\tr{Resistance}{Widerstand}}{}
+            \StatRow<attribute-quickness>{\tr{Quickness}{Schnelligkeit}}{}
         \end{sheetpanel}
     \end{tcbraster}
 
@@ -235,61 +236,61 @@
         \offinterlineskip
         \ifcharactersheetde
             \begin{minipage}[t]{0.48\linewidth}
-                \StatRow{Akrobatik}{Geschick}
-                \StatRow{Auftreten}{Charme}
-                \StatRow{Einschüchtern}{Wachsamkeit}
-                \StatRow{Empathie}{Charme}
-                \StatRow{Erste Hilfe}{Gewissenhaftigkeit}
-                \StatRow{Fahren}{Geschick}
-                \StatRow{Geschichte}{Bildung}
-                \StatRow{Heimlichkeit}{Gewissenhaftigkeit}
-                \StatRow{Kommunikation}{Bildung}
-                \wbif{nexus}{}{\StatRow{Magiekunde}{Charme}}
-                \StatRow{Mechanik}{Logik}
-                \StatRow{Mut}{Willenskraft}
+                \StatRow<skill-acrobatics>{Akrobatik}{Geschick}
+                \StatRow<skill-performance>{Auftreten}{Charme}
+                \StatRow<skill-intimidation>{Einschüchtern}{Wachsamkeit}
+                \StatRow<skill-empathy>{Empathie}{Charme}
+                \StatRow<skill-first-aid>{Erste Hilfe}{Gewissenhaftigkeit}
+                \StatRow<skill-driving>{Fahren}{Geschick}
+                \StatRow<skill-history>{Geschichte}{Bildung}
+                \StatRow<skill-stealth>{Heimlichkeit}{Gewissenhaftigkeit}
+                \StatRow<skill-communication>{Kommunikation}{Bildung}
+                \wbif{nexus}{}{\StatRow<skill-magic-knowledge>{Magiekunde}{Charme}}
+                \StatRow<skill-mechanics>{Mechanik}{Logik}
+                \StatRow<skill-courage>{Mut}{Willenskraft}
             \end{minipage}\hfill
             \begin{minipage}[t]{0.48\linewidth}
-                \StatRow{Nachforschung}{Wachsamkeit}
-                \StatRow{Nahkampf}{Stärke}
-                \StatRow{Naturkunde}{Bildung}
-                \StatRow{Orientierung}{Wachsamkeit}
-                \StatRow{Politik}{Charme}
-                \StatRow{Religion}{Gewissenhaftigkeit}
-                \StatRow{Schusswaffen}{Geschick}
-                \StatRow{Täuschung}{Charme}
-                \StatRow{Überzeugung}{Willenskraft}
-                \StatRow{Wahrnehmung}{Wachsamkeit}
-                \StatRow{Werfen}{Stärke}
-                \wbif{nexus}{}{\StatRow{Zauberwirken}{Willenskraft}}
+                \StatRow<skill-investigation>{Nachforschung}{Wachsamkeit}
+                \StatRow<skill-hand-to-hand-combat>{Nahkampf}{Stärke}
+                \StatRow<skill-nature>{Naturkunde}{Bildung}
+                \StatRow<skill-orientation>{Orientierung}{Wachsamkeit}
+                \StatRow<skill-politics>{Politik}{Charme}
+                \StatRow<skill-religion>{Religion}{Gewissenhaftigkeit}
+                \StatRow<skill-shooting>{Schusswaffen}{Geschick}
+                \StatRow<skill-deception>{Täuschung}{Charme}
+                \StatRow<skill-persuasion>{Überzeugung}{Willenskraft}
+                \StatRow<skill-perception>{Wahrnehmung}{Wachsamkeit}
+                \StatRow<skill-throwing>{Werfen}{Stärke}
+                \wbif{nexus}{}{\StatRow<skill-spell-casting>{Zauberwirken}{Willenskraft}}
             \end{minipage}
         \else
             \begin{minipage}[t]{0.48\linewidth}
-                \StatRow{Acrobatics}{Deftness}
-                \StatRow{Communication}{Education}
-                \StatRow{Courage}{Willpower}
-                \StatRow{Deception}{Charm}
-                \StatRow{Driving}{Deftness}
-                \StatRow{Empathy}{Charm}
-                \StatRow{First Aid}{Conscientiousness}
-                \StatRow{Hand to Hand Combat}{Strength}
-                \StatRow{History}{Education}
-                \StatRow{Intimidation}{Apprehension}
-                \StatRow{Investigation}{Apprehension}
-                \wbif{nexus}{}{\StatRow{Magic Knowledge}{Charm}}
+                \StatRow<skill-acrobatics>{Acrobatics}{Deftness}
+                \StatRow<skill-communication>{Communication}{Education}
+                \StatRow<skill-courage>{Courage}{Willpower}
+                \StatRow<skill-deception>{Deception}{Charm}
+                \StatRow<skill-driving>{Driving}{Deftness}
+                \StatRow<skill-empathy>{Empathy}{Charm}
+                \StatRow<skill-first-aid>{First Aid}{Conscientiousness}
+                \StatRow<skill-hand-to-hand-combat>{Hand to Hand Combat}{Strength}
+                \StatRow<skill-history>{History}{Education}
+                \StatRow<skill-intimidation>{Intimidation}{Apprehension}
+                \StatRow<skill-investigation>{Investigation}{Apprehension}
+                \wbif{nexus}{}{\StatRow<skill-magic-knowledge>{Magic Knowledge}{Charm}}
             \end{minipage}\hfill
             \begin{minipage}[t]{0.48\linewidth}
-                \StatRow{Mechanics}{Logic}
-                \StatRow{Nature}{Education}
-                \StatRow{Orientation}{Apprehension}
-                \StatRow{Perception}{Apprehension}
-                \StatRow{Performance}{Charm}
-                \StatRow{Persuasion}{Willpower}
-                \StatRow{Politics}{Charm}
-                \StatRow{Religion}{Conscientiousness}
-                \StatRow{Shooting}{Deftness}
-                \wbif{nexus}{}{\StatRow{Spell Casting}{Willpower}}
-                \StatRow{Stealth}{Conscientiousness}
-                \StatRow{Throwing}{Strength}
+                \StatRow<skill-mechanics>{Mechanics}{Logic}
+                \StatRow<skill-nature>{Nature}{Education}
+                \StatRow<skill-orientation>{Orientation}{Apprehension}
+                \StatRow<skill-perception>{Perception}{Apprehension}
+                \StatRow<skill-performance>{Performance}{Charm}
+                \StatRow<skill-persuasion>{Persuasion}{Willpower}
+                \StatRow<skill-politics>{Politics}{Charm}
+                \StatRow<skill-religion>{Religion}{Conscientiousness}
+                \StatRow<skill-shooting>{Shooting}{Deftness}
+                \wbif{nexus}{}{\StatRow<skill-spell-casting>{Spell Casting}{Willpower}}
+                \StatRow<skill-stealth>{Stealth}{Conscientiousness}
+                \StatRow<skill-throwing>{Throwing}{Strength}
             \end{minipage}
         \fi
     \end{sheetpanel}
@@ -297,11 +298,11 @@
     \begin{sheetpanel}[height fill]{user-secret}{\tr{Shadows \& Knowledge}{Schatten \& Wissen}}
         \begin{minipage}[t]{0.48\linewidth}
             {\scriptsize\titlefont\color{sheetmuted}\tr{Shadows}{Schatten}}
-            \WriteLines{3}
+            \WriteLines<shadows>{3}
         \end{minipage}\hfill
         \begin{minipage}[t]{0.48\linewidth}
             {\scriptsize\titlefont\color{sheetmuted}\tr{Knowledge (skill) and dice}{Wissen (Fertigkeit) und Würfel}}
-            \WriteLines{3}
+            \WriteLines<knowledge>{3}
         \end{minipage}
     \end{sheetpanel}
 
@@ -313,7 +314,7 @@
     \SheetHeader{\tr{Combat \& Gear}{Kampf \& Ausrüstung}}
 
     \begin{sheetpanel}{crosshairs}{\trans{weapons_title}}
-        \SheetTable{6}{0.22,0.2,0.15,0.1,0.1,0.23}{%
+        \SheetTable<weapons>{6}{0.22,0.2,0.15,0.1,0.1,0.23}{%
             \tr{Weapon / Type}{Waffe / Typ},
             \tr{Mode \& dice}{Modus \& Würfel},
             \tr{Damage}{Schaden},
@@ -323,7 +324,7 @@
     \end{sheetpanel}
 
     \begin{sheetpanel}{shield-alt}{\trans{riotgear_title}}
-        \SheetTable{4}{0.3,0.25,0.13,0.25,0.07}{%
+        \SheetTable<riot-gear>{4}{0.3,0.25,0.13,0.25,0.07}{%
             \tr{Item}{Gegenstand},
             \trans{protection_label},
             \trans{encumbrance_label},
@@ -332,34 +333,35 @@
     \end{sheetpanel}
 
     \begin{sheetpanel}{briefcase}{\trans{items_title}}
+        \vspace{3.5mm}
         \wbif{tirakan}{%
-            \LabelLine{0.3\linewidth}{Gulden}\hspace{4mm}%
-            \LabelLine{0.3\linewidth}{Deut}%
+            \LabelLine<money>{0.3\linewidth}{Gulden}\hspace{4mm}%
+            \LabelLine<currency>{0.3\linewidth}{Deut}%
         }{%
-            \LabelLine{0.3\linewidth}{\tr{Money}{Geld}}\hspace{4mm}%
-            \LabelLine{0.3\linewidth}{\tr{Currency}{Währung}}%
+            \LabelLine<money>{0.3\linewidth}{\tr{Money}{Geld}}\hspace{4mm}%
+            \LabelLine<currency>{0.3\linewidth}{\tr{Currency}{Währung}}%
         }\par\vspace{3mm}
-        \begin{minipage}[t]{0.48\linewidth}\WriteLines{8}\end{minipage}\hfill
-        \begin{minipage}[t]{0.48\linewidth}\WriteLines{8}\end{minipage}
+        \begin{minipage}[t]{0.48\linewidth}\WriteLines<items-left>{8}\end{minipage}\hfill
+        \begin{minipage}[t]{0.48\linewidth}\WriteLines<items-right>{8}\end{minipage}
     \end{sheetpanel}
 
     \begin{tcbraster}[sheetrow, raster columns=2]
         \begin{sheetpanel}{language}{\tr{Languages}{Sprachen}}
-            \WriteLines{4}
+            \WriteLines<languages>{4}
         \end{sheetpanel}
         \begin{sheetpanel}{address-book}{\tr{Contacts}{Kontakte}}
-            \WriteLines{4}
+            \WriteLines<contacts>{4}
         \end{sheetpanel}
     \end{tcbraster}
 
     \begin{sheetpanel}[height fill]{feather-alt}{\tr{Description \& Background}{Beschreibung \& Hintergrund}}
         \vspace{5mm}
-        \LabelLine{0.235\linewidth}{\tr{Size}{Größe}}\hfill
-        \LabelLine{0.235\linewidth}{\tr{Weight}{Gewicht}}\hfill
-        \LabelLine{0.235\linewidth}{\tr{Birthdate}{Geburtsdatum}}\hfill
-        \LabelLine{0.235\linewidth}{\tr{Appearance}{Aussehen}}
+        \LabelLine<size>{0.235\linewidth}{\tr{Size}{Größe}}\hfill
+        \LabelLine<weight>{0.235\linewidth}{\tr{Weight}{Gewicht}}\hfill
+        \LabelLine<birthdate>{0.235\linewidth}{\tr{Birthdate}{Geburtsdatum}}\hfill
+        \LabelLine<appearance>{0.235\linewidth}{\tr{Appearance}{Aussehen}}
         \par\vspace{3mm}
-        \WriteLines{4}
+        \WriteLines<description>{4}
     \end{sheetpanel}
 
     % =========================================================================
@@ -379,4 +381,5 @@
         \HorrorPanel
     }
 
+    \end{Form}
 \end{document}

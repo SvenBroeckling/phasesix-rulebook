@@ -20,7 +20,7 @@ uv run ./build -p ...                            # open results in firefox after
 uv run ./build -u                                # fetch appendix JSON from phasesix.org API → appendix/json/
 uv run ./build -a                                # re-render appendix/latex/*.tex from JSON via Jinja2
 uv run ./build -u -a -d                          # -d: use http://localhost:8000 instead of phasesix.org
-uv run ./build --publish -i phasesix -l de -m online   # upload existing output/*.pdf, no LaTeX run
+uv run ./build --publish -i phasesix -l de -m online   # upload existing output/*.pdf (and, for online, the character sheet), no LaTeX run
 ```
 
 - `-u`, `-a` and `--publish` do nothing unless `API_KEY` is set in `.env` (see `.env.example`). `-a` also needs `appendix/json/`, which is gitignored and only created by `-u`.
@@ -54,6 +54,7 @@ LuaLaTeX reads `--lang=` and `--identifier=` from the process `arg` table inside
 - Custom environments are defined in `utils/environments.tex`: `pexample` (examples, in the world's `examplecolor`) and `pquote`.
 - The rulebook embeds the finished sheet PDF (`output/charactersheet_{id}_{lang}_{media}.pdf`) as full pages at the end of the Character chapter, through `\charactersheetpages` (`utils/charactersheetpages.tex`). `./build` builds the sheets first. If you run `lualatex` by hand, build the sheet first, or the book will show a "not found" note instead.
 - `sheets/charactersheet.tex` is a standalone `scrartcl` that reuses the same utils. It switches language inline with `\tr{en}{de}`, not with `\trans`.
+- The sheet's write-in elements carry invisible hyperref form fields, named in angle brackets (`\LabelLine<name>{...}`, `\SheetTable<weapons>{...}`; see `sheets/sheet-components.tex`). phasesix.org fills these fields by name with a character's values (`apps/characters/sheet_pdf.py` in the phasesix repo), so keep the names stable and use hyphens, not underscores (hyperref drops `_`). The fields have no border or background, so the printed sheet looks the same.
 
 ### Appendix pipeline
 

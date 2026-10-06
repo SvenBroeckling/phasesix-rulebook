@@ -98,29 +98,53 @@ def main():
         preview(preview_files)
 
 def publish(id, language, media, debug=False):
+    # Upload the rulebook and, once per language, the character sheet. The
+    # online and print sheets are the same, so only the online one is sent.
+    if not os.environ.get("API_KEY"):
+        return "skipped: API key unavailable"
+
+    outcomes = [
+        "rulebook "
+        + upload_pdf(
+            f"output/{id}_{language}_{media}.pdf",
+            {
+                "world_identifier": id,
+                "document": "rulebook",
+                "variant": media,  # print | online
+                "language": language,
+            },
+            debug,
+        )
+    ]
+    if media == "online":
+        outcomes.append(
+            "character sheet "
+            + upload_pdf(
+                f"output/charactersheet_{id}_{language}_{media}.pdf",
+                {
+                    "world_identifier": id,
+                    "document": "character_sheet",
+                    "language": language,
+                },
+                debug,
+            )
+        )
+    return ", ".join(outcomes)
+
+
+def upload_pdf(pdf_path, data, debug=False):
     if debug:
         url = "http://localhost:8000/api/upload_rulebook"
     else:
         url = "https://phasesix.org/api/upload_rulebook"
 
-    api_key = os.environ.get("API_KEY")
-    if not api_key:
-        return "skipped: API key unavailable"
-
-    pdf_path = f"output/{id}_{language}_{media}.pdf"
     if not os.path.exists(pdf_path):
         return "skipped: PDF missing"
-
-    data = {
-        "world_identifier": id,
-        "variant": media,  # print | online
-        "language": language,
-    }
 
     try:
         with open(pdf_path, "rb") as f:
             files = {"file": (os.path.basename(pdf_path), f, "application/pdf")}
-            headers = {"Authorization": api_key}
+            headers = {"Authorization": os.environ.get("API_KEY")}
             resp = requests.post(url, data=data, files=files, headers=headers, timeout=120)
     except Exception as e:
         return f"failed: {e}"

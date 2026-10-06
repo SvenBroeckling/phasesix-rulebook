@@ -1059,21 +1059,55 @@ Die Klamm-Ziege rammt ihr Ziel mit ihren massiven Hörnern. Es muss eine Probe a
 \section{Magisch}
 
 
-\begin{foe}{Kompostfee}
-{\small\itshape Die Kompostfee ist ein sonderbares, magisches Wesen. Sie lebte einst im Kompost der Hexe Mare, im Mittelalter auf der Erde, unweit der Stadt Aquisgrani. Mare und sie verbinden ein besonderes Band, welches auch auf magische Weise geprägt ist.\par}
+\begin{foe}{Werwolf}
+{\small\itshape Der Werwolf ist ein Lebewesen, halb Wolf, halb Mensch. Bei Vollmond verwandelt sich der bis dahin normale Mensch in einen Wolf, welcher jedoch bis zu zwei Schritt groß werden kann und äußerst aggressiv ist. Jeder kann ein Werwolf werden, sobald er von einem bereits infizierten Werfolf gebissen wird.\par}
 \foerule
 \noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{2} &
+    \foestat{\trans{wounds_label}}{12} &
     \foestat{\trans{movement_label}}{8} &
     \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{2} &
-    \foestat{\trans{dexterity_label}}{5} &
+    \foestat{\trans{strength_label}}{5} &
+    \foestat{\trans{dexterity_label}}{3} &
     \foestat{\trans{mind_label}}{3}
 \end{tabular*}
 \foerule
-\foetrait{\trans{resistances_label}}{Magie}
+\foeaction{Biss}{8}{Durchschlag 1, Blutend 1}
+\foeaction{Krallen}{8}{Blutend 1}
+\end{foe}
+
+\begin{foe}{Schillerwal}
+{\small\itshape Der Schillerwal ist ein 50 Schritt langer massiger Wal, welcher in der Lage ist in Gefahrensituationen seine Hautfarbe der Umgebung anzupassen. Durch das Schillern wie es die Walfänger nennen kann der Wal kaum noch geortet werden. Es handelt sich hier um ein Tier, welches wohl instinktiv Magie anwenden kann.\par}
 \foerule
-\foeaction{Energiekugel}{2}{Durchschlag 2, Geschockt 1}
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{40} &
+    \foestat{\trans{movement_label}}{8} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{5} &
+    \foestat{\trans{dexterity_label}}{3} &
+    \foestat{\trans{mind_label}}{4}
+\end{tabular*}
+\foerule
+\foetrait{\trans{resistances_label}}{Kälte, Magie, Feuer}
+\foerule
+\foeaction{Rammen}{10}{Der Wal vermag seine Opfer, mitunter ganze Schiffe, zu rammen. Der Wurf verursacht Durchschlag 2. Gelingt der Wurf mit mehr als 5 Erfolgen, so verschlingt der Wal sein Opfer.}
+\foeaction{Wilde Magie}{10}{Der Wal wirkt einen Zauber der Elementarmagie, ein Wirken der Ginae oder des Duglaraan. Der Zauber wird intuitiv gewirkt und tritt mit einer \textbf{Stärke} gemäß den Erfolgen dieses Wurfs in Erscheinung.}
+\end{foe}
+
+\begin{foe}{Bork}
+{\small\itshape Diese riesenhaften Schweine sind eigentlich von gutmütiger Natur. Wird ihr Lebensraum jedoch eingeschränkt oder sie in eine Falle getrieben, so wehren sie sich. Sie sind magische Wesen, und beherrschen das magische Rammen von Gegnern.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{8} &
+    \foestat{\trans{movement_label}}{6} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{3} &
+    \foestat{\trans{dexterity_label}}{3} &
+    \foestat{\trans{mind_label}}{3}
+\end{tabular*}
+\foerule
+\foeaction{Magisches Rammen}{7}{Das Bork stürmt auf sein Opfer zu und verbindet Bewegung mit Angriff. Durchschlag 2}
+\foeaction{Rammen}{6}{Durchschlag 1}
+\foeaction{Beissen}{5}{Durchschlag 1}
 \end{foe}
 
 \begin{foe}{Fel'war}
@@ -1093,61 +1127,6 @@ Die Klamm-Ziege rammt ihr Ziel mit ihren massiven Hörnern. Es muss eine Probe a
 \foeaction{Krallen}{6}{Blutend 1}
 \foeaction{Schnabel}{5}{Blutend 1}
 \foeaction{Luftstoss}{5}{Ein magischer Schwall Luft stößt das Opfer W6 Meter nach hinten und verursacht \textbf{Stärke} Wunden und Schock 1.}
-\end{foe}
-
-\begin{foe}{Baumplage}
-{\small\itshape Erwachte Pflanzen, ausgestattet mit den Kräften der Intelligenz und der Beweglichkeit, überfallen die von der Finsternis verdorbenen Länder. Indem sie die Finsternis aus dem Boden trinken, erfüllen sie den Willen eines uralten Bösen und versuchen, dieses Böse zu verbreiten, wo immer sie können.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{6} &
-    \foestat{\trans{movement_label}}{2} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{4} &
-    \foestat{\trans{dexterity_label}}{1} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
-\foerule
-\foetrait{\trans{resistances_label}}{Wasser, Feuer}
-\foerule
-\foeaction{Wurzelpeitsche}{7}{Vergiftet 1}
-\end{foe}
-
-\begin{foe}{Wasserelementar}
-{\small\itshape Das Wasserelementar ist ein elementares Wesen welches entweder unter der Gunst der Ginae oder des Duglaraan steht. Wasserelementare existieren nur auf der Elementarebene natürlich und können nur von Elementarmagier auf diese Welt gerufen werden.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{14} &
-    \foestat{\trans{movement_label}}{8} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{2} &
-    \foestat{\trans{dexterity_label}}{5} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
-\foerule
-\foetrait{\trans{resistances_label}}{Wasser, Magie, Feuer, Physikalischer Schaden}
-\foerule
-\foeaction{Spiegelbild}{8}{Ist der Wurf auf Spiegelbild gelungen  so erzeugt das Wasserelementar einen genauen Klon von sich, welcher alle seine Werte erhält. Die Fähigkeit kostet 1W6 Arkana, welche VOR dem Klonen abgezogen werden.}
-\foeaction{Schlag}{8}{Durchschlag 1}
-\foeaction{Wuchs}{6}{Das Wasserelementar wächst und verdoppelt sowohl seine maximalen, als auch seine aktuellen Wunden. Sobald die maximalen Wunden 100 erreichen wächst es nicht weiter.}
-\foeaction{Greifen}{8}{Greift das Wasserelementar ein Opfer, so zieht es dieses in seinen Körper. Das Opfer bekommt in jeder seiner Kampfrunden zwei Wunden Erstickungsschaden, kann sich jedoch mit einer Kraft oder Akrobatkprobe nach dem Schaden befreien.}
-\end{foe}
-
-\begin{foe}{Sethlarn}
-{\small\itshape Die Sethlarn sind eine magische Art von drachenartigen Wesen. Ihre Gestalt ist die von Drachen, jedoch ist ihre ledrige Haut grob und schwarz. Ihre Augen schimmern in einem fahlen Gelb. Sie erreichen eine Größe von drei Schritt, und eine Flügelspannweite von fünf Schritt.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{18} &
-    \foestat{\trans{movement_label}}{10} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{3} &
-    \foestat{\trans{dexterity_label}}{4} &
-    \foestat{\trans{mind_label}}{3}
-\end{tabular*}
-\foerule
-\foetrait{\trans{resistances_label}}{Magie, Feuer, Schock}
-\foerule
-\foeaction{Krallen}{10}{Durchschlag 1, Bleeding 1}
-\foeaction{Dunkle Magie}{8}{Die Sethlarn beherrschen die Zauber der Schwarzen und der Echsenmagie, die sie intuitiv einsetzen. Gelingt dieser Wurf, so tritt der Effekt eines Zaubers mit \textbf{Stärke} entsprechend den Erfolgen in Kraft.}
 \end{foe}
 
 \begin{foe}{Steinelementar}
@@ -1171,56 +1150,94 @@ Die Klamm-Ziege rammt ihr Ziel mit ihren massiven Hörnern. Es muss eine Probe a
 Will sich ein Gegner durch die Spitzen bewegen, muss er einen Geschickwurf machen. Gelingt ihm dieser Wurf nicht, so muss er drei Treffer hinnehmen.}
 \end{foe}
 
-\begin{foe}{Schattenkriecher}
-{\small\itshape Erschaffen vom Schwarzmagier Ortan sind die Schattenkriecher humanoide Wesen. Sie leben in den nördlichen Wäldern Asgorans, wo sie künstlich durch Magie erschaffen wurden.\par}
+\begin{foe}{Wasserelementar}
+{\small\itshape Das Wasserelementar ist ein elementares Wesen welches entweder unter der Gunst der Ginae oder des Duglaraan steht. Wasserelementare existieren nur auf der Elementarebene natürlich und können nur von Elementarmagier auf diese Welt gerufen werden.\par}
 \foerule
 \noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{8} &
-    \foestat{\trans{movement_label}}{5} &
-    \foestat{\trans{stress_label}}{2\,/\,3} \\[0.6ex]
+    \foestat{\trans{wounds_label}}{14} &
+    \foestat{\trans{movement_label}}{8} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
     \foestat{\trans{strength_label}}{2} &
-    \foestat{\trans{dexterity_label}}{4} &
+    \foestat{\trans{dexterity_label}}{5} &
     \foestat{\trans{mind_label}}{2}
 \end{tabular*}
 \foerule
-\foetrait{\trans{resistances_label}}{Magie, Licht}
+\foetrait{\trans{resistances_label}}{Wasser, Magie, Feuer, Physikalischer Schaden}
 \foerule
-\foeaction{Krallen}{6}{Durchschlag 1}
-\foeaction{Schattenwolke}{8}{Der Schattenkriecher spuckt eine Wolke aus reinem Schatten, die alles Licht in einer Sphäre mit einem Radius entsprechend der Erfolge des Wurfs verschlingt. Diese vollkommene Finsternis erhöht den Mindestwurf aller Charaktere außer dem Schattenkriecher um 4.
-
-Die Sphäre bleibt für 2 Kampfrunden bestehen und richtet keinen Schaden an. Nachtsicht verhindert den Malus auf den Mindestwurf nicht.}
+\foeaction{Spiegelbild}{8}{Ist der Wurf auf Spiegelbild gelungen  so erzeugt das Wasserelementar einen genauen Klon von sich, welcher alle seine Werte erhält. Die Fähigkeit kostet 1W6 Arkana, welche VOR dem Klonen abgezogen werden.}
+\foeaction{Schlag}{8}{Durchschlag 1}
+\foeaction{Wuchs}{6}{Das Wasserelementar wächst und verdoppelt sowohl seine maximalen, als auch seine aktuellen Wunden. Sobald die maximalen Wunden 100 erreichen wächst es nicht weiter.}
+\foeaction{Greifen}{8}{Greift das Wasserelementar ein Opfer, so zieht es dieses in seinen Körper. Das Opfer bekommt in jeder seiner Kampfrunden zwei Wunden Erstickungsschaden, kann sich jedoch mit einer Kraft oder Akrobatkprobe nach dem Schaden befreien.}
 \end{foe}
 
-\begin{foe}{Schleimhüpfer}
-{\small\itshape Die Gestalt eines Schleimhüpfers ist am ehesten mit der eines kleinen Boldes, welcher sich gedrungen und dem Boden nahe fortbewegt. Der Name rührt von der Art der Fortbewegung her, der Schleimhüpfer bewegt sich mit einem hüpfenden, fast taumelnden Gang fort. Sein dunkler Körper ist bedeckt mit einem Schleim, den der Schleimhüpfer selbst erzeugt. Der Schleim brennt auf der Haut, und verursacht eine deutliche Rötung.\par}
+\begin{foe}{Kompostfee}
+{\small\itshape Die Kompostfee ist ein sonderbares, magisches Wesen. Sie lebte einst im Kompost der Hexe Mare, im Mittelalter auf der Erde, unweit der Stadt Aquisgrani. Mare und sie verbinden ein besonderes Band, welches auch auf magische Weise geprägt ist.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{2} &
+    \foestat{\trans{movement_label}}{8} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{2} &
+    \foestat{\trans{dexterity_label}}{5} &
+    \foestat{\trans{mind_label}}{3}
+\end{tabular*}
+\foerule
+\foetrait{\trans{resistances_label}}{Magie}
+\foerule
+\foeaction{Energiekugel}{2}{Durchschlag 2, Geschockt 1}
+\end{foe}
+
+\begin{foe}{Sethlarn}
+{\small\itshape Die Sethlarn sind eine magische Art von drachenartigen Wesen. Ihre Gestalt ist die von Drachen, jedoch ist ihre ledrige Haut grob und schwarz. Ihre Augen schimmern in einem fahlen Gelb. Sie erreichen eine Größe von drei Schritt, und eine Flügelspannweite von fünf Schritt.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{18} &
+    \foestat{\trans{movement_label}}{10} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{3} &
+    \foestat{\trans{dexterity_label}}{4} &
+    \foestat{\trans{mind_label}}{3}
+\end{tabular*}
+\foerule
+\foetrait{\trans{resistances_label}}{Magie, Feuer, Schock}
+\foerule
+\foeaction{Krallen}{10}{Durchschlag 1, Bleeding 1}
+\foeaction{Dunkle Magie}{8}{Die Sethlarn beherrschen die Zauber der Schwarzen und der Echsenmagie, die sie intuitiv einsetzen. Gelingt dieser Wurf, so tritt der Effekt eines Zaubers mit \textbf{Stärke} entsprechend den Erfolgen in Kraft.}
+\end{foe}
+
+\begin{foe}{Imps}
+{\small\itshape Die Imps sind kleine 30cm hohe humanoide Wesen von dürrer knorriger Gestalt und kleinen roten funkelnden Augen. Ihre runzelige Haut ist von kleinen Knötchen bedeckt und von grauer bis brauner Farbe. Auch wenn es so scheint, sind nicht mit den Bolden verwandt.\par}
 \foerule
 \noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
     \foestat{\trans{wounds_label}}{4} &
     \foestat{\trans{movement_label}}{3} &
     \foestat{\trans{stress_label}}{--} \\[0.6ex]
     \foestat{\trans{strength_label}}{2} &
-    \foestat{\trans{dexterity_label}}{2} &
-    \foestat{\trans{mind_label}}{3}
+    \foestat{\trans{dexterity_label}}{3} &
+    \foestat{\trans{mind_label}}{4}
 \end{tabular*}
 \foerule
-\foeaction{Brennender Schleim}{6}{Wird man von dem Schleim des Schleimhüpfers benetzt, so verursacht der Schleim eine Wunde pro Kampfrunde, bis er abgewischt wird. Dabei brennt die benetzte Stelle fürchterlich.}
-\foeaction{Ersticken}{4}{Kommt der Schleimhüpfer in Bedrängnis, so versucht er, dem Angreifer ins Gesicht zu springen. Gelingt ihm dies (ein Erfolg auf dieser Aktion), so nimmt das Opfer zwei Wunden pro Kampfrunde hin, bis es sich mit einer Kraftprobe von dem Schleimhüpfer befreit hat.}
+\foeaction{Krallen}{5}{Blutend 1}
+\foeaction{Elementarmagie}{10}{Der Imp spricht einen Zauber der Elementarmagie, der seinem Element zugetan ist. Die Erfolge dieses Wurfs ergeben die \textbf{Stärke} des Zaubers.}
 \end{foe}
 
-\begin{foe}{Werwolf}
-{\small\itshape Der Werwolf ist ein Lebewesen, halb Wolf, halb Mensch. Bei Vollmond verwandelt sich der bis dahin normale Mensch in einen Wolf, welcher jedoch bis zu zwei Schritt groß werden kann und äußerst aggressiv ist. Jeder kann ein Werwolf werden, sobald er von einem bereits infizierten Werfolf gebissen wird.\par}
+\begin{foe}{Ganark}
+{\small\itshape Ganark ist ein Wesen, welches in verzauberten Wäldern anzutreffen ist. Vom Habitus her ähnelt er einem Kobold, es bereitet ihm Unterhaltung, Fremde zu verwirren.\par}
 \foerule
 \noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{12} &
-    \foestat{\trans{movement_label}}{8} &
+    \foestat{\trans{wounds_label}}{4} &
+    \foestat{\trans{movement_label}}{6} &
     \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{5} &
+    \foestat{\trans{strength_label}}{2} &
     \foestat{\trans{dexterity_label}}{3} &
-    \foestat{\trans{mind_label}}{3}
+    \foestat{\trans{mind_label}}{5}
 \end{tabular*}
 \foerule
-\foeaction{Biss}{8}{Durchschlag 1, Blutend 1}
-\foeaction{Krallen}{8}{Blutend 1}
+\foetrait{\trans{resistances_label}}{Magie, Aktionen stehlen}
+\foerule
+\foeaction{Verwirren}{8}{Das Opfer ist für 1W3 Kampfrunden verwirrt. Der Mindestwurf aller Würfe ist um die Anzahl der Erfolge angehoben, die Ganark bei diesem Verwirren Wurf erzielt.}
+\foeaction{Kratzen}{4}{Ganark kratzt das Opfer (Durchschlag 1)}
+\foeaction{Verschwimmen}{6}{Ganark bricht das Licht um sich und lässt sein Form verschwimmen. Für \textit{Zauberstärke} Runden sind Angriffe gegen ihn erschwert (Mindestwurf +1).}
 \end{foe}
 
 \begin{foe}{Bolde}
@@ -1240,21 +1257,89 @@ Die Sphäre bleibt für 2 Kampfrunden bestehen und richtet keinen Schaden an. Na
 \foeaction{Wilde Magie}{8}{Der Bold wirkt einen Zauber der Elementarmagie, der Zauberei oder des Schamanismus. Die Erfolge dieses Wurfs stellen die \textbf{Stärke} des Zaubers dar.}
 \end{foe}
 
-\begin{foe}{Einhorn}
-{\small\itshape Das Einhorn (von silk. licorne - das Reine) ist ein Tier, welches dem Pferd in Gestalt und Größe ähnelt, jedoch schlanker gebaut ist und auf seiner Stirn ein Horn trägt.\par}
+\begin{foe}{Nymphen}
+{\small\itshape Nymphen sind Diener der Titanin Ginae, eineinhalb Schritt hohe Frauengestalten, die Merkmale von Wasserbewohnern an ihrem Leibe tragen. Ihre liebste Beschäftigung ist das Spiel mit der Harfe oder der Seemuschelflöte und das Verabreichen von feuchten Küssen.\par}
 \foerule
 \noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{14} &
-    \foestat{\trans{movement_label}}{8} &
+    \foestat{\trans{wounds_label}}{6} &
+    \foestat{\trans{movement_label}}{4} &
     \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{3} &
-    \foestat{\trans{dexterity_label}}{3} &
-    \foestat{\trans{mind_label}}{8}
+    \foestat{\trans{strength_label}}{2} &
+    \foestat{\trans{dexterity_label}}{2} &
+    \foestat{\trans{mind_label}}{3}
 \end{tabular*}
 \foerule
 \foetrait{\trans{resistances_label}}{Magie}
 \foerule
-\foeaction{Wilde Magie}{12}{Das Einhorn kann Zauber der Elementarmagie, der Weissen Magie und des Schamanismus wirken. Die Erfolge dieses Wurfs werden die \textbf{Stäke} des Zaubers.}
+\foeaction{Ginaes Wirken}{6}{Nymphen können die Titanin Ginae anrufen und ihr Wirken erbitten.}
+\foeaction{Wassermagie}{10}{Nymphen können Zauber der Elementarmagie und Zauberei sprechen, die in Verbindung mit dem Wasser stehen. Die Erfolge dieses Wurfs geben die \textbf{Stärke} des Zaubers an.}
+\end{foe}
+
+\begin{foe}{Schleimhüpfer}
+{\small\itshape Die Gestalt eines Schleimhüpfers ist am ehesten mit der eines kleinen Boldes, welcher sich gedrungen und dem Boden nahe fortbewegt. Der Name rührt von der Art der Fortbewegung her, der Schleimhüpfer bewegt sich mit einem hüpfenden, fast taumelnden Gang fort. Sein dunkler Körper ist bedeckt mit einem Schleim, den der Schleimhüpfer selbst erzeugt. Der Schleim brennt auf der Haut, und verursacht eine deutliche Rötung.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{4} &
+    \foestat{\trans{movement_label}}{3} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{2} &
+    \foestat{\trans{dexterity_label}}{2} &
+    \foestat{\trans{mind_label}}{3}
+\end{tabular*}
+\foerule
+\foeaction{Brennender Schleim}{6}{Wird man von dem Schleim des Schleimhüpfers benetzt, so verursacht der Schleim eine Wunde pro Kampfrunde, bis er abgewischt wird. Dabei brennt die benetzte Stelle fürchterlich.}
+\foeaction{Ersticken}{4}{Kommt der Schleimhüpfer in Bedrängnis, so versucht er, dem Angreifer ins Gesicht zu springen. Gelingt ihm dies (ein Erfolg auf dieser Aktion), so nimmt das Opfer zwei Wunden pro Kampfrunde hin, bis es sich mit einer Kraftprobe von dem Schleimhüpfer befreit hat.}
+\end{foe}
+
+\begin{foe}{Riesen}
+{\small\itshape Sowohl in den nördlichen Wäldern nahe des Tal des Vergessens, als auch im Süden unweit der Gebiete der Xordai gibt es Riesen. Diese gigantischen, menschenartigen Wesen leben ihre eigene Kultur, haben ihre eigene Sprache, und halten sich von den Menschen fern.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{25} &
+    \foestat{\trans{movement_label}}{8} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{6} &
+    \foestat{\trans{dexterity_label}}{2} &
+    \foestat{\trans{mind_label}}{2}
+\end{tabular*}
+\foerule
+\foeaction{Hieb}{12}{Schock 1}
+\end{foe}
+
+\begin{foe}{Ventrikulum}
+{\small\itshape Eines der wohl seltsamsten Wesen Tirakans ist das Ventrikulum. Wenngleich Beobachter der vergangenen Jahrhunderte es als untotes Wesen klassifizierten muss es doch eher als rein magische Entität gelten. Trotzdem besteht das Ventrikulum aus den toten Überresten eines Menschen, welche magisch zum Leben erweckt wurden.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{15} &
+    \foestat{\trans{movement_label}}{6} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{1} &
+    \foestat{\trans{dexterity_label}}{3} &
+    \foestat{\trans{mind_label}}{5}
+\end{tabular*}
+\foerule
+\foetrait{\trans{resistances_label}}{Kälte, Magie, Gift, Schock}
+\foerule
+\foeaction{Telekinese}{8}{Mittels Konzentration vermag das Ventrikulum Objekte im Umkreis von 10 Schritt bis zu einem Gewicht von 50 Stein zu bewegen. Für je ein Arkana pro 3 Stein kann das Gewicht diese 50 Stein auch überschreiten.
+
+Der Gegenstand kann mit beliebiger Geschwindigkeit bewegt werden, so dass auch Gegenstände mit großer Geschwindigkeit gegen ein Opfer geschleudert werden können. Der Schaden hierbei wird vom Spielleiter festgelegt und richtet sich nach Art und Geschwindigkeit des Gegenstands. Es können auch Lebende Wesen bewegt werden.}
+\foeaction{Geistkontrolle}{6}{Das Ventrikulum kontrolliert den Geist eines intelligenten Wesens. Hierbei kann das Ventrikulum die Handlungen des Opfers komplett kontrollieren, muss jedoch jede Kampfrunde eine seiner Aktionen dafür aufwenden die Kontrolle aufrecht zu erhalten.}
+\foeaction{Dyspnoe}{6}{Das Ventrikulum vermag es ein Opfer magisch zu würgen. Um das Würgen aufrecht zu erhalten muss jede Kampfrunde eine Aktion aufgewendet werden. Das gewürgte Opfer nimmt in der ersten Kampfrunde eine Wunde. Der Schaden verdoppelt sich jede Kampfrunde.}
+\foeaction{Sprung}{8}{Innerhalb einer Aktion vermag das Ventrikulum zu einer beliebigen sichtbaren Position im Umkreis von 10 Schritt zu springen.}
+\foeaction{Blitzgewitter}{12}{Aus den Nervenenden des Ventrikulums strömen Blitze, welche in einem Kegel von 90 Grad bei einer Reichweite von 10 Schritt an allen darin befindlichen Lebewesen Treffer entsprechend der Erfolge dieses Wurfs pro Kampfrunde macht. Um das Blitzgewitter aufrecht zu erhalten muss das Ventrikulum eine Aktion pro Runde aufwenden.}
+\end{foe}
+
+\begin{foe}{Chronars Segen}
+{\small\itshape Dieser als Chronars Segen bekannter Falter kommt nur sehr selten auf Tirakan vor. Man sagt ihm nach er lande nachts auf dem Haupt von schwer Kranken oder Verwundeten, heilt diese oder begleitet sie schmerzlindernd in das Reich der Toten.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{1} &
+    \foestat{\trans{movement_label}}{2} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{1} &
+    \foestat{\trans{dexterity_label}}{2} &
+    \foestat{\trans{mind_label}}{4}
+\end{tabular*}
 \end{foe}
 
 \begin{foe}{Babas Haus}
@@ -1275,56 +1360,114 @@ Die Sphäre bleibt für 2 Kampfrunden bestehen und richtet keinen Schaden an. Na
 \foeaction{Steinwurf}{8}{Steinwurf}
 \end{foe}
 
-\begin{foe}{Schillerwal}
-{\small\itshape Der Schillerwal ist ein 50 Schritt langer massiger Wal, welcher in der Lage ist in Gefahrensituationen seine Hautfarbe der Umgebung anzupassen. Durch das Schillern wie es die Walfänger nennen kann der Wal kaum noch geortet werden. Es handelt sich hier um ein Tier, welches wohl instinktiv Magie anwenden kann.\par}
+\begin{foe}{Basilisk}
+{\small\itshape Von allen uns bekannten Wesen und Geschöpfen ist keines gefährlicher und todbringender als der Basilisk - anders auch genannt der König der Schlangen. Jenes Wesen wird aus einem Hühnerei geboren, dass von einer Krähe ausgebrütet wird. Das Gift des Basiliken ist tödlich.\par}
 \foerule
 \noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{40} &
-    \foestat{\trans{movement_label}}{8} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{5} &
-    \foestat{\trans{dexterity_label}}{3} &
-    \foestat{\trans{mind_label}}{4}
-\end{tabular*}
-\foerule
-\foetrait{\trans{resistances_label}}{Kälte, Magie, Feuer}
-\foerule
-\foeaction{Rammen}{10}{Der Wal vermag seine Opfer, mitunter ganze Schiffe, zu rammen. Der Wurf verursacht Durchschlag 2. Gelingt der Wurf mit mehr als 5 Erfolgen, so verschlingt der Wal sein Opfer.}
-\foeaction{Wilde Magie}{10}{Der Wal wirkt einen Zauber der Elementarmagie, ein Wirken der Ginae oder des Duglaraan. Der Zauber wird intuitiv gewirkt und tritt mit einer \textbf{Stärke} gemäß den Erfolgen dieses Wurfs in Erscheinung.}
-\end{foe}
-
-\begin{foe}{Imps}
-{\small\itshape Die Imps sind kleine 30cm hohe humanoide Wesen von dürrer knorriger Gestalt und kleinen roten funkelnden Augen. Ihre runzelige Haut ist von kleinen Knötchen bedeckt und von grauer bis brauner Farbe. Auch wenn es so scheint, sind nicht mit den Bolden verwandt.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{4} &
-    \foestat{\trans{movement_label}}{3} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{2} &
-    \foestat{\trans{dexterity_label}}{3} &
-    \foestat{\trans{mind_label}}{4}
-\end{tabular*}
-\foerule
-\foeaction{Krallen}{5}{Blutend 1}
-\foeaction{Elementarmagie}{10}{Der Imp spricht einen Zauber der Elementarmagie, der seinem Element zugetan ist. Die Erfolge dieses Wurfs ergeben die \textbf{Stärke} des Zaubers.}
-\end{foe}
-
-\begin{foe}{Nymphen}
-{\small\itshape Nymphen sind Diener der Titanin Ginae, eineinhalb Schritt hohe Frauengestalten, die Merkmale von Wasserbewohnern an ihrem Leibe tragen. Ihre liebste Beschäftigung ist das Spiel mit der Harfe oder der Seemuschelflöte und das Verabreichen von feuchten Küssen.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{6} &
+    \foestat{\trans{wounds_label}}{12} &
     \foestat{\trans{movement_label}}{4} &
     \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{2} &
-    \foestat{\trans{dexterity_label}}{2} &
-    \foestat{\trans{mind_label}}{3}
+    \foestat{\trans{strength_label}}{3} &
+    \foestat{\trans{dexterity_label}}{4} &
+    \foestat{\trans{mind_label}}{5}
+\end{tabular*}
+\foerule
+\foetrait{\trans{resistances_label}}{Magie, Feuer, Schock, Aktionen stehlen}
+\foerule
+\foeaction{Biss}{10}{Durchschlag 1, Vergiften 6}
+\foeaction{Tödlicher Blick}{10}{Der Blick des Basilisken ist gleichermaßen paralysierend als auch tödlich. Trifft der Blick jemanden direkt verursacht er 20 Treffer. Trifft er jemanden über eine Reflektion so verursacht er 2W6 Treffer und paralysiert das Opfer auf unbestimmte Zeit.}
+\end{foe}
+
+\begin{foe}{Einhorn}
+{\small\itshape Das Einhorn (von silk. licorne - das Reine) ist ein Tier, welches dem Pferd in Gestalt und Größe ähnelt, jedoch schlanker gebaut ist und auf seiner Stirn ein Horn trägt.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{14} &
+    \foestat{\trans{movement_label}}{8} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{3} &
+    \foestat{\trans{dexterity_label}}{3} &
+    \foestat{\trans{mind_label}}{8}
 \end{tabular*}
 \foerule
 \foetrait{\trans{resistances_label}}{Magie}
 \foerule
-\foeaction{Ginaes Wirken}{6}{Nymphen können die Titanin Ginae anrufen und ihr Wirken erbitten.}
-\foeaction{Wassermagie}{10}{Nymphen können Zauber der Elementarmagie und Zauberei sprechen, die in Verbindung mit dem Wasser stehen. Die Erfolge dieses Wurfs geben die \textbf{Stärke} des Zaubers an.}
+\foeaction{Wilde Magie}{12}{Das Einhorn kann Zauber der Elementarmagie, der Weissen Magie und des Schamanismus wirken. Die Erfolge dieses Wurfs werden die \textbf{Stäke} des Zaubers.}
+\end{foe}
+
+\begin{foe}{Gemeine Flugechse}
+{\small\itshape Die gemeine Flugechse hat zwei Beine und zwei ledrige Flügel. Auf dem Boden müßen sie sich mit ihren Flügeln abstützen, in der Luft aber sind diese schlanken Echsen flinkge und schnelle Flieger. Ihre mit kleinen grünen Schuppen bedeckte Haut, bietet ihr einen recht guten Schutz, und besonders kräftigen Flugechsen kann man auch noch eine leichte metallverstärkte Lederrüstung anlegen.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{10} &
+    \foestat{\trans{movement_label}}{10} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{3} &
+    \foestat{\trans{dexterity_label}}{2} &
+    \foestat{\trans{mind_label}}{4}
+\end{tabular*}
+\foerule
+\foeaction{Biss}{8}{Durchschlag 1, Blutend 1}
+\foeaction{Krallen}{8}{Durchschlag 2}
+\end{foe}
+
+\begin{foe}{Schattenkriecher}
+{\small\itshape Erschaffen vom Schwarzmagier Ortan sind die Schattenkriecher humanoide Wesen. Sie leben in den nördlichen Wäldern Asgorans, wo sie künstlich durch Magie erschaffen wurden.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{8} &
+    \foestat{\trans{movement_label}}{5} &
+    \foestat{\trans{stress_label}}{2\,/\,3} \\[0.6ex]
+    \foestat{\trans{strength_label}}{2} &
+    \foestat{\trans{dexterity_label}}{4} &
+    \foestat{\trans{mind_label}}{2}
+\end{tabular*}
+\foerule
+\foetrait{\trans{resistances_label}}{Magie, Licht}
+\foerule
+\foeaction{Krallen}{6}{Durchschlag 1}
+\foeaction{Schattenwolke}{8}{Der Schattenkriecher spuckt eine Wolke aus reinem Schatten, die alles Licht in einer Sphäre mit einem Radius entsprechend der Erfolge des Wurfs verschlingt. Diese vollkommene Finsternis erhöht den Mindestwurf aller Charaktere außer dem Schattenkriecher um 4.
+
+Die Sphäre bleibt für 2 Kampfrunden bestehen und richtet keinen Schaden an. Nachtsicht verhindert den Malus auf den Mindestwurf nicht.}
+\end{foe}
+
+\begin{foe}{Baumplage}
+{\small\itshape Erwachte Pflanzen, ausgestattet mit den Kräften der Intelligenz und der Beweglichkeit, überfallen die von der Finsternis verdorbenen Länder. Indem sie die Finsternis aus dem Boden trinken, erfüllen sie den Willen eines uralten Bösen und versuchen, dieses Böse zu verbreiten, wo immer sie können.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{6} &
+    \foestat{\trans{movement_label}}{2} &
+    \foestat{\trans{stress_label}}{--} \\[0.6ex]
+    \foestat{\trans{strength_label}}{4} &
+    \foestat{\trans{dexterity_label}}{1} &
+    \foestat{\trans{mind_label}}{2}
+\end{tabular*}
+\foerule
+\foetrait{\trans{resistances_label}}{Wasser, Feuer}
+\foerule
+\foeaction{Wurzelpeitsche}{7}{Vergiftet 1}
+\end{foe}
+
+\begin{foe}{Beseelte Statue}
+{\small\itshape Manchmal wird ein Geist oder eine magische Präsenz in eine Statue gebannt. Diese Statuen sind aus Stein, von ihrem Schöpfer gemeißelt. Aber der Geist der Vergangenheit lebt in ihnen und erweckt sie zu geisterhaftem Leben. Die Seele ihres Vorbildes verbindet sich mit dem steinernen Körper und wird lebendig.\par}
+\foerule
+\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+    \foestat{\trans{wounds_label}}{12} &
+    \foestat{\trans{movement_label}}{2} &
+    \foestat{\trans{stress_label}}{1\,/\,2} \\[0.6ex]
+    \foestat{\trans{strength_label}}{5} &
+    \foestat{\trans{dexterity_label}}{1} &
+    \foestat{\trans{mind_label}}{2}
+\end{tabular*}
+\foerule
+\foetrait{\trans{resistances_label}}{Magie, Feuer, Gift, Schock}
+\foerule
+\foeaction{Temporaler Griff}{5}{Die Statue greift nach dem Opfer. Ist der Wurf gelungen, legt sie ihre kalten Hände auf den Körper des Opfers und blickt ihm in die Augen.
+
+In diesem Moment scheint das Opfer für den Betrachter zu verschwinden. Es ist jedoch nicht tot, sondern in eine Zeit vor 200 Jahren zurückversetzt. 
+
+Einmal pro Stunde darf das Opfer auf seinen Widerstand werfen. Gelingt der Wurf, so wird das Opfer in die heutige Zeit zurückversetzt. Misslingt der Wurf, bleibt das Opfer in der Zeit.}
+\foeaction{Blinzeln}{8}{Die beseelte Statue teleportiert sich an den gewünschten Zielort. Dieser kann bis zu \textbf{Stärke} Meter entfernt sein. Die Aktion ist nur möglich, wenn niemand auf die Statue schaut.}
 \end{foe}
 
 \begin{foe}{Schillerwal (Leviatan)}
@@ -1371,149 +1514,6 @@ Alle Angreifer im Nahbereich müssen eine Wahrnehmungs-Probe bestehen. Bei Misse
 \foeaction{Abtauchen}{12}{Der Wal zieht sich in die Tiefe zurück.
 
 Erhöht den RS für eine Runde um weitere +4 Schilde, während er sich aus dem Kampfbereich entfernt.}
-\end{foe}
-
-\begin{foe}{Bork}
-{\small\itshape Diese riesenhaften Schweine sind eigentlich von gutmütiger Natur. Wird ihr Lebensraum jedoch eingeschränkt oder sie in eine Falle getrieben, so wehren sie sich. Sie sind magische Wesen, und beherrschen das magische Rammen von Gegnern.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{8} &
-    \foestat{\trans{movement_label}}{6} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{3} &
-    \foestat{\trans{dexterity_label}}{3} &
-    \foestat{\trans{mind_label}}{3}
-\end{tabular*}
-\foerule
-\foeaction{Magisches Rammen}{7}{Das Bork stürmt auf sein Opfer zu und verbindet Bewegung mit Angriff. Durchschlag 2}
-\foeaction{Rammen}{6}{Durchschlag 1}
-\foeaction{Beissen}{5}{Durchschlag 1}
-\end{foe}
-
-\begin{foe}{Ganark}
-{\small\itshape Ganark ist ein Wesen, welches in verzauberten Wäldern anzutreffen ist. Vom Habitus her ähnelt er einem Kobold, es bereitet ihm Unterhaltung, Fremde zu verwirren.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{4} &
-    \foestat{\trans{movement_label}}{6} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{2} &
-    \foestat{\trans{dexterity_label}}{3} &
-    \foestat{\trans{mind_label}}{5}
-\end{tabular*}
-\foerule
-\foetrait{\trans{resistances_label}}{Magie, Aktionen stehlen}
-\foerule
-\foeaction{Verwirren}{8}{Das Opfer ist für 1W3 Kampfrunden verwirrt. Der Mindestwurf aller Würfe ist um die Anzahl der Erfolge angehoben, die Ganark bei diesem Verwirren Wurf erzielt.}
-\foeaction{Kratzen}{4}{Ganark kratzt das Opfer (Durchschlag 1)}
-\foeaction{Verschwimmen}{6}{Ganark bricht das Licht um sich und lässt sein Form verschwimmen. Für \textit{Zauberstärke} Runden sind Angriffe gegen ihn erschwert (Mindestwurf +1).}
-\end{foe}
-
-\begin{foe}{Gemeine Flugechse}
-{\small\itshape Die gemeine Flugechse hat zwei Beine und zwei ledrige Flügel. Auf dem Boden müßen sie sich mit ihren Flügeln abstützen, in der Luft aber sind diese schlanken Echsen flinkge und schnelle Flieger. Ihre mit kleinen grünen Schuppen bedeckte Haut, bietet ihr einen recht guten Schutz, und besonders kräftigen Flugechsen kann man auch noch eine leichte metallverstärkte Lederrüstung anlegen.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{10} &
-    \foestat{\trans{movement_label}}{10} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{3} &
-    \foestat{\trans{dexterity_label}}{2} &
-    \foestat{\trans{mind_label}}{4}
-\end{tabular*}
-\foerule
-\foeaction{Biss}{8}{Durchschlag 1, Blutend 1}
-\foeaction{Krallen}{8}{Durchschlag 2}
-\end{foe}
-
-\begin{foe}{Basilisk}
-{\small\itshape Von allen uns bekannten Wesen und Geschöpfen ist keines gefährlicher und todbringender als der Basilisk - anders auch genannt der König der Schlangen. Jenes Wesen wird aus einem Hühnerei geboren, dass von einer Krähe ausgebrütet wird. Das Gift des Basiliken ist tödlich.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{12} &
-    \foestat{\trans{movement_label}}{4} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{3} &
-    \foestat{\trans{dexterity_label}}{4} &
-    \foestat{\trans{mind_label}}{5}
-\end{tabular*}
-\foerule
-\foetrait{\trans{resistances_label}}{Magie, Feuer, Schock, Aktionen stehlen}
-\foerule
-\foeaction{Biss}{10}{Durchschlag 1, Vergiften 6}
-\foeaction{Tödlicher Blick}{10}{Der Blick des Basilisken ist gleichermaßen paralysierend als auch tödlich. Trifft der Blick jemanden direkt verursacht er 20 Treffer. Trifft er jemanden über eine Reflektion so verursacht er 2W6 Treffer und paralysiert das Opfer auf unbestimmte Zeit.}
-\end{foe}
-
-\begin{foe}{Beseelte Statue}
-{\small\itshape Manchmal wird ein Geist oder eine magische Präsenz in eine Statue gebannt. Diese Statuen sind aus Stein, von ihrem Schöpfer gemeißelt. Aber der Geist der Vergangenheit lebt in ihnen und erweckt sie zu geisterhaftem Leben. Die Seele ihres Vorbildes verbindet sich mit dem steinernen Körper und wird lebendig.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{12} &
-    \foestat{\trans{movement_label}}{2} &
-    \foestat{\trans{stress_label}}{1\,/\,2} \\[0.6ex]
-    \foestat{\trans{strength_label}}{5} &
-    \foestat{\trans{dexterity_label}}{1} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
-\foerule
-\foetrait{\trans{resistances_label}}{Magie, Feuer, Gift, Schock}
-\foerule
-\foeaction{Temporaler Griff}{5}{Die Statue greift nach dem Opfer. Ist der Wurf gelungen, legt sie ihre kalten Hände auf den Körper des Opfers und blickt ihm in die Augen.
-
-In diesem Moment scheint das Opfer für den Betrachter zu verschwinden. Es ist jedoch nicht tot, sondern in eine Zeit vor 200 Jahren zurückversetzt. 
-
-Einmal pro Stunde darf das Opfer auf seinen Widerstand werfen. Gelingt der Wurf, so wird das Opfer in die heutige Zeit zurückversetzt. Misslingt der Wurf, bleibt das Opfer in der Zeit.}
-\foeaction{Blinzeln}{8}{Die beseelte Statue teleportiert sich an den gewünschten Zielort. Dieser kann bis zu \textbf{Stärke} Meter entfernt sein. Die Aktion ist nur möglich, wenn niemand auf die Statue schaut.}
-\end{foe}
-
-\begin{foe}{Chronars Segen}
-{\small\itshape Dieser als Chronars Segen bekannter Falter kommt nur sehr selten auf Tirakan vor. Man sagt ihm nach er lande nachts auf dem Haupt von schwer Kranken oder Verwundeten, heilt diese oder begleitet sie schmerzlindernd in das Reich der Toten.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{1} &
-    \foestat{\trans{movement_label}}{2} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{1} &
-    \foestat{\trans{dexterity_label}}{2} &
-    \foestat{\trans{mind_label}}{4}
-\end{tabular*}
-\end{foe}
-
-\begin{foe}{Riesen}
-{\small\itshape Sowohl in den nördlichen Wäldern nahe des Tal des Vergessens, als auch im Süden unweit der Gebiete der Xordai gibt es Riesen. Diese gigantischen, menschenartigen Wesen leben ihre eigene Kultur, haben ihre eigene Sprache, und halten sich von den Menschen fern.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{25} &
-    \foestat{\trans{movement_label}}{8} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{6} &
-    \foestat{\trans{dexterity_label}}{2} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
-\foerule
-\foeaction{Hieb}{12}{Schock 1}
-\end{foe}
-
-\begin{foe}{Ventrikulum}
-{\small\itshape Eines der wohl seltsamsten Wesen Tirakans ist das Ventrikulum. Wenngleich Beobachter der vergangenen Jahrhunderte es als untotes Wesen klassifizierten muss es doch eher als rein magische Entität gelten. Trotzdem besteht das Ventrikulum aus den toten Überresten eines Menschen, welche magisch zum Leben erweckt wurden.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{15} &
-    \foestat{\trans{movement_label}}{6} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{1} &
-    \foestat{\trans{dexterity_label}}{3} &
-    \foestat{\trans{mind_label}}{5}
-\end{tabular*}
-\foerule
-\foetrait{\trans{resistances_label}}{Kälte, Magie, Gift, Schock}
-\foerule
-\foeaction{Telekinese}{8}{Mittels Konzentration vermag das Ventrikulum Objekte im Umkreis von 10 Schritt bis zu einem Gewicht von 50 Stein zu bewegen. Für je ein Arkana pro 3 Stein kann das Gewicht diese 50 Stein auch überschreiten.
-
-Der Gegenstand kann mit beliebiger Geschwindigkeit bewegt werden, so dass auch Gegenstände mit großer Geschwindigkeit gegen ein Opfer geschleudert werden können. Der Schaden hierbei wird vom Spielleiter festgelegt und richtet sich nach Art und Geschwindigkeit des Gegenstands. Es können auch Lebende Wesen bewegt werden.}
-\foeaction{Geistkontrolle}{6}{Das Ventrikulum kontrolliert den Geist eines intelligenten Wesens. Hierbei kann das Ventrikulum die Handlungen des Opfers komplett kontrollieren, muss jedoch jede Kampfrunde eine seiner Aktionen dafür aufwenden die Kontrolle aufrecht zu erhalten.}
-\foeaction{Dyspnoe}{6}{Das Ventrikulum vermag es ein Opfer magisch zu würgen. Um das Würgen aufrecht zu erhalten muss jede Kampfrunde eine Aktion aufgewendet werden. Das gewürgte Opfer nimmt in der ersten Kampfrunde eine Wunde. Der Schaden verdoppelt sich jede Kampfrunde.}
-\foeaction{Sprung}{8}{Innerhalb einer Aktion vermag das Ventrikulum zu einer beliebigen sichtbaren Position im Umkreis von 10 Schritt zu springen.}
-\foeaction{Blitzgewitter}{12}{Aus den Nervenenden des Ventrikulums strömen Blitze, welche in einem Kegel von 90 Grad bei einer Reichweite von 10 Schritt an allen darin befindlichen Lebewesen Treffer entsprechend der Erfolge dieses Wurfs pro Kampfrunde macht. Um das Blitzgewitter aufrecht zu erhalten muss das Ventrikulum eine Aktion pro Runde aufwenden.}
 \end{foe}
 
 
