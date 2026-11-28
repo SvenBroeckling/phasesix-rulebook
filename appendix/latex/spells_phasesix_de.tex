@@ -14,7 +14,7 @@
     \textbf{\trans{arcana_cost_label}:} & 1\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 1\\
-\textbf{\trans{duration_label}:} & 4W6 Minuten\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Magieniveau+1 W6 Minuten\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Illusion\\
 \textbf{\trans{variant_label}:} & Arkana\\
 \end{tabular}
@@ -46,7 +46,7 @@ Innerhalb eines Radius von \textbf{Stärke}+\textbf{Magieniveau} Metern hebt der
     \textbf{\trans{arcana_cost_label}:} & 1\\
     \textbf{\trans{range_label}:} & 200\\
     \textbf{\trans{actions_label}:} & 1\\
-\textbf{\trans{duration_label}:} & Stärke W6 Minuten\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Magieniveau W6 Minuten\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Illusion\\
 \textbf{\trans{variant_label}:} & Licht\\
 \end{tabular}
@@ -62,7 +62,7 @@ Im Sichtfeld des Zauberers entsteht an beliebiger Stelle ein Glitzern auf einer 
     \textbf{\trans{arcana_cost_label}:} & 2\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 1\\
-\textbf{\trans{duration_label}:} & Stärke*2 W6 Minuten\\    \textbf{\trans{concentration_label}:} & Ja \\
+\textbf{\trans{duration_label}:} & (Magieniveau+1)W6 Minuten\\    \textbf{\trans{concentration_label}:} & Ja \\
 \textbf{\trans{type_label}:} & Illusion\\
 \textbf{\trans{variant_label}:} & Arkana\\
 \end{tabular}
@@ -78,7 +78,7 @@ Die große Illusion! Im Radius von \textbf{Stärke}*20 Schritt um den Zauberer b
     \textbf{\trans{arcana_cost_label}:} & 1\\
     \textbf{\trans{range_label}:} & 2\\
     \textbf{\trans{actions_label}:} & 1\\
-\textbf{\trans{duration_label}:} & Stärke W6 Minuten\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Magieniveau W6 Minuten\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Illusion\\
 \textbf{\trans{variant_label}:} & Natur\\
 \end{tabular}
@@ -225,6 +225,94 @@ Fremdverwandlung: Der Zauber kann auf ein Ziel in Reichweite gewirkt werden. Die
 Teilaspekt-Wandlung: Es ist möglich, nur Teile des Körpers zu verändern (z. B. Kiemen wachsen lassen, die Haut verhärten oder Flügel formen).
 
 
+\subsection*{Blinder Fleck}
+
+\begin{tabular}{@{}ll@{}}
+    \textbf{\trans{spell_points_label}:} & 10\\
+    \textbf{\trans{arcana_cost_label}:} & 3\\
+    \textbf{\trans{range_label}:} & 0\\
+    \textbf{\trans{actions_label}:} & 1\\
+\textbf{\trans{duration_label}:} & Stärke Minuten\\    \textbf{\trans{concentration_label}:} & Ja \\
+\textbf{\trans{type_label}:} & Illusion\\
+\textbf{\trans{variant_label}:} & Licht\\
+\end{tabular}
+
+\begin{quote}
+Auf der Aufnahme geht die Tür ganz von allein auf. Dreimal.
+    \begin{flushright}
+    -- Ein Wachmann in Gütersloh
+    \end{flushright}
+\end{quote}
+
+Für \textbf{Stärke} Minuten ist das Ziel für Augen, Kameras, Drohnen und die erweiterte Realität unsichtbar. Hunde, Geister und Magier mit Magiekunde über \textbf{Stärke}+\textbf{Magieniveau} bemerken es trotzdem. Wer das Ziel berührt oder angreift, beendet den Zauber für sich.
+
+
+\subsection*{Rauschen}
+
+\begin{tabular}{@{}ll@{}}
+    \textbf{\trans{spell_points_label}:} & 7\\
+    \textbf{\trans{arcana_cost_label}:} & 2\\
+    \textbf{\trans{range_label}:} & 20\\
+    \textbf{\trans{actions_label}:} & 1\\
+\textbf{\trans{duration_label}:} & Stärke Runden\\    \textbf{\trans{concentration_label}:} & Ja \\
+\textbf{\trans{type_label}:} & Illusion\\
+\textbf{\trans{variant_label}:} & Energie\\
+\end{tabular}
+
+\begin{quote}
+Zehn Sekunden ohne Werbung. Ich habe geweint.
+    \begin{flushright}
+    -- Ein Passant unter den Stelzen
+    \end{flushright}
+\end{quote}
+
+Um einen Punkt in Reichweite zerfallen für \textbf{Stärke} Kampfrunden die erweiterte Realität und alle Funksignale in Störbilder, Radius \textbf{Magieniveau}×5 Meter. Drohnen verlieren die Verbindung und landen oder schweben ziellos, Kameras zeigen nur Rauschen. Proben auf Hacken im Bereich haben Mindestwurf +2, ICE erleidet jede Runde einen Treffer.
+
+
+\subsection*{Geliehene Sterne}
+
+\begin{tabular}{@{}ll@{}}
+    \textbf{\trans{spell_points_label}:} & 5\\
+    \textbf{\trans{arcana_cost_label}:} & 1\\
+    \textbf{\trans{range_label}:} & 0\\
+    \textbf{\trans{actions_label}:} & 1\\
+\textbf{\trans{duration_label}:} & Stärke Stunden\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{type_label}:} & Illusion\\
+\textbf{\trans{variant_label}:} & Licht\\
+\end{tabular}
+
+\begin{quote}
+Fünf Sterne für einen Abend. Morgen bin ich wieder ich.
+    \begin{flushright}
+    -- Eine Kundin von Henny Brockmann
+    \end{flushright}
+\end{quote}
+
+Für \textbf{Stärke} Stunden zeigt die erweiterte Realität über dem Kopf des Ziels einen Bürgerwert, den der Zaubernde wählt. Türsteher, Schleusen und Nachbarn sehen die geliehenen Sterne. Ein Prüfgerät des Ordnungsdienstes erkennt die Täuschung, wenn sein Benutzer mehr Erfolge auf Untersuchen erzielt als \textbf{Stärke}+\textbf{Magieniveau}.
+
+
+\subsection*{Fremdes Gesicht}
+
+\begin{tabular}{@{}ll@{}}
+    \textbf{\trans{spell_points_label}:} & 8\\
+    \textbf{\trans{arcana_cost_label}:} & 2\\
+    \textbf{\trans{range_label}:} & 0\\
+    \textbf{\trans{actions_label}:} & 2\\
+\textbf{\trans{duration_label}:} & Stärke Stunden\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{type_label}:} & Illusion\\
+\textbf{\trans{variant_label}:} & Licht\\
+\end{tabular}
+
+\begin{quote}
+Sie haben Ihre eigene Wohnung um 3 Uhr betreten. Bitte bewerten Sie Ihren Besuch.
+    \begin{flushright}
+    -- Ping von Hilde
+    \end{flushright}
+\end{quote}
+
+Für \textbf{Stärke} Stunden wirken Gesicht, Stimme und das Profil des Ziels in der Nachbarschaft wie die einer anderen Person, die der Zaubernde gesehen und gehört hat. Wer das Ziel gut kennt, darf auf Wahrnehmung werfen und erkennt es bei mehr Erfolgen als \textbf{Stärke}+\textbf{Magieniveau}.
+
+
 \section{Weisse Magie}
 
 
@@ -285,7 +373,7 @@ Der Zaubernde kann die magische Begabung und die Ausrichtung einer Person in sei
     \textbf{\trans{arcana_cost_label}:} & 1\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 1\\
-\textbf{\trans{duration_label}:} & Stärke Runden\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Magieniveau+1 Runden\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Beschwörung\\
 \textbf{\trans{variant_label}:} & Erde\\
 \end{tabular}
@@ -321,7 +409,7 @@ Aus der Hand des Zaubernden entfährt ein grellend weisser Lichtblitz, der auf b
     \textbf{\trans{arcana_cost_label}:} & 1\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 1\\
-\textbf{\trans{duration_label}:} & 5 Minuten\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Magieniveau+1 Minuten\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Widerrufung\\
 \textbf{\trans{variant_label}:} & Arkana\\
 \end{tabular}
@@ -373,7 +461,7 @@ Der Zaubernde erzeugt einen hellen Lichtkreis von \textbf{Stärke}*2 Metern Umkr
     \textbf{\trans{arcana_cost_label}:} & 3\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 1\\
-    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & 1 Sekunden\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Transmutation\\
 \textbf{\trans{variant_label}:} & Licht\\
 \end{tabular}
@@ -441,7 +529,7 @@ Die Wand bewegt sich mit einer Geschwindigkeit von \textbf{Magieniveau}+1 Schrit
     \textbf{\trans{arcana_cost_label}:} & 2\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 1\\
-\textbf{\trans{duration_label}:} & Magieniveau W6 Minuten\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Magieniveau Minuten\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Kontrolle\\
 \textbf{\trans{variant_label}:} & Geist\\
 \end{tabular}
@@ -451,7 +539,7 @@ Der Zaubernde lässt das Opfer glauben, dass er ein guter Freund von ihm ist, ja
 
 Das Opfer des Zaubers wirft auf seine Willenskraft. Erreicht er Erfolge in Höhe der \textbf{Stärke des Zaubers}, so ist der Zauber fehlgeschlagen, und das Opfer hat Kenntnis von dem Versuch der Verzauberung.
 
-Die Freundschaft hält \textbf{Maginiveau} Minuten an.
+Die Freundschaft hält \textbf{Magieniveau} Minuten an.
 
 
 \subsection*{Geister bannen}
@@ -584,6 +672,72 @@ Der Magus kann bis zu \textbf{Magieniveau} W6 Tage die Gesinnung, wie auch Ausri
 Der Zaubernde bannt eine vor ihm stattfindende Verwandlung. Der Verwandelnde darf mit seinem Magiekunde Wert gegen den Bann des Zaubernden würfeln, wobei der Mindestwurf des Zaubers um die \textbf{Stärke} des Verwandlung beenden Zaubers erhöht ist. Zeigt der Wurf einen Erfolg, so bleibt die Verwandlung bestehen.
 
 
+\subsection*{Wahrheitszwang}
+
+\begin{tabular}{@{}ll@{}}
+    \textbf{\trans{spell_points_label}:} & 6\\
+    \textbf{\trans{arcana_cost_label}:} & 2\\
+    \textbf{\trans{range_label}:} & 5\\
+    \textbf{\trans{actions_label}:} & 1\\
+\textbf{\trans{duration_label}:} & Stärke Minuten\\    \textbf{\trans{concentration_label}:} & Ja \\
+\textbf{\trans{type_label}:} & Kontrolle\\
+\textbf{\trans{variant_label}:} & Licht\\
+\end{tabular}
+
+\begin{quote}
+Ich darf schweigen? Steht das im Vertrag?
+    \begin{flushright}
+    -- Ein Zeuge bei der Vorsorge AG
+    \end{flushright}
+\end{quote}
+
+Für \textbf{Stärke} Minuten kann das Ziel nur sagen, was es für wahr hält. Es darf schweigen. Will es lügen, wirft es auf Willenskraft und braucht mehr Erfolge als \textbf{Stärke}+\textbf{Magieniveau}.
+
+
+\subsection*{Nachtschicht}
+
+\begin{tabular}{@{}ll@{}}
+    \textbf{\trans{spell_points_label}:} & 5\\
+    \textbf{\trans{arcana_cost_label}:} & 1\\
+    \textbf{\trans{range_label}:} & 0\\
+    \textbf{\trans{actions_label}:} & 1\\
+\textbf{\trans{duration_label}:} & Stärke Stunden\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{type_label}:} & Heilung\\
+\textbf{\trans{variant_label}:} & Licht\\
+\end{tabular}
+
+\begin{quote}
+Drei Schichten am Stück, null Fehler. Danach habe ich im Bus geschlafen bis Herford.
+    \begin{flushright}
+    -- Eine Kraft in einem Qualitätszentrum von WeKnow
+    \end{flushright}
+\end{quote}
+
+Das Ziel bleibt für \textbf{Stärke}+\textbf{Magieniveau} Stunden wach und klar, ohne Müdigkeit und ohne Abzüge durch Schlafmangel. Endet der Zauber, schläft es sofort ein und lässt sich \textbf{Stärke} Stunden lang nicht wecken.
+
+
+\subsection*{Blut stillen}
+
+\begin{tabular}{@{}ll@{}}
+    \textbf{\trans{spell_points_label}:} & 4\\
+    \textbf{\trans{arcana_cost_label}:} & 1\\
+    \textbf{\trans{range_label}:} & 0\\
+    \textbf{\trans{actions_label}:} & 1\\
+\textbf{\trans{duration_label}:} & Stärke Stunden\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{type_label}:} & Heilung\\
+\textbf{\trans{variant_label}:} & Natur\\
+\end{tabular}
+
+\begin{quote}
+Erst atmen, dann bezahlen.
+    \begin{flushright}
+    -- Eine Wunderheilerin in Baumheide
+    \end{flushright}
+\end{quote}
+
+Der Zaubernde berührt einen Sterbenden oder Blutenden. Alle Blutungen hören auf, und das Ziel verliert für \textbf{Stärke}+\textbf{Magieniveau} Stunden keine weiteren Wunden durch seine Verletzungen. Geheilt wird nichts.
+
+
 \section{Schwarze Magie}
 
 
@@ -612,7 +766,7 @@ Der Mindestwurf des Charme-Wurfs ist 7-\textbf{Magieniveau}. Der Zaubernde kann 
     \textbf{\trans{arcana_cost_label}:} & 2\\
     \textbf{\trans{range_label}:} & 10\\
     \textbf{\trans{actions_label}:} & 1\\
-\textbf{\trans{duration_label}:} & Stärke*5 Minuten\\    \textbf{\trans{concentration_label}:} & Ja \\
+\textbf{\trans{duration_label}:} & Stärke Minuten\\    \textbf{\trans{concentration_label}:} & Ja \\
 \textbf{\trans{type_label}:} & Kontrolle\\
 \textbf{\trans{variant_label}:} & Geist\\
 \end{tabular}
@@ -771,6 +925,72 @@ Der Zauber dauert \textbf{Stärke} Minuten an.
 
 
 In einem Kreis von \textbf{Stärke} Meter Durchmesser erwachsen \textbf{Stärke} tentakelähnliche schwarze Zungen aus dem Boden, die Lebewesen jeglicher Art festhalten. Durch die Berührung der Tentakel sinkt der Arkanawert der Festgehaltenen um \textbf{Magieniveau} Punkte pro Kampfrunde. Physischer Schaden entsteht nicht. Die Tentakel haben 3 mögliche Wunden. Werden sie nicht vernichtet, so bleiben sie auf unbestimmte Zeit bestehen.
+
+
+\subsection*{Höllenfeuer}
+
+\begin{tabular}{@{}ll@{}}
+    \textbf{\trans{spell_points_label}:} & 10\\
+    \textbf{\trans{arcana_cost_label}:} & 3\\
+    \textbf{\trans{range_label}:} & 8\\
+    \textbf{\trans{actions_label}:} & 1\\
+    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{type_label}:} & Schaden\\
+\textbf{\trans{variant_label}:} & Feuer\\
+\end{tabular}
+
+\begin{quote}
+Die Wand war danach sauberer als vorher.
+    \begin{flushright}
+    -- Bericht einer Streife des Ordnungsdienstes
+    \end{flushright}
+\end{quote}
+
+Aus den Händen des Zaubernden schlägt ein Kegel aus schwarzem Feuer, der nur lebendes Fleisch verbrennt. Beton, Kleidung, Papier und Maschinen bleiben unversehrt. Jedes lebende Wesen im Kegel erleidet \textbf{Stärke}+\textbf{Magieniveau} Treffer mit Durchschlag 1 und ist Brennend 1. Androiden und Drohnen spüren nichts.
+
+
+\subsection*{Fremder Wille}
+
+\begin{tabular}{@{}ll@{}}
+    \textbf{\trans{spell_points_label}:} & 12\\
+    \textbf{\trans{arcana_cost_label}:} & 3\\
+    \textbf{\trans{range_label}:} & 10\\
+    \textbf{\trans{actions_label}:} & 2\\
+\textbf{\trans{duration_label}:} & Stärke Runden\\    \textbf{\trans{concentration_label}:} & Ja \\
+\textbf{\trans{type_label}:} & Kontrolle\\
+\textbf{\trans{variant_label}:} & Geist\\
+\end{tabular}
+
+\begin{quote}
+Ich habe gesehen, wie meine Hand die Tür aufmacht. Ich habe nur zugesehen.
+    \begin{flushright}
+    -- Aussage vor dem Amtsgericht Detmold
+    \end{flushright}
+\end{quote}
+
+Der Zaubernde übernimmt den Körper des Ziels. Das Ziel wirft auf Willenskraft. Erzielt es weniger Erfolge als \textbf{Stärke}+\textbf{Magieniveau}, führt sein Körper für \textbf{Stärke} Kampfrunden jede Aktion aus, die der Zaubernde befiehlt. Das Ziel bleibt bei vollem Bewusstsein und erinnert sich an alles. Befehle, die das Ziel töten würden, brechen den Zauber.
+
+
+\subsection*{Phantomschmerz}
+
+\begin{tabular}{@{}ll@{}}
+    \textbf{\trans{spell_points_label}:} & 7\\
+    \textbf{\trans{arcana_cost_label}:} & 2\\
+    \textbf{\trans{range_label}:} & 15\\
+    \textbf{\trans{actions_label}:} & 1\\
+\textbf{\trans{duration_label}:} & Stärke Runden\\    \textbf{\trans{concentration_label}:} & Ja \\
+\textbf{\trans{type_label}:} & Illusion\\
+\textbf{\trans{variant_label}:} & Geist\\
+\end{tabular}
+
+\begin{quote}
+Die Ärztin hat nichts gefunden. Das macht es nicht besser.
+    \begin{flushright}
+    -- Ein Patient in Bethel
+    \end{flushright}
+\end{quote}
+
+Das Ziel spürt Schmerz ohne Wunde, als würde es verbrannt. Es wirft auf Willenskraft. Erzielt es weniger Erfolge als \textbf{Stärke}+\textbf{Magieniveau}, verliert es für \textbf{Stärke} Kampfrunden eine Aktion pro Runde. Schutz und Schmerzmittel helfen nicht.
 
 
 \section{Elementarmagie}
@@ -961,7 +1181,7 @@ Der Sturm lässt sich mit einer Geschwindigkeit von zwei Metern pro Aktion steue
     \textbf{\trans{arcana_cost_label}:} & 2\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 5\\
-    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Stärke Stunden\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Heilung\\
 \textbf{\trans{variant_label}:} & Wasser\\
 \end{tabular}
@@ -969,7 +1189,7 @@ Der Sturm lässt sich mit einer Geschwindigkeit von zwei Metern pro Aktion steue
 
 Der Zaubernde entkleidet sich vollkommen und legt sich mit dem Gesicht nach unten in fliessendes Gewässer, welches so gross ist, dass der Zaubernde ganz darin unterkommt. Dort lässt er sich treiben.
 
-Während der ganzen Zeit des Treibens zieht der Zaubernde Lebensenergie dem Fluss, und heilt \textbf{Stärke}+\textbf{Magieniveau} Wunden in einer Stunde. Während dieser Zeit kann und muss er nicht Atmen, und nicht seine Umwelt wahrnehmen.
+Während der ganzen Zeit des Treibens zieht der Zaubernde Lebensenergie dem Fluss, und heilt \textbf{Stärke}+\textbf{Magieniveau} Wunden in einer Stunde. Während dieser Zeit kann und muss er nicht Atmen, und nicht seine Umwelt wahrnehmen. Der Effekt hält höchstens \textbf{Stärke} Stunden an.
 
 
 \subsection*{Kohlestein}
@@ -1051,7 +1271,7 @@ Aus den Fingern des Zaubernden wuchern mit atemberaubender Geschwindigkeit Ranke
     \textbf{\trans{arcana_cost_label}:} & 1\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 1\\
-\textbf{\trans{duration_label}:} & 1 Stunden\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Stärke Runden\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Beschwörung\\
 \textbf{\trans{variant_label}:} & Natur\\
 \end{tabular}
@@ -1081,7 +1301,7 @@ Der Zaubernde legt an dem Ort, an dem das Bernsteinportal entstehen soll, fünf 
 
 Das Portal bleibt \textbf{Magieniveau} Stunden bestehen und kann \textbf{Stärke}*2 Menschen oder Tiere transportieren.
 
-Am Ort des Bernsteinpentagramms beginnt eine Efeupflanze kreisförmig zu wachsen und einen Vortex zu bilden. Der Vortex bildet in der Mitte einen Schlund welcher durch ein Portal zu einem dem Zaubernden bekannten Ort in einer Entfernung von 20 Meilen führt. Betritt der Zaubernde das Portal, so taucht er sofort auf der anderen Seite am Zielort auf.
+Am Ort des Bernsteinpentagramms beginnt eine Efeupflanze kreisförmig zu wachsen und einen Vortex zu bilden. Der Vortex bildet in der Mitte einen Schlund welcher durch ein Portal zu einem dem Zaubernden bekannten Ort in einer Entfernung von 30 Kilometern führt. Betritt der Zaubernde das Portal, so taucht er sofort auf der anderen Seite am Zielort auf.
 
 
 \subsection*{Auge der Seth'Nra}
@@ -1137,7 +1357,7 @@ Für die nächsten \textbf{Magieniveau} Kampfrunden ignoriert die Waffe den Schu
 \end{tabular}
 
 
-Der Zaubernde verzaubert bis zu \textbf{Magieniveau} Pfeile mit dem Element des Winds.
+Der Zaubernde verzaubert bis zu \textbf{Magieniveau} Pfeile oder andere Geschosse mit dem Element des Winds.
 Bei einer erfolgreichen Zauberwirkung ignoriert die Waffe Rüstungsschutz.
 Der Pfeil trifft das Opfer mit einer solchen Kraft das es auf seine Resistenz werfen muss. Erreicht es weniger Erfolge als die \textbf{Stärke} des Zaubers, so wird es zu Boden geworfen.
 
@@ -1289,7 +1509,7 @@ Der Gegenstand bleibt (\textbf{Stärke}+\textbf{Magieniveau})*10 Minuten bestehe
     \textbf{\trans{arcana_cost_label}:} & 1\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 1\\
-    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Stärke Stunden\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Heilung\\
 \textbf{\trans{variant_label}:} & Wasser\\
 \end{tabular}
@@ -1297,7 +1517,7 @@ Der Gegenstand bleibt (\textbf{Stärke}+\textbf{Magieniveau})*10 Minuten bestehe
 
 Der Zaubernde weist den zu Behandelnden an, sich seiner Kleidung zu entledigen und sich in ein fliessendes Gewässer zu legen. Dort stellt sich der Zaubernde neben den zu Behandelnden und legt seine Hand auf dessen Kopf. 
 
-Während der ganzen Zeit des Treibens zieht der zu Behandelnde Lebensenergie entsprechend \textbf{Stärke}+\textbf{Magieniveau} Wunden pro Minute aus dem Fluss. Während dieser Zeit kann und muss er nicht atmen. Er nimmt seine Umwelt nicht wahr. Der Zaubernde muss während der gesamten Zeit neben ihm stehen.
+Während der ganzen Zeit des Treibens zieht der zu Behandelnde Lebensenergie entsprechend \textbf{Stärke}+\textbf{Magieniveau} Wunden pro Minute aus dem Fluss. Während dieser Zeit kann und muss er nicht atmen. Er nimmt seine Umwelt nicht wahr. Der Zaubernde muss während der gesamten Zeit neben ihm stehen. Der Effekt hält höchstens \textbf{Stärke} Stunden an.
 
 
 \subsection*{Kälte}
@@ -1351,7 +1571,7 @@ Der Zaubernde schleudert einen schädelgroßen lodernden Feuerball auf sein Ziel
 \end{tabular}
 
 
-Der Zauberne erschafft einen Ring aus Gras, welcher an dem bestimmten Ort in Sichtweite wächst und \textbf{Stufe} Meter Durchmesser hat. Das Gras sondert einen magischen Dunst ab, jeder, der den Ring durchschreitet regeneriert einmalig \textbf{Magieniveau} Wunden und ist \textit{Geschockt 1}.
+Der Zaubernde erschafft einen Ring aus Gras, welcher an dem bestimmten Ort in Sichtweite wächst und \textbf{Stärke} Meter Durchmesser hat. Das Gras sondert einen magischen Dunst ab, jeder, der den Ring durchschreitet regeneriert einmalig \textbf{Magieniveau} Wunden und ist \textit{Geschockt 1}.
 
 Der Zauber dauert \textbf{Stärke} Kampfrunden an.
 
@@ -1385,7 +1605,7 @@ Feuert einen Blitz aus reiner Energie auf einen Gegner. Der Blitz verursacht \te
 \end{tabular}
 
 
-Dieser magisch verzauberte Köcher erkennt den aktiven Zauber des Trägers und wandelt gewöhnliche Pfeile in elementare Projektile, die dem gewirkten Zauber entsprechen. Die Wandlung erfolgt augenblicklich beim Ziehen des Pfeils.
+Dieser magisch verzauberte Köcher erkennt den aktiven Zauber des Trägers und wandelt gewöhnliche Pfeile oder andere Geschosse in elementare Projektile, die dem gewirkten Zauber entsprechen. Die Wandlung erfolgt augenblicklich beim Ziehen des Pfeils.
 
 
 \subsection*{Aeralis Ascendere}
@@ -1412,6 +1632,28 @@ Im Flug fühlt sich die Bewegung nicht wie Gehen oder Springen an, sondern wie L
 Fliegen ist kein erzwungener Akt mehr, sondern ein natürlicher Zustand. Der Körper wird Teil der Strömung, ein lebendiger Gedanke im Himmel.
 
 Der Zauber endet lautlos. Der Wind zieht sich zurück, das Gewicht kehrt zurück – behutsam, respektvoll, als hätte die Luft den Zaubernden nur kurz ausgeliehen, um ihn an die Freiheit zu erinnern.
+
+
+\subsection*{Kurzschluss}
+
+\begin{tabular}{@{}ll@{}}
+    \textbf{\trans{spell_points_label}:} & 7\\
+    \textbf{\trans{arcana_cost_label}:} & 2\\
+    \textbf{\trans{range_label}:} & 15\\
+    \textbf{\trans{actions_label}:} & 1\\
+    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{type_label}:} & Schaden\\
+\textbf{\trans{variant_label}:} & Energie\\
+\end{tabular}
+
+\begin{quote}
+Ihr Arm ist nicht kaputt. Er hat nur kurz nachgedacht.
+    \begin{flushright}
+    -- Rieke Hollenhorst
+    \end{flushright}
+\end{quote}
+
+Ein Blitz springt vom Zaubernden auf ein Ziel und von dort auf jede Drohne, jedes Implantat und jeden Androiden in bis zu \textbf{Magieniveau} Metern. Das erste Ziel erleidet \textbf{Stärke} Treffer mit Durchschlag 1 und ist Geschockt 1. Gegen Maschinen, Androiden und Körpermodifikationen zählt jeder Treffer doppelt.
 
 
 \section{Schamanismus}
@@ -1670,7 +1912,7 @@ Der Zauber dauert \textbf{Stärke}+\textbf{Magieniveau} Minuten an.
     \textbf{\trans{arcana_cost_label}:} & 1\\
     \textbf{\trans{range_label}:} & 50\\
     \textbf{\trans{actions_label}:} & 1\\
-\textbf{\trans{duration_label}:} & 8 Stunden\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Magieniveau Stunden\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Verzauberung\\
 \textbf{\trans{variant_label}:} & Natur\\
 \end{tabular}
@@ -1689,7 +1931,7 @@ Wenn dem Zaubernden das Tier feindlich gesonnen ist ist der Magiewurf eine schwe
     \textbf{\trans{arcana_cost_label}:} & 1\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 1\\
-\textbf{\trans{duration_label}:} & Magieniveau W6 Runden\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Magieniveau W6 Stunden\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Beschwörung\\
 \textbf{\trans{variant_label}:} & Erde\\
 \end{tabular}
@@ -1700,6 +1942,28 @@ Der Zaubernde erschafft \textbf{Stärke} lebende Vorkommen von Bioluminiszenz im
 Die Wesen folgen dem Zaubernden und sorgen für die Dauer ihrer Existenz für ein angenehmes Licht um den Zaubernden herum. Sie haben keine Kampffähigkeiten, es sind Pflanzen, die über den Boden kriechen. 
 
 Sie bleiben \textbf{Magieniveau} W6 Stunden bestehen, dann zerfallen sie.
+
+
+\subsection*{Feindesgespür}
+
+\begin{tabular}{@{}ll@{}}
+    \textbf{\trans{spell_points_label}:} & 5\\
+    \textbf{\trans{arcana_cost_label}:} & 1\\
+    \textbf{\trans{range_label}:} & 0\\
+    \textbf{\trans{actions_label}:} & 1\\
+\textbf{\trans{duration_label}:} & Stärke Stunden\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{type_label}:} & Weissagung\\
+\textbf{\trans{variant_label}:} & Natur\\
+\end{tabular}
+
+\begin{quote}
+Der Fuchs hat sich umgedreht. Wir gehen hinten raus.
+    \begin{flushright}
+    -- Jutta Rensing
+    \end{flushright}
+\end{quote}
+
+Für \textbf{Stärke} Stunden spürt der Zaubernde, wer im Umkreis von \textbf{Magieniveau}×10 Metern Böses gegen ihn im Sinn hat. Er kennt Richtung und ungefähre Entfernung, nicht die Person. Androiden und Drohnen spürt er nicht.
 
 
 \section{Sanguine Magie}
@@ -1925,7 +2189,7 @@ Jede verursachte Wunde absorbiert das Schwert. Für jede absorbierte Wunde erhä
     \textbf{\trans{arcana_cost_label}:} & 3\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 1\\
-    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Magieniveau Runden\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Illusion\\
 \textbf{\trans{variant_label}:} & Blut\\
 \end{tabular}
@@ -1943,7 +2207,7 @@ Jedes Opfer wirft einen Wurf auf seine Willenskraft. Erreicht es hierbei nicht E
     \textbf{\trans{arcana_cost_label}:} & 3\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 1\\
-\textbf{\trans{duration_label}:} & Stärke Stunden\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Magieniveau Stunden\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Beschwörung\\
 \textbf{\trans{variant_label}:} & Blut\\
 \end{tabular}
@@ -2092,6 +2356,28 @@ Der Zaubernde hat sich in das Zentrum des zu verzaubernden Geländes zu knien, u
 Der Zaubernde erzeugt ein unnatürliches Gewächs aus Knochen, dass innerhalb von 25 Minuten bis zur kompletten Grösse wächst. Innerhalb eines Radius von max. \textbf{Stärke} Schritt entsteht ein grosses Gewächs aus Knochen. Der Nekrologe kann mit Hilfe des Knochenwuchs Mauern erklimmen, oder es Spalten in Türen aufbrechen lassen. Der Knochenwuchs bleibt \textbf{Magieniveau} Stunden bestehen, danach zerfällt er zu Staub. Der Zaubernde gibt dem Wuchs lediglich eine ungefähre Richtung an, kontrollieren kann er ihn nicht.
 
 
+\subsection*{Letzter Blick}
+
+\begin{tabular}{@{}ll@{}}
+    \textbf{\trans{spell_points_label}:} & 8\\
+    \textbf{\trans{arcana_cost_label}:} & 2\\
+    \textbf{\trans{range_label}:} & 0\\
+    \textbf{\trans{actions_label}:} & 3\\
+    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{type_label}:} & Weissagung\\
+\textbf{\trans{variant_label}:} & Geist\\
+\end{tabular}
+
+\begin{quote}
+Er hat zuletzt an seine Sterne gedacht. Nicht an seine Kinder.
+    \begin{flushright}
+    -- Ein Totenseher in Paderborn
+    \end{flushright}
+\end{quote}
+
+Der Zaubernde legt die Hand auf die Augen eines Toten, der höchstens \textbf{Stärke} Tage tot ist. Er sieht die letzten \textbf{Stärke}+\textbf{Magieniveau} Minuten seines Lebens mit dessen Augen und spürt, was der Tote dabei gefühlt hat. Danach wirft der Zaubernde auf Willenskraft, bei einem Misserfolg erhält er 1 Stress.
+
+
 \section{Mystizismus}
 
 
@@ -2159,6 +2445,50 @@ Das Opfer empfindet ein Gefühl, welches vom Zaubernden gewählt wurde. Dabei ha
 
 
 Der Zaubernde beschleunigt sich selbst. Seine Schnelligkeit sowie die Reichweiten für \textit{Rennen} und \textit{Gehen} werden für \textbf{Magieniveau} W6 Runden um \textbf{Stärke} erhöht.
+
+
+\subsection*{Kaufimpuls}
+
+\begin{tabular}{@{}ll@{}}
+    \textbf{\trans{spell_points_label}:} & 5\\
+    \textbf{\trans{arcana_cost_label}:} & 1\\
+    \textbf{\trans{range_label}:} & 10\\
+    \textbf{\trans{actions_label}:} & 1\\
+\textbf{\trans{duration_label}:} & Stärke Stunden\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{type_label}:} & Kontrolle\\
+\textbf{\trans{variant_label}:} & Geist\\
+\end{tabular}
+
+\begin{quote}
+Ich wollte gar keinen Pudding. Jetzt habe ich zwölf.
+    \begin{flushright}
+    -- Ein Zuschauer der Lichtschau in Detmold
+    \end{flushright}
+\end{quote}
+
+Der Zaubernde pflanzt dem Ziel einen Wunsch ein: eine bestimmte Sache zu kaufen, zu tun oder zu besuchen. Das Ziel hält den Wunsch für seinen eigenen. Es wirft auf Willenskraft. Erzielt es weniger Erfolge als \textbf{Stärke}+\textbf{Magieniveau}, folgt es dem Wunsch innerhalb von \textbf{Stärke} Stunden, solange er nicht gefährlich ist oder seinen Grundsätzen widerspricht.
+
+
+\subsection*{Gedankensonde}
+
+\begin{tabular}{@{}ll@{}}
+    \textbf{\trans{spell_points_label}:} & 8\\
+    \textbf{\trans{arcana_cost_label}:} & 2\\
+    \textbf{\trans{range_label}:} & 5\\
+    \textbf{\trans{actions_label}:} & 2\\
+\textbf{\trans{duration_label}:} & Stärke Minuten\\    \textbf{\trans{concentration_label}:} & Ja \\
+\textbf{\trans{type_label}:} & Weissagung\\
+\textbf{\trans{variant_label}:} & Geist\\
+\end{tabular}
+
+\begin{quote}
+Ihre PIN ist der Geburtstag Ihrer Mutter. Das sollten Sie ändern.
+    \begin{flushright}
+    -- Eine Gedankenleserin in Leinewebers Keller
+    \end{flushright}
+\end{quote}
+
+Der Zaubernde liest die Gedanken des Ziels. Das Ziel wirft auf Willenskraft. Für jeden Erfolg, den der Zaubernde mehr hat als das Ziel, beantwortet das Ziel stumm eine Frage, die der Zaubernde in Gedanken stellt. Das Ziel merkt, dass jemand in seinem Kopf ist.
 
 
 \section{Hermetik}
@@ -2337,7 +2667,7 @@ Bildung, Logik und Geschick sinken um \textbf{Magieniveau} Punkte. Der Verzauber
     \textbf{\trans{arcana_cost_label}:} & 2\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 1\\
-\textbf{\trans{duration_label}:} & Stärke Runden\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Stärke+Magieniveau Runden\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Verzauberung\\
 \textbf{\trans{variant_label}:} & Arkana\\
 \end{tabular}
@@ -2387,7 +2717,7 @@ Zum Zeitpunkt der Ausführung muss der Hermetiker lediglich die Sphäre mit sein
 
 Über die Zeit der Erschaffung des Bildes bindet der Hermetiker den Geist und die Seele der Zielperson an dieses. Zur Zeit der Ausführung entsteht unweit des Gemäldes eine Sphäre aus reiner Magie, welche in einem halbdurchsichtigen matten Weiss zumeist in der Luft schwebt. Diese Sphäre bildet Arme aus, welche Schläuchen gleich über die Köpfe der bereitzustellenden Opfer gleiten. Unter einem fortwährenden Brummen sammelt die Sphäre die Innereien der Opfer, um sie danach im Bild zu verdichten.
 
-Der Hermetiker erschafft so eine feste Bindung des Geistes und der Seele der Zielperson an das Gemälde. Der Geist im Gemälde ist jederzeit in der Lage innerhalb einer Sekunde in eine beliebige Person in direkter Nähe des Gemäldes einzufahren. In dieser Person lebt die Zielperson dann bis zu deren Tode oder einer Austreibung fort, um danach erneut in das Bild einzukehren. Sie beherrscht die Person völlig, empfindet deren Gefühle und lebt vollkommen in ihr. Dieser Fortgang des Beherrschens und Zurückfahrens nimmt erst ein Ende sobald das Bild zerstört ist oder die Zielperson vier Mal in das Bild zurückgekehrt ist. Danach verbleibt er im Bild.
+Der Hermetiker erschafft so eine feste Bindung des Geistes und der Seele der Zielperson an das Gemälde. Der Geist im Gemälde ist jederzeit in der Lage innerhalb einer Sekunde in eine beliebige Person in direkter Nähe des Gemäldes einzufahren. In dieser Person lebt die Zielperson dann bis zu deren Tode oder einer Austreibung fort, um danach erneut in das Bild einzukehren. Sie beherrscht die Person völlig, empfindet deren Gefühle und lebt vollkommen in ihr. Dieser Fortgang des Beherrschens und Zurückfahrens nimmt erst ein Ende sobald das Bild zerstört ist oder die Zielperson \textbf{Stärke}+\textbf{Magieniveau} Mal in das Bild zurückgekehrt ist. Danach verbleibt er im Bild.
 
 Das erschaffene Bild ist selbst nahezu unzerstörbar. Es gilt als Artefakt der Stufe des Hermetikers und bedarf des selben Aufwands zur Vernichtung wie jedes andere Artefakt dieser Stufe. Einzig ein immenses Magieeinwirken oder göttliches Wirken können das Objekt zerstören.
 
@@ -2426,6 +2756,94 @@ Der Zaubernde vermag es, eine Fläche von \textit{Stärke des Zaubers} Schritt i
 Für die Dauer des Zaubers kann der Zaubernde Arkana ausgeben, als sei es Schutz. Jedes im Sinne der Schutz Regel ausgegebene Arkana zählt als ein Schutz vor kritischen Treffern.
 
 
+\subsection*{Seelenriss}
+
+\begin{tabular}{@{}ll@{}}
+    \textbf{\trans{spell_points_label}:} & 7\\
+    \textbf{\trans{arcana_cost_label}:} & 2\\
+    \textbf{\trans{range_label}:} & 20\\
+    \textbf{\trans{actions_label}:} & 1\\
+    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{type_label}:} & Schaden\\
+\textbf{\trans{variant_label}:} & Geist\\
+\end{tabular}
+
+\begin{quote}
+Keine Spuren, keine Hülsen, keine Versicherung, die zahlt.
+    \begin{flushright}
+    -- Ein Schadensprüfer der Vorsorge AG
+    \end{flushright}
+\end{quote}
+
+Der Zaubernde stößt reine Magie gegen das Lebendige in einem Ziel. Das Ziel erleidet \textbf{Stärke} Treffer, gegen die normaler Schutz nicht hilft. Androiden, Drohnen und andere Maschinen sind gegen den Zauber immun.
+
+
+\subsection*{Druckwelle}
+
+\begin{tabular}{@{}ll@{}}
+    \textbf{\trans{spell_points_label}:} & 6\\
+    \textbf{\trans{arcana_cost_label}:} & 2\\
+    \textbf{\trans{range_label}:} & 10\\
+    \textbf{\trans{actions_label}:} & 1\\
+    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{type_label}:} & Schaden\\
+\textbf{\trans{variant_label}:} & Luft\\
+\end{tabular}
+
+\begin{quote}
+Prüfklasse K, Unterpunkt Menschenmengen. Steht so im Formular.
+    \begin{flushright}
+    -- Ein Konzernmagier am Bahnhof Bielefeld
+    \end{flushright}
+\end{quote}
+
+An einem Punkt in Reichweite entlädt sich eine unsichtbare Welle mit \textbf{Magieniveau} Metern Radius. Jedes Ziel darin erleidet \textbf{Stärke} Treffer mit Wucht 1 und muss eine Probe auf Akrobatik mit Mindestwurf +1 bestehen, sonst liegt es am Boden.
+
+
+\subsection*{Gedächtnisschere}
+
+\begin{tabular}{@{}ll@{}}
+    \textbf{\trans{spell_points_label}:} & 10\\
+    \textbf{\trans{arcana_cost_label}:} & 3\\
+    \textbf{\trans{range_label}:} & 0\\
+    \textbf{\trans{actions_label}:} & 3\\
+    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{type_label}:} & Kontrolle\\
+\textbf{\trans{variant_label}:} & Geist\\
+\end{tabular}
+
+\begin{quote}
+Sie hatten einen schönen Abend. Mehr müssen Sie nicht wissen.
+    \begin{flushright}
+    -- Ein Prüfer des MÜV
+    \end{flushright}
+\end{quote}
+
+Der Zaubernde legt dem Ziel die Hand auf die Stirn und schneidet die Erinnerung an die letzten \textbf{Stärke} Stunden heraus. Das Ziel wirft auf Willenskraft, bei weniger Erfolgen als \textbf{Stärke}+\textbf{Magieniveau} ist die Erinnerung verloren. Das Ziel spürt die Lücke und weiß, dass etwas fehlt.
+
+
+\subsection*{Maschinenflüstern}
+
+\begin{tabular}{@{}ll@{}}
+    \textbf{\trans{spell_points_label}:} & 5\\
+    \textbf{\trans{arcana_cost_label}:} & 1\\
+    \textbf{\trans{range_label}:} & 2\\
+    \textbf{\trans{actions_label}:} & 1\\
+\textbf{\trans{duration_label}:} & Stärke Minuten\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{type_label}:} & Weissagung\\
+\textbf{\trans{variant_label}:} & Energie\\
+\end{tabular}
+
+\begin{quote}
+Der Kühlschrank ist nicht böse. Er ist nur sehr gut erzogen.
+    \begin{flushright}
+    -- Ein Smart-Home-Techniker in Herford
+    \end{flushright}
+\end{quote}
+
+Der Zaubernde legt die Hand auf ein Gerät, eine Drohne oder einen Androiden und versteht, wozu es gebaut ist, in welchem Zustand es ist und wem es gehorcht. Für \textbf{Stärke} Minuten erhält er auf Proben auf Hacken an diesem Gerät \textbf{Magieniveau} Bonuswürfel.
+
+
 \section{Geisterbeschwörungen}
 
 
@@ -2436,7 +2854,7 @@ Für die Dauer des Zaubers kann der Zaubernde Arkana ausgeben, als sei es Schutz
     \textbf{\trans{arcana_cost_label}:} & 2\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 1\\
-\textbf{\trans{duration_label}:} & Speziell Runden\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Stärke Runden\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Weissagung\\
 \textbf{\trans{variant_label}:} & Blut\\
 \end{tabular}
@@ -2450,9 +2868,7 @@ To die proudly when it is no longer possible to live proudly. Death of one's own
 
 Das Opfer wird von einer sehr realistischen Vision seines Todes gequält, die Art des Todes kann der Zaubernde bestimmen. Die Vision umfasst das Sterben, das Verfaulen des Fleisches und den Zerfall der Knochen zu Staub. Das Opfer nimmt keinerlei körperlichen Schaden durch den Zauber, allerdings besteht die Möglichkeit, dass es durch die Todesvision traumatisiert wird. Während der Dauer des Zaubers ist das Opfer kaum zu einer sinnvollen Handlung fähig. 
 
-Das Opfer kann mit einer Willenskraftprobe versuchen, den Zauber abzubrechen. Hierbei sind so viele Erfolge notwendig wie der Zauber \textbf{Stärke} hat.
-
-Der Zauber dauert an bis die Willenskraftprobe gelungen ist.
+Das Opfer würfelt einmal pro Kampfrunde auf Willenskraft. Erzielt es dabei mindestens so viele Erfolge, wie der Zauber \textbf{Stärke} hat, endet die Vision. Spätestens nach \textbf{Stärke} Kampfrunden endet sie von selbst.
 
 
 \subsection*{Tiergeist rufen}
@@ -2522,7 +2938,7 @@ Der Zaubernde beschwört den Schutz der Geister herauf. Der Schutz von \textbf{S
 
 Der Zaubernde kann \textbf{Stärke} Fragen an die Geisterwelt richten, die ihm, wenn die Geister ihm wohlgesonnen sind, beantwortet wird. Die Fragen müssen eine einfache ja/nein Antwort ermöglichen.
 
-\textbf{\_Magieniveau} Geister erscheinen, um mögliche Fragen zu beantworten.
+\textbf{Magieniveau} Geister erscheinen, um mögliche Fragen zu beantworten.
 
 
 \subsection*{Lebende Rüstung}
@@ -2699,6 +3115,28 @@ Der Zauber kann jederzeit fallengelassen werden, wodurch der Zaubernde seine nor
 Der Zaubernde kann in Geistgestalt auch gebannt werden. Wenn er ausgetrieben wird, landet der Zaubernde in seinem Körper, bewusstlos für 2W6 Minuten in seinem Körper, an der Stelle wo er den Zauber begonnen hat. 
 
 Der Zauber hält für \textbf{Stärke}+\textbf{Magieniveau} Minuten an.
+
+
+\subsection*{Stadtgeist rufen}
+
+\begin{tabular}{@{}ll@{}}
+    \textbf{\trans{spell_points_label}:} & 8\\
+    \textbf{\trans{arcana_cost_label}:} & 3\\
+    \textbf{\trans{range_label}:} & 0\\
+    \textbf{\trans{actions_label}:} & 5\\
+\textbf{\trans{duration_label}:} & Stärke Stunden\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{type_label}:} & Beschwörung\\
+\textbf{\trans{variant_label}:} & Geist\\
+\end{tabular}
+
+\begin{quote}
+Der Tunnel wollte eine Kerze und meinen alten Fahrschein.
+    \begin{flushright}
+    -- Ein Geisterflüsterer in Bielefeld
+    \end{flushright}
+\end{quote}
+
+Der Zaubernde ruft den Geist eines Ortes: einer Unterführung, eines Bahnhofs, eines Parkhauses oder einer alten Autobahn. Der Geist beantwortet \textbf{Stärke} Fragen über alles, was an diesem Ort geschehen ist, oder hilft \textbf{Stärke} Stunden lang dort, indem er Türen klemmen lässt, Lichter löscht oder Fremde in die Irre führt. Geister wollen eine Gegengabe, die zum Ort passt.
 
 
 \section{Dämonologie}
@@ -3291,7 +3729,7 @@ Der Körper des Zaubernden wird mit zusätzlichen Schuppen bedeckt. Er erhält \
     \textbf{\trans{arcana_cost_label}:} & 3\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 2\\
-\textbf{\trans{duration_label}:} & 3 Runden\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Magieniveau Runden\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Schaden\\
 \textbf{\trans{variant_label}:} & Blut\\
 \end{tabular}
@@ -3389,7 +3827,7 @@ Die Mali auf den Attributen werden erst entfernt, wenn der Schaden vollständig 
     \textbf{\trans{arcana_cost_label}:} & 3\\
     \textbf{\trans{range_label}:} & 10\\
     \textbf{\trans{actions_label}:} & 3\\
-\textbf{\trans{duration_label}:} & Zauberstärke Runden\\    \textbf{\trans{concentration_label}:} & Ja \\
+\textbf{\trans{duration_label}:} & Stärke+Magieniveau Runden\\    \textbf{\trans{concentration_label}:} & Ja \\
 \textbf{\trans{type_label}:} & Kontrolle\\
 \textbf{\trans{variant_label}:} & Licht\\
 \end{tabular}
@@ -3462,7 +3900,7 @@ Der Zaubernde erhält auf ein dem Tier entsprechendes Attribut einen Bonus von \
     \textbf{\trans{arcana_cost_label}:} & 4\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 10\\
-\textbf{\trans{duration_label}:} & 10-Stärke Monate\\    \textbf{\trans{concentration_label}:} & Ja \\
+    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Transmutation\\
 \textbf{\trans{variant_label}:} & Natur\\
 \end{tabular}
@@ -3482,7 +3920,7 @@ Aus den Eiern schlüpfen in 10-\textbf{Stärke} Monaten \textbf{Magieniveau} kle
     \textbf{\trans{arcana_cost_label}:} & 3\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 30\\
-    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Stärke*10 Minuten\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Transmutation\\
 \textbf{\trans{variant_label}:} & Natur\\
 \end{tabular}
@@ -3505,7 +3943,7 @@ Die Chimäre darf maximal aus \textbf{Magieniveau} Tieren bestehen.
     \textbf{\trans{arcana_cost_label}:} & 2\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 2\\
-\textbf{\trans{duration_label}:} & Stärke+Magieniveau Jahre\\    \textbf{\trans{concentration_label}:} & Ja \\
+\textbf{\trans{duration_label}:} & Stärke+Magieniveau Jahre\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Transmutation\\
 \textbf{\trans{variant_label}:} & Blut\\
 \end{tabular}
@@ -3568,7 +4006,7 @@ Der Fluch kann durch Gegenmagie, göttliches Wirken oder einen Segen gebrochen w
     \textbf{\trans{arcana_cost_label}:} & 3\\
     \textbf{\trans{range_label}:} & 40\\
     \textbf{\trans{actions_label}:} & 10\\
-\textbf{\trans{duration_label}:} & Stärke Monate\\    \textbf{\trans{concentration_label}:} & Ja \\
+\textbf{\trans{duration_label}:} & Stärke Monate\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Schaden\\
 \textbf{\trans{variant_label}:} & Blut\\
 \end{tabular}
@@ -3580,7 +4018,7 @@ Der Zaubernde begibt sich in einen Trance ähnlichen Zustand, in dem er das vorz
 
 Das Opfer blutet fortan, so lange der Fluch anhält, aus allen Poren. Blut tritt aus seinen Augen und seiner Nase, und das Opfer nimmt \textbf{Magieniveau} W6 Wunden pro Tag hin.
 
-Der Fluch kann durch Gegenmagie, göttliches Wirken oder einen Segen gebrochen werden. Ebenso endet der Fluch, wenn der Zaubernde den Zauber fallen lässt oder ohnmächtig wird.
+Der Fluch kann durch Gegenmagie, göttliches Wirken oder einen Segen gebrochen werden. Ebenso endet der Fluch, wenn der Zaubernde den Zauber fallen lässt.
 
 
 \subsection*{Lähmung des Selbst}
@@ -3686,6 +4124,50 @@ Der Zaubernde muss den Fluch sprechen und das Opfer dabei berühren.
 Das Opfer wird unmittelbar von panischer Angst ergriffen. Der einzige Gedanke, der für die nächsten \textbf{Magieniveau} W6 Sekunden gefasst werden kann ist WEG HIER. Allerdings kann die Angst durch eine Willenskraftprobe abgeschüttelt werden. Der Mindestwurf dieser Probe ist um die Stärke des Zaubers erhöht.
 
 Der Fluch kann durch Gegenmagie, göttliches Wirken oder einen Segen gebrochen werden. Ebenso endet der Fluch, wenn der Zaubernde den Zauber fallen lässt oder ohnmächtig wird.
+
+
+\subsection*{Rostfraß}
+
+\begin{tabular}{@{}ll@{}}
+    \textbf{\trans{spell_points_label}:} & 8\\
+    \textbf{\trans{arcana_cost_label}:} & 2\\
+    \textbf{\trans{range_label}:} & 0\\
+    \textbf{\trans{actions_label}:} & 2\\
+\textbf{\trans{duration_label}:} & Stärke Minuten\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{type_label}:} & Transmutation\\
+\textbf{\trans{variant_label}:} & Erde\\
+\end{tabular}
+
+\begin{quote}
+Garantie gilt nicht bei Fremdeinwirkung. Magie ist Fremdeinwirkung.
+    \begin{flushright}
+    -- Kundendienst von Immerda
+    \end{flushright}
+\end{quote}
+
+Der Zaubernde berührt einen Gegenstand aus Metall oder einen Menschen mit Cyberware und spricht den Fluch. Für \textbf{Stärke} Minuten rostet und zerfällt das Metall: Eine Waffe verliert pro Minute einen Punkt Schadenspotenzial, eine Körpermodifikation fällt nach \textbf{Magieniveau} Minuten aus, bis sie repariert ist. Androiden erleiden jede Minute einen Treffer.
+
+
+\subsection*{Krankenschein}
+
+\begin{tabular}{@{}ll@{}}
+    \textbf{\trans{spell_points_label}:} & 6\\
+    \textbf{\trans{arcana_cost_label}:} & 2\\
+    \textbf{\trans{range_label}:} & 0\\
+    \textbf{\trans{actions_label}:} & 2\\
+\textbf{\trans{duration_label}:} & Stärke Tage\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{type_label}:} & Verzauberung\\
+\textbf{\trans{variant_label}:} & Natur\\
+\end{tabular}
+
+\begin{quote}
+Montag krank, Dienstag krank, Mittwoch befördert. Mein Kollege war am Mittwoch krank.
+    \begin{flushright}
+    -- Ein Kunde eines Fluchhändlers
+    \end{flushright}
+\end{quote}
+
+Der Zaubernde muss das Ziel berühren oder etwas von ihm besitzen, ein Haar oder einen benutzten Becher. Das Ziel wird am nächsten Morgen krank, mit Fieber und Gliederschmerzen, für \textbf{Stärke} Tage. In dieser Zeit hat es auf alle Proben Mindestwurf +1. Ab einer Stärke von 3 bleibt es im Bett.
 
 
 \end{multicols}

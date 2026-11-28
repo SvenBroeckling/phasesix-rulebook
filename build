@@ -579,6 +579,7 @@ def render_appendix():
             comment_end_string="#>",
         )
         environment.filters["markdown_to_latex"] = markdown_to_latex
+        environment.filters["fa_icon"] = fa_icon
         template = environment.get_template(template)
         return template.render(categories=data)
 
@@ -601,6 +602,16 @@ def render_appendix():
         render_job,
         lambda job: f"{job[0]} {job[2]} {job[1]}",
     )
+
+
+# Icon names from the API that fontawesome5 does not know, mapped to the fontawesome5 name.
+FA_ICON_ALIASES = {
+    "tower-broadcast": "broadcast-tower",  # Font Awesome 6 name
+}
+
+
+def fa_icon(name):
+    return FA_ICON_ALIASES.get(name, name)
 
 
 def markdown_to_latex(text):

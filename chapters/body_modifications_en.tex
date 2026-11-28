@@ -9,7 +9,7 @@ The Nexus organization possesses significantly advanced technology. This technol
 
 One special class of this technology is body modifications. These are devices that can be implanted into the bodies of agents. 
 }{
-The Body Modifications extension allows characters in the game to integrate mechanical components into their bodies. These are artificial elements that can be attached to arms, legs or other limbs.
+The Body Modifications extension allows characters in the game to integrate mechanical components into their bodies. These are artificial elements that can be attached to arms, legs or other limbs. Body modifications are only available if the GM enables this extension for the campaign or the character (see \cref{ch:create}).
 
 The body modifications correspond to the time period in which the game is set. For example, a leg implant in the Victorian era will be made of copper or brass, while in the Science Fiction era it will be a futuristic technology.
 }
@@ -76,9 +76,11 @@ If the roll fails, the character receives a wound and a \textit{shocked 1}.
 \subsubsection{Energy deficit}
 \index{Energy deficit}
 
-An energy deficit occurs when less energy is fed into the local grid than is needed. This can cause body modifications to stop working. Each time a body modification is activated, a die roll is made according to the energy deficit. For each roll that results in a 1, the modification will not function until the next \textit{rest}.
+An energy deficit occurs when less energy is fed into the local grid than is needed. While it lasts, modifications that consume energy go offline until the demand of the remaining ones is covered again. This applies to passive and activated modifications alike, and no dice are rolled. Modifications that feed energy into the grid never go offline.
 
-The player chooses which modifications will not work.
+The player sets an order in which their modifications are supplied. If they have not set one, the most recently installed modification goes offline first.
+
+An offline modification consumes no energy, and its effects do not apply. Its \textit{biostrain} still counts. It works again as soon as enough energy is fed in, for example after a generator has been installed or an activatable modification has been deactivated.
 
 \subsection{Slots}
 \index{Slots}
@@ -117,6 +119,21 @@ If a body region is loaded with too many modifications, the biostrain \textit{of
 If a modification requires activation, this will be indicated in the description. This modification only consumes energy when it is activated. Activating a modification costs an action.
 
 Passive modifications are always active and consume energy.
+
+After installation, an activatable modification starts deactivated.
+
+\subsection{Deactivating modifications}
+\index{Deactivating modifications}
+
+Activatable modifications can be deactivated with an action. The modification then no longer consumes energy and its effects are no longer active. Passive modifications cannot be deactivated.
+
+\subsection{Networked modifications}
+\index{Networked modifications}\index{ICE}
+\label{subsec:networked-modifications}
+
+Some modifications are connected to a network or to other devices, for example a datajack, cybereyes with augmented reality or a smartlink. Whether a modification is networked follows from its description. If in doubt, the GM decides.
+
+Networked modifications are vulnerable. A defence program, \textit{ICE} for short, can switch off a networked modification until the next \textit{rest} (see \cref{sec:foes-programs}). The ICE's action states which modification fails. If it does not, the GM chooses.
 
 \subsection{Integrating modifications}
 \index{Integrating modifications}

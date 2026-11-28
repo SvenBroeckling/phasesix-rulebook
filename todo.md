@@ -51,21 +51,21 @@ Stand 17.11.2026: Die Daten enthalten 17 Keywords an Waffen und Waffenmodifikati
 
 - [ ] Panzerbrechend / Armor Breaker (Panzerbrecher): liegt sehr nah an Wucht, durch Wucht ersetzen?
 - [ ] Genauigkeit / Accuracy (Mondschattenbogen, Armbrust-Eisen-Visier, Hartholzgriff, Holo Visier, Leuchtspurmunition, Sturmlicht): der Datentext verweist auf das Zielen auf eine Körperzone, diese Regel gibt es im Buch nicht
-- [ ] Giftkanal / Poison Notch (Giftdolch, Modifikationen Giftkanal und Giftpfeile): die Regeln kennen nur den Zustand "Vergiftet X"
+- [x] Giftkanal / Poison Notch (Giftdolch, Modifikationen Giftkanal und Giftpfeile): in `gear_*.tex` beschrieben (Vergiftet in der Stärke des aufgetragenen Giftes), Giftdolch bekommt auf der Website Vergiftet
 - [ ] Kegel / Cone (Flammenwerfer, Wert 45)
 - [ ] Flächenschaden / Splash Damage (Explosive Pfeile, +2): hat auch in den Daten keinen Beschreibungstext
 - [ ] Kritische Treffer / Critical Hits (2x Visier, -1): kritische Treffer sind erklärt, aber nicht, was der Wert an einer Waffe verändert
 
 ### Name weicht vom Regeltext ab
 
-- [ ] Vorbereitung / Preparation heißt im Kapitel "Aktionen zum Bereitmachen" / "Actions to ready"
-- [ ] Rückstosskontrolle heißt im Kapitel "Rückstosskompensation" (englisch stimmt es überein: Recoil Compensation)
+- [x] Vorbereitung / Preparation heißt auf der Website jetzt wie im Kapitel "Aktionen zum Bereitmachen" / "Actions to ready"
+- [x] Rückstosskontrolle heißt auf der Website und im Kapitel jetzt "Rückstoßkompensation" (englisch Recoil Compensation)
 
 ### Daten auf der Website
 
 - [ ] Wucht / Force steht im Regeltext (`combat_*.tex`, `gear_*.tex`), fehlt aber als Keyword in den Daten
-- [ ] Tippfehler "Kapaziät" statt "Kapazität"
-- [ ] Vierfacharmbrust hat auch in Tirakan Rückstosskontrolle 1, das Tirakan-Buch blendet Rückstoss aber aus
+- [x] Tippfehler "Kapaziät" statt "Kapazität"
+- [ ] Vierfacharmbrust hat auch in Tirakan Rückstoßkompensation 1, das Tirakan-Buch blendet Rückstoß aber aus
 
 ### Bereits beschrieben
 
