@@ -1,0 +1,233 @@
+\worldchapter[Vehicles and Drones]{Vehicles and Drones}{vehicles}
+\index{Vehicles}\index{Drones}
+\label{ch:vehicles}
+
+\begin{multicols}{2}
+
+The ``Vehicles and Drones'' extension brings rules for cars, carriages, ships, drones and spaceships. They apply when the characters drive, chase or are chased themselves. The rules build on those for rolls and combat (see \cref{ch:rolls} and \cref{ch:combat}) and only add what vehicles need on top.
+
+\section{Vehicle values}
+\index{Vehicles!values}
+\label{sec:vehicles-values}
+
+Every vehicle has the following values:
+\begin{itemize}
+    \item \textbf{Type}: ground, air, water, space or drone.
+    \item \textbf{Handling}: $-3$ to $+3$. This many dice are added to or removed from rolls on \textit{Driving}.
+    \item \textbf{Speed}: 1 to 6, a level rather than a velocity.
+    \item \textbf{Structure}: the vehicle's hit points.
+    \item \textbf{Protection}: a \textit{protection pool} as for armour, with the same protection types (N, C, F, S and so on).
+    \item \textbf{Sensors}: dice for the vehicle's own perception, for example through cameras or radar.
+    \item \textbf{Autopilot}: dice the vehicle acts with when nobody is driving. An autopilot of 0 means the vehicle needs a driver.
+    \item \textbf{Seats and cargo}: how many people and how many kilos the vehicle carries.
+    \item \textbf{Drive}: muscle power and draught animals, wind, combustion, electricity, hydrogen or reactor.
+    \item \textbf{Mounts}: points where weapons or equipment are fitted.
+    \item \textbf{Size}: 1 to 5 (motorcycle 1, car 2, van 3, lorry 4, tank or ship 5). Size counts for ramming and for cover.
+    \item \textbf{Concealment, price and rarity}: as for weapons (see \cref{ch:equipment}).
+\end{itemize}
+
+Large vehicles and spaceships also have stations, and some have shields (see \textit{\nameref{sec:vehicles-large}}).
+
+\subsection{Speed}
+\index{Vehicles!speed}\index{Speed}
+
+Speed is a level, not a velocity. The following table gives a rough guide:
+
+\begin{center}
+\small
+\begin{tabular}{@{}cp{0.75\linewidth}@{}}
+    \toprule
+    Speed & Examples \\
+    \midrule
+    1 & bicycle, ox cart, rowing boat \\
+    2 & carriage, riding horse, sailing ship, cargo drone \\
+    3 & city car, van, motorboat, delivery drone \\
+    4 & motorcycle, sports car, helicopter, camera drone \\
+    5 & racing bike, speedboat, combat drone, maglev train \\
+    6 & jet aircraft, space fighter \\
+    \bottomrule
+\end{tabular}
+\end{center}
+
+\section{Driving}
+\index{Vehicles!driving}\index{Driving}
+\label{sec:vehicles-driving}
+
+Whoever steers a vehicle rolls on \textit{Driving}, and the vehicle's \textit{handling} is added or removed as dice. Aircraft also require the knowledge \textit{Aeronautics}, ships \textit{Seafaring} and spaceships \textit{Astronomy}. Without that knowledge, the minimum roll is increased by 2.
+
+Outside of combat, one roll is enough for a difficult drive. The GM raises the minimum roll for rain, heavy traffic or a narrow old town, and also when the speed is too high for the road.
+
+\section{Vehicles in combat}
+\index{Vehicles!in combat}
+\label{sec:vehicles-combat}
+
+Vehicles have no \textit{initiative} of their own. Driver and passengers act in their own \textit{player combat round} with their own actions, and the vehicle acts in its driver's round.
+
+\begin{itemize}
+    \item Driving costs the driver one action per round. If nobody drives, the vehicle keeps rolling straight ahead and loses one speed level per round, or the autopilot takes over.
+    \item Passengers shoot from the vehicle with the minimum roll increased by 1, at speed 4 and above increased by 2.
+    \item If the driver shoots, the minimum roll for the shot and for their next roll on \textit{Driving} is increased by 2.
+    \item A vehicle gives its passengers \textit{cover}: a normal car 6+, an armoured one 5+, a tank 4+.
+\end{itemize}
+
+\section{Chases}
+\index{Chases}\index{Vehicles!chases}
+\label{sec:vehicles-chase}
+
+In a chase, the distance between pursuers and pursued is tracked in four levels:
+
+\begin{center}
+\small
+\begin{tabular}{@{}lp{0.6\linewidth}@{}}
+    \toprule
+    Distance & What is possible \\
+    \midrule
+    Close & ramming, running off the road, jumping across, melee \\
+    Near & all ranged weapons \\
+    Far & only weapons with a range of 100 metres or more, minimum roll +1 \\
+    Lost & The chase is over unless someone catches up. \\
+    \bottomrule
+\end{tabular}
+\end{center}
+
+At the start of every round, all drivers roll on \textit{Driving} with their vehicle's \textit{handling}. The faster vehicle gets one extra die for every speed level it has over the other. This roll costs the driver their first action. If the pursuer has more successes, the distance shrinks by one level, if the pursued has more, it grows by one level. On a tie, the distance stays as it is.
+
+\subsection{Manoeuvres}
+\index{Chases!manoeuvres}\index{Manoeuvres}
+
+Instead of the normal roll, a driver can attempt a manoeuvre:
+\begin{itemize}
+    \item \textbf{Shortcut}: roll on \textit{Driving} with minimum roll +2. On a success, the distance changes by two levels. On a failure, it changes by one level to the driver's disadvantage.
+    \item \textbf{Run off the road} (Close only): opposed roll on \textit{Driving}. The loser must pass a roll on \textit{Driving} with minimum roll +1 or crash.
+    \item \textbf{Obstacle}: the pursued throws something into the way or drives through a narrow gap. All pursuers roll with minimum roll +1.
+    \item \textbf{Hide} (Far only): roll on \textit{Stealth} with the vehicle's \textit{concealment}. On a success, the pursuers have lost the pursued.
+\end{itemize}
+
+\begin{pexample}[Example]
+John flees in a city car (handling 0, speed 3) from a motorcycle (handling +2, speed 4). The chase starts at Near. John has 5 in \textit{Driving} and rolls 5 dice. The rider also has 5, plus 2 dice for handling and 1 die because the motorcycle is one speed level faster, so she rolls 8 dice. John scores 2 successes, the rider 3, and the distance drops to Close.
+
+In the next round, John attempts a shortcut through an underground car park and rolls against a minimum roll of 7+. He does not roll a single six, and without exploding dice a 7 cannot be reached. The shortcut fails. The rider cannot get any closer than Close, so the distance stays, and she pulls up next to the driver's door.
+\end{pexample}
+
+\section{Ramming}
+\index{Ramming}\index{Vehicles!ramming}
+\label{sec:vehicles-ramming}
+
+Ramming is an attack with \textit{Driving} against a vehicle or a person at Close distance. As with every roll on Driving, the vehicle's \textit{handling} counts, and the \textit{damage potential} is its speed. The ramming vehicle takes half of the hits itself, rounded up.
+
+The \textit{force} is the difference in size, and a person counts as size 0. If the ramming vehicle is bigger, the force hits the target. If it is smaller, the target gets force 0, and the ramming vehicle suffers the difference as force itself.
+
+\begin{pexample}[Example]
+The rider has drawn level with John, and John wrenches the wheel round. He rams the motorcycle with his city car (speed 3, size 2). He rolls 5 dice for \textit{Driving} and 3 dice of damage potential, 8 dice in all, and scores 4 hits. The difference in size is 1, and so is the force.
+
+The motorcycle has no protection and loses 4 of its 6 structure, and the force pushes it one metre aside. Its structure is now below half, and the GM rolls a 3 on the damage table: the steering is bent, and handling drops to $+1$.
+
+John's car takes half of the hits itself, which is 2. Its protection (N2) stops both, and the structure stays untouched.
+\end{pexample}
+
+\section{Damage}
+\index{Vehicles!damage}\index{Structure}
+\label{sec:vehicles-damage}
+
+Hits against a vehicle go against its \textit{protection pool} first, then against its \textit{structure}. \textit{Piercing} and \textit{force} work as they do for armour (see \cref{ch:combat}). The protection pool is full again after the fight, the structure is not.
+
+When the structure drops to half or below, the GM rolls a d6 once:
+
+\begin{center}
+\small
+\begin{tabular}{@{}lp{0.7\linewidth}@{}}
+    \toprule
+    d6 & Effect \\
+    \midrule
+    1--2 & Engine: speed $-1$ \\
+    3--4 & Steering: handling $-1$ \\
+    5 & One mount fails. \\
+    6 & Fire: the vehicle burns and loses 1 structure every round until someone puts it out. \\
+    \bottomrule
+\end{tabular}
+\end{center}
+
+Vehicles do not get conditions. What happens to them is covered by the table.
+
+At structure 0, the vehicle is a wreck. If it is moving, it crashes: all passengers take as many hits as the speed was, and their protection counts. A roll on \textit{Acrobatics} halves the hits.
+
+\subsection{Targeted hits}
+\index{Vehicles!targeted hits}
+
+Passengers are targeted with an \textit{accurate attack} (see \cref{ch:combat}), and they have the vehicle's cover. Tyres, rotors or a mount are targeted the same way. Every hit that gets through there works like a result from the table above.
+
+\section{Repairs}
+\index{Vehicles!repairs}\index{Repairs}
+
+A roll on \textit{Mechanics} repairs one structure per success, but on the road at most half of the missing structure. A workshop fixes the rest, which costs money and time. A successful roll on \textit{Mechanics} with minimum roll +1 fixes one effect from the damage table.
+
+\section{Fuel}
+\index{Vehicles!fuel}\index{Fuel}
+
+Every vehicle has a gauge with four levels: full, half, reserve and empty. After a long drive or a chase, it drops by one level. On reserve, the minimum roll for manoeuvres is increased by 1, because the driver is saving fuel. On empty, the vehicle stops at the end of the scene.
+
+Refuelling is a question of place and money, not of litres and kilometres. Depending on the drive, that means electricity, diesel, hydrogen, wind, fodder for the draught animals or fuel for the reactor.
+
+\section{Drones, autopilot and riggers}
+\index{Drones}\index{Autopilot}\index{Riggers}
+\label{sec:vehicles-drones}
+
+\begin{itemize}
+    \item Without a driver, a vehicle acts with its \textit{autopilot} dice instead of \textit{Driving}, with one action per round. It follows simple orders, such as ``drive there'', ``follow that car'' or ``shoot at anything chasing us''. A drone without a driver acts in the round of whoever steers it or gave it the order.
+    \item Whoever controls a vehicle remotely over the network rolls on \textit{Driving} with minimum roll +1, because the images arrive with a delay. The same applies to the drone's sensors and mounts.
+    \item \textbf{Riggers}: whoever jacks in through a datajack steers without this penalty, gets one extra die on \textit{Driving}, and the vehicle gets an additional action. If it crashes, the rigger gains \textit{Shocked 2}.
+    \item Remote-controlled vehicles are networked. ICE can attack and take them over (see \cref{sec:foes-programs}), and a jammer or an EMP grenade disables them. Drones in the air then land wherever they are.
+\end{itemize}
+
+\section{Large vehicles and spaceships}
+\index{Vehicles!large}\index{Spaceships}\index{Stations}
+\label{sec:vehicles-large}
+
+Large vehicles have stations: helm, gunnery, engineering and sensors. At each station, one character acts for the vehicle with their own actions.
+\begin{itemize}
+    \item \textbf{Helm}: driving, chases and manoeuvres.
+    \item \textbf{Gunnery}: shooting with the weapons on the mounts.
+    \item \textbf{Engineering}: rolls on \textit{Mechanics}. Every success restores one unit of shield or holds off one effect from the damage table for one round.
+    \item \textbf{Sensors}: perception with the sensor dice. On a success, the guns get one extra die this round.
+\end{itemize}
+
+\textit{Shields} are a second protection pool in front of the vehicle's protection. It recovers one unit at the start of every round as long as the engine is running. In space, the same distance levels apply as on the road. A jump drive is a mount, and using it takes the ship straight to Lost.
+
+\section{Draught animals and sails}
+\index{Draught animals}\index{Sailing ships}
+
+Carriages and carts are pulled by draught animals. The animals set the speed and need fodder instead of fuel. When there is a shot, an explosion or a fire nearby, the coachman rolls on \textit{Driving}. On a failure, the animals bolt: speed $+1$ and handling $-2$, until someone calms them with another roll.
+
+Sailing ships depend on the wind. The GM sets their speed to 1 to 3 depending on the weather.
+
+\section{Vehicles as foes}
+\index{Vehicles!as foes}
+
+If a vehicle is only an obstacle that shoots at the characters, it stays a foe with role and tier, like the armoured vehicle or the combat drone (see \cref{ch:foes}). The vehicle rules apply when the characters drive, chase or are chased themselves.
+
+\end{multicols}
+
+\section{Example values}
+\index{Vehicles!example values}
+\label{sec:vehicles-examples}
+
+The following values serve as a guide for your own vehicles.
+
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}lcccccccc@{}}
+    \toprule
+    Vehicle & Type & Handling & Speed & Structure & Protection & Sensors & Autopilot & Seats \\
+    \midrule
+    City car & ground & 0 & 3 & 12 & N2 & 1 & 2 & 4 \\
+    Motorcycle & ground & $+2$ & 4 & 6 & none & 0 & 0 & 2 \\
+    Van & ground & $-1$ & 3 & 16 & N3 & 1 & 2 & 3 \\
+    Armoured limousine & ground & 0 & 4 & 20 & N4 C2 & 2 & 3 & 5 \\
+    Delivery drone & drone & $+1$ & 3 & 3 & none & 2 & 3 & 0 \\
+    Combat drone & drone & $+1$ & 5 & 10 & N3 C1 & 4 & 4 & 0 \\
+    Carriage with two horses & ground & $-1$ & 2 & 10 & N1 & 0 & 1 & 4 \\
+    Sailing ship & water & $-2$ & 2 & 60 & N4 & 1 & 0 & 40 \\
+    Space fighter & space & $+2$ & 6 & 20 & N3 C2, shields 4 & 4 & 2 & 1 \\
+    \bottomrule
+\end{tabular*}
+\end{center}

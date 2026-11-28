@@ -13,4 +13,5 @@ license
 magic
 pantheon
 rolls
+vehicles
 wounds

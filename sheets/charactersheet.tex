@@ -158,6 +158,58 @@
     \end{sheetpanel}
 }
 
+% \VehiclePanel{field prefix}{title}, e.g. \VehiclePanel{vehicle-1}{Vehicle}
+\newcommand{\VehiclePanel}[2]{%
+    \begin{sheetpanel}{car}{#2}
+        \vspace{3.5mm}
+        \LabelLine<#1-name>{0.46\linewidth}{\tr{Vehicle}{Fahrzeug}}\hfill
+        \LabelLine<#1-type>{0.23\linewidth}{\tr{Type}{Typ}}\hfill
+        \LabelLine<#1-drive>{0.23\linewidth}{\tr{Drive}{Antrieb}}
+        \par\vspace{3mm}
+        \BigValue<#1-handling>[12mm]{\tr{Handling}{Handling}}\hfill
+        \BigValue<#1-speed>[12mm]{\tr{Speed}{Tempo}}\hfill
+        \BigValue<#1-size>[12mm]{\tr{Size}{Größe}}\hfill
+        \BigValue<#1-sensors>[12mm]{\tr{Sensors}{Sensoren}}\hfill
+        \BigValue<#1-autopilot>[12mm]{\tr{Autopilot}{Autopilot}}\hfill
+        \BigValue<#1-seats>[12mm]{\tr{Seats}{Sitze}}\hfill
+        \BigValue<#1-cargo>[12mm]{\tr{Cargo (kg)}{Fracht (kg)}}\hfill
+        \BigValue<#1-structure>[12mm]{\tr{Structure}{Struktur}}\hfill
+        \BigValue<#1-structure-max>[12mm]{\tr{Max. structure}{Max. Struktur}}
+        \par\vspace{3mm}
+        {\scriptsize\titlefont\color{sheetmuted}\trans{protection_label}}\ \ShieldTrack<#1-protection>{12}\hfill
+        \BigValue<#1-shields>[12mm]{\tr{Shields}{Schilde}}
+        \par\vspace{2mm}
+        {\scriptsize\titlefont\color{sheetmuted}\tr{Fuel}{Treibstoff}}\hspace{2mm}%
+        \CheckItem<#1-fuel-full>{\tr{full}{voll}}\hspace{2mm}%
+        \CheckItem<#1-fuel-half>{\tr{half}{halb}}\hspace{2mm}%
+        \CheckItem<#1-fuel-reserve>{\tr{reserve}{Reserve}}\hspace{2mm}%
+        \CheckItem<#1-fuel-empty>{\tr{empty}{leer}}\hfill
+        {\scriptsize\titlefont\color{sheetmuted}\tr{Damage}{Schaden}}\ %
+        \LabelLine<#1-damage>{0.38\linewidth}{}
+        \par\medskip
+        \SheetTable<#1-mounts>{3}{0.3,0.15,0.15,0.4}{%
+            \tr{Mount / weapon}{Aufbau / Waffe},
+            \tr{Dice}{Würfel},
+            \trans{range_label},
+            \tr{Notes}{Notizen}}
+    \end{sheetpanel}
+}
+
+\newcommand{\DronesPanel}{%
+    \begin{sheetpanel}[height fill]{helicopter}{\tr{Drones}{Drohnen}}
+        \SheetTable<drones>{9}{0.22,0.09,0.09,0.09,0.1,0.13,0.09,0.09,0.1}{%
+            \tr{Drone}{Drohne},
+            \tr{Handl.}{Handl.},
+            \tr{Speed}{Tempo},
+            \tr{Size}{Größe},
+            \tr{Struct.}{Strukt.},
+            \trans{protection_label},
+            \tr{Sens.}{Sens.},
+            \tr{Autop.}{Autop.},
+            \tr{Notes}{Notizen}}
+    \end{sheetpanel}
+}
+
 \begin{document}
     \pagestyle{empty}
     \begin{Form}
@@ -379,6 +431,14 @@
         \SheetHeader{\tr{Body \& Mind}{Körper \& Geist}}
         \BodyModificationsPanel
         \HorrorPanel
+    }
+
+    \wbif{tirakan}{}{
+        \newpage
+        \SheetHeader{\tr{Vehicles \& Drones}{Fahrzeuge \& Drohnen}}
+        \VehiclePanel{vehicle-1}{\tr{Vehicle}{Fahrzeug}}
+        \VehiclePanel{vehicle-2}{\tr{Vehicle}{Fahrzeug}}
+        \DronesPanel
     }
 
     \end{Form}

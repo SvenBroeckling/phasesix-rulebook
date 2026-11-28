@@ -1,0 +1,233 @@
+\worldchapter[Fahrzeuge und Drohnen]{Fahrzeuge und Drohnen}{vehicles}
+\index{Fahrzeuge}\index{Drohnen}
+\label{ch:vehicles}
+
+\begin{multicols}{2}
+
+Die Erweiterung ``Fahrzeuge und Drohnen'' bringt Regeln für Autos, Kutschen, Schiffe, Drohnen und Raumschiffe mit. Sie gelten, wenn die Charaktere selbst fahren, verfolgen oder verfolgt werden. Die Regeln bauen auf denen für Proben und Kampf auf (siehe \cref{ch:rolls} und \cref{ch:combat}) und führen nur ein, was Fahrzeuge zusätzlich brauchen.
+
+\section{Werte eines Fahrzeugs}
+\index{Fahrzeuge!Werte}
+\label{sec:vehicles-values}
+
+Jedes Fahrzeug hat die folgenden Werte:
+\begin{itemize}
+    \item \textbf{Typ}: Boden, Luft, Wasser, Raum oder Drohne.
+    \item \textbf{Handling}: $-3$ bis $+3$. So viele Würfel kommen bei Proben auf \textit{Fahren} dazu oder fallen weg.
+    \item \textbf{Tempo}: 1 bis 6, eine Stufe statt einer Geschwindigkeit.
+    \item \textbf{Struktur}: die Lebenspunkte des Fahrzeugs.
+    \item \textbf{Schutz}: ein \textit{Schutzpool} wie bei Rüstungen, mit denselben Schutzarten (N, K, F, S und so weiter).
+    \item \textbf{Sensoren}: Würfel für die Wahrnehmung des Fahrzeugs selbst, etwa durch Kameras oder Radar.
+    \item \textbf{Autopilot}: Würfel, mit denen das Fahrzeug ohne Fahrer handelt. Ein Autopilot von 0 bedeutet, dass das Fahrzeug einen Fahrer braucht.
+    \item \textbf{Sitze und Fracht}: wie viele Menschen und wie viele Kilo das Fahrzeug trägt.
+    \item \textbf{Antrieb}: Muskelkraft und Zugtiere, Wind, Verbrenner, Strom, Wasserstoff oder Reaktor.
+    \item \textbf{Aufbauten}: Punkte, an denen Waffen oder Ausrüstung sitzen.
+    \item \textbf{Größe}: 1 bis 5 (Motorrad 1, Auto 2, Lieferwagen 3, Lastwagen 4, Panzer oder Schiff 5). Die Größe zählt beim Rammen und für die Deckung.
+    \item \textbf{Verborgenheit, Preis und Seltenheit}: wie bei Waffen (siehe \cref{ch:equipment}).
+\end{itemize}
+
+Große Fahrzeuge und Raumschiffe haben zusätzlich Stationen, manche auch Schilde (siehe \textit{\nameref{sec:vehicles-large}}).
+
+\subsection{Tempo}
+\index{Fahrzeuge!Tempo}\index{Tempo}
+
+Das Tempo ist eine Stufe, keine Geschwindigkeit. Als Anhalt dient die folgende Tabelle:
+
+\begin{center}
+\small
+\begin{tabular}{@{}cp{0.75\linewidth}@{}}
+    \toprule
+    Tempo & Beispiele \\
+    \midrule
+    1 & Fahrrad, Ochsenkarren, Ruderboot \\
+    2 & Kutsche, Reitpferd, Segelschiff, Lastendrohne \\
+    3 & Stadtauto, Lieferwagen, Motorboot, Lieferdrohne \\
+    4 & Motorrad, Sportwagen, Hubschrauber, Kameradrohne \\
+    5 & Rennmaschine, Schnellboot, Kampfdrohne, Magnetbahn \\
+    6 & Düsenflugzeug, Raumjäger \\
+    \bottomrule
+\end{tabular}
+\end{center}
+
+\section{Fahren}
+\index{Fahrzeuge!Fahren}\index{Fahren}
+\label{sec:vehicles-driving}
+
+Wer ein Fahrzeug steuert, würfelt auf \textit{Fahren}, das \textit{Handling} des Fahrzeugs kommt als Würfel dazu oder fällt weg. Für Flugzeuge braucht man zusätzlich das Wissen \textit{Luftfahrt}, für Schiffe \textit{Seefahrt}, für Raumschiffe \textit{Astronomie}. Fehlt das Wissen, so ist der Mindestwurf um 2 erhöht.
+
+Außerhalb des Kampfes reicht eine Probe für eine schwierige Fahrt. Die Spielleiterin erhöht den Mindestwurf bei Regen, dichtem Verkehr oder in einer engen Altstadt, und auch dann, wenn das Tempo zu hoch für die Strecke ist.
+
+\section{Fahrzeuge im Kampf}
+\index{Fahrzeuge!im Kampf}
+\label{sec:vehicles-combat}
+
+Fahrzeuge haben keine eigene \textit{Initiative}. Fahrer und Insassen handeln in ihrer eigenen \textit{Spielerkampfrunde} mit ihren eigenen Aktionen, und das Fahrzeug handelt in der Runde seines Fahrers.
+
+\begin{itemize}
+    \item Fahren kostet den Fahrer eine Aktion pro Runde. Fährt niemand, so rollt das Fahrzeug geradeaus weiter und verliert eine Tempostufe pro Runde, oder der Autopilot übernimmt.
+    \item Insassen schießen aus dem Fahrzeug mit einem um 1 erhöhten Mindestwurf, bei Tempo 4 und mehr mit einem um 2 erhöhten.
+    \item Schießt der Fahrer selbst, so ist der Mindestwurf für den Schuss und für seine nächste Probe auf \textit{Fahren} um 2 erhöht.
+    \item Ein Fahrzeug gibt seinen Insassen \textit{Deckung}: ein normales Auto 6+, ein gepanzertes 5+, ein Panzer 4+.
+\end{itemize}
+
+\section{Verfolgungsjagd}
+\index{Verfolgungsjagd}\index{Fahrzeuge!Verfolgungsjagd}
+\label{sec:vehicles-chase}
+
+In einer Verfolgungsjagd wird der Abstand zwischen Verfolgern und Verfolgten in vier Stufen geführt:
+
+\begin{center}
+\small
+\begin{tabular}{@{}lp{0.6\linewidth}@{}}
+    \toprule
+    Abstand & Was geht \\
+    \midrule
+    Dicht dran & Rammen, Abdrängen, Überspringen, Nahkampf \\
+    Nah & alle Fernkampfwaffen \\
+    Weit & nur Waffen mit 100 Metern Reichweite und mehr, Mindestwurf +1 \\
+    Abgehängt & Die Verfolgung ist vorbei, wenn niemand aufholt. \\
+    \bottomrule
+\end{tabular}
+\end{center}
+
+Zu Beginn jeder Runde würfeln alle Fahrer auf \textit{Fahren} mit dem \textit{Handling} ihres Fahrzeugs. Das schnellere Fahrzeug erhält so viele Würfel mehr, wie es Tempostufen mehr hat. Dieser Wurf kostet den Fahrer seine erste Aktion. Hat der Verfolger mehr Erfolge, so verringert sich der Abstand um eine Stufe, hat der Verfolgte mehr, so wächst er um eine Stufe. Bei Gleichstand bleibt der Abstand, wie er ist.
+
+\subsection{Manöver}
+\index{Verfolgungsjagd!Manöver}\index{Manöver}
+
+Statt des normalen Wurfs kann ein Fahrer ein Manöver wagen:
+\begin{itemize}
+    \item \textbf{Abkürzung}: Probe auf \textit{Fahren} mit Mindestwurf +2. Gelingt sie, ändert sich der Abstand um zwei Stufen. Misslingt sie, ändert er sich um eine Stufe zum Nachteil des Fahrers.
+    \item \textbf{Abdrängen} (nur bei Dicht dran): vergleichender Wurf auf \textit{Fahren}. Wer verliert, muss eine Probe auf \textit{Fahren} mit Mindestwurf +1 bestehen, sonst crasht er.
+    \item \textbf{Hindernis}: Der Verfolgte wirft etwas in den Weg oder fährt durch eine Engstelle. Alle Verfolger würfeln mit Mindestwurf +1.
+    \item \textbf{Verstecken} (nur bei Weit): Probe auf \textit{Heimlichkeit} mit der \textit{Verborgenheit} des Fahrzeugs. Gelingt sie, ist der Verfolgte abgehängt.
+\end{itemize}
+
+\begin{pexample}[Beispiel]
+John flieht in einem Stadtauto (Handling 0, Tempo 3) vor einem Motorrad (Handling +2, Tempo 4). Die Jagd beginnt auf Nah. John hat 5 in \textit{Fahren} und würfelt 5 Würfel. Die Fahrerin des Motorrads hat ebenfalls 5, dazu kommen 2 Würfel für das Handling und 1 Würfel, weil das Motorrad eine Tempostufe schneller ist. Sie würfelt also 8 Würfel. John erzielt 2 Erfolge, die Verfolgerin 3, und der Abstand sinkt auf Dicht dran.
+
+In der nächsten Runde wagt John eine Abkürzung durch eine Tiefgarage und würfelt gegen einen Mindestwurf von 7+. Er würfelt keine einzige Sechs, und ohne explodierende Würfel ist eine 7 nicht zu erreichen. Die Abkürzung misslingt. Näher als Dicht dran kann die Verfolgerin nicht kommen, also bleibt der Abstand, und sie zieht neben die Fahrertür.
+\end{pexample}
+
+\section{Rammen}
+\index{Rammen}\index{Fahrzeuge!Rammen}
+\label{sec:vehicles-ramming}
+
+Rammen ist ein Angriff mit \textit{Fahren} gegen ein Fahrzeug oder eine Person, die dicht dran ist. Wie bei jeder Probe auf Fahren zählt das \textit{Handling} des Fahrzeugs, und das \textit{Schadenspotential} ist sein Tempo. Das rammende Fahrzeug nimmt selbst die Hälfte der Treffer, aufgerundet.
+
+Die \textit{Wucht} ergibt sich aus dem Unterschied der Größen, eine Person hat dabei Größe 0. Ist das rammende Fahrzeug größer, so trifft die Wucht das Ziel. Ist es kleiner, so hat das Ziel Wucht 0, und das rammende Fahrzeug erleidet den Unterschied selbst als Wucht.
+
+\begin{pexample}[Beispiel]
+Die Verfolgerin hat neben John aufgeschlossen, und John reißt das Steuer herum. Er rammt das Motorrad mit seinem Stadtauto (Tempo 3, Größe 2). Er würfelt 5 Würfel für \textit{Fahren} und 3 Würfel Schadenspotential, zusammen also 8 Würfel, und erzielt 4 Treffer. Der Unterschied der Größen beträgt 1, die Wucht also auch.
+
+Das Motorrad hat keinen Schutz und verliert 4 seiner 6 Struktur, die Wucht stößt es einen Meter zur Seite. Die Struktur liegt damit unter der Hälfte, und die Spielleiterin würfelt auf der Schadenstabelle eine 3: Die Lenkung ist verzogen, das Handling sinkt auf $+1$.
+
+Johns Auto nimmt selbst die Hälfte der Treffer, also 2. Beide fängt sein Schutz (N2) ab, die Struktur bleibt unberührt.
+\end{pexample}
+
+\section{Schaden}
+\index{Fahrzeuge!Schaden}\index{Struktur}
+\label{sec:vehicles-damage}
+
+Treffer gegen ein Fahrzeug gehen zuerst gegen seinen \textit{Schutzpool}, danach gegen die \textit{Struktur}. \textit{Durchschlag} und \textit{Wucht} wirken wie bei Rüstungen (siehe \cref{ch:combat}). Der Schutzpool ist nach dem Kampf wieder voll, die Struktur nicht.
+
+Fällt die Struktur auf die Hälfte oder darunter, so würfelt die Spielleiterin einmal mit einem W6:
+
+\begin{center}
+\small
+\begin{tabular}{@{}lp{0.7\linewidth}@{}}
+    \toprule
+    W6 & Folge \\
+    \midrule
+    1--2 & Motor: Tempo $-1$ \\
+    3--4 & Lenkung: Handling $-1$ \\
+    5 & Ein Aufbau fällt aus. \\
+    6 & Brand: Das Fahrzeug brennt und verliert jede Runde 1 Struktur, bis jemand löscht. \\
+    \bottomrule
+\end{tabular}
+\end{center}
+
+Fahrzeuge erhalten keine Zustände. Was ihnen zustößt, regelt die Tabelle.
+
+Bei Struktur 0 ist das Fahrzeug ein Wrack. Ist es gerade in Fahrt, so crasht es: Alle Insassen nehmen so viele Treffer, wie das Tempo war, und ihr Schutz zählt. Eine Probe auf \textit{Akrobatik} halbiert die Treffer.
+
+\subsection{Gezielte Treffer}
+\index{Fahrzeuge!gezielte Treffer}
+
+Auf Insassen zielt man mit einem \textit{genauen Angriff} (siehe \cref{ch:combat}), sie haben die Deckung des Fahrzeugs. Ebenso zielt man auf Reifen, Rotoren oder einen Aufbau. Jeder Treffer, der dort durchkommt, wirkt wie ein Ergebnis aus der Tabelle oben.
+
+\section{Reparatur}
+\index{Fahrzeuge!Reparatur}\index{Reparatur}
+
+Eine Probe auf \textit{Mechanik} repariert eine Struktur je Erfolg, unterwegs aber höchstens die Hälfte der fehlenden Struktur. Den Rest richtet eine Werkstatt, die Geld und Zeit kostet. Eine Folge aus der Schadenstabelle behebt eine gelungene Probe auf \textit{Mechanik} mit Mindestwurf +1.
+
+\section{Treibstoff}
+\index{Fahrzeuge!Treibstoff}\index{Treibstoff}
+
+Jedes Fahrzeug hat eine Anzeige mit vier Stufen: voll, halb, Reserve und leer. Nach einer langen Fahrt oder einer Verfolgungsjagd sinkt sie um eine Stufe. Auf Reserve ist der Mindestwurf für Manöver um 1 erhöht, weil der Fahrer spart. Bei leer bleibt das Fahrzeug am Ende der Szene stehen.
+
+Tanken ist eine Frage von Ort und Geld, nicht von Litern und Kilometern. Je nach Antrieb sind das Strom, Diesel, Wasserstoff, Wind, Futter für die Zugtiere oder Brennstoff für den Reaktor.
+
+\section{Drohnen, Autopilot und Rigger}
+\index{Drohnen}\index{Autopilot}\index{Rigger}
+\label{sec:vehicles-drones}
+
+\begin{itemize}
+    \item Ohne Fahrer handelt ein Fahrzeug mit seinen \textit{Autopilot}-Würfeln statt mit \textit{Fahren}, mit einer Aktion pro Runde. Es folgt einfachen Befehlen, etwa ``fahre dorthin'', ``folge dem Wagen'' oder ``schieße auf alles, was uns verfolgt''. Eine Drohne ohne Fahrer handelt in der Runde dessen, der sie steuert oder ihr den Befehl gegeben hat.
+    \item Wer ein Fahrzeug über das Netz fernsteuert, würfelt auf \textit{Fahren} mit Mindestwurf +1, weil die Bilder verzögert ankommen. Für die Sensoren und Aufbauten der Drohne gilt dasselbe.
+    \item \textbf{Rigger}: Wer sich über eine Datenbuchse einklinkt, steuert ohne diesen Malus, erhält einen Würfel mehr auf \textit{Fahren}, und das Fahrzeug bekommt eine zusätzliche Aktion. Crasht es, so erhält der Rigger \textit{Geschockt 2}.
+    \item Ferngesteuerte Fahrzeuge sind vernetzt. ICE kann sie angreifen und übernehmen (siehe \cref{sec:foes-programs}), ein Störsender oder eine EMP-Granate legt sie lahm. Drohnen in der Luft landen dann dort, wo sie gerade sind.
+\end{itemize}
+
+\section{Große Fahrzeuge und Raumschiffe}
+\index{Fahrzeuge!große}\index{Raumschiffe}\index{Stationen}
+\label{sec:vehicles-large}
+
+Große Fahrzeuge haben Stationen: Steuer, Geschütz, Maschine und Sensoren. An jeder Station handelt ein Charakter mit seinen Aktionen für das Fahrzeug.
+\begin{itemize}
+    \item \textbf{Steuer}: Fahren, Verfolgung und Manöver.
+    \item \textbf{Geschütz}: Schießen mit den Waffen der Aufbauten.
+    \item \textbf{Maschine}: Proben auf \textit{Mechanik}. Jeder Erfolg gibt eine Einheit Schild zurück oder hält eine Folge aus der Schadenstabelle eine Runde lang auf.
+    \item \textbf{Sensoren}: Wahrnehmung mit den Sensoren-Würfeln. Gelingt sie, erhalten die Geschütze in dieser Runde einen Würfel mehr.
+\end{itemize}
+
+\textit{Schilde} sind ein zweiter Schutzpool, der vor dem Schutz des Fahrzeugs liegt. Er erholt sich zu Beginn jeder Runde um eine Einheit, solange die Maschine läuft. Im All gelten dieselben Abstandsstufen wie auf der Straße. Ein Sprungantrieb ist ein Aufbau, und sein Einsatz bringt das Schiff sofort auf Abgehängt.
+
+\section{Zugtiere und Segel}
+\index{Zugtiere}\index{Segelschiffe}
+
+Kutschen und Karren laufen mit Zugtieren. Die Tiere bestimmen das Tempo und brauchen Futter statt Treibstoff. Bei einem Schuss, einer Explosion oder einem Feuer in der Nähe würfelt der Kutscher auf \textit{Fahren}. Misslingt der Wurf, so gehen die Tiere durch: Tempo $+1$ und Handling $-2$, bis jemand sie mit einer weiteren Probe beruhigt.
+
+Segelschiffe sind vom Wind abhängig. Die Spielleiterin setzt ihr Tempo je nach Wetter auf 1 bis 3.
+
+\section{Fahrzeuge als Gegner}
+\index{Fahrzeuge!als Gegner}
+
+Ist ein Fahrzeug nur ein Hindernis, das auf die Charaktere schießt, so bleibt es ein Gegner mit Rolle und Stufe, wie das gepanzerte Fahrzeug oder die Kampfdrohne (siehe \cref{ch:foes}). Die Fahrzeugregeln gelten, wenn die Charaktere selbst fahren, verfolgen oder verfolgt werden.
+
+\end{multicols}
+
+\section{Beispielwerte}
+\index{Fahrzeuge!Beispielwerte}
+\label{sec:vehicles-examples}
+
+Die folgenden Werte dienen als Anhalt für eigene Fahrzeuge.
+
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}lcccccccc@{}}
+    \toprule
+    Fahrzeug & Typ & Handling & Tempo & Struktur & Schutz & Sensoren & Autopilot & Sitze \\
+    \midrule
+    Stadtauto & Boden & 0 & 3 & 12 & N2 & 1 & 2 & 4 \\
+    Motorrad & Boden & $+2$ & 4 & 6 & keiner & 0 & 0 & 2 \\
+    Lieferwagen & Boden & $-1$ & 3 & 16 & N3 & 1 & 2 & 3 \\
+    Gepanzerte Limousine & Boden & 0 & 4 & 20 & N4 K2 & 2 & 3 & 5 \\
+    Lieferdrohne & Drohne & $+1$ & 3 & 3 & keiner & 2 & 3 & 0 \\
+    Kampfdrohne & Drohne & $+1$ & 5 & 10 & N3 K1 & 4 & 4 & 0 \\
+    Kutsche mit zwei Pferden & Boden & $-1$ & 2 & 10 & N1 & 0 & 1 & 4 \\
+    Segelschiff & Wasser & $-2$ & 2 & 60 & N4 & 1 & 0 & 40 \\
+    Raumjäger & Raum & $+2$ & 6 & 20 & N3 K2, Schilde 4 & 4 & 2 & 1 \\
+    \bottomrule
+\end{tabular*}
+\end{center}
