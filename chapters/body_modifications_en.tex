@@ -8,11 +8,15 @@
 The Nexus organization possesses significantly advanced technology. This technology either originates from the adaptation of extraterrestrial technology, from its own development, or from ancient secrets.
 
 One special class of this technology is body modifications. These are devices that can be implanted into the bodies of agents. 
-}{
+}{}
+\wbif{sternlos}{
+Mechanical and electronic components can be built into the body, from an AR retinal implant to a cyberarm. Whoever can afford it replaces lost limbs, sharpens their senses or jacks directly into machines through a datajack.
+}{}
+\wbif{phasesix}{
 The Body Modifications extension allows characters in the game to integrate mechanical components into their bodies. These are artificial elements that can be attached to arms, legs or other limbs. Body modifications are only available if the GM enables this extension for the campaign or the character (see \cref{ch:create}).
 
 The body modifications correspond to the time period in which the game is set. For example, a leg implant in the Victorian era will be made of copper or brass, while in the Science Fiction era it will be a futuristic technology.
-}
+}{}
 
 \section{Character stats}
 \index{Character stats}
@@ -31,9 +35,11 @@ Biostrain starts at 0; each character is initially unburdened by body modificati
 
 Biostrain has various effects on the character.
 
-With every healing, whether spell, first aid or healing by a doctor, half of the biostrain (rounded up) is added to the minimum roll of the respective test.
+With every healing, whether\wbif{nexus}{}{ spell,} first aid or healing by a doctor, half of the biostrain (rounded up) is added to the minimum roll of the respective test.
 
+\wbif{nexus}{}{
 The minimum roll for casting spells and other magical abilities is increased by half the Biostrain (rounded up).
+}
 
 If the biostrain is greater than 5, the following effects apply:
 \begin{itemize}
@@ -105,7 +111,7 @@ If a body region is loaded with too many modifications, the biostrain \textit{of
     \item \textbf{Price}: This is the average purchase price of the body modification at the time of purchase. This price is given in the base unit of the currency used.
     \item \textbf{Rarity}: The rarity describes how available the body modification is on the market. This can be \textit{common}, \textit{uncommon}, \textit{rare}, \textit{legendary} or \textit{unique}.
     \item \textbf{Type}: Body modifications have a type, common types are \textit{Generator}, \textit{Sensor}, \textit{Weapon}, \textit{Prosthetic}, \textit{Protection} or \textit{Enhancement}.
-    \item \textbf{Extension}: In general, body modifications are available when playing with this extension. However, some body modifications are only available in certain eras.
+    \wbif{phasesix}{\item \textbf{Extension}: In general, body modifications are available when playing with this extension. However, some body modifications are only available in certain eras.}{}
     \item \textbf{Rules}: Each body modification can have its own rules, which are described here.
     \item \textbf{Biostrain}: The biostrain describes the biological strain the modification places on the body. This is added to the character's stats.
     \item \textbf{Energy Requirement}: Each modification has an energy requirement. If this is negative, the modification produces energy. The character's energy balance must be in balance; no more energy may be consumed than is produced. Energy is measured in mA.

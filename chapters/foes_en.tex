@@ -6,6 +6,7 @@
 \wbif{tirakan}{\gdef\foesoloexamples{a dragon or a giant}}{}
 \wbif{nexus}{\gdef\foesoloexamples{a shoggoth or a battle tank}}{}
 \wbif{phasesix}{\gdef\foesoloexamples{a dragon, a battle tank or a beast from the deep}}{}
+\wbif{sternlos}{\gdef\foesoloexamples{a combat walker or an armoured combine harvester}}{}
 \wbif{nexus}{\gdef\foesnpcspells{}}{\gdef\foesnpcspells{, spells}}
 
 \begin{multicols}{2}
@@ -31,9 +32,9 @@ Every foe in the appendix has a block with its values. At the top are its name a
 
 A foe has 2 \textit{actions} per combat round, like a character, unless its block gives a different number. Actions, reactions and stealing actions with destiny dice follow the rules in \cref{ch:combat}.
 
-\wbif{tirakan}{}{
+\wbif{phasesix,nexus}{
 \textit{Stress} shows, in the form ``1/2'', how much stress meeting the foe causes on a passed and on a failed stress test (see \cref{ch:horror}).\wbif{phasesix}{ When playing without the Horror extension, a foe's stress values and all of its effects that cause stress are ignored.}{}
-}
+}{}
 
 \subsection{Opposed rolls}
 \index{Foes!opposed rolls}\index{Opposed roll}
@@ -165,7 +166,7 @@ A foe's tier shows which group it is a fair opponent for. The group's tier follo
 
 Wounds and dice are guidelines for a standard foe and its main attack. Protection is the upper limit for the few foes that have any. New characters start with 20 reputation and gain 5 to 10 per session, so a group reaches tier 2 after about five to eight sessions. With each tier, wounds rise by half and the main attack gains two dice. The other roles differ from these values, as the table under \textit{\nameref{subsec:foes-costs}} shows.
 
-Most foes in the appendix are at tier 1 or 2.\wbif{nexus}{ A wolf with 7 dice for its bite is a tier 1 standard foe.}{ A lizard warrior with 8 wounds and 6 dice for its spear is a tier 1 standard foe, and so is a wolf.}
+Most foes in the appendix are at tier 1 or 2.\wbif{nexus}{ A wolf with 7 dice for its bite is a tier 1 standard foe.}{}\wbif{sternlos}{ A security robot with 8 wounds and 7 dice for its stun gun is a tier 1 standard foe.}{}\wbif{phasesix,tirakan}{ A lizard warrior with 8 wounds and 6 dice for its spear is a tier 1 standard foe, and so is a wolf.}{}
 
 \section{Minions and hordes}
 \index{Minions}\index{Hordes}
@@ -203,9 +204,9 @@ Five minions stand close together. A character strikes with an axe and scores th
     \item A horde cannot parry or dodge.
 \end{denseitemize}
 
-\wbif{tirakan}{}{
+\wbif{phasesix,nexus}{
 A horde causes stress like a single foe. A particularly large horde can call for a stress test of its own, as described in \cref{ch:horror}.
-}
+}{}
 
 \section{Building encounters}
 \index{Encounters}\index{Encounters!point budget}
@@ -299,6 +300,16 @@ Motives and tactics: the gang leader does not want to lose the witness, but does
 \end{pexample}
 }{}
 
+\wbif{sternlos}{
+\begin{pexample}[Example]
+Three tier 1 runners break into an Immerda warehouse at night. The GM plans a normal encounter with 3 × 2 = 6 points.
+
+The incident commander of corporate security is a leader (3 points), and six security drones are minions (3 points). Together that makes 6 points. If the GM also puts a watchdog ICE on the warehouse network as a standard foe (2 points), it becomes a hard encounter with 8 points, and the group's hacker has something to do.
+
+Motives and tactics: the incident commander is to hold the warehouse until reinforcements arrive and sends the drones ahead. The drones follow his markings. If he falls, they return to their charging station.
+\end{pexample}
+}{}
+
 \wbif{tirakan}{}{
 \section{Programs and ICE}
 \index{Foes!programs}\index{ICE}\index{Programs}
@@ -306,7 +317,7 @@ Motives and tactics: the gang leader does not want to lose the witness, but does
 
 Networks, buildings and devices are protected by defence programs, \textit{ICE} for short. They belong to the foe type \textit{program} and appear in the same scene as the other foes. In augmented reality they look like glowing figures among the guards.
 
-The normal combat rules apply to ICE with two exceptions. Weapons do not hit ICE, and only someone connected to the network through a datajack or a similar device can attack it. In return, ICE does not attack bodies but drones, networked body modifications and the nerves of those connected to it. If it hits someone with networked body modifications, it can switch off one of them until the next \textit{rest} instead of inflicting a wound (see \cref{subsec:networked-modifications}).
+The normal combat rules apply to ICE with two exceptions. Weapons do not hit ICE, and only someone connected to the network through a datajack or a similar device can attack it.\wbif{sternlos}{ The roll uses the knowledge \textit{Hacking} (see \cref{subsec:hacking}).}{} In return, ICE does not attack bodies but drones, networked body modifications and the nerves of those connected to it. If it hits someone with networked body modifications, it can switch off one of them until the next \textit{rest} instead of inflicting a wound (see \cref{subsec:networked-modifications}).
 }
 
 \section{Foes instead of non-player characters}

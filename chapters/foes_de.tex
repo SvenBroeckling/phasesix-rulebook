@@ -6,6 +6,7 @@
 \wbif{tirakan}{\gdef\foesoloexamples{ein Drache oder ein Riese}}{}
 \wbif{nexus}{\gdef\foesoloexamples{ein Shoggoth oder ein Kampfpanzer}}{}
 \wbif{phasesix}{\gdef\foesoloexamples{ein Drache, ein Kampfpanzer oder eine Bestie aus der Tiefe}}{}
+\wbif{sternlos}{\gdef\foesoloexamples{ein Kampfläufer oder ein gepanzerter Mähdrescher}}{}
 \wbif{nexus}{\gdef\foesnpcspells{}}{\gdef\foesnpcspells{, Zauber}}
 
 \begin{multicols}{2}
@@ -31,9 +32,9 @@ Jeder Gegner im Anhang hat einen Block mit seinen Werten. Oben stehen der Name u
 
 Ein Gegner hat 2 \textit{Aktionen} je Kampfrunde wie ein Charakter, wenn sein Block keine andere Zahl nennt. Für Aktionen, Reaktionen und das Stehlen von Aktionen mit Schicksalswürfeln gelten die Regeln aus \cref{ch:combat}.
 
-\wbif{tirakan}{}{
+\wbif{phasesix,nexus}{
 \textit{Stress} gibt in der Form ``1/2'' an, wie viel Stress die Begegnung mit dem Gegner bei gelungenem und bei misslungenem Stresstest verursacht (siehe \cref{ch:horror}).\wbif{phasesix}{ Wird ohne die Erweiterung Horror gespielt, so entfallen die Stresswerte und alle Effekte eines Gegners, die Stress verursachen.}{}
-}
+}{}
 
 \subsection{Vergleichende Würfe}
 \index{Gegner!vergleichende Würfe}\index{Vergleichender Wurf}
@@ -165,7 +166,7 @@ Die Stufe eines Gegners zeigt, gegen welche Gruppe er ein angemessener Gegner is
 
 Wunden und Würfel sind Richtwerte für einen Standardgegner und seinen Hauptangriff. Der Schutz ist die Obergrenze für die wenigen Gegner, die überhaupt welchen haben. Neue Charaktere beginnen mit 20 Reputation und erhalten 5 bis 10 je Sitzung, eine Gruppe erreicht Stufe 2 also nach etwa fünf bis acht Sitzungen. Je Stufe steigen die Wunden auf das Anderthalbfache, und der Hauptangriff erhält zwei Würfel mehr. Die anderen Rollen weichen davon ab, wie die Tabelle unter \textit{\nameref{subsec:foes-costs}} zeigt.
 
-Die meisten Gegner im Anhang liegen auf Stufe 1 oder 2.\wbif{nexus}{ Ein Wolf mit 7 Würfeln für den Biss ist ein Standardgegner der Stufe 1.}{ Ein Echsenkrieger mit 8 Wunden und 6 Würfeln für den Speer ist ein Standardgegner der Stufe 1, ein Wolf ebenso.}
+Die meisten Gegner im Anhang liegen auf Stufe 1 oder 2.\wbif{nexus}{ Ein Wolf mit 7 Würfeln für den Biss ist ein Standardgegner der Stufe 1.}{}\wbif{sternlos}{ Ein Wachroboter mit 8 Wunden und 7 Würfeln für den Elektroschocker ist ein Standardgegner der Stufe 1.}{}\wbif{phasesix,tirakan}{ Ein Echsenkrieger mit 8 Wunden und 6 Würfeln für den Speer ist ein Standardgegner der Stufe 1, ein Wolf ebenso.}{}
 
 \section{Schergen und Schwärme}
 \index{Schergen}\index{Schwärme}
@@ -203,9 +204,9 @@ Fünf Schergen stehen dicht beisammen. Ein Charakter schlägt mit einer Axt zu u
     \item Ein Schwarm kann nicht parieren und nicht ausweichen.
 \end{denseitemize}
 
-\wbif{tirakan}{}{
+\wbif{phasesix,nexus}{
 Ein Schwarm verursacht Stress wie ein einzelner Gegner. Ein besonders großer Schwarm kann einen eigenen Stresstest verlangen, wie in \cref{ch:horror} beschrieben.
-}
+}{}
 
 \section{Begegnungen bauen}
 \index{Begegnungen}\index{Begegnungen!Punktebudget}
@@ -299,6 +300,16 @@ Motive und Taktik: Der Bandenführer will den Zeugen nicht verlieren, aber auch 
 \end{pexample}
 }{}
 
+\wbif{sternlos}{
+\begin{pexample}[Beispiel]
+Drei Runner der Stufe 1 brechen nachts in ein Lager von Immerda ein. Die Spielleiterin plant eine normale Begegnung mit 3 × 2 = 6 Punkten.
+
+Der Einsatzleiter der Konzernsicherheit ist ein Anführer (3 Punkte), und sechs Sicherheitsdrohnen sind Schergen (3 Punkte). Zusammen sind das 6 Punkte. Setzt die Spielleiterin noch einen Wachhund-ICE als Standardgegner auf das Netz des Lagers (2 Punkte), so wird daraus mit 8 Punkten eine harte Begegnung, und der Hacker der Gruppe hat etwas zu tun.
+
+Motive und Taktik: Der Einsatzleiter soll das Lager halten, bis Verstärkung kommt, und schickt die Drohnen voraus. Die Drohnen folgen seinen Markierungen. Fällt er, so kehren sie zu ihrer Ladestation zurück.
+\end{pexample}
+}{}
+
 \wbif{tirakan}{}{
 \section{Programme und ICE}
 \index{Gegner!Programme}\index{ICE}\index{Programme}
@@ -306,7 +317,7 @@ Motive und Taktik: Der Bandenführer will den Zeugen nicht verlieren, aber auch 
 
 Netze, Gebäude und Geräte werden von Abwehrprogrammen geschützt, kurz \textit{ICE}. Sie gehören zur Gegnerart \textit{Programm} und erscheinen in derselben Szene wie die übrigen Gegner. In der erweiterten Realität sieht man sie als leuchtende Gestalten zwischen den Wachen.
 
-Für ICE gelten die normalen Kampfregeln mit zwei Ausnahmen. Waffen treffen ein ICE nicht, angreifen kann es nur, wer über eine Datenbuchse oder ein vergleichbares Gerät mit dem Netz verbunden ist. Ein ICE greift dafür keine Körper an, sondern Drohnen, vernetzte Körpermodifikationen und die Nerven derer, die mit ihm verbunden sind. Trifft es jemanden mit vernetzten Körpermodifikationen, so kann es statt einer Wunde eine davon bis zur nächsten \textit{Rast} abschalten (siehe \cref{subsec:networked-modifications}).
+Für ICE gelten die normalen Kampfregeln mit zwei Ausnahmen. Waffen treffen ein ICE nicht, angreifen kann es nur, wer über eine Datenbuchse oder ein vergleichbares Gerät mit dem Netz verbunden ist.\wbif{sternlos}{ Gewürfelt wird dabei auf das Wissen \textit{Hacken} (siehe \cref{subsec:hacking}).}{} Ein ICE greift dafür keine Körper an, sondern Drohnen, vernetzte Körpermodifikationen und die Nerven derer, die mit ihm verbunden sind. Trifft es jemanden mit vernetzten Körpermodifikationen, so kann es statt einer Wunde eine davon bis zur nächsten \textit{Rast} abschalten (siehe \cref{subsec:networked-modifications}).
 }
 
 \section{Gegner statt Nichtspielercharakter}
