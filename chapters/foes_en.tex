@@ -32,8 +32,14 @@ Every foe in the appendix has a block with its values. At the top are its name a
 A foe has 2 \textit{actions} per combat round, like a character, unless its block gives a different number. Actions, reactions and stealing actions with destiny dice follow the rules in \cref{ch:combat}.
 
 \wbif{tirakan}{}{
-\textit{Stress} shows, in the form ``1/2'', how much stress meeting the foe causes on a passed and on a failed stress test (see \cref{ch:horror}).
+\textit{Stress} shows, in the form ``1/2'', how much stress meeting the foe causes on a passed and on a failed stress test (see \cref{ch:horror}).\wbif{phasesix}{ When playing without the Horror extension, a foe's stress values and all of its effects that cause stress are ignored.}{}
 }
+
+\subsection{Opposed rolls}
+\index{Foes!opposed rolls}\index{Opposed roll}
+\label{subsec:foes-opposed}
+
+If an action calls for a roll on \textit{Strength}, \textit{Dexterity} or \textit{Mind}, these are the foe's own values, and it comes to an opposed roll. The foe rolls as many dice as its value, and the character rolls on the matching attribute: \textit{Strength} against Strength, \textit{Deftness} or \textit{Dodge} against Dexterity, and \textit{Willpower} against Mind. Whoever has more successes prevails, and on a tie the defender wins. The same applies when a character tries something against a foe that the foe resists with one of its values, such as holding it down or knocking it over.
 
 \subsection{Protection}
 \index{Foes!protection}\index{Protection!foes}
@@ -54,6 +60,12 @@ Resistances and weaknesses name a type of damage or an effect, such as ``Fire'',
 \index{Foes!actions}
 
 Every action in the block has a number in a coloured box. It is the number of dice the foe rolls for that action, the weapon is already included. The minimum roll is 5+ as for characters, and in an attack every success is a \textit{hit}. The effect follows, for example ``Piercing 1'' or ``Bleeding 1''. An attack can be parried like any other attack, and it can be dodged where the rules in \cref{ch:combat} allow it.
+\wbif{tirakan}{}{
+If an action names the \textit{burst} attack mode, the two extra dice are already included in the number in the box.
+}
+\wbif{nexus}{}{
+Foes have no spell lists. A spellcasting foe has an action ``Cast spell: \textit{spell name}'' instead, with a number in the box like any other action. The successes of that roll are the spell's \textit{power}, the value the formulas in the spell description work with (see \cref{ch:magic}). A foe needs no arcana for it, and casting costs one action like any other action. If the foe may only cast a limited number of times, for example once per round, the action's text says so.
+}
 
 \subsection{Role and tier}
 \index{Foes!role}\index{Foes!tier}
@@ -261,7 +273,7 @@ The GM should also adjust:
 \begin{pexample}[Example]
 Four tier 1 agents come across a swarm of the Ember Brood of Io in a factory hall. The GM plans a normal encounter, so the budget is 4 × 2 = 8 points.
 
-The Brain is the heart of the swarm and a support (2 points). The Medusa with 15 wounds and its fire beam is a bruiser (4 points). Four Nok are fragile scouts and join as minions (2 points). Together that makes 8 points.
+The Brain is the heart of the swarm and a support (2 points). The Medusa with 18 wounds, 2 actions and its fire beam is a bruiser (4 points). Four Nok are fragile scouts and join as minions (2 points). Together that makes 8 points.
 
 The Brain's aura gives all alien creatures in it two more dice. Since it strengthens more than two allies, it costs one point more after the adjustments, and the GM drops two Nok to make up for it. That leaves the Brain (3), the Medusa (4) and two Nok (1). Motives and tactics: the Nok circle above the hall and shoot at anything that comes close, the Medusa stays with the Brain and protects it. If the Brain falls, the Nok flee.
 \end{pexample}
@@ -271,7 +283,7 @@ The Brain's aura gives all alien creatures in it two more dice. Since it strengt
 \begin{pexample}[Example]
 Four tier 1 characters are to hold a village at the edge of the steppe against a troop of lizards. It is the climax of the evening, so the GM plans a hard encounter with 4 × 3 = 12 points.
 
-A lizard priest leads the troop and directs the Matach, it is the leader (3 points). The Matach is a bruiser (4 points), a lizard warrior a standard foe (2 points). Six members of the lizard pack come over the palisade as minions (3 points). Together that makes 12 points.
+A lizard priest leads the troop and directs the Matach, it is the leader (3 points). The Matach is a bruiser (4 points), a lizard warrior a standard foe (2 points). Six members of the lizard pack, with 5 dice each for claws and teeth, come over the palisade as minions (3 points). Together that makes 12 points.
 
 Motives and tactics: the priest stays behind its people and sends the Matach after the strongest fighter. If the priest falls, the Matach attacks whatever comes in front of its maw, the pack included. If the characters attack at night, the lizards can hardly move in the cold, and the encounter is one step easier.
 \end{pexample}
