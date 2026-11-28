@@ -18,7 +18,7 @@ from jinja2 import Environment, FileSystemLoader
 
 LANGUAGES = ["de en"]
 MEDIA = ["online print"]
-IDS = ["phasesix nexus tirakan"]
+IDS = ["phasesix nexus tirakan sternlos"]
 APPENDIX_OBJECTS = [
     "templates",
     "weapons",
@@ -35,6 +35,14 @@ APPENDIX_OBJECTS = [
 
 APPENDIX_WORLDS = {
     "recipes": ["tirakan", "phasesix"],
+    "quirks": ["tirakan", "nexus", "phasesix"],
+}
+ALL_WORLDS = ["tirakan", "nexus", "phasesix", "sternlos"]
+
+# World books whose world filter on phasesix.org has a different name.
+# ?world=project2070 returns what a character of the world Sternlos can use.
+API_WORLDS = {
+    "sternlos": "project2070",
 }
 
 dotenv.load_dotenv()
@@ -118,7 +126,7 @@ def publish(id, language, report, debug=False):
     rulebook = upload_pdf(
         f"output/{id}_{language}_online.pdf",
         {
-            "world_identifier": id,
+            "world_identifier": API_WORLDS.get(id, id),
             "document": "rulebook",
             "variant": "online",
             "language": language,
@@ -129,7 +137,7 @@ def publish(id, language, report, debug=False):
     character_sheet = upload_pdf(
         f"output/charactersheet_{id}_{language}_online.pdf",
         {
-            "world_identifier": id,
+            "world_identifier": API_WORLDS.get(id, id),
             "document": "character_sheet",
             "language": language,
         },
@@ -526,9 +534,9 @@ def build_index(jobname, language):
 def update_appendix_json(debug=False):
     def get(obj, language, world):
         if debug:
-            url = f"http://localhost:8000/api/dump/{obj}?world={world}"
+            url = f"http://localhost:8000/api/dump/{obj}?world={API_WORLDS.get(world, world)}"
         else:
-            url = f"https://phasesix.org/api/dump/{obj}?world={world}"
+            url = f"https://phasesix.org/api/dump/{obj}?world={API_WORLDS.get(world, world)}"
 
         r = requests.get(
             url,
@@ -545,7 +553,7 @@ def update_appendix_json(debug=False):
         (obj, language, world)
         for obj in APPENDIX_OBJECTS
         for language in ["en", "de"]
-        for world in APPENDIX_WORLDS.get(obj, ["tirakan", "nexus", "phasesix"])
+        for world in APPENDIX_WORLDS.get(obj, ALL_WORLDS)
     ]
 
     def update(job, report):
@@ -587,7 +595,7 @@ def render_appendix():
         (obj, language, world)
         for obj in APPENDIX_OBJECTS
         for language in ["en", "de"]
-        for world in APPENDIX_WORLDS.get(obj, ["tirakan", "nexus", "phasesix"])
+        for world in APPENDIX_WORLDS.get(obj, ALL_WORLDS)
     ]
 
     def render_job(job, report):

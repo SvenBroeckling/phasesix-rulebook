@@ -11,19 +11,24 @@ LaTeX sources for the rulebooks of the RPG system [phasesix.org](https://phasesi
 | `phasesix` | Phase Six | phasesix.org | EB Garamond / Oxanium |
 | `nexus` | Die Abenteuer des NEXUS / The Adventures of Division V of the NEXUS | division-v.de | EB Garamond / Oxanium |
 | `tirakan` | Tirakans Reiche / Realms of Tirakan | tirakans-reiche.de | EB Garamond / Metamorphous |
+| `sternlos` | Sternlos | sternlos.de | EB Garamond / Oxanium |
 
-`phasesix` is the generic system book and contains everything. The other two leave out what does not fit their setting:
+`phasesix` is the generic system book and contains everything. The others leave out what does not fit their setting. Sternlos (formerly Projekt 2070) is a Europe of 2070 with the extensions core, nearfuture, project2070, bodymod, vehicles and magic:
 
-| Content | phasesix | nexus | tirakan |
-|---|---|---|---|
-| Core chapters: introduction, character, create, rolls, combat, gear, wounds, advancement | yes | yes | yes |
-| Chapters magic, brewing, pantheon | yes | no | yes |
-| Chapters body_modifications, horror | yes | yes | no |
-| Appendix: templates, weapons, weapon_modifications, riot_gear, items, foes | yes | yes | yes |
-| Appendix: spells, spell_templates, recipes | yes | no | yes |
-| Appendix: quirks, body_modifications | yes | yes | no |
+| Content | phasesix | nexus | tirakan | sternlos |
+|---|---|---|---|---|
+| Core chapters: introduction, character, create, rolls, combat, foes, gear, wounds, advancement | yes | yes | yes | yes |
+| Chapter magic | yes | no | yes | yes |
+| Chapters brewing, pantheon | yes | no | yes | no |
+| Chapters body_modifications, vehicles | yes | yes | no | yes |
+| Chapter horror | yes | yes | no | no |
+| Appendix: templates, weapons, weapon_modifications, riot_gear, items, foes | yes | yes | yes | yes |
+| Appendix: spells, spell_templates | yes | no | yes | yes |
+| Appendix: recipes | yes | no | yes | no |
+| Appendix: body_modifications | yes | yes | no | yes |
+| Appendix: quirks | yes | yes | no | no |
 
-The character sheet follows the same split: page 3 "Magic & Faith" is missing in nexus, page 4 "Body & Mind" is missing in tirakan.
+The character sheet follows the same split: page "Magic & Faith" in phasesix and tirakan, "Body & Mind" in phasesix and nexus, "Magic & Body" in sternlos, "Vehicles & Drones" everywhere except tirakan. Stress exists only with horror, so tirakan and sternlos have no stress rules or stress values.
 
 Repository language: code, comments, commit messages and these docs are English. Rule text exists in German and English. `todo.md` and `phasesix-rulebook-log.md` are the author's German notes on open content work.
 
@@ -81,7 +86,7 @@ LuaLaTeX reads `--lang=` and `--identifier=` from the process `arg` table inside
 
 - `\lang` expands to `de` or `en`. It is used to pick files: `chapters/combat_\lang`.
 - `\wbidentifier` expands to the world id. It is used for files and images: `images/\wbidentifier-title.png`, `appendix/latex/weapons_\wbidentifier_\lang`.
-- `\wbif{world}{then}{else}` is a world-book conditional. It is used in chapter prose, `document-body.tex` (which chapters and appendices are included), `utils/colors.tex`, `utils/fonts.tex`, `utils/headings.tex` and the character sheet. Note that `\wbif{nexus}{}{X}` means "X in every world except nexus".
+- `\wbif{world}{then}{else}` is a world-book conditional. `world` can be a comma-separated list (`\wbif{phasesix,nexus}{...}{}`). It is used in chapter prose, `document-body.tex` (which chapters and appendices are included), `utils/colors.tex`, `utils/fonts.tex`, `utils/headings.tex` and the character sheet. Note that `\wbif{nexus}{}{X}` means "X in every world except nexus", so it also applies to every world added later. Prefer an explicit list for new code.
 - `\wbif` emits spaces and is not expandable. In running text, put the space inside the branch (`Abenteuer\wbif{phasesix}{ auf der Erde}{} geben`). Do not use it inside a `tikzpicture` or an `\edef`. Set a macro with `\gdef` in the branch beforehand and use that (see `\sheetbgtrim` in `sheets/charactersheet.tex`).
 - `\trans{key}` looks up the key in the Lua table `i18n_data` (in `utils/i18n.tex`). It checks the active world's dataset (`book_title`, `book_subtitle`, `book_website`) first and then falls back to `i18n_data.all`. A missing key renders as `UNDEFINED_I18N_KEY:'key'` in the PDF. New appendix labels go into `all` with both `en` and `de`.
 - babel, cleveref and csquotes are set up from `LANG` through `get_babel_lang_name()`.
@@ -129,7 +134,7 @@ Data on phasesix.org → `./build -u` → `appendix/json/{obj}_{world}_{lang}.js
 - **`appendix/latex/*.tex` is generated. Edit `appendix/templates/` instead.** You need the JSON and an API key to regenerate the output.
 - The Jinja2 templates use custom delimiters so they do not clash with LaTeX braces: `<% %>` for blocks, `<< >>` for variables and `<# #>` for comments. The context variable is `categories`, a list of categories, each with its `objects`.
 - Free text from the API goes through the `markdown_to_latex` filter in `build`. It converts headings, bold/italic/strike/code to LaTeX, escapes LaTeX special characters and removes every `"`.
-- The list of object types is `APPENDIX_OBJECTS` in `build`. `APPENDIX_WORLDS` limits some objects to certain worlds (e.g. `recipes` only for tirakan and phasesix). Which appendices appear in each book is decided separately by the `\wbif` blocks in `document-body.tex`.
+- The list of object types is `APPENDIX_OBJECTS` in `build`. `APPENDIX_WORLDS` limits some objects to certain worlds (e.g. `recipes` only for tirakan and phasesix). `API_WORLDS` maps a book id to the site's world filter (`sternlos` → `?world=project2070`); the filter returns every object that carries at least one of the world's extensions. Which appendices appear in each book is decided separately by the `\wbif` blocks in `document-body.tex`.
 - Each template starts with `\worldchapter{\trans{{obj}_title}}{appendix-{key}}` and `\label{ch:appendix-{key}}`. Two i18n keys do not follow the object name: `riotgear_title` and `spell_modifications_title` (for `spell_templates`).
 
 ### LaTeX packages

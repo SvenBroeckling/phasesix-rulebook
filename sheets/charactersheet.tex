@@ -41,13 +41,21 @@
 
 % Crop the painted frame (left bottom right top, in image pixels) so only the
 % inner texture of the world background fills the page.
+% Sternlos has its own sheet background whose frame stays visible, so the
+% sheet keeps the panels inside the frame instead of trimming it away.
 \newcommand{\sheetbackground}[1]{%
-    \includegraphics[trim=#1, clip, width=\paperwidth, height=\paperheight]{images/\wbidentifier-background}%
+    \includegraphics[trim=#1, clip, width=\paperwidth, height=\paperheight]{images/\sheetbgfile}%
 }
 % \wbif emits spaces, so pick the trim here rather than inside the picture.
 \wbif{phasesix}{\gdef\sheetbgtrim{100 140 120 90}}{}
 \wbif{nexus}{\gdef\sheetbgtrim{200 270 220 270}}{}
 \wbif{tirakan}{\gdef\sheetbgtrim{170 320 260 320}}{}
+\gdef\sheetbgfile{\wbidentifier-background}
+\wbif{sternlos}{%
+    \gdef\sheetbgtrim{70 40 70 40}%
+    \gdef\sheetbgfile{sternlos-sheet-background}%
+    \geometry{left=1.4cm, right=1.4cm, top=1.6cm, bottom=1.1cm}%
+}{}
 \AddToShipoutPictureBG{%
     \AtPageLowerLeft{%
         \expandafter\sheetbackground\expandafter{\sheetbgtrim}%
@@ -209,6 +217,9 @@
             \tr{Notes}{Notizen}}
     \end{sheetpanel}
 }
+
+% The Sternlos frame leaves less room, so the stat rows are a little tighter.
+\wbif{sternlos}{\setlength{\statrowht}{5.2mm}}{}
 
 \begin{document}
     \pagestyle{empty}
@@ -389,10 +400,15 @@
         \wbif{tirakan}{%
             \LabelLine<money>{0.3\linewidth}{Gulden}\hspace{4mm}%
             \LabelLine<currency>{0.3\linewidth}{Deut}%
-        }{%
+        }{}%
+        \wbif{sternlos}{%
+            \LabelLine<money>{0.3\linewidth}{Euro}\hspace{4mm}%
+            \LabelLine<currency>{0.3\linewidth}{Cent}%
+        }{}%
+        \wbif{phasesix,nexus}{%
             \LabelLine<money>{0.3\linewidth}{\tr{Money}{Geld}}\hspace{4mm}%
             \LabelLine<currency>{0.3\linewidth}{\tr{Currency}{Währung}}%
-        }\par\vspace{3mm}
+        }{}\par\vspace{3mm}
         \begin{minipage}[t]{0.48\linewidth}\WriteLines<items-left>{8}\end{minipage}\hfill
         \begin{minipage}[t]{0.48\linewidth}\WriteLines<items-right>{8}\end{minipage}
     \end{sheetpanel}
@@ -419,19 +435,26 @@
     % =========================================================================
     % Module pages (follow the chapters included in document-body.tex)
     % =========================================================================
-    \wbif{nexus}{}{
+    \wbif{phasesix,tirakan}{
         \newpage
         \SheetHeader{\tr{Magic \& Faith}{Magie \& Glaube}}
         \MagicPanel
         \PantheonPanel
-    }
+    }{}
 
-    \wbif{tirakan}{}{
+    \wbif{phasesix,nexus}{
         \newpage
         \SheetHeader{\tr{Body \& Mind}{Körper \& Geist}}
         \BodyModificationsPanel
         \HorrorPanel
-    }
+    }{}
+
+    \wbif{sternlos}{
+        \newpage
+        \SheetHeader{\tr{Magic \& Body}{Magie \& Körper}}
+        \MagicPanel
+        \BodyModificationsPanel
+    }{}
 
     \wbif{tirakan}{}{
         \newpage

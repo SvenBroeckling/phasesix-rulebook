@@ -26,4 +26,17 @@
     \definecolor{headingcolor}{RGB}{20,45,48}
     \definecolor{headingaccent}{RGB}{110,220,180}
 }{}
+\wbif{sternlos}{%\
+    \definecolor{primarytext}{RGB}{0,0,0}
+    \definecolor{examplecolor}{RGB}{40,80,130}
+    \definecolor{quotecolor}{RGB}{110,40,80}
+    \definecolor{linkcolor}{RGB}{190,110,0}
+    \definecolor{urlcolor}{RGB}{230,170,20}
+    \definecolor{headingcolor}{RGB}{28,30,46}
+    \definecolor{headingaccent}{RGB}{240,180,30}
+}{}
+% Page number in the top outer corner: white on the dark frame of most
+% backgrounds, dark on the light glass of the Sternlos background.
+\colorlet{pagenumbercolor}{white}
+\wbif{sternlos}{\colorlet{pagenumbercolor}{headingcolor}}{}
 \color{primarytext}

@@ -49,7 +49,7 @@
   width=0pt, % Set width to 0, so content aligns to the right
   contents={%
     \makebox[0pt][r]{% Position content flush right within the layer box
-      \color{white}{\titlefont\Huge\pagemark}%
+      \color{pagenumbercolor}{\titlefont\Huge\pagemark}%
     }%
   }
 ]{pagenumber.odd}
@@ -61,7 +61,7 @@
   hoffset=50pt,
   voffset=70pt,
   contents={%
-    \color{white}{\titlefont\Huge\pagemark}%
+    \color{pagenumbercolor}{\titlefont\Huge\pagemark}%
   }
 ]{pagenumber.even}
 
@@ -125,15 +125,21 @@
 \includecontent{chapters/wounds_\lang}
 \includecontent{chapters/advancement_\lang}
 
+% Module chapters per world book (see the table in AGENTS.md)
 \wbif{nexus}{}{
     \includecontent{chapters/magic_\lang}
+}
+\wbif{phasesix,tirakan}{
     \includecontent{chapters/brewing_\lang}
     \includecontent{chapters/pantheon_\lang}
-}
-
+}{}
 \wbif{tirakan}{}{
     \includecontent{chapters/body_modifications_\lang}
+}
+\wbif{phasesix,nexus}{
     \includecontent{chapters/horror_\lang}
+}{}
+\wbif{tirakan}{}{
     \includecontent{chapters/vehicles_\lang}
 }
 
@@ -144,14 +150,17 @@
 \includecontent{appendix/latex/weapon_modifications_\wbidentifier_\lang}
 \includecontent{appendix/latex/riot_gear_\wbidentifier_\lang}
 \includecontent{appendix/latex/items_\wbidentifier_\lang}
-\wbif{nexus}{
-}{
+\wbif{nexus}{}{
     \includecontent{appendix/latex/spells_\wbidentifier_\lang}
     \includecontent{appendix/latex/spell_templates_\wbidentifier_\lang}
-    \includecontent{appendix/latex/recipes_\wbidentifier_\lang}
 }
-\wbif{tirakan}{}{
+\wbif{phasesix,tirakan}{
+    \includecontent{appendix/latex/recipes_\wbidentifier_\lang}
+}{}
+\wbif{phasesix,nexus}{
     \includecontent{appendix/latex/quirks_\wbidentifier_\lang}
+}{}
+\wbif{tirakan}{}{
     \includecontent{appendix/latex/body_modifications_\wbidentifier_\lang}
 }
 \includecontent{appendix/latex/foes_\wbidentifier_\lang}
