@@ -1,0 +1,305 @@
+\worldchapter[Gegner und Begegnungen]{Gegner und Begegnungen}{foes}
+\index{Gegner}\index{Begegnungen}
+\label{ch:foes}
+
+% world-specific wording, set beforehand because \wbif adds spaces in running text
+\wbif{tirakan}{\gdef\foesoloexamples{ein Drache oder ein Riese}}{}
+\wbif{nexus}{\gdef\foesoloexamples{ein Shoggoth oder ein Kampfpanzer}}{}
+\wbif{phasesix}{\gdef\foesoloexamples{ein Drache, ein Kampfpanzer oder eine Bestie aus der Tiefe}}{}
+\wbif{nexus}{\gdef\foesnpcspells{}}{\gdef\foesnpcspells{, Zauber}}
+
+\begin{multicols}{2}
+
+Dieses Kapitel richtet sich an die Spielleiterin. Es erklärt, wie man die Gegnerblöcke im Anhang (\cref{ch:appendix-foes}) liest, wie man die Gegner am Tisch spielt und wie man aus ihnen eine Begegnung baut, die zur Gruppe passt.
+
+In einem Abenteuer stellen die Gegner aus dem Anhang den Großteil der Widersacher. Ein Gegnerblock passt in eine Spalte und reicht für einen Kampf, ein Verhör oder eine Verfolgung. Einen vollständigen \textit{Nichtspielercharakter} mit Schablonen und Charakterbogen braucht man nur noch für wenige Figuren (siehe \textit{\nameref{sec:foes-npc}}).
+
+\section{Der Gegnerblock}
+\index{Gegner!Gegnerblock}
+\label{sec:foes-stat-block}
+
+Jeder Gegner im Anhang hat einen Block mit seinen Werten. Oben stehen der Name und, sofern vergeben, Rolle, Stufe und Gruppengröße. Darunter folgen eine kurze Beschreibung, Motive und Taktik, die Werte, Widerstände und Schwächen, die Merkmale und zuletzt die Aktionen.
+
+\subsection{Werte}
+\index{Gegner!Werte}
+
+\textit{Wunden} gibt an, wie viele Wunden der Gegner hinnehmen kann. Sind sie aufgebraucht, so fällt er aus dem Kampf. Ob er tot ist, bewusstlos am Boden liegt oder flieht, entscheidet die Spielleiterin. Den Zustand \textit{Sterbend} braucht man nur für Gegner, die die Gruppe lebend haben will.
+
+\textit{Bewegung} ist die Strecke in Metern, die der Gegner mit einer Aktion zurücklegt.
+
+\textit{Stärke}, \textit{Gewandtheit} und \textit{Geist} sind die Würfel für alle Proben, die keine seiner Aktionen abdeckt: Stärke für Kraftakte und um sich loszureißen, Gewandtheit für die Initiative, zum Ausweichen und Klettern, Geist für Wahrnehmung und um\wbif{nexus}{ fremden Kräften}{ Zaubern} und Einflüsterungen zu widerstehen.
+
+Ein Gegner hat 2 \textit{Aktionen} je Kampfrunde wie ein Charakter, wenn sein Block keine andere Zahl nennt. Für Aktionen, Reaktionen und das Stehlen von Aktionen mit Schicksalswürfeln gelten die Regeln aus \cref{ch:combat}.
+
+\wbif{tirakan}{}{
+\textit{Stress} gibt in der Form ``1/2'' an, wie viel Stress die Begegnung mit dem Gegner bei gelungenem und bei misslungenem Stresstest verursacht (siehe \cref{ch:horror}).
+}
+
+\subsection{Schutz}
+\index{Gegner!Schutz}\index{Schutz!Gegner}
+\label{subsec:foes-protection}
+
+Steht bei den Werten ein Schutz, etwa ``N N N K'', so hat der Gegner einen \textit{Schutzpool} wie ein Charakter. Er kann aus allen Schutzarten bestehen, die es auch bei Rüstungen gibt (siehe \cref{ch:equipment}). Es gelten dieselben Regeln wie für Charaktere: Jede eingesetzte Schutzeinheit verhindert einen Treffer, \textit{Durchschlag} und \textit{Wucht} wirken wie gewohnt, und nach dem Kampf ist der Pool wieder voll.
+
+Ein Gegner ohne Schutz hat keinen Schutzpool. Seine Rüstung, sein Panzer oder sein zähes Fell stecken dann in den Wunden. \textit{Durchschlag} hat gegen ihn keine Wirkung, \textit{Wucht} stößt ihn aber wie gewohnt zurück.
+
+Schutz haben nur wenige große Gegner, etwa ein Anführer in schwerer Rüstung oder ein gepanzerter Solo. Schergen, Schwärme und die meisten Standardgegner haben keinen. Bei jedem Treffer entscheidet die Spielleiterin, welche Schutzeinheit sie streicht, und bei zehn Gegnern hält das den Kampf spürbar auf. Außerdem kostet Schutz im Budget Punkte (siehe \textit{\nameref{subsec:foes-adjustments}}), und mehr Wunden erreichen bei einem gewöhnlichen Gegner dasselbe mit weniger Buchführung. Wie viel Schutz ein Gegner höchstens hat, steht in der Tabelle unter \textit{\nameref{sec:foes-tiers}}.
+
+\subsection{Widerstände und Schwächen}
+\index{Gegner!Widerstände}\index{Gegner!Schwächen}
+
+Widerstände und Schwächen nennen eine Schadensart oder einen Effekt, etwa ``Feuer'', ``Kälte'' oder ``Aktionen stehlen''. Gegen einen Widerstand verursacht jeder Treffer dieser Art eine Wunde weniger, und der Gegner erhält keinen Zustand aus diesem Angriff. Bei einem Effekt wie ``Aktionen stehlen'' wirkt der Effekt gar nicht. Gegen eine Schwäche verursacht jeder Treffer dieser Art eine Wunde mehr. Eine Schwäche wie ``Kälte'' kann auch heißen, dass der Gegner in der Kälte langsamer wird. Steht das in seiner Beschreibung, gilt die Beschreibung.
+
+\subsection{Aktionen}
+\index{Gegner!Aktionen}
+
+Jede Aktion im Block hat eine Zahl im farbigen Kästchen. Sie ist die Zahl der Würfel, die der Gegner für diese Aktion wirft, die Waffe ist darin bereits enthalten. Der Mindestwurf ist 5+ wie bei den Charakteren, und bei einem Angriff ist jeder Erfolg ein \textit{Treffer}. Danach folgt der Effekt, zum Beispiel ``Durchschlag 1'' oder ``Blutend 1''. Ein Angriff kann wie jeder andere Angriff pariert werden, und man kann ihm ausweichen, wenn die Regeln aus \cref{ch:combat} es erlauben.
+
+\subsection{Rolle und Stufe}
+\index{Gegner!Rolle}\index{Gegner!Stufe}
+
+Die \textit{Rolle} sagt, welche Aufgabe der Gegner in einer Begegnung hat (siehe \textit{\nameref{sec:foes-roles}}). Die \textit{Stufe} sagt, für welche Gruppe er gemacht ist (siehe \textit{\nameref{sec:foes-tiers}}). Bei Schergen und Schwärmen gibt die \textit{Gruppe} an, wie viele Wesen ein Eintrag beschreibt.
+
+\subsection{Motive und Taktik}
+\index{Gegner!Motive und Taktik}
+
+Ein Satz sagt, was der Gegner will und wie er kämpft, etwa ``schützt das Nest, flieht vor Feuer''. Daraus ergibt sich, wen er zuerst angreift, wann er sich zurückzieht und womit man ihn ohne Kampf loswird. Kaum ein Gegner kämpft bis zur letzten Wunde. Söldner laufen davon, wenn die Sache aussichtslos wird, ein Wachhund hört auf seinen Herrn, und wer ein Nest verteidigt, folgt der Gruppe nicht weit.
+
+\subsection{Merkmale}
+\index{Gegner!Merkmale}
+
+Merkmale sind Fähigkeiten ohne eigenen Wurf, ihr Text sagt, was passiert. Es gibt drei Arten:
+\begin{denseitemize}
+    \item \textit{Passiv}: gilt immer und kostet keine Aktion, etwa ``Rudeltaktik'' oder ``Zerfällt im Licht''.
+    \item \textit{Aktion}: kostet eine Aktion in der eigenen Kampfrunde, etwa ``Ruft Verstärkung''.
+    \item \textit{Reaktion}: kostet eine aufgehobene Aktion und folgt den Regeln für Reaktionen, etwa ``Gegenangriff''.
+\end{denseitemize}
+
+\section{Rollen}
+\index{Gegner!Rollen}\index{Rollen}
+\label{sec:foes-roles}
+
+Eine Begegnung wird abwechslungsreich, wenn die Gegner verschiedene Rollen haben. Fünf Standardgegner, die nacheinander zuschlagen, spielen sich zäh. Ein Anführer mit zwei Schützen und einer Handvoll Schergen gibt den Spielern dagegen etwas zu entscheiden.
+
+\subsection{Scherge}
+\index{Rollen!Scherge}
+
+Schergen treten in Mengen auf und fallen bei der ersten Wunde (siehe \textit{\nameref{subsec:foes-minions}}). Sie lassen eine Gruppe stark aussehen und binden Aktionen. Man stellt sie so auf, dass sie den Weg zum Anführer versperren oder einen Charakter umzingeln.
+
+\subsection{Schwarm}
+\index{Rollen!Schwarm}
+
+Ein Schwarm sind viele Wesen, die als ein einziger Gegner zählen, etwa Ratten, Wespen oder eine aufgebrachte Menge. Er verliert Aktionen, wenn er Wunden nimmt (siehe \textit{\nameref{subsec:foes-swarms}}). Ein Schwarm füllt einen Raum und drängt die Charaktere, ihn zu umgehen oder mit Feuer zu vertreiben.
+
+\subsection{Standard}
+\index{Rollen!Standard}
+
+Standardgegner sind die gewöhnlichen Gegner, etwa eine Wache, ein Räuber oder ein Wolf. Sie haben keine besonderen Stärken und Schwächen und sind die Grundlage für die Kosten der übrigen Rollen.
+
+\subsection{Brecher}
+\index{Rollen!Brecher}
+
+Brecher haben viele Wunden und schlagen hart zu, oft mit \textit{Wucht}. Sie gehen auf den am besten gepanzerten Charakter los und nutzen dessen Rüstung ab. Ein Brecher zieht die Aufmerksamkeit der Gruppe auf sich, und genau das sollen die Gegner um ihn herum ausnutzen.
+
+\subsection{Schütze}
+\index{Rollen!Schütze}
+
+Schützen greifen aus der Distanz an und halten Abstand. Sie haben wenige Wunden und suchen Deckung. Stellt man sie hinter eine Reihe aus Schergen oder auf ein Dach, so muss die Gruppe entscheiden, ob sie zu ihnen durchbricht oder selbst Deckung sucht.
+
+\subsection{Lauerer}
+\index{Rollen!Lauerer}
+
+Lauerer greifen aus dem Hinterhalt an, ziehen sich zurück und schlagen an anderer Stelle wieder zu. Sie nutzen \textit{Heimlichkeit}, Dunkelheit und Gelände und greifen bevorzugt Charaktere an, die allein stehen. Ein Lauerer, der nach dem ersten Angriff flieht, ist am Tisch oft gefährlicher als einer, der stehen bleibt.
+
+\subsection{Unterstützer}
+\index{Rollen!Unterstützer}
+
+Unterstützer heilen, verstärken ihre Verbündeten oder stören die Charaktere. Selbst sind sie schwach. Lässt die Gruppe sie in Ruhe, so wird jeder andere Gegner in der Begegnung stärker, und die Spieler sollen das am Tisch merken.
+
+\subsection{Anführer}
+\index{Rollen!Anführer}
+
+Anführer lenken die anderen Gegner, geben ihnen Aktionen oder rufen Verstärkung. Fällt der Anführer, so fliehen seine Leute oft oder kämpfen schlechter. Das Motiv des Anführers ist meist das Motiv der ganzen Begegnung.
+
+\subsection{Solo}
+\index{Rollen!Solo}
+
+Ein Solo ist ein Gegner für die ganze Gruppe, etwa \foesoloexamples. Er hat viele Wunden und mehr Aktionen als andere Gegner. Da Schicksalswürfel ihm sonst zu leicht die Runde nehmen, braucht er mindestens drei Aktionen oder einen Widerstand gegen ``Aktionen stehlen''. Viele Solos haben ein Merkmal, das ab der Hälfte ihrer Wunden greift, etwa eine Raserei oder einen Ruf nach Verstärkung.
+
+\subsection{Sozial}
+\index{Rollen!Sozial}
+
+Soziale Gegner stellen sich der Gruppe im Gespräch, beim Verhör oder in einer Verhandlung entgegen, etwa ein Steuerpächter, ein Ermittler oder ein Hochstapler. Im Kampf sind sie schwach. Ihre Merkmale sagen, welche Proben bei ihnen wirken und welche nicht, und ihr Motiv sagt, was man ihnen bieten muss.
+
+\section{Stufen}
+\index{Gegner!Stufen}\index{Stufen}
+\label{sec:foes-tiers}
+
+Die Stufe eines Gegners zeigt, gegen welche Gruppe er ein angemessener Gegner ist. Die Stufe der Gruppe ergibt sich aus der Reputation, die ihre Charaktere im Schnitt gesammelt haben. Es gibt vier Stufen:
+
+\begin{center}
+\small
+\begin{tabular}{@{}ccccc@{}}
+    \toprule
+    Stufe & Reputation & Wunden & Würfel & Schutz \\
+    \midrule
+    1 & bis 50 & 6--8 & 6--7 & 4 \\
+    2 & 51--100 & 10--12 & 8--9 & 6 \\
+    3 & 101--200 & 15--18 & 10--11 & 8 \\
+    4 & ab 201 & 22--27 & 12--13 & 10 \\
+    \bottomrule
+\end{tabular}
+\end{center}
+
+Wunden und Würfel sind Richtwerte für einen Standardgegner und seinen Hauptangriff. Der Schutz ist die Obergrenze für die wenigen Gegner, die überhaupt welchen haben. Neue Charaktere beginnen mit 20 Reputation und erhalten 5 bis 10 je Sitzung, eine Gruppe erreicht Stufe 2 also nach etwa fünf bis acht Sitzungen. Je Stufe steigen die Wunden auf das Anderthalbfache, und der Hauptangriff erhält zwei Würfel mehr. Die anderen Rollen weichen davon ab, wie die Tabelle unter \textit{\nameref{subsec:foes-costs}} zeigt.
+
+Die meisten Gegner im Anhang liegen auf Stufe 1 oder 2.\wbif{nexus}{ Ein Wolf mit 7 Würfeln für den Biss ist ein Standardgegner der Stufe 1.}{ Ein Echsenkrieger mit 8 Wunden und 6 Würfeln für den Speer ist ein Standardgegner der Stufe 1, ein Wolf ebenso.}
+
+\section{Schergen und Schwärme}
+\index{Schergen}\index{Schwärme}
+
+Für Schergen und Schwärme gelten einige Sonderregeln, damit die Spielleiterin viele Wesen auf einmal führen kann, ohne für jedes einzeln Wunden zu zählen.
+
+\subsection{Schergen}
+\index{Schergen}
+\label{subsec:foes-minions}
+
+\begin{denseitemize}
+    \item Ein Scherge fällt, sobald er eine Wunde nimmt. Treffer, die \textit{Deckung} oder Parade verhindern, zählen nicht.
+    \item Verursacht ein Angriff mehr Wunden, als nötig wären, so fällt für jede weitere Wunde ein weiterer Scherge derselben Gruppe. Er muss in Reichweite der Waffe stehen, bei einem Fernkampfangriff höchstens zwei Meter vom Ziel entfernt.
+    \item Erhält ein Scherge einen Zustand, so fällt er ebenfalls.
+    \item Eine Gruppe von Schergen würfelt einmal für die Initiative und die Blitzreaktion und handelt gemeinsam. Jeder Scherge hat eine Aktion, wenn sein Block nichts anderes sagt.
+    \item Ein Schicksalswürfel stiehlt einem einzelnen Schergen seine Aktion.
+\end{denseitemize}
+
+Ein gefallener Scherge muss nicht tot sein. Er kann fliehen, sich ergeben oder benommen liegen bleiben, was eben zum Gegner und zur Szene passt.
+
+\begin{pexample}[Beispiel]
+Fünf Schergen stehen dicht beisammen. Ein Charakter schlägt mit einer Axt zu und erzielt drei Treffer. Der Angegriffene pariert einen davon. Die übrigen zwei Treffer verursachen je eine Wunde. Die erste fällt das Ziel, die zweite einen Schergen daneben, der in Reichweite der Axt steht.
+\end{pexample}
+
+\subsection{Schwärme}
+\index{Schwärme}
+\label{subsec:foes-swarms}
+
+\begin{denseitemize}
+    \item Ein Schwarm ist ein einziger Gegner mit einem Wert für Wunden, einer Initiative und einer Figur auf dem Spielplan. Er nimmt so viel Platz ein, wie es zu den Wesen passt, meist zwei bis vier Meter im Durchmesser.
+    \item Beim Auffrischen seiner Aktionen zu Beginn seiner Kampfrunde prüft man seine Wunden. Hat er die Hälfte seiner Wunden oder mehr verloren, so hat er nur noch halb so viele Aktionen wie im Block (aufgerundet).
+    \item Jeder Angriff eines Schwarms trifft ein Ziel in seinem Raum oder direkt daneben.
+    \item Explosionen und andere Angriffe, die eine Fläche treffen, verursachen gegen einen Schwarm eine Wunde mehr je Treffer.
+    \item K.O.-Angriff, entwaffnender Angriff und Coup de grâce wirken nicht auf einen Schwarm, ebenso wenig die Zustände \textit{Bewusstlos}, \textit{Blutend}, \textit{Geschockt} und \textit{Sterbend}. \textit{Brennend} und \textit{Vergiftet} wirken wie gewohnt.
+    \item Ein Schwarm kann nicht parieren und nicht ausweichen.
+\end{denseitemize}
+
+\wbif{tirakan}{}{
+Ein Schwarm verursacht Stress wie ein einzelner Gegner. Ein besonders großer Schwarm kann einen eigenen Stresstest verlangen, wie in \cref{ch:horror} beschrieben.
+}
+
+\section{Begegnungen bauen}
+\index{Begegnungen}\index{Begegnungen!Punktebudget}
+\label{sec:foes-encounters}
+
+Eine Begegnung stellt man mit einem Punktebudget zusammen. Jeder Gegner kostet Punkte nach seiner Rolle, und die Summe soll das Budget nicht überschreiten.
+
+\subsection{Das Budget}
+\index{Begegnungen!Budget}
+
+Das Budget ist die Zahl der Spielercharaktere mal einem Wert für die Schwierigkeit:
+\begin{denseitemize}
+    \item leicht: 1 Punkt je Charakter
+    \item normal: 2 Punkte je Charakter
+    \item hart: 3 Punkte je Charakter
+    \item tödlich: 4 Punkte je Charakter
+\end{denseitemize}
+
+Eine normale Begegnung kostet die Gruppe einige Wunden und Schicksalswürfel, ohne dass jemand stirbt. Eine harte Begegnung bringt einen oder zwei Charaktere in Gefahr. In einer tödlichen Begegnung kann die Gruppe unterliegen, sie gehört an das Ende eines Abenteuers oder in eine Szene, aus der man fliehen kann.
+
+\subsection{Kosten je Rolle}
+\index{Begegnungen!Kosten}
+\label{subsec:foes-costs}
+
+Die Tabelle nennt für jede Rolle die Kosten und Richtwerte für einen Gegner der Stufe 1. Wer selbst Gegner baut, kann sich an diesen Werten orientieren.
+
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+    \toprule
+    Rolle & Wunden & Aktionen & Würfel & Punkte \\
+    \midrule
+    Scherge & (1) & 1 & 5--6 & \textonehalf \\
+    Schwarm & 12--15 & 3 & 5 & 3 \\
+    Standard & 6--8 & 2 & 6--7 & 2 \\
+    Brecher & 18--20 & 2 & 8 & 4 \\
+    Schütze & 6 & 2 & 7 & 2 \\
+    Lauerer & 6 & 2 & 7 & 2 \\
+    Unterstützer & 6--8 & 2 & 5 & 2 \\
+    Anführer & 10 & 2 & 7 & 3 \\
+    Solo & 30 & 3--4 & 9 & 6 \\
+    Sozial & 6 & 2 & 4 & 1 \\
+    \bottomrule
+\end{tabular}
+\end{center}
+
+Zwei Schergen kosten also zusammen einen Punkt.
+
+\subsection{Stufe und Anpassungen}
+\index{Begegnungen!Anpassungen}
+\label{subsec:foes-adjustments}
+
+Die Kosten gelten für Gegner, die auf der Stufe der Gruppe liegen. Ein Gegner eine Stufe darüber kostet das Anderthalbfache (aufgerundet), einer eine Stufe darunter die Hälfte. Gegner zwei Stufen unter der Gruppe spielt man am besten als Schergen, Gegner zwei Stufen darüber sollte man nur einsetzen, wenn die Gruppe fliehen oder den Kampf anders lösen kann.
+
+Außerdem sollte die Spielleiterin anpassen:
+\begin{denseitemize}
+    \item Haben die Gegner einen Hinterhalt gelegt oder starke Deckung, so ist die Begegnung eine Stufe schwieriger, als das Budget sagt.
+    \item Hatte die Gruppe seit der letzten Rast schon einen harten Kampf, so fehlen ihr Wunden und Schicksalswürfel. Eine normale Begegnung spielt sich dann wie eine harte.
+    \item Hat ein Gegner Schutz, so kostet er für je angefangene vier Schutzeinheiten einen halben Punkt mehr.
+    \item Stärkt ein Unterstützer mehr als zwei Verbündete auf einmal, so kostet er einen Punkt mehr.
+    \item Mehr Gegner als Charaktere bedeuten mehr Aktionen auf der Gegenseite. Ab doppelt so vielen Gegnern, Schergen nicht mitgerechnet, sollte man einen Punkt je Charakter abziehen.
+\end{denseitemize}
+
+\wbif{nexus}{
+\begin{pexample}[Beispiel]
+Vier Agenten der Stufe 1 stoßen in einer Fabrikhalle auf einen Schwarm der Glutbrut. Die Spielleiterin plant eine normale Begegnung, das Budget beträgt also 4 × 2 = 8 Punkte.
+
+Das Brain ist das Herz des Schwarms und ein Unterstützer (2 Punkte). Die Medusa mit 15 Wunden und ihrem Feuerstrahl ist ein Brecher (4 Punkte). Vier Nok sind zerbrechliche Späher und kommen als Schergen ins Spiel (2 Punkte). Zusammen sind das 8 Punkte.
+
+Die Aura des Brains gibt allen außerirdischen Wesen darin zwei Würfel mehr. Da es damit mehr als zwei Verbündete stärkt, kostet es nach den Anpassungen einen Punkt mehr, und die Spielleiterin lässt dafür zwei Nok weg. Es bleiben Brain (3), Medusa (4) und zwei Nok (1). Motive und Taktik: Die Nok kreisen über der Halle und schießen auf alles, was sich nähert, die Medusa bleibt beim Brain und schützt es. Fällt das Brain, so fliehen die Nok.
+\end{pexample}
+}{}
+
+\wbif{tirakan}{
+\begin{pexample}[Beispiel]
+Vier Charaktere der Stufe 1 sollen ein Dorf am Rand der Steppe gegen einen Trupp der Echsen halten. Es ist der Höhepunkt des Abends, die Spielleiterin plant eine harte Begegnung mit 4 × 3 = 12 Punkten.
+
+Ein Echsenpriester führt den Trupp und lenkt den Matach, er ist der Anführer (3 Punkte). Der Matach ist ein Brecher (4 Punkte), ein Echsenkrieger ein Standardgegner (2 Punkte). Sechs Wesen der Echsenmeute kommen als Schergen über die Palisade (3 Punkte). Zusammen sind das 12 Punkte.
+
+Motive und Taktik: Der Priester bleibt hinter seinen Leuten und schickt den Matach auf den stärksten Kämpfer. Fällt der Priester, so greift der Matach wahllos an, was ihm vor das Maul kommt, auch die Meute. Greifen die Charaktere erst in der Nacht an, so sind die Echsen in der Kälte kaum beweglich, und die Begegnung ist eine Stufe leichter.
+\end{pexample}
+}{}
+
+\wbif{phasesix}{
+\begin{pexample}[Beispiel]
+Drei Charaktere der Stufe 1 wollen einen Zeugen aus dem Hinterhof einer Bande holen. Die Spielleiterin plant eine normale Begegnung mit 3 × 2 = 6 Punkten.
+
+Der Bandenführer ist ein Anführer (3 Punkte), und sechs Handlanger sind Schergen (3 Punkte). Zusammen sind das 6 Punkte. Stellt die Spielleiterin noch einen Jäger als Schützen auf das Dach (2 Punkte), so wird daraus mit 8 Punkten eine harte Begegnung.
+
+Motive und Taktik: Der Bandenführer will den Zeugen nicht verlieren, aber auch keine Leute. Die Handlanger kämpfen, solange er steht, und laufen davon, wenn er fällt oder die Hälfte von ihnen am Boden liegt. Mit einem guten Angebot lässt er vielleicht mit sich reden, dann wird aus der Begegnung eine Verhandlung.
+\end{pexample}
+}{}
+
+\section{Gegner statt Nichtspielercharakter}
+\index{Gegner!und Nichtspielercharaktere}\index{Nichtspielercharaktere}
+\label{sec:foes-npc}
+
+Für die meisten Widersacher in einer Szene reicht ein Gegner aus dem Anhang. Eine Szene kann einfach ``sechs Legionäre und ein Centurio'' sagen, ohne dass die Spielleiterin dafür sieben Charakterbögen anlegt. Auch wer nur mit der Gruppe redet, etwa ein Wachmann am Tor oder ein misstrauischer Wirt, ist als sozialer Gegner schnell beschrieben.
+
+Ein vollständiger Nichtspielercharakter lohnt sich, wenn
+\begin{denseitemize}
+    \item die Figur in vielen Szenen auftaucht und sich mit der Geschichte verändert, etwa der Widersacher einer ganzen Kampagne,
+    \item sie Schablonen\foesnpcspells{} oder Ausrüstung hat, die die Gruppe genau kennen oder erbeuten soll,
+    \item sie zur Gruppe stoßen und mit ihr reisen könnte,
+    \item sie viele Fertigkeiten braucht, die ein Gegnerblock nicht abbildet.
+\end{denseitemize}
+
+Ein Gegner kann später immer noch zum Nichtspielercharakter werden. Überlebt der Bandenführer und kommt in drei weiteren Abenteuern vor, so legt man ihm einen Charakterbogen an.
+\end{multicols}

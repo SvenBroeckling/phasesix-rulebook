@@ -1,7 +1,8 @@
 \worldchapter{\trans{foes_title}}{appendix-foes}
 \label{ch:appendix-foes}
 
-<# Stat block: name as \subsection* (heading plate, utils/headings.tex), attribute strip, traits, actions with skill badges #>
+<# Stat block: name as \subsection* (heading plate, utils/headings.tex), role/tier badges, attribute strip, protection shields, traits, features, actions with skill badges.
+   role, role_display, tier, group_size, motives_and_tactics, features, protections and action_count are optional: without them the block looks as before. #>
 \colorlet{foeaccent}{headingcolor}
 
 \newenvironment{foe}[1]{%
@@ -20,6 +21,51 @@
     \end{tabular}%
 }
 
+% Stat strip. Tirakan has no stress rules, so the stress value is left out there.
+% #1 wounds, #2 movement, #3 actions per round (may be empty), #4 stress, #5 strength, #6 dexterity, #7 mind
+\newif\iffoestress
+\wbif{tirakan}{\foestressfalse}{\foestresstrue}
+\newcommand{\foestats}[7]{%
+    \par\noindent
+    \ifblank{#3}{%
+        \iffoestress
+            \begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+                \foestat{\trans{wounds_label}}{#1} & \foestat{\trans{movement_label}}{#2} & \foestat{\trans{stress_label}}{#4} \\[0.6ex]
+                \foestat{\trans{strength_label}}{#5} & \foestat{\trans{dexterity_label}}{#6} & \foestat{\trans{mind_label}}{#7}
+            \end{tabular*}%
+        \else
+            \begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+                \foestat{\trans{wounds_label}}{#1} & & \foestat{\trans{movement_label}}{#2} \\[0.6ex]
+                \foestat{\trans{strength_label}}{#5} & \foestat{\trans{dexterity_label}}{#6} & \foestat{\trans{mind_label}}{#7}
+            \end{tabular*}%
+        \fi
+    }{%
+        \iffoestress
+            \begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}cccc@{}}
+                \foestat{\trans{wounds_label}}{#1} & \foestat{\trans{movement_label}}{#2} & \foestat{\trans{actions_label}}{#3} & \foestat{\trans{stress_label}}{#4} \\[0.6ex]
+                \foestat{\trans{strength_label}}{#5} & \foestat{\trans{dexterity_label}}{#6} & \foestat{\trans{mind_label}}{#7} &
+            \end{tabular*}%
+        \else
+            \begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+                \foestat{\trans{wounds_label}}{#1} & \foestat{\trans{movement_label}}{#2} & \foestat{\trans{actions_label}}{#3} \\[0.6ex]
+                \foestat{\trans{strength_label}}{#5} & \foestat{\trans{dexterity_label}}{#6} & \foestat{\trans{mind_label}}{#7}
+            \end{tabular*}%
+        \fi
+    }%
+    \par
+}
+
+% One unit of protection as a small shield with its letter, same shape as \ShieldTrack on the character sheet.
+\newcommand{\foeshield}[1]{%
+    \tikz[baseline=-0.7ex, x=0.6mm, y=0.6mm]{%
+        \draw[foeaccent, fill=white, line width=0.5pt]
+            (-2.8,2.6) -- (0,3.4) -- (2.8,2.6) -- (2.8,0)
+            .. controls (2.8,-2) and (1.4,-3) .. (0,-3.8)
+            .. controls (-1.4,-3) and (-2.8,-2) .. (-2.8,0) -- cycle;
+        \node[font=\sffamily\bfseries\tiny, text=foeaccent, inner sep=0pt] at (0,-0.1) {#1};
+    }%
+}
+
 \newcommand{\foerule}{\par\vspace{0.8ex}{\color{foeaccent}\hrule height 0.4pt}\nopagebreak\vspace{0.8ex}}
 
 \newcommand{\foetrait}[2]{%
@@ -30,6 +76,20 @@
     \tikz[baseline=(n.base)]\node[fill=foeaccent, text=white, rounded corners=1.5pt,
         inner xsep=2pt, inner ysep=1pt, minimum width=1.3em,
         font=\sffamily\bfseries\footnotesize](n){#1};%
+}
+
+\newcommand{\foebadge}[1]{%
+    \tikz[baseline=(n.base)]\node[draw=foeaccent, text=foeaccent, rounded corners=1.5pt,
+        line width=0.6pt, inner xsep=3pt, inner ysep=1pt,
+        font=\sffamily\bfseries\scriptsize](n){\MakeUppercase{#1}};%
+}
+
+\newcommand{\foebadges}[1]{\par\nopagebreak\noindent #1\par\nopagebreak\vspace{0.4ex}}
+
+\newcommand{\foefeature}[3]{%
+    \par\noindent{\raggedright\hangindent=1em
+    {\bfseries #1}\enspace{\sffamily\scriptsize\color{foeaccent}\MakeUppercase{#2}}\enspace #3\par}
+    \addvspace{0.4ex}%
 }
 
 \newcommand{\foeaction}[3]{%
@@ -54,18 +114,22 @@
 
 <% for object in category.objects %>
 \begin{foe}{<< object.name|markdown_to_latex >>}
+<% if object.role_display or object.tier or object.group_size %>
+\foebadges{<% if object.role_display %>\foebadge{<< object.role_display|markdown_to_latex >>}\enspace<% endif %><% if object.tier %>\foebadge{\trans{tier_label} << object.tier >>}\enspace<% endif %><% if object.group_size %>\foebadge{\trans{group_size_label} << object.group_size >>}<% endif %>}
+<% endif %>
 <% if object.short_description %>
 {\small\itshape << object.short_description|markdown_to_latex >>\par}
+<% endif %>
+<% if object.motives_and_tactics %>
+\foetrait{\trans{motives_and_tactics_label}}{<< object.motives_and_tactics|markdown_to_latex >>}
+<% endif %>
+<% if object.short_description or object.motives_and_tactics %>
 \foerule
 <% endif %>
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{<< object.health >>} &
-    \foestat{\trans{movement_label}}{<< object.movement >>} &
-    \foestat{\trans{stress_label}}{<% if object.stress_test_failed_stress %><< object.stress_test_succeeded_stress >>\,/\,<< object.stress_test_failed_stress >><% else %>--<% endif %>} \\[0.6ex]
-    \foestat{\trans{strength_label}}{<< object.strength >>} &
-    \foestat{\trans{dexterity_label}}{<< object.dexterity >>} &
-    \foestat{\trans{mind_label}}{<< object.mind >>}
-\end{tabular*}
+\foestats{<< object.health >>}{<< object.movement >>}{<% if object.action_count is defined and object.action_count is not none %><< object.action_count >><% endif %>}{<% if object.stress_test_failed_stress %><< object.stress_test_succeeded_stress >>\,/\,<< object.stress_test_failed_stress >><% else %>--<% endif %>}{<< object.strength >>}{<< object.dexterity >>}{<< object.mind >>}
+<% if object.protections %>
+\foetrait{\trans{protection_label}}{<% for protection in object.protections %><% for i in range(protection.value) %>\foeshield{<< protection.letter >>}\,<% endfor %><% endfor %>}
+<% endif %>
 <% if object.resistances or object.weaknesses %>
 \foerule
 <% if object.resistances %>
@@ -74,6 +138,12 @@
 <% if object.weaknesses %>
 \foetrait{\trans{weaknesses_label}}{<< object.weaknesses|join(', ')|markdown_to_latex >>}
 <% endif %>
+<% endif %>
+<% if object.features %>
+\foerule
+<% for feature in object.features %>
+\foefeature{<< feature.name|markdown_to_latex >>}{\trans{foe_feature_<< feature.kind >>}}{<< feature.description|markdown_to_latex >>}
+<% endfor %>
 <% endif %>
 <% if object.actions %>
 \foerule

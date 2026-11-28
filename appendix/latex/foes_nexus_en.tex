@@ -19,6 +19,51 @@
     \end{tabular}%
 }
 
+% Stat strip. Tirakan has no stress rules, so the stress value is left out there.
+% #1 wounds, #2 movement, #3 actions per round (may be empty), #4 stress, #5 strength, #6 dexterity, #7 mind
+\newif\iffoestress
+\wbif{tirakan}{\foestressfalse}{\foestresstrue}
+\newcommand{\foestats}[7]{%
+    \par\noindent
+    \ifblank{#3}{%
+        \iffoestress
+            \begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+                \foestat{\trans{wounds_label}}{#1} & \foestat{\trans{movement_label}}{#2} & \foestat{\trans{stress_label}}{#4} \\[0.6ex]
+                \foestat{\trans{strength_label}}{#5} & \foestat{\trans{dexterity_label}}{#6} & \foestat{\trans{mind_label}}{#7}
+            \end{tabular*}%
+        \else
+            \begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+                \foestat{\trans{wounds_label}}{#1} & & \foestat{\trans{movement_label}}{#2} \\[0.6ex]
+                \foestat{\trans{strength_label}}{#5} & \foestat{\trans{dexterity_label}}{#6} & \foestat{\trans{mind_label}}{#7}
+            \end{tabular*}%
+        \fi
+    }{%
+        \iffoestress
+            \begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}cccc@{}}
+                \foestat{\trans{wounds_label}}{#1} & \foestat{\trans{movement_label}}{#2} & \foestat{\trans{actions_label}}{#3} & \foestat{\trans{stress_label}}{#4} \\[0.6ex]
+                \foestat{\trans{strength_label}}{#5} & \foestat{\trans{dexterity_label}}{#6} & \foestat{\trans{mind_label}}{#7} &
+            \end{tabular*}%
+        \else
+            \begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+                \foestat{\trans{wounds_label}}{#1} & \foestat{\trans{movement_label}}{#2} & \foestat{\trans{actions_label}}{#3} \\[0.6ex]
+                \foestat{\trans{strength_label}}{#5} & \foestat{\trans{dexterity_label}}{#6} & \foestat{\trans{mind_label}}{#7}
+            \end{tabular*}%
+        \fi
+    }%
+    \par
+}
+
+% One unit of protection as a small shield with its letter, same shape as \ShieldTrack on the character sheet.
+\newcommand{\foeshield}[1]{%
+    \tikz[baseline=-0.7ex, x=0.6mm, y=0.6mm]{%
+        \draw[foeaccent, fill=white, line width=0.5pt]
+            (-2.8,2.6) -- (0,3.4) -- (2.8,2.6) -- (2.8,0)
+            .. controls (2.8,-2) and (1.4,-3) .. (0,-3.8)
+            .. controls (-1.4,-3) and (-2.8,-2) .. (-2.8,0) -- cycle;
+        \node[font=\sffamily\bfseries\tiny, text=foeaccent, inner sep=0pt] at (0,-0.1) {#1};
+    }%
+}
+
 \newcommand{\foerule}{\par\vspace{0.8ex}{\color{foeaccent}\hrule height 0.4pt}\nopagebreak\vspace{0.8ex}}
 
 \newcommand{\foetrait}[2]{%
@@ -29,6 +74,20 @@
     \tikz[baseline=(n.base)]\node[fill=foeaccent, text=white, rounded corners=1.5pt,
         inner xsep=2pt, inner ysep=1pt, minimum width=1.3em,
         font=\sffamily\bfseries\footnotesize](n){#1};%
+}
+
+\newcommand{\foebadge}[1]{%
+    \tikz[baseline=(n.base)]\node[draw=foeaccent, text=foeaccent, rounded corners=1.5pt,
+        line width=0.6pt, inner xsep=3pt, inner ysep=1pt,
+        font=\sffamily\bfseries\scriptsize](n){\MakeUppercase{#1}};%
+}
+
+\newcommand{\foebadges}[1]{\par\nopagebreak\noindent #1\par\nopagebreak\vspace{0.4ex}}
+
+\newcommand{\foefeature}[3]{%
+    \par\noindent{\raggedright\hangindent=1em
+    {\bfseries #1}\enspace{\sffamily\scriptsize\color{foeaccent}\MakeUppercase{#2}}\enspace #3\par}
+    \addvspace{0.4ex}%
 }
 
 \newcommand{\foeaction}[3]{%
@@ -46,107 +105,1761 @@
 \section{Alien}
 
 
-\begin{foe}{Hellish Berserker}
-{\small\itshape The Hellish Berserker is a remotely humanoid alien creature of unknown origin. Bullish in stature, the creature walks upright, and is able to quickly cover a great distance.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{8} &
-    \foestat{\trans{movement_label}}{10} &
-    \foestat{\trans{stress_label}}{1\,/\,3} \\[0.6ex]
-    \foestat{\trans{strength_label}}{4} &
-    \foestat{\trans{dexterity_label}}{3} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
-\foerule
-\foeaction{Charge}{8}{The berserk rushes towards a victim and rams it. On impact it causes piercing 1 and rams the victim back 1D6 metres.}
-\foeaction{Bite}{6}{Piercing 1, Blutend 1}
-\end{foe}
-
 \begin{foe}{Brain}
-{\small\itshape The Brain is a flying, spherical creature about one metre in diameter. Its skin appears to be made of a dark metal. At the front of the head is an opening that glows like hot lava and gives a hint of the Brain's contents.\par}
+\foebadges{\foebadge{Support}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape The Brain is the heart of a swarm of the ember brood of Io, a floating sphere about one metre across of living dark metal, folded like a giant brain. Magma glows in every groove, and at its front is a round opening like hot lava. It does not attack itself, but its aura strengthens all alien beings near it.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Stays behind the swarm, strengthens it with its aura and blows itself up when surrounded.}
 \foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{10} &
-    \foestat{\trans{movement_label}}{7} &
-    \foestat{\trans{stress_label}}{1\,/\,2} \\[0.6ex]
-    \foestat{\trans{strength_label}}{2} &
-    \foestat{\trans{dexterity_label}}{1} &
-    \foestat{\trans{mind_label}}{4}
-\end{tabular*}
+\foestats{10}{7}{}{1\,/\,2}{2}{1}{4}
 \foerule
-\foeaction{Aura}{6}{Creates an aura of successes*D6 metres in which all aliens have 4 extra dice for all rolls.}
-\foeaction{Self destruction}{8}{The brain explodes in a cloud of fire, spraying molten slag in all directions. For each success, a large portion of slag hits a character within a ten-metre radius. This inflicts two hits on impact and the Burning 1 status. At the end of each combat round, it hits again if it has not been removed.}
-\end{foe}
-
-\begin{foe}{Nok}
-{\small\itshape The Nok is a flying alien, similar to the Brain. It also floats in the air. Its skin, like the Brain's, is a metallic but living surface. At the front, it has a narrow, raised-edge opening that reveals red-hot magma.\par}
+\foefeature{Heart of the swarm}{\trans{foe_feature_passive}}{When the Brain falls, the Nok flee, and the other creatures of the ember brood lose one action in their next combat round.}
 \foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{4} &
-    \foestat{\trans{movement_label}}{6} &
-    \foestat{\trans{stress_label}}{1\,/\,3} \\[0.6ex]
-    \foestat{\trans{strength_label}}{2} &
-    \foestat{\trans{dexterity_label}}{3} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
-\foerule
-\foetrait{\trans{resistances_label}}{Fire}
-\foerule
-\foeaction{Fire Ball}{6}{Causes 3 hits within a radius of D6 meters on each participant in the fight, each with two wounds and puncture 1.}
-\end{foe}
-
-\begin{foe}{Medusa}
-{\small\itshape These large, floating creatures are appearing in increasing numbers around the Dante Station built above Jupiter's surface. They are at least 2 metres in diameter and float, both in space and in the atmosphere of a space station.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{15} &
-    \foestat{\trans{movement_label}}{8} &
-    \foestat{\trans{stress_label}}{2\,/\,4} \\[0.6ex]
-    \foestat{\trans{strength_label}}{2} &
-    \foestat{\trans{dexterity_label}}{4} &
-    \foestat{\trans{mind_label}}{4}
-\end{tabular*}
-\foerule
-\foetrait{\trans{resistances_label}}{Fire, Steal Actions}
-\foerule
-\foeaction{Fire Beam}{8}{A jet of fire pours out of what might be called the Medusa's mouth. The hits cause piercing 1 and can be divided among victims in a straight line. Any victim who has taken at least one wound receives Burning 1.}
-\foeaction{Charging}{6}{The Medusa rolls D6 according to this skill. For each success it receives a charge, which can be used as additional dice for the next fire beam. From the moment it charges, the Medusa has 6+ cover until the start of its next combat round.}
+\foeaction{Aura}{6}{Creates an aura with a radius of successes × 2 metres. Until the start of its next round, all alien beings inside it have 2 extra dice on all rolls.}
+\foeaction{Self destruction}{8}{The Brain explodes in a cloud of fire and sprays magma-like slag in all directions. For each success it hits one character within ten metres with a large lump of slag. On impact it causes two hits and the condition Burning 1. At the end of each combat round of the character hit it causes two more hits until it is removed.}
 \end{foe}
 
 \begin{foe}{Harbinger}
-{\small\itshape The Harbinger is a flying alien being from beyond, whose appearance is unlike anything that has been seen before. It hovers in the air with wings that resemble those of a bird, but made of an unusual material. Its skin is a smooth and reflective golden surface that glows in the sunlight.\par}
+\foebadges{\foebadge{Solo}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape The Harbinger is a flying alien being that resembles no known animal. It hovers on wings that look like a bird's but are made of a strange material. Its skin is a smooth, reflective golden surface that shines in the light.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Attacks from the air with its energy beam, protects itself with a shield and drives attackers back with a shockwave when they surround it.}
 \foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{25} &
-    \foestat{\trans{movement_label}}{6} &
-    \foestat{\trans{stress_label}}{3\,/\,5} \\[0.6ex]
-    \foestat{\trans{strength_label}}{3} &
-    \foestat{\trans{dexterity_label}}{4} &
-    \foestat{\trans{mind_label}}{5}
-\end{tabular*}
+\foestats{30}{6}{}{3\,/\,5}{3}{4}{5}
 \foerule
 \foetrait{\trans{resistances_label}}{Fire, Shock, Steal Actions}
 \foerule
-\foeaction{Energy Beam}{9}{A beam of energy from the eyes of the Harbinger causes piercing 2. Hits can be split in a straight line across victims and can cause critical hits.}
-\foeaction{Energy Shield}{5}{The Harbinger can build up an energy shield as a reaction, which provides 5+ cover.}
-\foeaction{Shock}{8}{The Harbinger causes a shockwave with a radius of 1D6 metres around him. The shockwave has piercing 1. It causes any victim who has taken a wound to be Shocked 1. It cannot cause Critical Hits.}
+\foefeature{Energy Shield}{\trans{foe_feature_reaction}}{As a reaction, the Harbinger builds up an energy shield that gives it 5+ cover until the start of its next combat round.}
+\foerule
+\foeaction{Energy Beam}{9}{A beam of energy from the eyes of the Harbinger causes Piercing 2. Hits can be split in a straight line across victims and can cause critical hits.}
+\foeaction{Shock}{8}{The Harbinger releases a shockwave with a radius of 1d6 metres around itself. The shockwave has Piercing 1. Every victim who takes a wound gains the condition Shocked 1. It cannot cause critical hits.}
+\end{foe}
+
+\begin{foe}{Hellish Berserker}
+\foebadges{\foebadge{Bruiser}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape The Hellish Berserker is a remotely humanoid alien creature of unknown origin. Bullish in stature, the creature walks upright, and is able to quickly cover a great distance.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Charges at the nearest target, rams it to the ground, bites and fights until he falls.}
+\foerule
+\foestats{18}{10}{}{1\,/\,3}{4}{3}{2}
+\foerule
+\foeaction{Charge}{8}{The berserker rushes towards a victim and rams it. On impact it causes Force 1 and knocks the victim back 1d6 metres.}
+\foeaction{Bite}{6}{Piercing 1, Bleeding 1}
+\end{foe}
+
+\begin{foe}{Medusa}
+\foebadges{\foebadge{Bruiser}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape The Medusa is the warrior of the ember brood of Io, over two metres long, like a huge thorny seed pod of scorched living metal through whose cracks fire and magma shine. At its front is a wide opening like the mouth of a furnace, and horn-like tentacles sweep backwards from its rear. It has no face and no arms. It floats in space as well as in air and shoots a glaring jet of fire.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Stays with the Brain and protects it, charges up behind cover and burns everyone standing in a line with its fire beam.}
+\foerule
+\foestats{15}{8}{}{2\,/\,4}{2}{4}{4}
+\foerule
+\foetrait{\trans{resistances_label}}{Fire, Steal Actions}
+\foerule
+\foeaction{Fire Beam}{8}{A jet of fire pours out of what might be called the Medusa's mouth. The hits cause Piercing 1 and can be divided among victims in a straight line. Any victim who has taken at least one wound receives Burning 1.}
+\foeaction{Charging}{6}{The Medusa rolls D6 according to this skill. For each success it receives a charge, which can be used as additional dice for the next fire beam. From the moment it charges, the Medusa has 6+ cover until the start of its next combat round.}
+\end{foe}
+
+\begin{foe}{Mi-Go}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape A winged being of human size from Jupiter and its moons, with a body of dark chitin, half insect and half machine, pale fungus-like lobes without a face instead of a head, several jointed limbs and membranous wings. Mi-Go fly through space and air, are intelligent and fight with their limbs and with strange devices of curved dark metal (see Mi-Go).\par}
+\foetrait{\trans{motives_and_tactics_label}}{Attacks from the air, paralyses opponents with its device and flies away when the fight turns against it.}
+\foerule
+\foestats{8}{5}{}{2\,/\,4}{3}{4}{6}
+\foerule
+\foetrait{\trans{resistances_label}}{Cold}
+\foerule
+\foefeature{Strange device}{\trans{foe_feature_action}}{A device of curved dark metal sends out a hum that goes right through you. Anyone within ten metres who fails a Willpower test loses their next action.}
+\foerule
+\foeaction{Jointed limbs}{5}{Piercing 1. The Mi-Go grabs with several jointed limbs at once and tears at its victim.}
+\end{foe}
+
+\begin{foe}{Mi-Go surgeon}
+\foebadges{\foebadge{Support}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape A Mi-Go with long, fine jointed limbs that wield instruments of curved dark metal. It works at tables in abandoned huts and caves, opens up people and animals and closes them again with threads of metal. Nobody knows what the Mi-Go want with these samples.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Collects samples, stays behind the other Mi-Go, patches them up, stuns anyone who comes too close and flies off with an unconscious victim if it can.}
+\foerule
+\foestats{11}{5}{}{2\,/\,4}{2}{4}{6}
+\foerule
+\foetrait{\trans{resistances_label}}{Cold}
+\foerule
+\foefeature{Patch up}{\trans{foe_feature_action}}{It closes up to three wounds on a Mi-Go or alien spider within two metres, using threads of dark metal.}
+\foerule
+\foeaction{Needle}{7}{Shocked 2. A long needle of dark metal slides between the ribs.}
+\foeaction{Blades}{7}{Piercing 1, Bleeding 1.}
+\end{foe}
+
+\begin{foe}{Mi-Go swarm}
+\foebadges{\foebadge{Horde}\enspace\foebadge{\trans{tier_label} 2}\enspace\foebadge{\trans{group_size_label} 8}}
+{\small\itshape Eight or more Mi-Go flying in a dense swarm over forests and valleys at night, with humming wings and pale, fungal lobes where heads should be. They come when a single Mi-Go is not enough, for example to recover a machine or to carry people off. On the ground they circle their opponents and swoop in from all sides.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants to recover what the Mi-Go have lost or carry people off, swoops down from the air and climbs away as soon as fire or heavy weapons thin it out.}
+\foerule
+\foestats{20}{6}{}{2\,/\,4}{3}{4}{5}
+\foerule
+\foetrait{\trans{resistances_label}}{Cold}
+\foerule
+\foefeature{Airborne}{\trans{foe_feature_passive}}{The swarm flies above its opponents. Melee attacks can only reach it if it has swooped down since its last round.}
+\foefeature{Carry off}{\trans{foe_feature_action}}{With two actions the swarm seizes an unconscious or dying person in its space and climbs away with them. By the next round it is out of reach.}
+\foerule
+\foeaction{Swoop}{7}{Piercing 1. Several Mi-Go swoop down on one target at once and tear at it.}
+\foeaction{Choir of devices}{5}{No damage. Only once per round. Many devices of dark metal hum at once. Anyone in the swarm's space or within ten metres of it who fails a Willpower roll loses their next action.}
+\end{foe}
+
+\begin{foe}{Nightgaunt}
+\foebadges{\foebadge{Skulk}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape A nightgaunt is a lean, humanlike being the size of a tall man, with black, oily skin, inward-curving horns, bat wings and a barbed tail. It has no face. It makes no sound, and even its wings beat silently.
+
+Nightgaunts usually live in the Dreamlands. Where the boundary to the waking world grows thin, they come there as well. They seize their victims from behind, tickle them with their tails until they stop resisting and fly off with them. They avoid light.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Seizes a lone victim from behind, flies off with it and avoids bright light.}
+\foerule
+\foestats{10}{7}{}{1\,/\,3}{4}{4}{2}
+\foerule
+\foetrait{\trans{resistances_label}}{Cold}
+\foetrait{\trans{weaknesses_label}}{Light}
+\foerule
+\foefeature{Soundless}{\trans{foe_feature_passive}}{The nightgaunt makes no sound, not even with its wings. Its first attack from the dark is a surprise attack.}
+\foerule
+\foeaction{Seize}{6}{The target is seized. If it does not break free in the next round with a Strength or Acrobatics check, the nightgaunt flies off with it.}
+\foeaction{Tail Tickle}{5}{Disoriented 2}
+\end{foe}
+
+\begin{foe}{Nok}
+\foebadges{\foebadge{Minion}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 4}}
+{\small\itshape The Nok is the smallest creature of the ember brood of Io, a floating, almond-shaped shell of thin living metal with short spines at its rear. At its front is a narrow vertical slit with red-hot magma behind it. It is fragile, scouts for the swarm and shoots fireballs.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Circles above the fight, scouts for the swarm, shoots fireballs at anything that approaches and flees when the Brain falls.}
+\foerule
+\foestats{1}{6}{}{1\,/\,3}{2}{3}{2}
+\foerule
+\foetrait{\trans{resistances_label}}{Fire}
+\foerule
+\foeaction{Fire Ball}{6}{A fireball at one target up to 20 metres away. Each success is a hit with Piercing 1. Anyone who takes a wound gains Burning 1.}
+\end{foe}
+
+\begin{foe}{Ssoruun bodyguard}
+\foebadges{\foebadge{Bruiser}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape A particularly massive Ssoruun who accompanies a trader and holds heavy weapons from Maal in his tentacles. He stands still by a door or next to the stall, says nothing and lets his eye stalks travel over everyone who comes closer. As long as nobody threatens his master, he does not move.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants to get his master safely away from the market, stays calm while there is haggling, throws himself in the way at every threat and would rather withdraw with him than win a fight.}
+\foerule
+\foestats{20}{3}{}{1\,/\,2}{6}{2}{3}
+\foerule
+\foetrait{\trans{resistances_label}}{Water}
+\foerule
+\foefeature{Silent guard}{\trans{foe_feature_passive}}{He does not talk to strangers and only attacks when someone attacks or threatens his master. Persuasion and Intimidation do not work on him, he only listens to his master. Whoever wins over the trader has calmed the bodyguard as well.}
+\foefeature{In the way}{\trans{foe_feature_reaction}}{If his master is attacked within three metres of him, he pushes in between and takes the attack himself.}
+\foerule
+\foeaction{Tentacle blow}{8}{Force 2. Several tentacles strike at once and sweep the target aside.}
+\foeaction{Maal weapon}{7}{Piercing 2. A shot from a heavy weapon no human could lift.}
+\end{foe}
+
+\begin{foe}{Ssoruun trader}
+\foebadges{\foebadge{Social}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape A trader of the Ssoruun, about three metres tall and almost as wide as he is tall, like a giant slug of dark, ribbed skin on a broad, wet foot. With dozens of tentacles he shows his wares, weighs coins and counts again, while his eyes on short stalks keep everyone in view. He talks at length and with grand gestures, because on Maal haggling is an art.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants to strike a good deal, talks his way out of every quarrel, leaves the fighting to his bodyguard and in danger would rather save himself than his wares.}
+\foerule
+\foestats{8}{2}{}{1\,/\,2}{4}{2}{4}
+\foerule
+\foetrait{\trans{resistances_label}}{Water}
+\foerule
+\foefeature{What works}{\trans{foe_feature_passive}}{Anyone who pays in silence or accepts at once is a fool in his eyes, and the price goes up. Persuasion and Deception get one more die while haggling if the character talks at length and with grand gestures. Intimidation does not work, unless one can prove that he trades behind the back of the Harbour Office of Maal.}
+\foerule
+\foeaction{Haggle}{4}{No damage. Anyone who deals with him and fails a Willpower roll pays more than planned or promises something they did not mean to promise.}
+\foeaction{Tentacle slap}{4}{Force 1.}
+\end{foe}
+
+\begin{foe}{The Keeper}
+\foebadges{\foebadge{Solo}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape An upright amphibian creature three metres tall, with smooth, pale skin, a long paddle tail, a wide mouth and eyes like black pearls. A crown of red gill tufts stands around its head. It carries a trident of black stone. A keeper is what a gilling becomes when it lives for a very long time. It guards a place that is sacred to it and speaks without a voice, in images one sees in one's head. It usually lets go whoever does not threaten it. Whoever attacks it faces a very old and very patient opponent.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Guards its sacred place, lets go whoever does not threaten it and fights with great patience against anyone who attacks it.}
+\foerule
+\foestats{40}{3}{}{2\,/\,5}{8}{3}{6}
+\foerule
+\foetrait{\trans{resistances_label}}{Cold, Poison, Water}
+\foetrait{\trans{weaknesses_label}}{Fire}
+\foerule
+\foefeature{Keeper of the place}{\trans{foe_feature_passive}}{If the group lays down its weapons or leaves the place it guards, the Keeper stops fighting.}
+\foefeature{Images}{\trans{foe_feature_action}}{The Keeper shows everyone near it an image from its memory, such as the sea millions of years ago. Whoever fails a Willpower test gains two points of stress and loses their next action. Outside of combat this is its way of speaking.}
+\foerule
+\foeaction{Trident}{9}{Piercing 2. A thrust with the trident of black stone, faster than one would expect from such a large creature.}
+\foeaction{Tail Sweep}{5}{Force 3 against everyone up to two metres behind or beside it. The tail sweeps those it hits across the wet ground.}
+\end{foe}
+
+\begin{foe}{Young Shoggoth}
+\foebadges{\foebadge{Solo}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape A young shoggoth is a mass of black, iridescent slime about the size of an ox. Eyes and mouths constantly open and close on its surface, tentacles grow out and dissolve again, and a greenish glow lies beneath its skin. It pipes Tekeli-li and devours whatever it can reach.
+
+Shots and blades do little, because its body closes again at once. Fire, and above all strong electric shocks, wound it. It seizes with tentacles, pulls its victim close and tears off its head with a tremendous suction. A shoggoth flows through every crack and every drain.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Devours whatever it can reach, seizes the nearest victim and withdraws through a crack when fire or electricity wounds it badly.}
+\foerule
+\foestats{30}{6}{}{2\,/\,4}{8}{2}{3}
+\foerule
+\foetrait{\trans{resistances_label}}{Cold, Physical Damage}
+\foetrait{\trans{weaknesses_label}}{Fire, Shock}
+\foerule
+\foefeature{Formless}{\trans{foe_feature_passive}}{The shoggoth cannot be disarmed, knocked down or held, and Bleeding has no effect on it.}
+\foefeature{Flow Around}{\trans{foe_feature_action}}{The shoggoth flows through a crack, under a door or into a drain and reappears elsewhere in the room the next round.}
+\foerule
+\foeaction{Tentacle}{9}{Piercing 2. The target is seized and only gets free with a Strength or Acrobatics check.}
+\foeaction{Suction}{6}{Only against a seized target. Piercing 4, Disoriented 2. Whoever drops to 0 health from it is dead.}
+\end{foe}
+
+
+\section{Animal}
+
+
+\begin{foe}{Baboon troop}
+\foebadges{\foebadge{Horde}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 12}}
+{\small\itshape A baboon troop is a dozen animals or more, led by big males with dog-like muzzles and long canines. Baboons have no fear of people when there is something to grab, and they learn quickly how to tear open tents, crates and bags.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants food, screams and threatens, grabs whatever it can carry and flees onto rocks and trees once the big males are bleeding.}
+\foerule
+\foestats{15}{6}{}{--}{2}{4}{3}
+\foerule
+\foefeature{Plunder}{\trans{foe_feature_action}}{The troop snatches an item from the hand, belt or pack of a target in its space. The target keeps hold of it with a Strength roll scoring two successes.}
+\foerule
+\foeaction{Bite}{5}{Bleeding 1}
+\end{foe}
+
+\begin{foe}{Barracuda}
+\foebadges{\foebadge{Skulk}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape A long, silvery predatory fish with a jutting lower jaw and pointed teeth that hangs motionless in warm seas and then strikes in a flash. Barracudas often follow swimmers and divers for a long time without attacking and snap at anything that glints in the water.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Lies in wait motionless, strikes at anything shiny or bleeding and swims off as soon as it is hurt itself.}
+\foerule
+\foestats{6}{7}{}{--}{2}{4}{1}
+\foerule
+\foefeature{Lightning strike}{\trans{foe_feature_passive}}{If the barracuda attacks from rest, it rolls 2 more dice and the attack cannot be dodged.}
+\foefeature{Glint}{\trans{foe_feature_passive}}{If someone in the water wears jewellery, metal or bare blades, the barracuda prefers to attack them.}
+\foerule
+\foeaction{Bite}{7}{Piercing 1, Bleeding 1}
+\end{foe}
+
+\begin{foe}{Bat}
+\foebadges{\foebadge{Minion}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 8}}
+{\small\itshape Bats swoop down from rafters and cave ceilings, restless and guided more by sound than by sight. They whirl through the air in erratic swarms, and their sudden closeness startles even seasoned travellers. A single bat is fragile, but in numbers they claw and bite and fill the air with movement. They are usually found in dark, abandoned and forgotten places.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Whirls around intruders when disturbed, bites whoever swats at it and disappears as soon as the way out is clear.}
+\foerule
+\foestats{1}{5}{}{--}{1}{4}{1}
+\foerule
+\foeaction{Bite}{5}{Bleeding 1}
+\end{foe}
+
+\begin{foe}{Bat swarm}
+\foebadges{\foebadge{Horde}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 200}}
+{\small\itshape Hundreds of bats hang in caves, attics and bell towers by day. If disturbed, or when dusk falls, they fly out as a dense, fluttering cloud. They rarely bite, but they beat their wings into faces and get caught in hair and clothing.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants out into the open or back to its roost, flutters through anything in its way and is gone after a few combat rounds.}
+\foerule
+\foestats{12}{6}{}{0\,/\,1}{1}{4}{1}
+\foerule
+\foefeature{Fluttering whirl}{\trans{foe_feature_passive}}{Anyone in the swarm's space has +1 to the minimum roll on all rolls.}
+\foefeature{Echolocation}{\trans{foe_feature_passive}}{Darkness does not hinder the swarm.}
+\foerule
+\foeaction{Flutter and bite}{5}{Bleeding 1}
+\end{foe}
+
+\begin{foe}{Bear}
+\foebadges{\foebadge{Bruiser}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape The bear is big, tough and defends its territory with fury. Unlike swift predators, it does not rely on speed or stealth. Once roused, it overwhelms its opponents with raw strength and does not give in. It usually seems indifferent, but when it is threatened or defends its territory, it is hard to stop.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Defends its territory and its young, goes for the nearest intruder and lets off once the intruders back away.}
+\foerule
+\foestats{18}{3}{}{--}{3}{2}{2}
+\foerule
+\foeaction{Bite}{8}{Bleeding 2}
+\foeaction{Claws}{8}{Bleeding 1}
+\end{foe}
+
+\begin{foe}{Bison}
+\foebadges{\foebadge{Bruiser}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape A bison bull weighs almost a tonne, and its head with the short horns is buried in thick, shaggy fur. Bison roam prairies and steppes in large herds. An angry bull lowers its head, paws the ground and then charges.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants to protect the herd, charges head down into anything that comes too close to it and lets go once the opponent moves away.}
+\foerule
+\foestats{27}{6}{}{--}{5}{2}{2}
+\foerule
+\foefeature{Herd}{\trans{foe_feature_passive}}{Where one bison stands, the herd is not far away. If it panics, it tramples everything across a width of twenty metres. Anyone in the way who fails an Acrobatics roll takes 1d6 hits with Force 1.}
+\foerule
+\foeaction{Ram}{10}{Force 2}
+\foeaction{Horns}{8}{Piercing 1, Bleeding 1}
+\end{foe}
+
+\begin{foe}{Boar}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape The boar is aggressive, tough and fearless and defends its territory. When threatened or cornered, it charges with explosive speed and gores and tramples its opponents with its tusks. Boars hardly ever retreat and keep fighting even when wounded and in pain.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Attacks when threatened or cornered and keeps fighting even when wounded until it falls or the way is clear.}
+\foerule
+\foestats{8}{4}{}{--}{3}{1}{2}
+\foerule
+\foefeature{Fights on}{\trans{foe_feature_passive}}{When the boar drops to 0 wounds, it has one last action before it collapses.}
+\foerule
+\foeaction{Ram}{7}{Bleeding 1}
+\end{foe}
+
+\begin{foe}{Camel}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape The camel is a hardy animal of harsh lands. Normally it is enduring and deliberate, but under stress or in its territory it becomes unpredictable and fights back with powerful bites, kicks and sudden charges. Thanks to its endurance it keeps up a fight longer than one would expect. Once angered, it is hard to intimidate, and its stubbornness turns into open hostility.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Fights back with bites and kicks when provoked or cornered and is then hard to calm down.}
+\foerule
+\foestats{8}{4}{}{--}{2}{2}{2}
+\foerule
+\foeaction{Bite}{6}{Piercing 1}
+\foeaction{Kick}{6}{Force 1}
+\end{foe}
+
+\begin{foe}{Cat}
+\foebadges{\foebadge{Minion}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 4}}
+{\small\itshape Feral house cats live in backyards, barns and ruins, often several in one place. Anyone who comes too close to their shelter or their young first sees an arched back, hears a hiss and then feels the claws.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Defends its shelter and young, scratches and bites at hands and faces and disappears as soon as the way is clear.}
+\foerule
+\foestats{1}{5}{}{--}{1}{4}{2}
+\foerule
+\foeaction{Claws}{5}{Bleeding 1}
+\end{foe}
+
+\begin{foe}{Cicada Swarm}
+\foebadges{\foebadge{Horde}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 1000}}
+{\small\itshape Thousands of finger-long cicadas with glassy wings and red eyes that pour through windows and doors like a living carpet, cover walls, furniture and people and drown every other sound with their buzzing. The swarm stings and scratches, takes away sight and pushes everything before it. Hitting single insects does little. Fire, cold and closed doors help.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Pours through windows and doors, covers everything in its space, pushes people before it and shrinks back from fire, cold and closed doors.}
+\foerule
+\foestats{12}{5}{}{1\,/\,2}{1}{4}{0}
+\foerule
+\foetrait{\trans{resistances_label}}{Physical Damage}
+\foetrait{\trans{weaknesses_label}}{Cold, Fire}
+\foerule
+\foefeature{Buzzing}{\trans{foe_feature_passive}}{In the swarm's space and right next to it no one can communicate, the buzzing drowns out every other sound.}
+\foerule
+\foeaction{Flood}{5}{Piercing 0. The swarm covers everyone standing in its area. Anyone hit is stung and scratched and can barely see: minimum roll +1 on Perception and attacks until the end of their next combat round.}
+\foeaction{Push back}{4}{The swarm pushes the target two metres in one direction, usually towards a window or a staircase.}
+\end{foe}
+
+\begin{foe}{Constrictor}
+\foebadges{\foebadge{Skulk}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Constrictors such as pythons and anacondas grow up to six metres long and as thick as a thigh. They lie motionless in branches, in reeds along the shore or in shallow water and wait. Once prey is close enough, they bite, coil around it and tighten their coils with every breath.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants to eat, seizes a lone target that comes too close, holds it until it stops moving and slithers away when several people strike at it.}
+\foerule
+\foestats{7}{3}{}{--}{4}{2}{1}
+\foerule
+\foefeature{Motionless}{\trans{foe_feature_passive}}{As long as the constrictor does not move, it can only be spotted with a Perception roll scoring three successes.}
+\foerule
+\foeaction{Constrict}{7}{The target is caught in the coils and takes one wound at the start of each of its combat rounds. It only breaks free with a Strength roll scoring more successes than this roll.}
+\foeaction{Bite}{6}{Piercing 1}
+\end{foe}
+
+\begin{foe}{Crocodile}
+\foebadges{\foebadge{Skulk}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape The crocodile is a patient, ancient ambush hunter. Half hidden in the water and barely visible, it strikes in an instant when prey comes too close to the bank. What it has seized, it hardly ever lets go. Crocodiles do not pursue their prey far, they rule the edge between land and water, and there safe ground becomes a deadly trap.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Lurks half-submerged at the water's edge, seizes whoever comes too close, drags them into the water and does not pursue anyone far on land.}
+\foerule
+\foestats{6}{4}{}{--}{2}{2}{2}
+\foerule
+\foefeature{Lurking in the water}{\trans{foe_feature_passive}}{Half-submerged, the crocodile can only be noticed with a successful Perception test. Its first attack from the water is a surprise attack.}
+\foerule
+\foeaction{Bite}{7}{The victim can only break free from the bite with a Strength test. The crocodile will try to drag its victim underwater whenever possible.}
+\end{foe}
+
+\begin{foe}{Crow swarm}
+\foebadges{\foebadge{Horde}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 30}}
+{\small\itshape A crow swarm is thirty or more black birds circling over fields, gallows and battlefields. Mostly they keep their distance and wait until something lies still. When they are startled or defend their nests, they dive in a noisy cloud and peck at eyes and hands.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants carrion or to defend its nests, pecks at faces and scatters into the trees as soon as there is a loud bang or a fire flares up.}
+\foerule
+\foestats{12}{8}{}{--}{1}{4}{3}
+\foerule
+\foefeature{Black cloud}{\trans{foe_feature_passive}}{Anyone in the swarm's space rolls Perception and ranged attacks with two fewer dice.}
+\foerule
+\foeaction{Peck}{5}{Bleeding 1}
+\end{foe}
+
+\begin{foe}{Eagle}
+\foebadges{\foebadge{Skulk}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape High above the land, the eagle circles and watches every movement below with sharp eyes. It wastes no effort, but waits for the right moment and then attacks in a swift dive. Its talons strike precisely and hard and seize the prey before it can react. Even when it does not attack, little that moves below escapes its notice.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Attacks from a dive, climbs back into the air at once and gives up as soon as it is wounded.}
+\foerule
+\foestats{2}{10}{}{--}{1}{4}{2}
+\foerule
+\foefeature{Dive}{\trans{foe_feature_passive}}{After attacking from the air, the eagle climbs again without spending an action. Until it dives again, it can only be reached with ranged attacks.}
+\foerule
+\foeaction{Claws}{7}{Bleeding 1}
+\foeaction{Beak}{7}{Piercing 1}
+\end{foe}
+
+\begin{foe}{Elephant}
+\foebadges{\foebadge{Bruiser}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape The elephant is huge, strong and tough. Usually it is calm and deliberate, but when threatened or provoked it charges with its full weight and sweeps aside anything in its path. Its size alone changes the terrain, and it uses that to its advantage. Elephants are not aggressive by nature, but once angered or panicked they are hard to stop.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Stays calm as long as one keeps one's distance, charges at the cause when threatened or panicked and stops only when nothing is left in its way.}
+\foerule
+\foestats{20}{4}{}{--}{4}{2}{2}
+\foerule
+\foeaction{Choke}{8}{Force 1. The elephant chokes the victim with its trunk. The target is seized and only gets free with a Strength test.}
+\foeaction{Stomp}{10}{The elephant’s full weight bears down on the victim. The attack has Piercing 2, but can only be used if the elephant has already been adjacent to the target for one round.}
+\end{foe}
+
+\begin{foe}{Frog}
+\foebadges{\foebadge{Minion}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 4}}
+{\small\itshape Bright colours in the undergrowth warn of the frog long before it moves. It is small and easily overlooked and relies not on strength but on a potent poison that makes even a careless touch dangerous. It pursues no one, it is enough to come too close to it. In dense jungles and humid regions it sits well hidden among leaves and water.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Does not attack on its own, defends itself with its tongue and relies on the poison in its skin.}
+\foerule
+\foestats{1}{4}{}{--}{1}{1}{1}
+\foerule
+\foefeature{Poisonous skin}{\trans{foe_feature_passive}}{Anyone who touches the frog with bare skin or attacks it unarmed gains Poisoned 1.}
+\foerule
+\foeaction{Tongue}{5}{Poisoned 1}
+\end{foe}
+
+\begin{foe}{Giant Cicada}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape A cicada the size of a large dog, with glassy folded wings, a broad armoured body in dark green and black, short strong legs and large, glowing red eyes. It flies heavily but fast, and its song is so loud that window panes tremble. Giant cicadas come in waves, drawn by warmth, light and people who know a certain thing. They do not eat what they kill, and nobody knows what they do with those they carry away. Cold makes them sluggish, fire drives them back.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Comes in waves, drawn by warmth and light, rams and stings and can be driven back by fire.}
+\foerule
+\foestats{6}{4}{}{1\,/\,3}{4}{3}{1}
+\foerule
+\foetrait{\trans{resistances_label}}{Poison}
+\foetrait{\trans{weaknesses_label}}{Cold, Fire}
+\foerule
+\foefeature{Song}{\trans{foe_feature_action}}{A deafening rattle. Everyone nearby hears nothing else for one round, cannot communicate and has one die fewer on rolls that need calm.}
+\foerule
+\foeaction{Ram}{6}{Force 2. The cicada hurls itself at the target in flight.}
+\foeaction{Proboscis}{6}{Piercing 1, Poisoned 1. A short, hard stab with the proboscis. The wound burns and swells.}
+\end{foe}
+
+\begin{foe}{Giant Crab}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape The giant crab advances purposefully across tidal flats and rocky shores. Its heavy shell turns aside even strong blows, and its huge claws snap shut so hard that they break bone and armour. It does not rush in blindly, but advances deliberately and guards itself with raised claws. In its territory the ground is treacherous, and fleeing across terrain it knows so well is hard.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Defends its shore with raised claws, advances slowly and withdraws into the water when badly wounded.}
+\foerule
+\foestats{8}{6}{}{--}{2}{2}{1}
+\foerule
+\foeaction{Claws}{7}{Force 1. The target is seized and only gets free with a Strength test.}
+\end{foe}
+
+\begin{foe}{Giant Octopus}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape From the depths, something vast and patient unfolds. The giant octopus is a master of camouflage and blends with rock and reef until it strikes. It seems unsettlingly intelligent, testing, probing and learning. When it attacks, it suddenly reaches far, wraps its prey in powerful arms and holds it in a crushing grip. In the churned-up water one quickly loses sight and direction.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Lurks camouflaged among rock and reef, seizes prey with its arms, drags it into the depths and lets go when it is badly wounded itself.}
+\foerule
+\foestats{10}{4}{}{--}{3}{3}{2}
+\foerule
+\foefeature{Ink cloud}{\trans{foe_feature_reaction}}{When the giant octopus takes a wound, it releases a cloud of ink. Until the end of its next combat round it has 5+ cover.}
+\foerule
+\foeaction{Grip}{10}{The victim is grappled and suffers 2 Wounds each combat round. It can break free on its turn with a Strength test.}
+\end{foe}
+
+\begin{foe}{Gilling}
+\foebadges{\foebadge{Minion}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 6}}
+{\small\itshape A pale amphibian creature, knee-high and about as long as a dachshund, with soft pinkish grey skin, a wide mouth, small black eyes and three pairs of red, feathery gill tufts on either side of its head. Gillings come from a warm sea of a long-gone age. Wherever a rift in time stands open to it, they crawl out at night, usually in swarms, looking for water. Dry air parches them, after a few hours on land they have to go back or find the next water. Whatever is cut off them grows back. They fear fire and dry heat.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Crawls ashore at night in swarms looking for water, bites down and shrinks back from fire and dry heat.}
+\foerule
+\foestats{1}{3}{}{1\,/\,2}{3}{3}{1}
+\foerule
+\foetrait{\trans{resistances_label}}{Poison, Water}
+\foetrait{\trans{weaknesses_label}}{Fire}
+\foerule
+\foefeature{Regrow}{\trans{foe_feature_passive}}{A fallen gilling that is wet or lying in water gets back up at the end of the next round. If it was wounded by fire, it stays down.}
+\foerule
+\foeaction{Bite}{4}{Bleeding 1. A wide, toothless mouth with hard jaw ridges that bites down and does not let go. Whoever was bitten has to spend an action to break free.}
+\end{foe}
+
+\begin{foe}{Gilling shoal}
+\foebadges{\foebadge{Horde}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 10}}
+{\small\itshape Ten or more Gillings crawling out of a pond, a ditch or a flooded cellar at night, big old ones and small thin ones mixed together. They come through a rift in time from the primeval sea of the Tethys Folk and are looking for water. Anyone in their way is attacked.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Looks for water and shelter, attacks anyone who blocks its way and retreats into the water from fire and dry heat.}
+\foerule
+\foestats{14}{3}{}{1\,/\,2}{3}{3}{1}
+\foerule
+\foetrait{\trans{resistances_label}}{Poison, Water}
+\foetrait{\trans{weaknesses_label}}{Fire}
+\foerule
+\foefeature{Regrowth}{\trans{foe_feature_passive}}{As long as the shoal is wet or stands in water, it heals two wounds at the end of every round. What was hurt by fire does not grow back.}
+\foefeature{Drying out}{\trans{foe_feature_passive}}{In dry heat, such as near a fire or in the midday sun, the shoal loses one wound at the start of every round and retreats to the nearest water.}
+\foerule
+\foeaction{Latch on}{5}{Bleeding 1. Anyone who was bitten must spend an action to get free.}
+\foeaction{Cling}{5}{No damage. Several gillings cling to the target's legs, and it can only move half as far in its next round.}
+\end{foe}
+
+\begin{foe}{Goose}
+\foebadges{\foebadge{Minion}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 4}}
+{\small\itshape By still water and on open ground, the goose defends its territory with unexpected determination. What looks harmless quickly turns aggressive when one comes closer. It hisses, spreads its wings and advances without hesitation. It defends its territory and its goslings with surprising boldness, pecks with its beak and strikes with its powerful wings. It rarely backs down and prefers to attack.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Defends its territory and goslings, goes hissing for anyone who comes closer and lets off once they withdraw.}
+\foerule
+\foestats{1}{6}{}{--}{1}{2}{3}
+\foerule
+\foeaction{Bite}{5}{Bleeding 1}
+\end{foe}
+
+\begin{foe}{Gorilla}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape The gorilla is a massive and intelligent ape. Within its group it is usually calm, but when threatened it defends its territory and companions with terrifying strength. It first warns with chest-beating, roaring and mock charges, and when it then attacks, it does so quickly and brutally. It does not hunt like a predator, but confronts the danger and crushes it.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Defends its group, first warns with chest-beating and mock charges and attacks only when the warning does not work.}
+\foerule
+\foestats{6}{4}{}{--}{2}{3}{3}
+\foerule
+\foefeature{Display}{\trans{foe_feature_action}}{The gorilla beats its chest and makes a mock charge. Anyone within ten metres who fails a Willpower test cannot move towards it in their next combat round.}
+\foerule
+\foeaction{Grip}{8}{The victim is held fast and can only break free with a Strength test.}
+\foeaction{Punch}{7}{Force 2}
+\end{foe}
+
+\begin{foe}{Guard dog}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Guard dogs are large, strong dogs kept at gates, in yards and in warehouses. They bark at every stranger, and anyone who keeps going anyway gets bitten. A trained dog lets go when its handler orders it to, and not otherwise.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Guards its grounds, barks at intruders, bites and holds on and only obeys its handler's command.}
+\foerule
+\foestats{7}{6}{}{--}{3}{3}{2}
+\foerule
+\foefeature{Alert bark}{\trans{foe_feature_passive}}{If the dog notices strangers, it barks, and everyone within earshot is warned. Anyone trying to sneak past it rolls Stealth with two fewer dice.}
+\foerule
+\foeaction{Bite}{7}{Bleeding 1. With three or more successes the dog has locked its jaws, and the target can only break free with a Strength roll.}
+\end{foe}
+
+\begin{foe}{Horse}
+\foebadges{\foebadge{Bruiser}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape A grown horse weighs as much as six or seven people. It is a prey animal and usually prefers to run rather than fight. Cornered, wounded or as a stallion with its herd, though, it rears, bites and lashes out with its hooves.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants to get away or protect its herd, lashes out at anything blocking its path and bolts as soon as a gap opens.}
+\foerule
+\foestats{18}{8}{}{--}{5}{3}{2}
+\foerule
+\foefeature{Shies}{\trans{foe_feature_passive}}{When there is fire, gunfire or a loud bang nearby, the horse rolls Mind. With no success it bolts and runs off with all its actions in its next combat round. Anyone riding it needs an Acrobatics roll to stay on.}
+\foerule
+\foeaction{Hooves}{8}{Force 2}
+\foeaction{Bite}{6}{Bleeding 1}
+\end{foe}
+
+\begin{foe}{Hyena}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape The hyena is a cunning scavenger and opportunistic hunter that survives where others fail. It is adaptable, enduring and ruthless and avoids a direct attack until a weakness shows. Hyenas test their prey tirelessly, wear it down and use every opportunity. Their eerie calls and their manner have earned them an almost unnatural reputation.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Circles its prey in a pack, attacks only when a target is weakened or alone and withdraws when it meets serious resistance.}
+\foerule
+\foestats{6}{4}{}{--}{1}{3}{2}
+\foerule
+\foefeature{Pack tactics}{\trans{foe_feature_passive}}{If another ally of the hyena stands next to its target, it rolls one more die.}
+\foerule
+\foeaction{Bite}{8}{Bleeding 1}
+\end{foe}
+
+\begin{foe}{Jellyfish}
+\foebadges{\foebadge{Minion}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 6}}
+{\small\itshape The jellyfish drifts silently through the water and seems harmless until one touches it. Its translucent body hides long tentacles with potent venom that sting at the slightest touch. It does not hunt, but makes the water around it dangerous, so that every movement is a risk. In groups, jellyfish form nearly invisible barriers that are often noticed only when it is too late.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Drifts with the current, attacks nothing on purpose and stings anyone who touches it.}
+\foerule
+\foestats{1}{4}{}{--}{1}{2}{1}
+\foerule
+\foefeature{Nearly invisible}{\trans{foe_feature_passive}}{In the water the jellyfish can only be noticed with a successful Perception test, otherwise its sting is a surprise attack.}
+\foerule
+\foeaction{Sting}{5}{Poisoned 1}
+\end{foe}
+
+\begin{foe}{Leopard}
+\foebadges{\foebadge{Skulk}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape The leopard is a spotted big cat, strong enough to drag its prey up a tree. By day it lies on broad branches or rocky ledges, and it hunts at dusk. Its coat blends so well into leaves and shadow that people often notice it only when it leaps.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Lies in wait above the path, leaps on a lone target, drags it down and flees when several opponents press in on it.}
+\foerule
+\foestats{9}{6}{}{--}{3}{5}{3}
+\foerule
+\foefeature{Leap from above}{\trans{foe_feature_passive}}{From a tree or ledge the leopard leaps up to six metres and attacks in the same action. If the attack hits, the target is knocked down (Hunkered).}
+\foefeature{Spotted shadow}{\trans{foe_feature_passive}}{As long as the leopard lies still in foliage, dusk or tall grass, it can only be spotted with a Perception roll scoring three successes.}
+\foerule
+\foeaction{Bite}{9}{Piercing 1, Bleeding 1}
+\foeaction{Claws}{7}{Bleeding 2}
+\end{foe}
+
+\begin{foe}{Lion}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape The lion is a strong hunter that rules its territory. Unlike enduring pack hunters, it relies on short, overwhelming attacks, often from ambush, or holds its territory through its presence alone. It does not hunt endlessly, but decides for itself when the hunt begins and when it ends.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Lies in wait for its prey, attacks in a short, fierce burst and gives up the hunt if it does not succeed quickly.}
+\foerule
+\foestats{6}{4}{}{--}{3}{2}{2}
+\foerule
+\foeaction{Bite}{8}{Piercing 1, Bleeding 1}
+\foeaction{Claws}{6}{Piercing 1, Bleeding 2}
+\end{foe}
+
+\begin{foe}{Lynx}
+\foebadges{\foebadge{Skulk}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape The lynx is a wild cat with tufted ears and cheek ruffs, about the size of a medium dog. It hunts alone in forests and mountains, creeps up to within a few metres and then pounces. It only attacks people when it is wounded or cornered.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants to eat or to get away, pounces on the weakest target from cover and withdraws as soon as it takes a wound.}
+\foerule
+\foestats{6}{6}{}{--}{2}{4}{3}
+\foerule
+\foefeature{Silent}{\trans{foe_feature_passive}}{If nobody has noticed the lynx, its first attack can be neither dodged nor parried.}
+\foerule
+\foeaction{Pounce}{7}{Piercing 1, Bleeding 1}
+\foeaction{Bite}{6}{Bleeding 1}
+\end{foe}
+
+\begin{foe}{Monitor lizard}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Large monitor lizards such as the Komodo dragon grow three metres long and as heavy as a man. They roam dry islands and scrubland, constantly flicking their tongues, and scent carrion and blood over long distances. Their bite tears deep wounds that quickly become infected.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants to eat, bites once and then patiently follows the wounded prey instead of fighting for long.}
+\foerule
+\foestats{8}{4}{}{--}{3}{2}{2}
+\foerule
+\foefeature{Follows the trail}{\trans{foe_feature_passive}}{Anyone the monitor has bitten will be found again, even if they flee. It follows the trail for hours and turns up when the prey rests.}
+\foerule
+\foeaction{Bite}{7}{Bleeding 1, Poisoned 1}
+\foeaction{Tail lash}{6}{Force 1}
+\end{foe}
+
+\begin{foe}{Moose}
+\foebadges{\foebadge{Bruiser}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape The moose is the largest deer, with broad palmate antlers and a shoulder height of over two metres. It looks clumsy but runs faster than a person and wades through swamps and deep snow with ease. A cow with a calf or a bull in the rut attacks without much warning.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Defends calf or territory, runs down the nearest opponent, stamps on them until they stop moving and then leaves them alone.}
+\foerule
+\foestats{18}{6}{}{--}{5}{2}{2}
+\foerule
+\foefeature{Swamp and snow}{\trans{foe_feature_passive}}{Deep snow, swamp and undergrowth do not slow the moose down.}
+\foerule
+\foeaction{Ram}{8}{Force 2. If the moose ran at least four metres in a straight line beforehand, the target is knocked down afterwards (Hunkered).}
+\foeaction{Forehooves}{8}{Piercing 1. Two extra dice against targets on the ground.}
+\end{foe}
+
+\begin{foe}{Moray eel}
+\foebadges{\foebadge{Skulk}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape The moray eel is a scaleless, snake-like fish up to two metres long, with a mouth full of needle-sharp teeth. By day it sits in rock crevices and reefs, constantly opening and closing its mouth. Divers who reach into its hole notice this too late.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Defends its crevice, snaps at anything that reaches in, holds on and pulls back once it is hurt.}
+\foerule
+\foestats{6}{4}{}{--}{2}{4}{1}
+\foerule
+\foefeature{From the crevice}{\trans{foe_feature_passive}}{While the moray is in its crevice it has 4+ cover. After each attack it pulls back into it without spending an action.}
+\foerule
+\foeaction{Bite}{7}{Bleeding 1. With three or more successes the moray holds on, and the target can only break free with a Strength roll.}
+\end{foe}
+
+\begin{foe}{Orca}
+\foebadges{\foebadge{Solo}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape The orca is a black and white toothed whale, up to nine metres long and weighing up to six tonnes. Orcas hunt seals, fish and even other whales in groups in cold seas. They knock prey off ice floes, ram small boats and drag swimmers under water.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants to eat, gets prey into the water with waves and ramming and withdraws into the depths once it has lost half its wounds.}
+\foerule
+\foestats{45}{10}{}{0\,/\,1}{5}{4}{4}
+\foerule
+\foetrait{\trans{resistances_label}}{Cold}
+\foerule
+\foefeature{Wave}{\trans{foe_feature_action}}{The orca swims at full speed toward an ice floe, a jetty or a shallow shore and washes a wave over it. Everyone on it is swept two metres towards the water and falls in unless they succeed at an Acrobatics roll.}
+\foefeature{Water only}{\trans{foe_feature_passive}}{The orca only attacks what is in the water or at most two metres from it. On land it is helpless.}
+\foerule
+\foeaction{Bite}{11}{Piercing 2, Bleeding 2}
+\foeaction{Ram}{9}{Force 3. If the orca hits a boat or raft, everyone on it needs an Acrobatics roll or falls into the water.}
+\end{foe}
+
+\begin{foe}{Owl}
+\foebadges{\foebadge{Skulk}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape In the quiet hours of the night, the owl flies almost silently through the dark. Its hearing is exceptional, it notices movements that others miss and strikes suddenly and precisely from above. It does not linger, but seizes its prey and vanishes into the shadows just as quickly.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Hunts silently in the dark, attacks from above and vanishes again at once when its prey fights back.}
+\foerule
+\foestats{2}{8}{}{--}{1}{3}{4}
+\foerule
+\foefeature{Silent flight}{\trans{foe_feature_passive}}{The owl flies silently. Rolls to notice it in the dark have their minimum roll raised by 1.}
+\foerule
+\foeaction{Beak}{6}{Piercing 0}
+\end{foe}
+
+\begin{foe}{Ox}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape The ox is powerful, enduring and stubborn. Wild or provoked, it attacks suddenly and violently, using its horns to gore or toss its opponents aside. It does not hunt like a predator, but confronts intruders and drives them off by sheer force. A tame ox is calmer than a bull, but has the same strength and becomes dangerous when stressed or overburdened.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Defends its herd and pasture, rams intruders with its horns and lets off once they withdraw.}
+\foerule
+\foestats{8}{4}{}{--}{2}{3}{2}
+\foerule
+\foeaction{Ram}{7}{Piercing 1}
+\end{foe}
+
+\begin{foe}{Piranha swarm}
+\foebadges{\foebadge{Horde}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 30}}
+{\small\itshape Piranhas are hand-sized fish with red bellies and teeth that interlock like a saw. Mostly they eat carrion and small fish, but in low water and when hungry they attack anything that bleeds in great numbers. The water around the prey then foams red.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants to eat, throws itself at bleeding targets in the water and loses interest in anything that reaches the bank.}
+\foerule
+\foestats{12}{6}{}{0\,/\,1}{1}{4}{1}
+\foerule
+\foefeature{Blood frenzy}{\trans{foe_feature_passive}}{Against targets that are Bleeding, the swarm rolls two extra dice.}
+\foefeature{Water only}{\trans{foe_feature_passive}}{The swarm only attacks targets in the water.}
+\foerule
+\foeaction{Bite}{5}{Bleeding 1}
+\end{foe}
+
+\begin{foe}{Polar bear}
+\foebadges{\foebadge{Solo}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape The polar bear is the largest land predator, and a male standing upright towers more than a metre over any person. It hunts seals on pack ice and cold coasts and follows a scent for many kilometres. Unlike most bears, it sees a person as prey.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants to eat, goes for the weakest or bleeding target, knocks down anyone who gets in between and can only be driven off with fire while it is not in a frenzy.}
+\foerule
+\foestats{30}{5}{}{0\,/\,1}{5}{3}{3}
+\foerule
+\foetrait{\trans{resistances_label}}{Cold}
+\foerule
+\foefeature{Frenzy}{\trans{foe_feature_passive}}{Once the polar bear has lost half its wounds, it rolls two extra dice for every attack and no longer backs away from fire.}
+\foefeature{Keen nose}{\trans{foe_feature_passive}}{The polar bear smells blood and food from kilometres away. Anyone trying to hide from it rolls Stealth with two fewer dice.}
+\foerule
+\foeaction{Paw strike}{9}{Force 2, Bleeding 1}
+\foeaction{Bite}{9}{Piercing 1, Bleeding 2}
+\end{foe}
+
+\begin{foe}{Police dog}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape A shepherd dog in a harness who patrols with his handler and runs down fugitives on command. He barks, bites and only lets go when his handler tells him to.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Runs down fugitives and holds them, only bites on command or when someone attacks his handler, and lets go at once when the handler whistles.}
+\foerule
+\foestats{7}{6}{}{--}{3}{3}{2}
+\foerule
+\foefeature{On command}{\trans{foe_feature_passive}}{If the handler calls him back, the dog lets go at once and returns to him. If the handler falls, he attacks anyone nearby.}
+\foerule
+\foeaction{Bite}{7}{Bleeding 1}
+\foeaction{Seize and hold}{6}{The dog bites down on an arm or leg and holds on. The target cannot move from the spot until it tears free with a Strength roll with three successes or the dog lets go.}
+\end{foe}
+
+\begin{foe}{Ram}
+\foebadges{\foebadge{Minion}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 4}}
+{\small\itshape A ram is a male sheep with heavy, curled horns, shaggy fleece and a hard skull. On pastures and moors the rams defend their flock and run head down at anything they take for a rival. A single ram is a nuisance, several together will knock over a grown man.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Defends the flock, rams every intruder and calms down once the intruder leaves the pasture.}
+\foerule
+\foestats{1}{4}{}{--}{3}{2}{1}
+\foerule
+\foeaction{Ram}{6}{Force 1}
+\end{foe}
+
+\begin{foe}{Rat}
+\foebadges{\foebadge{Minion}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 6}}
+{\small\itshape Rats live in darkness and hidden corners, where others fail. They squeeze through the smallest cracks, nest in walls and often appear in such numbers that a nuisance becomes a danger. A single rat is timid and easily driven off, but many together grow bold, gnaw, bite and do not let go. Rats spread filth, destroy supplies and bring in disease.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Is timid and flees when alone, but in a group attacks the fallen, the trapped and the wounded.}
+\foerule
+\foestats{1}{5}{}{--}{1}{3}{1}
+\foerule
+\foeaction{Bite}{5}{Bleeding 1}
+\end{foe}
+
+\begin{foe}{Rat swarm}
+\foebadges{\foebadge{Horde}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 40}}
+{\small\itshape A rat swarm is dozens of rats pouring out of sewers, cellars and granaries when they are hungry or disturbed. They run over feet and legs, bite anything that moves and climb up clothing. Anyone who falls disappears beneath them.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants to eat or to flee, overruns everything in its path, seeks out the wounded and fallen and retreats from fire into the nearest opening.}
+\foerule
+\foestats{12}{4}{}{0\,/\,1}{1}{3}{1}
+\foerule
+\foetrait{\trans{weaknesses_label}}{Fire}
+\foerule
+\foefeature{Through every crack}{\trans{foe_feature_passive}}{The swarm crawls through grates, pipes and gaps. A door only stops it if it closes tight.}
+\foerule
+\foeaction{Bite}{5}{Bleeding 1. Two extra dice against targets on the ground.}
+\end{foe}
+
+\begin{foe}{Rhinoceros}
+\foebadges{\foebadge{Bruiser}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape The rhinoceros is massive, short-tempered and tough. It sees poorly, but hears and smells well and reacts at once to anything it takes for a threat. Once it has decided, it charges with great force and gores or tramples whatever is in its way. A rhinoceros does not swerve and does not hesitate, it breaks through.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Charges at anything it hears or smells and takes for a threat and lets off once nothing is left in front of it.}
+\foerule
+\foestats{18}{4}{}{--}{3}{3}{1}
+\foerule
+\foefeature{Poor eyesight}{\trans{foe_feature_passive}}{Anyone more than ten metres away who stands still and downwind goes unnoticed by the rhinoceros.}
+\foerule
+\foeaction{Charge}{10}{Force 2}
+\end{foe}
+
+\begin{foe}{Scorpion}
+\foebadges{\foebadge{Skulk}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Hidden under sand, stone or in the shadows, the scorpion waits without moving. When disturbed, it reacts at once, and its sting strikes quickly and precisely. Its strength is its venom, which weakens, paralyses or ends the fight at once. It pursues no one, but stings anyone who comes too close.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Waits hidden under sand or stone, stings when disturbed and pursues no one.}
+\foerule
+\foestats{6}{5}{}{--}{1}{3}{1}
+\foerule
+\foeaction{Bite}{6}{Poisoned 1}
+\foeaction{Sting}{8}{Poisoned 2}
+\end{foe}
+
+\begin{foe}{Seal}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Along cold shores and on drifting ice, the seal moves effortlessly between water and land. In the sea it is swift and elusive and dives and turns with skill, on land it seems slower but stays alert. Seals do not attack on their own, but when cornered or protecting their young they bite and thrash suddenly and with surprising strength. Where there are seals there are usually rich fishing grounds and often predators beneath the surface.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Flees into the water when it can and bites only when cornered or when someone comes too close to its young.}
+\foerule
+\foestats{5}{5}{}{--}{1}{2}{2}
+\foerule
+\foeaction{Bite}{5}{Piercing 0}
+\end{foe}
+
+\begin{foe}{Shark}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Beneath the surface, the shark moves silently and surely and senses what cannot be seen. It does not rush blindly at its prey, but circles, tests and then closes in deliberately. A sudden strike ends the encounter in a burst of motion and blood, then it vanishes into the depths again. In the water there is no firm footing, and escaping it is hard.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Circles swimmers, attacks the wounded and bleeding first and dives away when it is badly wounded itself.}
+\foerule
+\foestats{8}{6}{}{--}{2}{3}{1}
+\foerule
+\foefeature{Scent of blood}{\trans{foe_feature_passive}}{The shark notices every bleeding character in the water within a hundred metres and attacks them first. Out of the water it cannot attack.}
+\foerule
+\foeaction{Bite}{7}{Piercing 1}
+\end{foe}
+
+\begin{foe}{Snake}
+\foebadges{\foebadge{Skulk}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape The venomous snake is a silent hunter that is hard to catch. It relies on camouflage and stillness and strikes like lightning as soon as prey comes near. Its venom does the killing, weakening, paralysing or slowly destroying the victim from within. Snakes avoid open fights and rely on ambush and retreat, but a single mistake near them can be fatal.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Lies still and camouflaged, bites when someone comes too close and then escapes into the undergrowth.}
+\foerule
+\foestats{6}{5}{}{--}{1}{3}{1}
+\foerule
+\foeaction{Bite}{8}{Poisoned 1}
+\end{foe}
+
+\begin{foe}{Spider}
+\foebadges{\foebadge{Minion}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 6}}
+{\small\itshape The venomous spider is a patient and precise hunter. It waits hidden in its web or in dark corners and bites only when its prey is caught or helpless. Its venom weakens or paralyses, so that hardly any victim escapes. It does not pursue its prey, but turns the space it lives in into a trap, and it is often noticed only when it is too late.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Waits in its web or in dark corners, bites whatever gets caught or touches it and flees from anything bigger.}
+\foerule
+\foestats{1}{2}{}{--}{1}{3}{1}
+\foerule
+\foefeature{Web}{\trans{foe_feature_passive}}{Anyone caught in its web is seized and only gets free with a Strength or Acrobatics test. Against a seized target the spider rolls two more dice.}
+\foerule
+\foeaction{Bite}{5}{Poisoned 1, Piercing 1}
+\end{foe}
+
+\begin{foe}{Stag}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape A red deer stag carries antlers up to a metre wide and weighs as much as two men. It lives in forests and clearings and avoids people. During the autumn rut, though, it defends its herd against anyone who comes too close.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants to drive off rivals, lowers its antlers and charges until the opponent backs off, and flees itself once badly wounded.}
+\foerule
+\foestats{8}{7}{}{--}{3}{3}{2}
+\foerule
+\foeaction{Antlers}{7}{Piercing 1, Force 1}
+\foeaction{Hooves}{6}{Force 1}
+\end{foe}
+
+\begin{foe}{The Caller}
+\foebadges{\foebadge{Solo}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape A cicada the size of a car, with wings like dark glass and a body whose armour gleams like wet stone. It sits still and sings a deep, slow note that one feels in the bones more than hears. Whoever it calls walks towards it without wanting to. Dozens of giant cicadas usually wait around it. Nobody knows what it is or where it carries the people it calls.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Stays put and calls, takes the first person who comes to her up into the air and vanishes with them into the swarm.}
+\foerule
+\foestats{30}{3}{}{2\,/\,5}{7}{2}{4}
+\foerule
+\foetrait{\trans{resistances_label}}{Poison, Shock}
+\foetrait{\trans{weaknesses_label}}{Fire}
+\foerule
+\foefeature{The Call}{\trans{foe_feature_action}}{Anyone being called must pass a Willpower test or walk two metres towards the Caller this round. Others who hear the tone feel it in their bones and gain one point of stress.}
+\foerule
+\foeaction{Wingbeat}{5}{Force 3 against everyone within two metres. Gravel and leaves fly, and the blast of air drives those it hits away from it.}
+\foeaction{Take up}{5}{No damage. The Caller seizes a person standing in front of it and rises with them. Next round it is twenty metres up, the round after it has vanished into the swarm. Anyone who hits it with fire before then, or deals it five or more wounds in one round, makes it drop the person.}
+\end{foe}
+
+\begin{foe}{Tiger}
+\foebadges{\foebadge{Skulk}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape The tiger is a loner and hard to find. Unlike pack hunters, it relies on the right moment, stalks unseen, closes in silently and ends the hunt with a single attack. Tigers defend their territory, are unpredictable and vanish into their surroundings as easily as they emerge from them.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Stalks unseen, ends the hunt with a single attack and withdraws when its prey fights back.}
+\foerule
+\foestats{6}{4}{}{--}{2}{3}{2}
+\foerule
+\foefeature{Stalking}{\trans{foe_feature_passive}}{When the tiger attacks from hiding, its first attack is a surprise attack.}
+\foerule
+\foeaction{Bite}{7}{Piercing 1, Bleeding 1}
+\foeaction{Claws}{7}{Piercing 1}
+\end{foe}
+
+\begin{foe}{Vulture}
+\foebadges{\foebadge{Minion}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 4}}
+{\small\itshape On rising thermals, the vulture circles patiently and watches every movement below. It hardly hunts itself, but waits for death, decay and easy prey. It often circles above the dying before the end has come. On the ground it moves clumsily, but tears and feeds quickly.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Waits until a target is weakened, pecks at the wounded and the fallen and flies off as soon as someone fights back.}
+\foerule
+\foestats{1}{6}{}{--}{1}{3}{2}
+\foerule
+\foeaction{Beak}{6}{Piercing 1}
+\end{foe}
+
+\begin{foe}{Wasp swarm}
+\foebadges{\foebadge{Horde}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 300}}
+{\small\itshape A wasp nest hangs under roof beams, in hollow trees or in bushes and can house thousands of insects. Anyone who knocks or tears it open has hundreds of wasps around them within seconds, stinging wherever they find skin. Many stings at once make even a strong person ill.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Defends the nest, pursues intruders for a short distance and leaves alone anyone who dives under water or wraps themselves in smoke.}
+\foerule
+\foestats{12}{5}{}{0\,/\,1}{1}{4}{1}
+\foerule
+\foetrait{\trans{weaknesses_label}}{Fire}
+\foerule
+\foefeature{Defends the nest}{\trans{foe_feature_passive}}{The swarm pursues no one further than thirty metres from the nest. Anyone who dives under water or stands in thick smoke is not attacked.}
+\foerule
+\foeaction{Stings}{5}{Poisoned 1}
+\end{foe}
+
+\begin{foe}{Wild Dog}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Wild dogs hunt in packs and live by teamwork, endurance and instinct. A single dog is not particularly strong, but the pack communicates and wears its prey down together. They drive their target before them over long distances until it makes mistakes and separate the weak from the group before closing in together. Individually they are manageable, as a pack they are a fast, well-coordinated danger.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Hunts prey in a pack over long distances, separates the weak from the group and flees when the pack loses half its animals.}
+\foerule
+\foestats{6}{4}{}{--}{2}{2}{2}
+\foerule
+\foefeature{Pack tactics}{\trans{foe_feature_passive}}{If another ally of the wild dog stands next to its target, it rolls one more die.}
+\foerule
+\foeaction{Bite}{6}{Bleeding 1}
+\foeaction{Call to the pack}{6}{The wild dog calls to its pack. After 1d3 combat rounds, additional wild dogs arrive equal to the number of successes on this roll.}
+\end{foe}
+
+\begin{foe}{Wild goat}
+\foebadges{\foebadge{Minion}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 4}}
+{\small\itshape Wild goats live in small groups on cliffs and ridges where hardly any predator can follow them. The bucks carry long, curved horns and fight with them over the females. Anyone who ends up among them on a narrow path is easily butted off the rock.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants to hold its territory and herd, butts intruders towards the drop and bounds away as soon as one of the bucks falls.}
+\foerule
+\foestats{1}{5}{}{--}{2}{4}{2}
+\foerule
+\foefeature{Sure-footed}{\trans{foe_feature_passive}}{Wild goats climb steep rock without a roll and at full movement. Anyone standing at an edge who is pushed back by Force needs an Acrobatics roll to avoid falling.}
+\foerule
+\foeaction{Horn butt}{5}{Force 1}
+\end{foe}
+
+\begin{foe}{Wolf}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape The wolf is a patient and cautious hunter of the wild. Wolves rarely appear alone, they hunt in packs, test their prey for weakness and only then strike. They avoid unnecessary risks, circle their target, wear it down and attack when the advantage is certain.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Hunts in a pack, circles the weak and wounded and withdraws once the pack loses animals.}
+\foerule
+\foestats{6}{5}{}{--}{2}{3}{2}
+\foerule
+\foefeature{Pack tactics}{\trans{foe_feature_passive}}{If another ally of the wolf stands next to its target, it rolls one more die.}
+\foerule
+\foeaction{Bite}{7}{Bleeding 1}
+\end{foe}
+
+
+\section{Human}
+
+
+\begin{foe}{Angry mob}
+\foebadges{\foebadge{Horde}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 20}}
+{\small\itshape An angry mob is twenty or more people egging each other on, armed with fists, clubs, stones and torches. Hardly any of them would attack alone, but in the crowd everyone feels in the right. A good speaker can stop them. If one of them gets hurt, the mob grows angrier.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants to punish or drive someone out, pushes toward them, throws and strikes and scatters when the mood turns or the target has vanished.}
+\foerule
+\foestats{15}{4}{}{--}{2}{2}{2}
+\foerule
+\foefeature{Mood}{\trans{foe_feature_passive}}{A character can spend an action speaking to the mob and roll Persuasion or Intimidation. Each success causes the mob one wound as people give up and go home.}
+\foefeature{Trample}{\trans{foe_feature_passive}}{Anyone lying on the ground in the mob's space takes one wound at the start of each of the mob's combat rounds.}
+\foerule
+\foeaction{Fists and clubs}{5}{Force 1}
+\end{foe}
+
+\begin{foe}{Assassin}
+\foebadges{\foebadge{Skulk}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape Assassins kill for pay, quietly and at close range. They follow their target for days, learn its routes and wait for the moment it is alone. They are rarely seen in open combat, because they avoid it.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants to kill the target and escape, strikes from the shadows, disappears after the first stab and tries again later.}
+\foerule
+\foestats{9}{5}{}{0\,/\,1}{2}{5}{3}
+\foerule
+\foefeature{From the shadows}{\trans{foe_feature_passive}}{If the assassin attacks a target that has not noticed him, every hit causes one extra wound.}
+\foefeature{Vanish}{\trans{foe_feature_action}}{The assassin moves into darkness, cover or a crowd within his movement and is gone. Finding him again takes a Perception roll with two successes.}
+\foerule
+\foeaction{Melee weapon}{9}{Piercing 1, Bleeding 2}
+\foeaction{Ranged weapon}{7}{Piercing 1, Poisoned 1}
+\end{foe}
+
+\begin{foe}{Brawler}
+\foebadges{\foebadge{Bruiser}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Brawlers are broad-built men and women with scarred knuckles who hit people for money or for fun. They turn up as doormen, debt collectors and bodyguards in bad company. They rarely need a weapon, a chair leg will do.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants to show who is stronger, goes for the biggest opponent, throws them down and stops when someone pays more or he is on the ground himself.}
+\foerule
+\foestats{18}{4}{}{0\,/\,1}{5}{2}{1}
+\foerule
+\foefeature{Grab and throw}{\trans{foe_feature_action}}{The brawler grabs a target next to him and throws it two metres. The target ends up on the ground (Hunkered) unless it succeeds at an Acrobatics roll with two successes.}
+\foerule
+\foeaction{Melee weapon}{8}{Force 2}
+\foeaction{Fists}{7}{Force 1}
+\end{foe}
+
+\begin{foe}{Burglar}
+\foebadges{\foebadge{Skulk}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape A burglar dressed in black with gloves and a crowbar who prises open windows and cellar doors at night. He knows the usual alarm systems and has looked at his escape route before he goes in.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants valuables and no fight, flees at the first suspicious noise and only lashes out when someone blocks his way.}
+\foerule
+\foestats{6}{5}{}{--}{2}{4}{3}
+\foerule
+\foefeature{Quiet}{\trans{foe_feature_passive}}{As long as he does not attack, noticing him takes a Perception roll with three successes.}
+\foefeature{Bolt}{\trans{foe_feature_reaction}}{When he is spotted, he moves up to eight metres as a reaction, usually through a window or over a wall.}
+\foerule
+\foeaction{Crowbar}{7}{Force 1}
+\end{foe}
+
+\begin{foe}{Captain}
+\foebadges{\foebadge{Leader}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape A captain commands a company of soldiers, a city watch or a mercenary band. He gives orders from the second rank, knows his people by name and knows when a fight can be won and when it cannot. As long as he stands, his people keep their order.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants to complete the mission and bring as many of his people home as possible, directs fire at the most dangerous opponent and orders a retreat when half his troop has fallen.}
+\foerule
+\foestats{15}{4}{}{0\,/\,1}{3}{3}{4}
+\foerule
+\foefeature{Order}{\trans{foe_feature_action}}{Two allies within earshot immediately take one action each.}
+\foefeature{Discipline}{\trans{foe_feature_passive}}{As long as the captain stands, his people do not flee, even if their motives would otherwise call for it.}
+\foerule
+\foeaction{Melee weapon}{9}{Piercing 1}
+\foeaction{Ranged weapon}{7}{Piercing 1}
+\end{foe}
+
+\begin{foe}{Cauldron witch}
+\foebadges{\foebadge{Leader}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape A woman in a hut full of bundled herbs, bones and jars, above a cauldron that never quite goes cold. She knows who in the area is sick and who has died, and many who speak ill of her have secretly visited her before. Animals, servants and sometimes the dead gather around her and obey her.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants to protect her knowledge and her hut, sends her servants ahead, curses from the back and offers a bargain once her cauldron has been knocked over.}
+\foerule
+\foestats{15}{4}{}{1\,/\,2}{2}{2}{5}
+\foerule
+\foetrait{\trans{resistances_label}}{Poison}
+\foerule
+\foefeature{Command}{\trans{foe_feature_action}}{Up to two servants, animals or undead within earshot each take one action at once.}
+\foefeature{The cauldron}{\trans{foe_feature_passive}}{As long as her cauldron burns and she can see it, she heals two wounds at the start of every round. Knocking the cauldron over with an action and a Strength roll ends this.}
+\foerule
+\foeaction{Curse}{9}{Poisoned 2. She points at a target up to twenty metres away and speaks its name. If she does not know the name, she rolls two dice fewer.}
+\foeaction{Bone knife}{6}{Bleeding 1.}
+\end{foe}
+
+\begin{foe}{Contract killer}
+\foebadges{\foebadge{Skulk}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape An inconspicuous man in a dark suit who is easily taken for a guest in a hotel lobby or at a reception. Under his jacket he carries a pistol, and he calmly screws a suppressor onto it before he approaches his target.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants to kill his target and vanish unrecognised, strikes in a crowd or from ambush and breaks off as soon as he has been recognised.}
+\foerule
+\foestats{9}{4}{}{--}{3}{4}{3}
+\foerule
+\foefeature{Out of nowhere}{\trans{foe_feature_passive}}{When he attacks a target that has not noticed him yet, he gets three extra dice.}
+\foerule
+\foeaction{Suppressed pistol}{9}{Piercing 1. The shot can barely be heard in the next room.}
+\foeaction{Knife}{8}{Bleeding 2}
+\end{foe}
+
+\begin{foe}{Cult priest}
+\foebadges{\foebadge{Support}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape A priest of the Brothers of the Crawling Chaos in a black robe with a silver spiral, who leads a small congregation and holds a calling stone in his hand at every meeting. He calls his people by their biblical names and speaks of the one who will come and has many faces. In a fight he stays behind the armed members and chants.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants to keep his congregation together, strengthens them with his chant from the second row and surrenders when he stands alone.}
+\foerule
+\foestats{7}{4}{}{0\,/\,1}{2}{2}{4}
+\foerule
+\foefeature{Chant}{\trans{foe_feature_action}}{Until the start of his next round, up to two cultists or novices within earshot have one more die on all rolls and do not flee.}
+\foerule
+\foeaction{Calling stone}{5}{No damage. He raises the stone and calls a name. A target up to ten metres away hears the voice of one of their own dead and must pass a Willpower roll, or takes one point of stress and loses their next action.}
+\foeaction{Pistol}{5}{Piercing 1.}
+\end{foe}
+
+\begin{foe}{Cultist}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape A cultist, a member of some dark cult. They worship a dark deity, a powerful alien, or simply a lamb. They are not particularly clever, but they are many. And they can handle an Uzi. They probably eat children too!\par}
+\foetrait{\trans{motives_and_tactics_label}}{Fights for his cult in superior numbers, shoots from cover and flees when the leader falls.}
+\foerule
+\foestats{10}{4}{}{--}{2}{2}{2}
+\foerule
+\foeaction{Pistol}{6}{Piercing 1}
+\foeaction{Ritual Dagger}{8}{Bleeding 1}
+\foeaction{Uzi}{5}{Piercing 1. Burst fire: 2 extra dice, no critical hits. The hits can be split between two targets standing next to each other.}
+\end{foe}
+
+\begin{foe}{Dignitary}
+\foebadges{\foebadge{Social}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Dignitaries are mayors, judges, bishops or envoys, and they show their office with robes, a chain of office or a signet ring. They decide on permits, verdicts and favours and are rarely alone, with clerks and guards close by. Anyone who wants something from them gets further with gifts, favours and respect for their rank than with threats.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants to keep his standing and order, points to law and rank, calls the guard at every threat and agrees to a deal if he can save face.}
+\foerule
+\foestats{6}{4}{}{--}{1}{2}{4}
+\foerule
+\foefeature{Rank and name}{\trans{foe_feature_passive}}{Intimidation does not work on him, every threat brings the guard. Politics and Persuasion work normally, and a fitting gift or favour gives two extra dice. Deception only works with forged papers or a sponsor he knows.}
+\foefeature{Guards!}{\trans{foe_feature_action}}{The dignitary calls for his people. Two guards arrive in 1d3 combat rounds.}
+\foerule
+\foeaction{Word of authority}{8}{The dignitary invokes rank and law. Anyone who contradicts him needs a Politics or Persuasion roll scoring more successes than this roll.}
+\foeaction{Melee weapon}{4}{Piercing 1}
+\end{foe}
+
+\begin{foe}{Fanatic}
+\foebadges{\foebadge{Social}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Fanatics believe so firmly in their cause, be it a god, a prophet or an idea, that they would do anything for it. They preach in squares, on street corners and in back rooms and always find a few people who listen. Anyone who contradicts them is an enemy of the cause.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants to win followers and punish enemies of the cause, stirs up the listeners instead of fighting himself and does not give an inch, even if it costs his life.}
+\foerule
+\foestats{6}{4}{}{--}{2}{2}{4}
+\foerule
+\foefeature{Unshakeable}{\trans{foe_feature_passive}}{Persuasion, Deception and Intimidation do not work on him. Anyone who proves a contradiction in his own teaching with Religion or History (three successes) makes him falter in front of his listeners. Empathy reveals what he truly fears.}
+\foerule
+\foeaction{Incite}{8}{The fanatic turns his listeners against a target. If enough people are listening and he scores three or more successes, they become an Angry mob.}
+\foeaction{Melee weapon}{4}{Bleeding 1}
+\end{foe}
+
+\begin{foe}{Fanatic with explosives}
+\foebadges{\foebadge{Skulk}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape A member of the Brothers of the Crawling Chaos who wears a vest of explosives under robe or coat. He seems calm, almost friendly, and mingles with the crowd until he is close enough. The cult sends such people where it feels threatened and armed members are not enough.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants to take the cult's enemies with him into death, gets as close as he can and detonates as soon as he is recognised or attacked.}
+\foerule
+\foestats{6}{4}{}{0\,/\,1}{2}{3}{2}
+\foerule
+\foefeature{Inconspicuous}{\trans{foe_feature_passive}}{In a crowd or under a loose coat the vest can only be spotted with a Perception roll with two successes.}
+\foefeature{Dead man's switch}{\trans{foe_feature_passive}}{If the fanatic falls before detonating, the vest goes off with 4 dice at the end of the round unless someone holds the switch down.}
+\foerule
+\foeaction{Explosive vest}{7}{Force 2, Piercing 1. Only once. The fanatic sets off the vest and dies. The hits can be split among everyone within five metres, cover helps as usual.}
+\foeaction{Pistol}{5}{Piercing 1.}
+\end{foe}
+
+\begin{foe}{Field surgeon}
+\foebadges{\foebadge{Support}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Field surgeons patch up the wounded where the fighting is, with needle and thread and, if need be, with the saw. They have seen more wounds than any soldier and keep working calmly even when people are shooting next to them. A squad with a field surgeon holds out noticeably longer.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants to keep his people alive, stays behind the line, treats the most badly wounded first and surrenders when there is no one left to treat.}
+\foerule
+\foestats{7}{4}{}{--}{2}{3}{4}
+\foerule
+\foefeature{Back on their feet}{\trans{foe_feature_action}}{A fallen minion next to the field surgeon gets back up and keeps fighting. He can bring each minion back only once.}
+\foerule
+\foeaction{Bandage}{5}{An ally next to the field surgeon heals one wound per success, at most three, and loses the Bleeding condition.}
+\foeaction{Melee weapon}{5}{Bleeding 1}
+\end{foe}
+
+\begin{foe}{Gang leader}
+\foebadges{\foebadge{Leader}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape A gang leader holds together a gang of thieves, brawlers and henchmen. His people stay because he pays well and because he never forgets. He has a territory, a few streets, a harbour or a valley, and collects his share there. He only fights himself when he has to, and never without his people.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants to keep his territory and his people, sends the henchmen in first, calls for reinforcements and negotiates once the fight costs him more than it is worth.}
+\foerule
+\foestats{10}{4}{}{0\,/\,1}{3}{3}{3}
+\foerule
+\foefeature{Reinforcements}{\trans{foe_feature_action}}{The gang leader whistles or shouts. In 1d3 combat rounds 1d3+1 henchmen arrive if any are nearby.}
+\foefeature{Human shield}{\trans{foe_feature_reaction}}{When the gang leader is attacked and a minion stands next to him, the attack hits the minion instead.}
+\foerule
+\foeaction{Melee weapon}{7}{Bleeding 1}
+\foeaction{Ranged weapon}{6}{Piercing 1}
+\end{foe}
+
+\begin{foe}{Gang member}
+\foebadges{\foebadge{Minion}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 6}}
+{\small\itshape Young people in hoodies who hang around underpasses, petrol stations and takeaways and treat the neighbourhood as theirs. They carry knives, a few of them a pistol, and never show up alone.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants respect and to hold its turf, attacks only when it outnumbers the target and runs as soon as the police arrive or half the group is down.}
+\foerule
+\foestats{1}{4}{}{--}{2}{3}{2}
+\foerule
+\foeaction{Knife}{6}{Bleeding 1}
+\foeaction{Pistol}{5}{Piercing 1}
+\end{foe}
+
+\begin{foe}{Government agent}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape An agent of the police or an intelligence service in a dark suit, with ID card and notebook, who looks into incidents nobody can explain. He comes across witnesses who lost hours to the memory corrector, photos without explanation and ID cards from institutes that do not exist, and suspects that someone is behind it. He clashes with Division V because he turns up where it is cleaning up.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants to know who is behind the incidents, would rather watch than shoot, arrests whoever he can catch and withdraws as soon as aliens show up.}
+\foerule
+\foestats{11}{4}{}{--}{3}{3}{3}
+\foerule
+\foefeature{The file}{\trans{foe_feature_passive}}{The agent writes down and photographs everything. The memory corrector can be used on him, but his file remains, and a few days later he is back at the door.}
+\foefeature{Backup}{\trans{foe_feature_action}}{He calls for backup. Two police officers or colleagues arrive in 1d6 rounds if any are nearby.}
+\foerule
+\foeaction{Service pistol}{9}{Piercing 1.}
+\foeaction{Arrest}{7}{No damage. With two or more successes he handcuffs the target. It only gets free with a key or an Acrobatics roll with two successes.}
+\end{foe}
+
+\begin{foe}{Guard}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Guards stand at gates, warehouses and offices, sometimes in uniform, sometimes in the worn coat of a watch service. They know their post and who belongs there, and they do not like exceptions.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Holds the post, calls for help when trouble starts and is more easily swayed by papers or money than by force.}
+\foerule
+\foestats{7}{4}{}{0\,/\,1}{3}{3}{2}
+\foerule
+\foefeature{Raise the alarm}{\trans{foe_feature_action}}{The guard shouts or blows a whistle. Two more guards arrive in 1d3 combat rounds if any are nearby.}
+\foerule
+\foeaction{Melee weapon}{7}{Force 1}
+\foeaction{Ranged weapon}{6}{Piercing 1}
+\end{foe}
+
+\begin{foe}{Hacker}
+\foebadges{\foebadge{Support}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape A stubbly man in a hooded jacket in a dark room, lit only by several screens. He usually sits far from the action, in a van or a flat, and controls cameras, doors and lifts from there.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants data or access, helps his people remotely over radio and network and cuts the connection as soon as someone gets on his trail.}
+\foerule
+\foestats{6}{4}{}{--}{1}{2}{4}
+\foerule
+\foefeature{Overwatch}{\trans{foe_feature_action}}{He guides his people with the camera feeds. Up to two allies get one extra die on attacks and Perception until his next combat round.}
+\foefeature{Not on site}{\trans{foe_feature_passive}}{He is rarely where the fighting is. Anyone who wants to attack him has to find him first, for example with a Mechanics roll on a device he has taken over.}
+\foerule
+\foeaction{Intrusion}{5}{For each success he switches a networked device nearby off or on, such as lights, a door, a lift, a camera, the alarm system or one of the characters' radios.}
+\end{foe}
+
+\begin{foe}{Henchman}
+\foebadges{\foebadge{Minion}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 6}}
+{\small\itshape Henchmen are the people a gang leader, a landowner or a fence pays for the rough work. They carry whatever is at hand, usually a club or a knife, and rarely show up alone. They fight as long as someone who pays them is watching.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Do what they are paid for, surround their target and run off as soon as their leader falls or half of them are down.}
+\foerule
+\foestats{1}{4}{}{--}{2}{2}{2}
+\foerule
+\foeaction{Melee weapon}{5}{Force 1}
+\foeaction{Ranged weapon}{5}{Piercing 1}
+\end{foe}
+
+\begin{foe}{High priest}
+\foebadges{\foebadge{Leader}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape The high priest leads a large congregation of the Brothers of the Crawling Chaos. He wears an embroidered black robe with a large silver spiral, speaks softly and kindly and knows each of his people by name. Wherever he appears, the others kneel, and hardly anyone questions his orders.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants to protect the cult and its work, lets his people fight for him and disappears by a prepared route as soon as things get tight.}
+\foerule
+\foestats{15}{4}{}{0\,/\,1}{2}{2}{5}
+\foerule
+\foefeature{Command}{\trans{foe_feature_action}}{Up to three cultists, novices or fanatics within earshot each take one action at once.}
+\foefeature{Escape route}{\trans{foe_feature_passive}}{He has prepared an escape route for every meeting. Once he has lost half his wounds, he uses his next round to flee, and his people block the group's way.}
+\foerule
+\foeaction{Sacrificial dagger}{9}{Bleeding 2.}
+\foeaction{Pistol}{7}{Piercing 1.}
+\end{foe}
+
+\begin{foe}{Hunter}
+\foebadges{\foebadge{Ranged}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Hunters know their forest, mountains or steppe closely and hit at long range. They read tracks, set traps and can lie still for hours. Against people they fight as against game, from cover and with the first shot.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants his quarry or his hunting ground, shoots from cover, changes position after every hit and vanishes into the terrain when someone gets too close.}
+\foerule
+\foestats{6}{4}{}{0\,/\,1}{3}{4}{3}
+\foerule
+\foefeature{Steady hand}{\trans{foe_feature_passive}}{If the hunter does not move in his combat round, he rolls two extra dice for his first shot.}
+\foerule
+\foeaction{Ranged weapon}{7}{Piercing 1}
+\foeaction{Melee weapon}{5}{Bleeding 1}
+\end{foe}
+
+\begin{foe}{Impostor}
+\foebadges{\foebadge{Social}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape An impostor passes himself off as someone he is not, a nobleman, a doctor, an official or the heir of a distant uncle. He wears good clothes, carries forged papers and has an answer to every question. Anyone who wants to expose him needs proof, because he meets threats with feigned outrage.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants to swindle money and trust, talks his way out of every situation, lets others fight for him and disappears as soon as the swindle is exposed.}
+\foerule
+\foestats{6}{4}{}{--}{2}{3}{4}
+\foerule
+\foefeature{Slippery}{\trans{foe_feature_passive}}{Persuasion and Intimidation against him are rolled with two fewer dice, he has played this game longer than the characters. Investigation of his papers and Empathy against his stories work normally. Anyone who proves a contradiction in his story rolls Intimidation with two extra dice afterwards.}
+\foerule
+\foeaction{Tall tale}{8}{The impostor tells a convincing story. Anyone who wants to see through it needs an Empathy roll scoring more successes than this roll.}
+\foeaction{Melee weapon}{4}{Bleeding 1}
+\end{foe}
+
+\begin{foe}{Incident commander}
+\foebadges{\foebadge{Leader}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape An incident commander with headset and radio who stands at a command vehicle and gives orders. He leads police officers, soldiers or a security team and keeps the site plan in his head.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants to end the operation without losses on his own side, leads from the rear by radio, relies on superior numbers and negotiation and calls it off when bystanders are put at risk.}
+\foerule
+\foestats{10}{4}{}{--}{3}{3}{4}
+\foerule
+\foefeature{Order}{\trans{foe_feature_action}}{An ally who can hear him over the radio immediately takes one action.}
+\foefeature{Request reinforcements}{\trans{foe_feature_action}}{Once per fight. Four patrol officers or two SWAT officers arrive in 1d3+1 combat rounds.}
+\foerule
+\foeaction{Pistol}{7}{Piercing 1}
+\end{foe}
+
+\begin{foe}{Informant}
+\foebadges{\foebadge{Skulk}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Informants listen where others talk, in taverns, at markets, outside offices and in back rooms. They sell what they hear to the authorities, to gangs or to anyone who pays. An informant usually sits alone, drinks slowly and never looks at any one table for long.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants news to sell, stays out of every fight, only stabs when discovered and cornered and then runs to whoever pays him.}
+\foerule
+\foestats{6}{4}{}{--}{2}{3}{4}
+\foerule
+\foefeature{Inconspicuous}{\trans{foe_feature_passive}}{Spotting the informant as a watcher in a tavern or crowd takes a Perception or Empathy roll with three successes.}
+\foefeature{Report}{\trans{foe_feature_passive}}{If the informant stays unnoticed, his employer knows by the next day everything the group discussed within his earshot. Once cornered he gives up his employer for money or under Intimidation, Persuasion gets nowhere with him.}
+\foerule
+\foeaction{Melee weapon}{7}{Bleeding 1}
+\end{foe}
+
+\begin{foe}{Investigative journalist}
+\foebadges{\foebadge{Social}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape A journalist with camera and notebook who is chasing a story and turns up at night in places where she has no business being. She asks awkward questions and takes photos before anyone can stop her.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants the story and the evidence for it, follows the trail into dangerous places and flees from violence, though not before filming it.}
+\foerule
+\foestats{6}{4}{}{--}{1}{3}{4}
+\foerule
+\foefeature{A good story}{\trans{foe_feature_passive}}{Anyone who offers her a better story or evidence gets far with Persuasion or Politics. Intimidation does not work, a threat becomes a story in its own right for her.}
+\foerule
+\foeaction{Camera}{4}{No damage. For each success she captures a face, a number plate or a deed on camera.}
+\foeaction{Confront}{4}{No damage. She confronts the target with the camera running. The target rolls Politics against her successes, and if it gets fewer, it says something that will be in the paper the next day.}
+\end{foe}
+
+\begin{foe}{Investigator}
+\foebadges{\foebadge{Social}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape An investigator from a federal agency in a blazer who shows her badge before asking the first question. She listens closely, writes everything down and comes back with new questions when one answer does not fit the last.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants to solve the case and take it to court, patiently collects statements, threatens with a summons rather than a weapon and only gives up when her superior calls her off.}
+\foerule
+\foestats{6}{4}{}{--}{2}{3}{4}
+\foerule
+\foefeature{Persistent}{\trans{foe_feature_passive}}{Persuasion and Politics rolls work on her when backed by real clues or evidence. Intimidation does not work, and an attempted bribe ends up in her file.}
+\foerule
+\foeaction{Press the point}{4}{No damage. The target rolls Deception against her successes. If it gets fewer, it lets something slip and she learns one thing it wanted to hide.}
+\foeaction{Service pistol}{4}{Piercing 1}
+\end{foe}
+
+\begin{foe}{Lawyer}
+\foebadges{\foebadge{Social}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape A lawyer in an expensive suit with a briefcase who smiles while he threatens. He represents corporations, rich people or their henchmen and turns up exactly when someone has something on his client.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants to protect his client and buy time, talks, threatens lawsuits and the press, calls the police at once if things turn violent and never fights himself.}
+\foerule
+\foestats{9}{4}{}{--}{2}{2}{4}
+\foerule
+\foefeature{Knows the law}{\trans{foe_feature_passive}}{Persuasion and Politics only work on him with evidence or a legal position that hurts him. Intimidation and Attractiveness do not work. Money works if it is more than his client pays.}
+\foefeature{Objection}{\trans{foe_feature_reaction}}{When a character makes a Persuasion, Politics or Intimidation roll in his presence, he cancels one of its successes as a reaction.}
+\foerule
+\foeaction{Cross-examination}{6}{No damage. The target rolls Empathy against his successes. If it gets fewer, it gets tangled in a contradiction that the lawyer later uses against it.}
+\end{foe}
+
+\begin{foe}{Marksman}
+\foebadges{\foebadge{Ranged}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape A shooter in a ghillie suit of fibres and leaves who lies on a roof, in bushes or at a window with a long rifle and a scope. Until the first shot he is barely visible, and after it all you hear is the bang.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Waits for a worthwhile target, shoots leaders and drivers first, changes position after two shots and disappears once he has been spotted.}
+\foerule
+\foestats{9}{4}{}{--}{2}{3}{4}
+\foerule
+\foefeature{Take aim}{\trans{foe_feature_action}}{The marksman takes aim. His next shot with the precision rifle at the same target gets two extra dice.}
+\foefeature{Ghillie suit}{\trans{foe_feature_passive}}{As long as he does not move, finding him takes a Perception roll with three successes.}
+\foerule
+\foeaction{Precision rifle}{9}{Piercing 3. Range 800 metres.}
+\foeaction{Pistol}{6}{Piercing 1}
+\end{foe}
+
+\begin{foe}{Mercenary leader}
+\foebadges{\foebadge{Leader}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape A man around forty with scars on his face and a heavy plate carrier who leads a private unit of former soldiers. He says little, and his people do what he tells them.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants to complete the contract and see his people paid, fights hard and methodically but negotiates once the cost in people gets too high.}
+\foerule
+\foestats{15}{4}{}{--}{4}{3}{3}
+\foetrait{\trans{protection_label}}{\foeshield{N}\,\foeshield{N}\,\foeshield{N}\,}
+\foerule
+\foefeature{Advance}{\trans{foe_feature_action}}{Up to two allies immediately move up to their movement and attack with one action.}
+\foefeature{No pay without him}{\trans{foe_feature_passive}}{If the mercenary leader falls, his people flee or surrender.}
+\foerule
+\foeaction{Assault rifle}{9}{Piercing 2, Burst}
+\foeaction{Combat knife}{8}{Bleeding 1}
+\end{foe}
+
+\begin{foe}{Novice}
+\foebadges{\foebadge{Minion}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 6}}
+{\small\itshape Novices are the youngest members of the Brothers of the Crawling Chaos, often young people whom the cult approached in their grief and won over with a calling stone. They wear the black hooded robe and the silver spiral and look around at every noise. They come to the meetings in groups, and when there is trouble, the cult sends them in first.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Want to belong and prove themselves and attack in numbers as long as a priest is with them.}
+\foerule
+\foestats{1}{4}{}{--}{2}{2}{1}
+\foerule
+\foefeature{Doubt}{\trans{foe_feature_passive}}{If the cult priest or high priest leading them falls, or half the group is down, the remaining novices flee or surrender.}
+\foerule
+\foeaction{Ritual dagger}{5}{Bleeding 1.}
+\foeaction{Pistol}{5}{Piercing 1.}
+\end{foe}
+
+\begin{foe}{Paramedic}
+\foebadges{\foebadge{Support}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape A paramedic in dark work clothes with a heavy emergency backpack. He works for the ambulance service, the police or a mercenary unit and stays close behind his own people so he can treat the wounded at once.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants to treat the wounded and get them out, stays behind his own people and raises his hands when he is threatened himself.}
+\foerule
+\foestats{7}{4}{}{--}{3}{3}{3}
+\foerule
+\foefeature{Back on their feet}{\trans{foe_feature_action}}{Once per fight. An ally next to him who has dropped out of the fight gets back up with 2 wounds.}
+\foerule
+\foeaction{Emergency care}{5}{For each success an ally next to him heals one wound. The Bleeding condition ends.}
+\end{foe}
+
+\begin{foe}{Patrol officer}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Police officers in blue uniform and protective vest, with radio, service pistol and taser on the belt. They patrol in pairs, talk first and only draw their weapon when someone threatens them or others.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants to bring the situation under control and arrest suspects, calls for backup early, only shoots at a real threat and falls back behind the patrol car when outnumbered.}
+\foerule
+\foestats{7}{4}{}{--}{3}{3}{3}
+\foerule
+\foefeature{Call for backup}{\trans{foe_feature_action}}{The officer calls in on the radio. Another patrol car with two officers arrives in 1d6+2 combat rounds.}
+\foerule
+\foeaction{Service pistol}{7}{Piercing 1}
+\foeaction{Taser}{6}{Shocked 2. Range seven metres, after that the cartridge has to be changed (one action).}
+\end{foe}
+
+\begin{foe}{Pickpocket}
+\foebadges{\foebadge{Skulk}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Pickpockets work markets, harbour quays and anywhere people stand packed together. Most are young and plainly dressed, and they often work in pairs, one bumping into the victim and the other grabbing. If caught they run, and they only draw a knife when there is no other way.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants loot without fuss, steals in the crowd, flees as soon as anyone notices and only fights when cornered.}
+\foerule
+\foestats{6}{5}{}{--}{1}{4}{3}
+\foerule
+\foefeature{Slip away}{\trans{foe_feature_reaction}}{When the pickpocket is attacked, he first moves up to three metres. In a crowd he is then lost from sight.}
+\foerule
+\foeaction{Steal}{7}{The pickpocket takes an item from the pocket or belt of a target next to him. The target only notices with a Perception roll scoring more successes than this roll.}
+\foeaction{Melee weapon}{5}{Bleeding 1}
+\end{foe}
+
+\begin{foe}{Possessed}
+\foebadges{\foebadge{Social}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape A person with black eyes and a grin that does not fit their face. They speak in a strange voice, know things they cannot know and laugh at the wrong moments. Mostly they sit still and wait until someone talks to them.\par}
+\foetrait{\trans{motives_and_tactics_label}}{The thing inside wants to sow fear and strife, hits the characters with their secrets, only fights when someone tries to cast it out and would rather give up the body than be driven out.}
+\foerule
+\foestats{6}{4}{}{1\,/\,3}{3}{2}{3}
+\foerule
+\foefeature{What works}{\trans{foe_feature_passive}}{The thing cannot be bargained with, Persuasion, Deception and Intimidation have no effect. A successful Empathy roll brings the person to the surface for one round, and then one can talk to them. The thing can be cast out with a Religion roll that needs three successes.}
+\foefeature{Borrowed body}{\trans{foe_feature_passive}}{Every wound on the possessed hurts the person underneath. If they fall, the thing leaves them and enters another person nearby who fails a Willpower roll.}
+\foerule
+\foeaction{Unnatural strength}{4}{Force 2. The possessed grabs and hurls the target, stronger than their body looks.}
+\foeaction{Secret}{4}{No damage. They speak a character's secret aloud that they cannot know. The character must pass a Willpower roll or takes two points of stress.}
+\end{foe}
+
+\begin{foe}{Riot mob}
+\foebadges{\foebadge{Horde}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 30}}
+{\small\itshape Thirty or more people move down a street at night, some of them masked, throwing bottles and stones. A car burns behind them, windows shatter, and anyone in the way is swept along or knocked down.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants to vent its anger and smash things, throws from the cover of the crowd and scatters when water cannon, tear gas or a determined police line arrive.}
+\foerule
+\foestats{14}{4}{}{--}{2}{2}{1}
+\foerule
+\foefeature{Swept along}{\trans{foe_feature_passive}}{Anyone standing in the mob's space is pushed two metres in the direction the mob is moving at the start of their combat round, unless they pass a Strength roll with two successes.}
+\foerule
+\foeaction{Bottles and stones}{5}{Force 1. The mob throws at a target up to 15 metres away.}
+\foeaction{Trample}{5}{Force 1. Anyone hit falls down and needs an action to get up.}
+\end{foe}
+
+\begin{foe}{Robber}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Robbers lie in wait for travellers on lonely roads, in sunken lanes and dark alleys. They carry a knife, a club or whatever they took from an earlier victim, and at first they only demand the money. Anyone who resists gets the blade.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants loot without much risk, attacks from ambush and flees as soon as he takes a wound or the victim turns out stronger than expected.}
+\foerule
+\foestats{6}{4}{}{0\,/\,1}{3}{3}{2}
+\foerule
+\foefeature{Ambush}{\trans{foe_feature_passive}}{If the robber attacks from an ambush, he rolls two extra dice for every attack in the first combat round.}
+\foerule
+\foeaction{Melee weapon}{7}{Bleeding 1}
+\foeaction{Ranged weapon}{5}{Piercing 1}
+\end{foe}
+
+\begin{foe}{Security guard}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape A man from a security company in a dark uniform who walks through office lobbies, warehouses and car parks at night with a torch. He carries a baton, pepper spray and a radio, rarely a firearm.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants to get through his shift without trouble, would rather call the police than fight himself and can be brushed off with a good excuse or some money.}
+\foerule
+\foestats{6}{4}{}{--}{3}{2}{2}
+\foerule
+\foefeature{Alarm}{\trans{foe_feature_action}}{The guard presses the alarm button or calls the control room. The police arrive in 1d6+4 combat rounds.}
+\foerule
+\foeaction{Baton}{6}{Force 1}
+\foeaction{Pepper spray}{5}{No damage. Anyone hit has their minimum roll for Perception and attacks raised by 1 until the end of their next combat round.}
+\end{foe}
+
+\begin{foe}{Soldier}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape A soldier in camouflage with helmet, plate carrier and assault rifle. Soldiers appear as a squad, move from cover to cover and coordinate by radio and hand signals.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Carries out orders, fights from cover as a squad, gives comrades covering fire and withdraws in good order once the squad has lost half its people.}
+\foerule
+\foestats{11}{4}{}{--}{3}{3}{3}
+\foerule
+\foefeature{Suppress}{\trans{foe_feature_action}}{The soldier fires at a target without aiming carefully. Until his next combat round the target's minimum roll for attacks is raised by 1, unless it is hunkered down or behind cover.}
+\foerule
+\foeaction{Assault rifle}{9}{Piercing 2, Burst}
+\foeaction{Hand grenade}{7}{Piercing 1. Hits everyone within three metres of the target. Two per fight.}
+\end{foe}
+
+\begin{foe}{SWAT officer}
+\foebadges{\foebadge{Bruiser}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape An officer of a police special operations unit in black tactical gear, with balaclava, visored helmet and a large ballistic shield. He is the first through the door or up the stairwell, his colleagues close behind him.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants to arrest suspects alive, covers his colleagues behind the shield, pushes opponents into a corner and only falls back on orders.}
+\foerule
+\foestats{27}{3}{}{--}{4}{2}{3}
+\foerule
+\foefeature{Ballistic shield}{\trans{foe_feature_passive}}{Against attacks from the front the officer has 5+ cover. Anyone walking directly behind him has 6+ cover against the same attacks. With the shield his movement is 3.}
+\foefeature{Flashbang}{\trans{foe_feature_action}}{Once per fight. Everyone in a room or within five metres is blinded and deafened, and their minimum roll for Perception and attacks is raised by 2 until the end of their next combat round.}
+\foerule
+\foeaction{Submachine gun}{10}{Piercing 1, Burst}
+\foeaction{Shield bash}{8}{Force 2}
+\end{foe}
+
+\begin{foe}{Veteran}
+\foebadges{\foebadge{Bruiser}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape Veterans have survived more fights than they care to count, and their scars and battered gear show it. They serve as mercenaries, bodyguards or drill instructors. Noise and shouting leave them cold, and they waste no blow.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants to finish the job and survive, holds the line, waits for the opponent's mistakes and withdraws in good order when the fight is lost.}
+\foerule
+\foestats{27}{4}{}{0\,/\,1}{4}{3}{3}
+\foerule
+\foefeature{Counterattack}{\trans{foe_feature_reaction}}{When someone attacks the veteran in melee, he strikes first with his melee weapon, with two fewer dice.}
+\foerule
+\foeaction{Melee weapon}{10}{Piercing 1, Force 1}
+\foeaction{Ranged weapon}{8}{Piercing 1}
+\end{foe}
+
+
+\section{Magical}
+
+
+\begin{foe}{Werewolf}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape The werewolf is a creature that is half wolf, half human. At full moon, the normal human transforms into a wolf, which can grow up to two steps tall and is extremely aggressive. Anyone can become a werewolf as soon as they are bitten by an already infected werewolf.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Hunts at full moon, falls upon anything it meets and flees only when badly wounded.}
+\foerule
+\foestats{12}{8}{}{--}{5}{3}{3}
+\foerule
+\foefeature{Werewolf's Bite}{\trans{foe_feature_passive}}{Whoever is wounded by the bite is infected and turns into a werewolf at the next full moon.}
+\foerule
+\foeaction{Bite}{8}{Piercing 1, Bleeding 1}
+\foeaction{Claws}{8}{Bleeding 1}
+\end{foe}
+
+
+\section{Mechanical}
+
+
+\begin{foe}{Alien spider}
+\foebadges{\foebadge{Minion}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 6}}
+{\small\itshape The alien spider is a machine of the Mi-Go in the form of a spider, made of curved, dark metal. Alien spiders usually appear in groups and are mostly harmless, although they can bite with mechanical teeth. They are probably scouts of the Mi-Go.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Scouts for the Mi-Go, swarms out in groups and bites only when someone tries to catch or crush it.}
+\foerule
+\foestats{1}{7}{}{--}{1}{3}{2}
+\foerule
+\foetrait{\trans{resistances_label}}{Fire, Shock}
+\foerule
+\foeaction{Bite}{5}{Shocked 1}
+\end{foe}
+
+\begin{foe}{Armoured vehicle}
+\foebadges{\foebadge{Solo}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape A black off-road vehicle with armour plates, bulletproof glass and a remote weapon station on the roof, as driven by police, military and private security companies. It pushes barricades aside and serves as rolling cover for the people behind it.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Rolls ahead of its own people, keeps streets and squares clear with the roof weapon and pulls back when a tyre bursts or it runs into explosives.}
+\foerule
+\foestats{40}{15}{}{0\,/\,1}{5}{1}{2}
+\foetrait{\trans{protection_label}}{\foeshield{N}\,\foeshield{N}\,\foeshield{N}\,\foeshield{N}\,\foeshield{C}\,\foeshield{C}\,}
+\foerule
+\foetrait{\trans{resistances_label}}{Poison}
+\foerule
+\foefeature{Crew}{\trans{foe_feature_passive}}{Two to four people sit in the vehicle. If the vehicle falls, they get out and keep fighting.}
+\foefeature{Weak spots}{\trans{foe_feature_passive}}{Anyone deliberately shooting at the tyres or vision slits has their minimum roll raised by 2, but the vehicle cannot use protection against those hits.}
+\foerule
+\foeaction{Roof weapon}{11}{Piercing 2, Burst}
+\foeaction{Ram}{9}{Force 3}
+\end{foe}
+
+\begin{foe}{Brass turret}
+\foebadges{\foebadge{Ranged}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape An automatic gun turret of polished golden brass as tall as a room, with three thick barrels and a round sensor eye of red glass. The NEXUS built such turrets in the eighteenth century to guard its installations, and some still run on emergency power after all these years. Before it fires it makes a mechanical ti-dit and slowly turns to aim. Whoever is quick or hides gets past. It does not move from its spot.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Turns towards every target it sees, fires a volley and stops only when its power runs out.}
+\foerule
+\foestats{12}{0}{}{0\,/\,1}{0}{2}{0}
+\foerule
+\foetrait{\trans{resistances_label}}{Cold, Poison, Shock}
+\foetrait{\trans{weaknesses_label}}{Steal Actions}
+\foerule
+\foefeature{Aim}{\trans{foe_feature_action}}{The turret turns towards a target it can see and goes ti-dit. Anyone who gets out of sight before the next round with a Stealth or Athletics test escapes the volley.}
+\foerule
+\foeaction{Volley}{6}{Piercing 3. Three large-calibre shots at one target. Only possible if the turret aimed in the previous round. Anyone who hears the ti-dit and passes a Perception test may react by taking cover (condition Hunkered) or moving Speed metres.}
+\end{foe}
+
+\begin{foe}{Combat drone}
+\foebadges{\foebadge{Solo}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape A military drone with fixed wings, the size of a light aircraft, with missiles under its wings and a cannon under the fuselage. It flies low and fast over a village or a road and is controlled by a pilot sitting many kilometres away.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Circles over the area of operations, attacks every target its pilot marks and turns away once it has lost half its wounds or has no missiles left.}
+\foerule
+\foestats{45}{20}{}{0\,/\,1}{3}{4}{3}
+\foerule
+\foetrait{\trans{resistances_label}}{Poison}
+\foetrait{\trans{weaknesses_label}}{Shock}
+\foerule
+\foefeature{Airborne}{\trans{foe_feature_passive}}{The drone flies so high that only firearms can reach it. Ranged attacks against it have their minimum roll raised by 1.}
+\foefeature{Remote controlled}{\trans{foe_feature_passive}}{If its radio link is jammed, it has only one action per combat round and flies back to its base after 1d3 combat rounds.}
+\foerule
+\foeaction{Missile}{11}{Piercing 3. Hits everyone within five metres of the target. Two per fight.}
+\foeaction{Onboard cannon}{10}{Piercing 2, Burst}
+\end{foe}
+
+\begin{foe}{Security robot}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape A security robot of roughly human size that makes fixed rounds through warehouses, data centres and company grounds at night. It has cameras and heat sensors in its head, a speaker for warnings and a stun gun in its arm.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Follows its route, tells intruders to leave, subdues them with the stun gun and reports everything to the control room, but only stops when it breaks down.}
+\foerule
+\foestats{8}{4}{}{--}{4}{2}{3}
+\foerule
+\foetrait{\trans{resistances_label}}{Poison}
+\foetrait{\trans{weaknesses_label}}{Shock}
+\foerule
+\foefeature{Sensors}{\trans{foe_feature_passive}}{The robot sees in the dark and through smoke. Anyone trying to sneak past it with Stealth needs one more success.}
+\foefeature{By protocol}{\trans{foe_feature_passive}}{Anyone who shows a valid pass or is registered in the system as staff is not attacked.}
+\foerule
+\foeaction{Stun gun}{7}{Shocked 2}
+\foeaction{Grabber arm}{6}{Force 1}
+\end{foe}
+
+\begin{foe}{Surveillance drone}
+\foebadges{\foebadge{Support}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape A small quadcopter with four rotors and a camera under its body that hovers humming over roofs and courtyards. Whatever it sees appears in real time on its pilot's screen, and the pilot passes it on to his people.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Watches from above, reports every movement to its pilot and flies off as soon as someone shoots at it.}
+\foerule
+\foestats{6}{10}{}{--}{1}{4}{3}
+\foerule
+\foetrait{\trans{resistances_label}}{Poison}
+\foetrait{\trans{weaknesses_label}}{Shock}
+\foerule
+\foefeature{Small and agile}{\trans{foe_feature_passive}}{Ranged attacks against the drone have their minimum roll raised by 1.}
+\foerule
+\foeaction{Mark}{5}{No damage. The target is marked. The drone's allies get one extra die per success on attacks against the target, at most three, until the target is out of the drone's sight.}
+\end{foe}
+
+\begin{foe}{Ultra Bot 5000}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape The Ultra Bot 5000 is a combat robot of brass that Henry Nébuleux Pascal has been building for the NEXUS since 1709. In January 1709 it still has no legs, and Pascal pulls it behind him on a handcart. Once finished, it is sluggish and slow, controlled by a remote, and fights with a bayonet and a 12 millimetre cannon. Its battery runs flat after 1d6+2 rounds.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Fights wherever the remote sends it and stops as soon as its battery is flat.}
+\foerule
+\foestats{12}{3}{}{--}{5}{1}{2}
+\foerule
+\foetrait{\trans{resistances_label}}{Fire, Shock}
+\foerule
+\foefeature{Battery}{\trans{foe_feature_passive}}{After 1d6+2 rounds the battery is flat and the Ultra Bot stops.}
+\foerule
+\foeaction{Bayonet}{8}{Piercing 1}
+\foeaction{12mm cannon}{8}{Piercing 1}
+\end{foe}
+
+
+\section{Paranormal}
+
+
+\begin{foe}{Doppelganger}
+\foebadges{\foebadge{Social}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape A creature that looks like a particular person, except for small details that only stand out to those who know them well. Its reflection sometimes moves a moment too late. It lives its model's life, talks to their friends and sleeps in their bed, while the original has vanished or is taken for mad.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants to keep the stolen life, turns every suspicion onto the original, only fights from ambush and flees as soon as it has been unmasked.}
+\foerule
+\foestats{9}{4}{}{1\,/\,3}{2}{3}{4}
+\foerule
+\foefeature{Borrowed face}{\trans{foe_feature_action}}{With both actions it takes on the face, voice and clothes of a person it has watched for a minute. It does not get their memories.}
+\foefeature{What works}{\trans{foe_feature_passive}}{Deception does not work on it, it lies better itself. Persuasion and Intimidation work as they would on a person. Questions about shared memories put it on the spot, and a successful Empathy or Investigation roll then shows that something is wrong.}
+\foerule
+\foeaction{Knife at close range}{6}{Bleeding 1. A stab at someone who takes it for a friend. If the target suspects nothing, it is a surprise attack.}
+\foeaction{False witness}{4}{No damage. It turns others against a character, usually in the voice of the person it plays. Anyone who believes it distrusts the character until the end of the scene.}
+\end{foe}
+
+\begin{foe}{Ghost}
+\foebadges{\foebadge{Skulk}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape A pale, translucent figure, often a woman in old-fashioned clothes, who walks silently down a corridor and always vanishes at the same spot. When she is near, the air turns cold and candles burn blue. The ghost appears again and again in the same rooms and attacks anyone who disturbs it there.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Haunts the same rooms again and again, attacks anyone who disturbs it there, sinks into the wall once it is hurt and only finds rest when its old business is settled.}
+\foerule
+\foestats{9}{5}{}{1\,/\,3}{1}{3}{4}
+\foerule
+\foetrait{\trans{resistances_label}}{Cold, Physical Damage}
+\foetrait{\trans{weaknesses_label}}{Light}
+\foerule
+\foefeature{Through walls}{\trans{foe_feature_passive}}{The ghost passes through walls, doors and floors. At the end of its round it can vanish into a wall and cannot be attacked there until its next round.}
+\foefeature{Unfinished business}{\trans{foe_feature_passive}}{Something holds the ghost to this place, a nameless grave, a wrong or a promise. Whoever finds out what it is and sets it right ends the haunting without a fight. Otherwise it returns the next night with all its wounds.}
+\foerule
+\foeaction{Icy hand}{9}{Piercing 2, Shocked 1. The hand passes through clothes and armour and reaches for the heart.}
+\foeaction{Wail}{6}{No damage. A long, high scream. Anyone who hears it and fails a Willpower roll takes one point of stress and loses their next action.}
+\end{foe}
+
+\begin{foe}{Phantom Warrior}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape A phantom warrior is the undead spirit of a soldier or other skilled person-at-arms who has died in violent conflict or before completing an assigned task. Although incorporeal, a phantom warrior carries ghostly armour, shield and weapon. A phantom warrior's memory of the days before his death is hazy at best.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Pursues the task he failed in life, fights like a trained soldier and lets go once that task is completed.}
+\foerule
+\foestats{10}{4}{}{1\,/\,3}{3}{3}{2}
+\foerule
+\foetrait{\trans{resistances_label}}{Magic, Physical Damage}
+\foerule
+\foeaction{Sword Attack}{10}{Piercing 1}
+\end{foe}
+
+\begin{foe}{Poltergeist}
+\foebadges{\foebadge{Skulk}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Plates, books and chairs fly through the air, doors slam and the light flickers while nobody is in the room. Sometimes a distorted shape like heat haze shows in the middle, usually nothing at all. The poltergeist attacks from hiding and is gone before anyone finds it.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants to drive the occupants out of the house, throws anything not bolted down from hiding and falls silent as soon as nobody is left inside.}
+\foerule
+\foestats{6}{6}{}{1\,/\,2}{1}{4}{3}
+\foerule
+\foetrait{\trans{resistances_label}}{Physical Damage}
+\foerule
+\foefeature{No body}{\trans{foe_feature_passive}}{The poltergeist is invisible and has no body, weapons pass through it. It can only be attacked where something is flying at that moment, and only with means that also harm spirits.}
+\foefeature{Bound to the house}{\trans{foe_feature_passive}}{It never leaves the house. Usually it clings to an object, such as a toy, a letter or a picture. Whoever finds it and takes it out of the house or burns it ends the haunting.}
+\foerule
+\foeaction{Thrown object}{7}{Force 1. A plate, a chair or a book flies at a target up to ten metres away.}
+\foeaction{Doors and lights}{5}{No damage. Doors slam, locks snap shut and the light in the room goes out. Until the end of the next round, opening a door takes a Strength roll.}
+\end{foe}
+
+\begin{foe}{Spectre}
+\foebadges{\foebadge{Skulk}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape The Spectre is a ghost-like apparition that can move freely in space. The creature can glide through walls. Its grip and breath are ice-cold, and can cause serious harm to a victim.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Appears next to a lone victim, attacks with its cold grip and vanishes again before others can step in.}
+\foerule
+\foestats{4}{8}{}{1\,/\,2}{2}{3}{2}
+\foerule
+\foetrait{\trans{resistances_label}}{Magic, Physical Damage}
+\foerule
+\foefeature{Submerge}{\trans{foe_feature_action}}{The Spectre vanishes from the real world and reappears anywhere at the start of the next round. Vanishing and reappearing each cost one action.}
+\foerule
+\foeaction{Cold Breath}{6}{Piercing 1, Shocked 2}
+\foeaction{Cold Grip}{7}{Shocked 2}
+\end{foe}
+
+\begin{foe}{Stalker}
+\foebadges{\foebadge{Skulk}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape The stalker is a strange, paranormal being. It almost blurs into the background, and moves slowly without taking any steps. When it reaches a victim it strangles them, this seems to be its only interaction with the world.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Slowly and silently approaches a lone victim and strangles it until it no longer moves.}
+\foerule
+\foestats{8}{3}{}{1\,/\,3}{3}{1}{2}
+\foerule
+\foetrait{\trans{resistances_label}}{Magic, Physical Damage}
+\foerule
+\foefeature{Blurred}{\trans{foe_feature_passive}}{The stalker blurs into the background. It can only be noticed with a successful Perception test, and its first choke is a surprise attack.}
+\foerule
+\foeaction{Choke}{7}{Shocked 1}
 \end{foe}
 
 
 \section{Undead}
 
 
-\begin{foe}{Vampire spawn}
-{\small\itshape The vampire spawn is a lower vampire. Without much influence, this is a figure which has limited powers, and may be left to its own devices.\par}
+\begin{foe}{Former Officer}
+\foebadges{\foebadge{Ranged}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape This former officer has suffered a fate worse than death. An unnatural, alien power kept him from dying of his wounds. Instead he leads an uncertain, eternal existence as a living corpse and attacks anything that comes near him.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Shoots at anything that comes near him and stays at his post until he is destroyed.}
 \foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{10} &
-    \foestat{\trans{movement_label}}{4} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{2} &
-    \foestat{\trans{dexterity_label}}{2} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
+\foestats{8}{6}{}{1\,/\,2}{3}{2}{2}
+\foerule
+\foeaction{Pistol}{6}{Piercing 1}
+\foeaction{Sabre}{6}{Bleeding 1}
+\end{foe}
+
+\begin{foe}{Ghoul}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Ghouls are eaters of the dead who dwell beneath graveyards and in old crypts. They walk stooped, often on all fours, with grey, rubbery skin, long claws and a face that recalls a dog. They smell of earth and decay and speak in barking sounds that almost resemble words.
+
+Ghouls are tough. A badly wounded ghoul keeps twitching and gets up again until fire reaches it. They shrink back from open fire and bright light, and they flee as soon as one of them falls.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Eats the dead, attacks the living only in a group, shrinks back from fire and bright light and flees as soon as one of them falls.}
+\foerule
+\foestats{8}{5}{}{1\,/\,3}{4}{3}{2}
+\foerule
+\foetrait{\trans{resistances_label}}{Cold, Poison}
+\foetrait{\trans{weaknesses_label}}{Fire, Light}
+\foerule
+\foefeature{Gets back up}{\trans{foe_feature_passive}}{When a ghoul falls from wounds, it gets back up with one wound after one combat round, unless it was wounded by fire.}
+\foerule
+\foeaction{Claws}{6}{Bleeding 1}
+\foeaction{Bite}{5}{Poisoned 1}
+\end{foe}
+
+\begin{foe}{Mummy}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape The living mummy is undead. It has been magically brought to life. Nothing of its spirit remains, all it seeks is to take the life of its victims. It is usually unarmed, but its curse poisons its victims.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants to take its victims' lives, walks slowly towards the nearest one, curses it and never flees.}
+\foerule
+\foestats{8}{3}{}{0\,/\,2}{3}{1}{2}
+\foerule
+\foetrait{\trans{resistances_label}}{Fire, Poison}
+\foerule
+\foeaction{Grip}{6}{Piercing 0}
+\foeaction{Curse}{6}{Piercing 1, Poisoned 2}
+\end{foe}
+
+\begin{foe}{Revived Corpse}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape A corpse that medical nanites have set moving again. Its skin is grey and waxen, its eyes are clouded, and fine silver-grey lines run beneath its skin. It still wears the clothes it was buried or laid out in. It does not think or speak, but repeats movements from its life. It walks slowly towards anything warm, the living, candles and fire, and grabs it. It feels no pain. Fire brings it down within one round, cold makes it slow.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Walks slowly towards anything warm, grabs the living, candles and fire and stops only when fire brings it down.}
+\foerule
+\foestats{10}{2}{}{1\,/\,3}{4}{1}{0}
+\foerule
+\foetrait{\trans{resistances_label}}{Poison, Shock}
+\foetrait{\trans{weaknesses_label}}{Cold, Fire}
+\foerule
+\foefeature{Towards Warmth}{\trans{foe_feature_action}}{The corpse walks towards the nearest source of warmth and knocks over whatever is in its way. If that is a candle or lamp, it reaches into it and catches fire.}
+\foerule
+\foeaction{Grab}{5}{On a success the corpse holds the target fast. It cannot move until it breaks free with one action and a test of strength or acrobatics.}
+\foeaction{Scratch and Bite}{5}{Piercing 0. Anyone injured is infested with nanites and gains Poisoned 1. The wound closes quickly, a silver-grey line spreads beneath it and the character runs a fever. Burning out the wound ends the infestation.}
+\end{foe}
+
+\begin{foe}{Scarecrow}
+\foebadges{\foebadge{Skulk}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape At harvest time, when death revisits the twilit world and summer's blossoms bow their withered heads, eerie scarecrows loom in silent vigil over empty fields. With immortal patience, these stoic sentinels hold their posts through wind, storm, and flood, bound to their master's command, eager to terrify prey with its sackcloth visage and rend victims with its razor-sharp claws.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Keeps watch over empty fields, stands motionless until someone comes close enough and then strikes with its claws.}
+\foerule
+\foestats{8}{2}{}{1\,/\,3}{2}{0}{4}
+\foerule
+\foetrait{\trans{resistances_label}}{Fire}
+\foerule
+\foeaction{Claw}{6}{Bleeding 1}
+\end{foe}
+
+\begin{foe}{Skeleton}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape A walking skeleton, animated by dark magic.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Follows the will of whoever raised it, attacks without fear and fights until it falls apart.}
+\foerule
+\foestats{4}{3}{}{1\,/\,2}{2}{2}{2}
+\foerule
+\foeaction{Bone Grip}{8}{Poisoned 1}
+\foeaction{Cold Breath}{6}{Shocked 2, 5 metre range}
+\end{foe}
+
+\begin{foe}{Vampire lord}
+\foebadges{\foebadge{Solo}\enspace\foebadge{\trans{tier_label} 3}\enspace}
+{\small\itshape A pale lord in a dark cloak who has lived for centuries in a crumbling castle or an old house and receives guests with exquisite courtesy. He speaks softly and in an old-fashioned way, does not eat and casts no reflection. Around him are servants, wolves and vampire spawn who obey him. When he fights himself, he is faster than a human can follow.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants to rule his land and his people, lets his servants fight first, then takes on the strongest himself and flees as mist when he is losing or dawn approaches.}
+\foerule
+\foestats{60}{6}{}{2\,/\,4}{5}{4}{5}
+\foerule
+\foetrait{\trans{resistances_label}}{Cold, Poison}
+\foetrait{\trans{weaknesses_label}}{Fire, Light}
+\foerule
+\foefeature{Mist form}{\trans{foe_feature_reaction}}{Once he has lost half his wounds, he dissolves into mist once per fight, cannot be attacked until his next round and gathers again up to twenty metres away. From then on he has 4 actions per round.}
+\foefeature{Sunlight}{\trans{foe_feature_passive}}{Direct sunlight burns him. He gains Burning 2 and takes two wounds at the start of each of his rounds until he is in shadow.}
+\foerule
+\foeaction{Bite}{13}{Piercing 1, Bleeding 2. For every wound the bite causes, the vampire lord heals one wound.}
+\foeaction{Claws}{11}{Force 2. He hurls the target across the room.}
+\foeaction{Enthralling gaze}{9}{No damage. A target who looks into his eyes loses their next two actions unless they pass a Willpower roll.}
+\end{foe}
+
+\begin{foe}{Vampire spawn}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape The vampire spawn is a lower vampire. Without much influence, this is a figure which has limited powers, and may be left to its own devices.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Seeks blood, attacks lone and weak victims and flees from superior numbers.}
+\foerule
+\foestats{10}{4}{}{--}{2}{2}{2}
 \foerule
 \foetrait{\trans{resistances_label}}{Cold, Water}
 \foerule
@@ -155,708 +1868,38 @@
 \end{foe}
 
 \begin{foe}{Zombie}
-{\small\itshape The zombie is a tragic figure that appears in many stories. A human being who is kept alive in a special and unnatural way after his death. Zombies have a brain the size of a pea, they know little more than the desire for blood. And brains. So, if pop culture is to be believed.\par}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Zombies are living dead, people who go on walking in an unnatural way after their death. Their skin is pale and rotting, a bestial stench surrounds them, and they roam day and night, driven by an unquenchable thirst for blood. Whoever is bitten by a zombie turns into one after a while. According to old legends, greater vampires can raise zombies from their victims.
+
+A zombie can only be killed by hacking it to pieces and giving it to the fire, or by a priest releasing it. If it is left to roam, it rots away completely over the years, and its limbs live on by themselves.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Walks slowly towards the nearest living person, grabs and bites them and does not stop until it is destroyed.}
 \foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{6} &
-    \foestat{\trans{movement_label}}{3} &
-    \foestat{\trans{stress_label}}{0\,/\,1} \\[0.6ex]
-    \foestat{\trans{strength_label}}{3} &
-    \foestat{\trans{dexterity_label}}{1} &
-    \foestat{\trans{mind_label}}{1}
-\end{tabular*}
+\foestats{6}{3}{}{0\,/\,1}{3}{1}{1}
 \foerule
-\foetrait{\trans{resistances_label}}{Fire, Poison}
+\foetrait{\trans{resistances_label}}{Poison}
+\foetrait{\trans{weaknesses_label}}{Fire}
 \foerule
-\foeaction{Undead Grip}{4}{Poison 1}
-\foeaction{Bite}{5}{Poison 1}
+\foefeature{Infectious bite}{\trans{foe_feature_passive}}{Anyone who takes a wound from a zombie's bite is infected and after a while turns into a zombie themselves unless someone heals them.}
+\foerule
+\foeaction{Undead Grip}{4}{Poisoned 1}
+\foeaction{Bite}{5}{Poisoned 1}
 \end{foe}
 
-\begin{foe}{Mummy}
-{\small\itshape The living mummy is undead. It has been magically brought to life. Nothing of her spirit remains, all she seeks is to take the life of her victims. She is usually unarmed, but her curse poisons her victims.\par}
+\begin{foe}{Zombie horde}
+\foebadges{\foebadge{Horde}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 20}}
+{\small\itshape Twenty or more dead shamble close together along a country road or through an alley, some fresh, some little more than bones in rags. They moan, push against doors and fences and grab at anything warm. Felling a few of them hardly slows the horde, because the next one pushes forward behind every one that falls.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Follows noise and the smell of the living, pushes into houses and narrow places and only gives up when nothing living is left nearby or fire blocks its way.}
 \foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{8} &
-    \foestat{\trans{movement_label}}{3} &
-    \foestat{\trans{stress_label}}{0\,/\,2} \\[0.6ex]
-    \foestat{\trans{strength_label}}{3} &
-    \foestat{\trans{dexterity_label}}{1} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
+\foestats{15}{3}{}{1\,/\,3}{3}{1}{1}
 \foerule
-\foetrait{\trans{resistances_label}}{Fire, Poison}
+\foetrait{\trans{resistances_label}}{Poison}
+\foetrait{\trans{weaknesses_label}}{Fire}
 \foerule
-\foeaction{Grip}{6}{Piercing 0}
-\foeaction{Curse}{4}{Piercing 3, Poison 2}
-\end{foe}
-
-\begin{foe}{Former Officer}
-{\small\itshape This officer of Division S or V has suffered a fate worse than death. An unnatural, alien power has saved him from dying of his wounds. Instead, he ekes out an uncertain, eternal existence as a living corpse.\par}
+\foefeature{Stragglers}{\trans{foe_feature_passive}}{If a shot is fired or someone screams within earshot, stragglers catch up and the horde regains one wound at the end of the round, up to its full wounds.}
+\foefeature{Fearless}{\trans{foe_feature_passive}}{The horde never flees and cannot be intimidated. Only walls, locked doors or fire hold it back.}
 \foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{8} &
-    \foestat{\trans{movement_label}}{6} &
-    \foestat{\trans{stress_label}}{1\,/\,2} \\[0.6ex]
-    \foestat{\trans{strength_label}}{3} &
-    \foestat{\trans{dexterity_label}}{2} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
-\foerule
-\foeaction{Pistol}{6}{Durchschlag 1}
-\end{foe}
-
-\begin{foe}{Minaos Torq, the first Guardian}
-{\small\itshape Once a shining figure and guardian of the first lock, Minaos Torq is now only a skeletal shadow of his former self. Banished by the magic of his crown, he sits on his throne and waits for a lucky coincidence that will bring him back to life.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{30} &
-    \foestat{\trans{movement_label}}{4} &
-    \foestat{\trans{stress_label}}{2\,/\,4} \\[0.6ex]
-    \foestat{\trans{strength_label}}{4} &
-    \foestat{\trans{dexterity_label}}{2} &
-    \foestat{\trans{mind_label}}{4}
-\end{tabular*}
-\foerule
-\foetrait{\trans{resistances_label}}{Fire, Shock, Steal Actions}
-\foerule
-\foeaction{Cold Grip}{6}{Pierce 0}
-\foeaction{Lightning Strike}{10}{Minaos rolls the attack roll and spreads the hits over any number of enemies in his view. Anyone hit may roll for resistance. If this roll shows a success, one wound is prevented. Pierce 1, Shock 1.}
-\foeaction{Shock}{6}{Pierce 1, Shock 1}
-\foeaction{Awaken servant}{8}{In sight, 1D3 Minoan statues are brought to life by Minaos.}
-\end{foe}
-
-\begin{foe}{Scarecrow}
-{\small\itshape At harvest time, when death revisits the twilit world and summer’s blossoms bow their withered heads, eerie scarecrows loom in silent vigil over empty fields. With immortal patience, these stoic sentinels hold their posts through wind, storm, and flood, bound to their master’s command, eager to terrify prey with its sackcloth visage and rend victims with its razor-sharp claws.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{8} &
-    \foestat{\trans{movement_label}}{0} &
-    \foestat{\trans{stress_label}}{1\,/\,3} \\[0.6ex]
-    \foestat{\trans{strength_label}}{2} &
-    \foestat{\trans{dexterity_label}}{0} &
-    \foestat{\trans{mind_label}}{4}
-\end{tabular*}
-\foerule
-\foetrait{\trans{resistances_label}}{Fire}
-\foerule
-\foeaction{Claw}{6}{Bleeding 1}
-\end{foe}
-
-\begin{foe}{Skelett}
-{\small\itshape Ein wandelndes Skelett, von dunkler Magie belebt.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{4} &
-    \foestat{\trans{movement_label}}{3} &
-    \foestat{\trans{stress_label}}{1\,/\,2} \\[0.6ex]
-    \foestat{\trans{strength_label}}{2} &
-    \foestat{\trans{dexterity_label}}{2} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
-\foerule
-\foeaction{Knochengriff}{8}{Vergiftet 1}
-\foeaction{Kalter Atem}{6}{Geschockt 2, 5 Meter Reichweite}
-\end{foe}
-
-
-\section{Animal}
-
-
-\begin{foe}{Vulture}
-{\small\itshape On rising thermals, the vulture circles patiently, watching for signs of weakness below. It does not hunt in the traditional sense—waiting instead for the inevitable, drawn to death, decay, and the promise of easy sustenance. Its presence is a silent omen, often arriving before the end has fully come. On the ground, it moves with awkward persistence, tearing and feeding with grim efficiency. In darker interpretations, it feels like a herald of fate, appearing wherever life falters, as if summoned by the dying.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{2} &
-    \foestat{\trans{movement_label}}{6} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{1} &
-    \foestat{\trans{dexterity_label}}{3} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
-\foerule
-\foeaction{Beak}{7}{Piercing 1}
-\end{foe}
-
-\begin{foe}{Seal}
-{\small\itshape Along cold shores and drifting ice, the seal moves with effortless grace between water and land. In the sea it is swift and elusive, diving and turning with fluid precision; on land it appears slower, yet remains alert and wary. Seals are not natural aggressors, but when cornered or defending their young, they react with sudden ferocity—biting and thrashing with surprising strength. Their presence often signals rich hunting grounds, but also hidden dangers beneath the surface. In darker interpretations, they feel watchful and knowing, eyes lingering just above the waterline before slipping silently out of sight.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{5} &
-    \foestat{\trans{movement_label}}{5} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{1} &
-    \foestat{\trans{dexterity_label}}{2} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
-\foerule
-\foeaction{Bite}{5}{Piercing 0}
-\end{foe}
-
-\begin{foe}{Rhinoceros}
-{\small\itshape A heavily built and short-tempered giant, the rhinoceros embodies raw impact, stubborn resilience, and explosive aggression. Its poor eyesight is offset by acute hearing and scent, reacting instantly to perceived threats. Once it commits, it charges with unstoppable force, goring and crushing anything in its path. A rhinoceros does not maneuver or hesitate—it breaks through. In darker interpretations, it feels like a living battering ram, driven by blind momentum and unyielding instinct.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{10} &
-    \foestat{\trans{movement_label}}{4} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{3} &
-    \foestat{\trans{dexterity_label}}{3} &
-    \foestat{\trans{mind_label}}{1}
-\end{tabular*}
-\foerule
-\foeaction{Charge}{10}{Piercing 2}
-\end{foe}
-
-\begin{foe}{Schlange}
-{\small\itshape A silent and elusive predator, the venomous snake embodies patience, precision, and hidden lethality. It relies on camouflage and stillness, striking with lightning speed when prey comes within reach. Its venom does the true killing—weakening, paralyzing, or slowly breaking the victim from within. Snakes avoid open confrontation, preferring ambush and retreat, but a single mistake near them can prove fatal. In darker interpretations, they feel cold and calculating, as if every movement is deliberate and every strike inevitable.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{2} &
-    \foestat{\trans{movement_label}}{5} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{1} &
-    \foestat{\trans{dexterity_label}}{3} &
-    \foestat{\trans{mind_label}}{1}
-\end{tabular*}
-\foerule
-\foeaction{Bite}{8}{Poison 1}
-\end{foe}
-
-\begin{foe}{Rat}
-{\small\itshape In the dark and hidden places, the rat thrives where others falter. It slips through cracks, nests in walls, and gathers in numbers that turn nuisance into threat. Alone it is timid and easily driven off, but in groups it becomes bold—gnawing, biting, and overwhelming through sheer persistence. Rats spread filth, consume supplies, and carry unseen dangers with them. In darker interpretations, they feel like a creeping infestation, a living sign of decay that grows stronger the longer it is ignored.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{2} &
-    \foestat{\trans{movement_label}}{5} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{1} &
-    \foestat{\trans{dexterity_label}}{3} &
-    \foestat{\trans{mind_label}}{1}
-\end{tabular*}
-\foerule
-\foeaction{Bite}{5}{Bleeding 1}
-\end{foe}
-
-\begin{foe}{Scorpion}
-{\small\itshape Hidden beneath sand, stone, or shadow, the scorpion waits with unnerving stillness. It reacts in an instant when disturbed, its stinger striking with precise, practiced speed. The venom does not need brute force—it weakens, paralyzes, or ends the fight outright. It does not chase; it punishes intrusion. In harsher interpretations, it feels ancient and indifferent, perfectly suited to a world where hesitation means death.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{3} &
-    \foestat{\trans{movement_label}}{5} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{1} &
-    \foestat{\trans{dexterity_label}}{3} &
-    \foestat{\trans{mind_label}}{1}
-\end{tabular*}
-\foerule
-\foeaction{Bite}{6}{Poison 1}
-\foeaction{Sting}{8}{Poison 2}
-\end{foe}
-
-\begin{foe}{Frog}
-{\small\itshape Bright colors in the undergrowth signal danger long before the frog itself moves. Small and easily overlooked, it relies on potent toxins rather than strength, turning even a careless touch into a threat. It does not hunt through pursuit but through proximity—its presence alone can be enough to harm. In dense jungles or humid environments, it becomes part of the landscape, a hidden hazard among leaves and water. In darker interpretations, it feels almost unnatural, its vivid appearance a deliberate warning that something beneath the surface is deeply wrong.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{2} &
-    \foestat{\trans{movement_label}}{4} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{1} &
-    \foestat{\trans{dexterity_label}}{1} &
-    \foestat{\trans{mind_label}}{1}
-\end{tabular*}
-\foerule
-\foeaction{Tong}{3}{Poison 1}
-\end{foe}
-
-\begin{foe}{Tiger}
-{\small\itshape A solitary and elusive apex predator, the tiger embodies stealth, patience, and explosive violence. Unlike pack hunters, it relies on perfect timing—stalking unseen, closing distance in silence, and ending the hunt in a single decisive strike. Tigers are territorial and unpredictable, vanishing into their surroundings as easily as they emerge. In darker interpretations, they feel almost spectral—silent, inevitable, and terrifyingly precise.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{6} &
-    \foestat{\trans{movement_label}}{4} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{2} &
-    \foestat{\trans{dexterity_label}}{3} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
-\foerule
-\foeaction{Bite}{10}{Piercing 1, Bleeding 1}
-\foeaction{Claws}{10}{Piercing 1}
-\end{foe}
-
-\begin{foe}{Jellyfish}
-{\small\itshape Drifting through the water with quiet grace, the jellyfish appears almost harmless—until contact is made. Its translucent body conceals trailing tentacles armed with potent venom, reacting instantly to touch. It does not pursue or hunt in the traditional sense; instead, it turns its surroundings into a passive hazard, where movement itself becomes dangerous. In numbers, they form near-invisible barriers that are difficult to detect until it is too late. In darker interpretations, they feel like living traps of the sea—silent, indifferent, and unavoidable.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{2} &
-    \foestat{\trans{movement_label}}{4} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{1} &
-    \foestat{\trans{dexterity_label}}{2} &
-    \foestat{\trans{mind_label}}{1}
-\end{tabular*}
-\foerule
-\foeaction{Sting}{4}{Poison 1}
-\end{foe}
-
-\begin{foe}{Ox}
-{\small\itshape A powerful and stubborn beast, the bull embodies raw force, endurance, and territorial fury. Whether wild or driven to rage, it reacts with sudden, violent charges, using its horns to gore and toss aside anything in its path. Unlike predators, it does not hunt—it confronts, driving intruders away through sheer momentum and intimidation. Oxen, while more controlled, still possess immense strength and can become dangerous when stressed or overburdened. In darker interpretations, the bull becomes a symbol of blind wrath and unstoppable momentum, a living force that cannot be reasoned with once unleashed.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{8} &
-    \foestat{\trans{movement_label}}{4} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{2} &
-    \foestat{\trans{dexterity_label}}{3} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
-\foerule
-\foeaction{Ram}{10}{Piercing 1}
-\end{foe}
-
-\begin{foe}{Elephant}
-{\small\itshape A towering giant of the natural world, the elephant embodies immense strength, resilience, and unstoppable momentum. Usually calm and deliberate, it becomes a devastating force when threatened or provoked—charging with crushing weight and sweeping aside anything in its path. Its size alone reshapes the battlefield, turning terrain into an advantage. Elephants are not inherently aggressive, but once angered or panicked, they are nearly impossible to stop. In darker interpretations, they feel like living engines of destruction—slow to rouse, but catastrophic when unleashed.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{10} &
-    \foestat{\trans{movement_label}}{4} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{4} &
-    \foestat{\trans{dexterity_label}}{2} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
-\foerule
-\foeaction{Choke}{8}{The elephant chokes the victim with its trunk.}
-\foeaction{Stomp}{16}{The elephant’s full weight bears down on the victim. The attack has Piercing 2, but can only be used if the elephant has already been adjacent to the target for one round.}
-\end{foe}
-
-\begin{foe}{Eagle}
-{\small\itshape High above the land, the eagle circles with commanding vision, observing every movement below. It does not waste effort—waiting for the precise moment before diving in a swift, lethal descent. Its talons strike with accuracy and force, seizing prey before it can react. Even when not attacking, its presence dominates the sky, a constant watcher that cannot be easily approached or escaped. In darker interpretations, it feels like an unblinking eye of the heavens, distant, patient, and utterly decisive when it acts.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{2} &
-    \foestat{\trans{movement_label}}{10} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{1} &
-    \foestat{\trans{dexterity_label}}{4} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
-\foerule
-\foeaction{Claws}{7}{Bleeding 1}
-\foeaction{Beak}{7}{Piercing 1}
-\end{foe}
-
-\begin{foe}{Bat}
-{\small\itshape From the rafters and cave ceilings, bats descend in restless motion, guided more by sound than sight. They move in erratic swarms, disorienting and unnerving, their sudden proximity enough to startle even seasoned travelers. Alone they are fragile, but in numbers they overwhelm—clawing, biting, and filling the air with chaotic movement. Their presence often marks decay, darkness, or forgotten places. In darker interpretations, they feel like living shadows, erupting from the black and vanishing just as quickly.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{2} &
-    \foestat{\trans{movement_label}}{5} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{1} &
-    \foestat{\trans{dexterity_label}}{4} &
-    \foestat{\trans{mind_label}}{1}
-\end{tabular*}
-\foerule
-\foeaction{Bite}{2}{Piercing 2}
-\end{foe}
-
-\begin{foe}{Boar}
-{\small\itshape A brutal and fearless force of the wild, the boar embodies aggression, resilience, and territorial dominance. When threatened or cornered, it charges with explosive speed, using its tusks to gore and trample anything in its path. Boars do not retreat easily—they commit fully, fighting through injury and pain with relentless fury. In darker interpretations, they appear almost unstoppable, driven by blind rage and an unyielding instinct to destroy intruders.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{8} &
-    \foestat{\trans{movement_label}}{4} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{3} &
-    \foestat{\trans{dexterity_label}}{1} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
-\foerule
-\foeaction{Ram}{10}{Piercing 1}
-\end{foe}
-
-\begin{foe}{Camel}
-{\small\itshape A hardy beast of harsh lands turned volatile and dangerous, the camel embodies endurance twisted into aggression. Normally resilient and deliberate, it can become fiercely territorial or unpredictable under stress, lashing out with powerful bites, trampling kicks, and sudden charges. Its endurance allows it to outlast opponents, pressing the attack longer than expected. Camels are difficult to intimidate once enraged, their stubborn nature turning into relentless hostility. In darker interpretations, they feel uncanny—enduring, spiteful, and disturbingly persistent, as if the desert itself refuses to yield.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{8} &
-    \foestat{\trans{movement_label}}{4} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{2} &
-    \foestat{\trans{dexterity_label}}{2} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
-\foerule
-\foeaction{Bite}{6}{Piercing 1}
-\end{foe}
-
-\begin{foe}{Gorilla}
-{\small\itshape A massively built and intelligent primate, the gorilla embodies controlled strength, social dominance, and explosive violence. Normally calm within its group, it reacts with terrifying force when threatened, defending territory or kin with overwhelming physical power. Displays of dominance—beating its chest, roaring, charging—are often warnings, but once it commits, the attack is swift and brutal. A gorilla does not hunt like a predator; it confronts and crushes threats directly. In darker interpretations, it feels almost sentient in its fury—calculated, protective, and unstoppable when roused.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{6} &
-    \foestat{\trans{movement_label}}{4} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{2} &
-    \foestat{\trans{dexterity_label}}{3} &
-    \foestat{\trans{mind_label}}{3}
-\end{tabular*}
-\foerule
-\foeaction{Grip}{8}{The victim is held fast and can only break free with a Strength test.}
-\end{foe}
-
-\begin{foe}{Owl}
-{\small\itshape In the quiet hours, the owl moves where sound itself seems to fade. Its flight is nearly silent, wings cutting through the dark without warning. Guided by exceptional hearing, it locates movement others would miss, striking with sudden precision from above. It does not linger—appearing only long enough to seize what it seeks before vanishing again into shadow. In darker interpretations, it feels like a watcher of the night, unseen yet ever-present, a whisper of motion just beyond perception.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{2} &
-    \foestat{\trans{movement_label}}{8} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{1} &
-    \foestat{\trans{dexterity_label}}{3} &
-    \foestat{\trans{mind_label}}{4}
-\end{tabular*}
-\foerule
-\foeaction{Beak}{6}{Piercing 0}
-\end{foe}
-
-\begin{foe}{Goose}
-{\small\itshape By still water and open fields, the goose holds its ground with unexpected defiance. What seems like a harmless creature quickly turns confrontational when approached, hissing, spreading its wings, and advancing without hesitation. It defends territory and kin with startling boldness, striking with its beak and battering with powerful wings. Retreat is not its first instinct—challenge is. In darker interpretations, it feels oddly relentless, a small but furious guardian that refuses to yield, no matter the odds.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{2} &
-    \foestat{\trans{movement_label}}{6} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{1} &
-    \foestat{\trans{dexterity_label}}{2} &
-    \foestat{\trans{mind_label}}{3}
-\end{tabular*}
-\foerule
-\foeaction{Bite}{8}{Bleeding 1}
-\end{foe}
-
-\begin{foe}{Wild Dog}
-{\small\itshape A relentless pack hunter driven by coordination, endurance, and instinct. Wild dogs do not rely on strength alone—they win through teamwork, communication, and exhaustion of their prey. They harry targets over long distances, forcing mistakes and isolating the weak before closing in together. Individually manageable, but in numbers they become a fast-moving, disciplined threat. In darker interpretations, they feel eerily synchronized—like a single will spread across many bodies.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{6} &
-    \foestat{\trans{movement_label}}{4} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{2} &
-    \foestat{\trans{dexterity_label}}{2} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
-\foerule
-\foeaction{Bite}{6}{Bleeding 1}
-\foeaction{Call to the pack}{6}{The wild dog calls to its pack. After 1d3 combat rounds, additional wild dogs arrive equal to the number of successes on this roll.}
-\end{foe}
-
-\begin{foe}{Giant Crab}
-{\small\itshape Across tidal flats and along rocky shores, the giant crab advances with unsettling purpose. Its heavy shell turns aside lesser blows, while massive claws snap with crushing force, capable of breaking bone or armor alike. It does not rush blindly—each movement is measured, closing distance while guarding itself with raised pincers. In its domain, footing is treacherous, and escape is hindered by terrain it knows well. In darker interpretations, it feels like a living bastion of the coast—unyielding, alien, and perfectly adapted to drag the unwary into a slow, inevitable end.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{6} &
-    \foestat{\trans{movement_label}}{6} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{2} &
-    \foestat{\trans{dexterity_label}}{2} &
-    \foestat{\trans{mind_label}}{1}
-\end{tabular*}
-\foerule
-\foeaction{Claws}{10}{\textit{Dad-a-chum? Dum-a-chum? Ded-a-chek? Did-a-chick?}}
-\end{foe}
-
-\begin{foe}{Wolf}
-{\small\itshape A predatory hunter of the wild, the wolf embodies patience, instinct, and coordination. Rarely alone, it stalks its prey in packs, testing for weakness before committing to the kill. Wolves avoid unnecessary risk, circling, harassing, and striking when advantage is certain. In harsher interpretations, they may appear unnaturally intelligent, relentless, or disturbingly fearless.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{4} &
-    \foestat{\trans{movement_label}}{5} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{2} &
-    \foestat{\trans{dexterity_label}}{3} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
-\foerule
-\foeaction{Bite}{7}{Bleeding 1}
-\end{foe}
-
-\begin{foe}{Spider}
-{\small\itshape A patient and methodical predator, the venomous spider embodies stillness, precision, and entrapment. It waits unseen, concealed in webs or hidden corners, striking only when prey is caught or vulnerable. Its venom weakens or paralyzes, ensuring the victim cannot escape once seized. Unlike hunters that pursue, the spider controls its domain—turning space itself into a trap. In darker interpretations, it feels calculating and alien, a silent architect of death whose presence is often noticed too late.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{2} &
-    \foestat{\trans{movement_label}}{2} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{1} &
-    \foestat{\trans{dexterity_label}}{3} &
-    \foestat{\trans{mind_label}}{1}
-\end{tabular*}
-\foerule
-\foeaction{Bite}{4}{Poison 1, Piercing 1}
-\end{foe}
-
-\begin{foe}{Giant Octopus}
-{\small\itshape From the depths, something vast and patient unfolds. The giant octopus is a master of concealment, blending seamlessly with rock and reef until it chooses to act. Its intelligence is unsettling—testing, probing, learning. When it strikes, it does so with sudden reach, ensnaring prey in powerful limbs and pulling it into a crushing, inescapable grip. The water becomes its weapon, obscuring vision and direction alike. In darker interpretations, it feels ancient and watchful, a mind lurking below, waiting for the right moment to claim what drifts too close.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{10} &
-    \foestat{\trans{movement_label}}{4} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{3} &
-    \foestat{\trans{dexterity_label}}{3} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
-\foerule
-\foeaction{Grip}{10}{The victim is grappled and suffers 2 Wounds each combat round. It can break free on its turn with a Strength test.}
-\end{foe}
-
-\begin{foe}{Bear}
-{\small\itshape A massive and resilient force of nature, the bear embodies raw strength, endurance, and territorial fury. Unlike swift predators, it does not rely on speed or subtlety—once roused, it overwhelms through sheer power and persistence. Bears are often indifferent until provoked, but when threatened or defending their domain, they become relentless and devastating. In darker interpretations, they feel almost unstoppable—an embodiment of primal wrath given form.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{8} &
-    \foestat{\trans{movement_label}}{3} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{3} &
-    \foestat{\trans{dexterity_label}}{2} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
-\foerule
-\foeaction{Bite}{8}{Bleeding 2}
-\foeaction{Claws}{8}{Bleeding 1}
-\end{foe}
-
-\begin{foe}{Crocodile}
-{\small\itshape A patient and ancient ambush predator, the crocodile embodies stillness, precision, and sudden, overwhelming violence. It waits half-submerged, barely visible, striking in an instant when prey comes too close to the water’s edge. Its grip is relentless—once seized, escape is unlikely. Crocodiles do not pursue far; they control the boundary between land and water, turning safe ground into a deadly trap. In darker interpretations, they feel primordial and calculating, as if the water itself has teeth.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{6} &
-    \foestat{\trans{movement_label}}{4} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{2} &
-    \foestat{\trans{dexterity_label}}{2} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
-\foerule
-\foeaction{Bite}{10}{The victim can only break free from the bite with a Strength test. The crocodile will try to drag its victim underwater whenever possible.}
-\end{foe}
-
-\begin{foe}{Shark}
-{\small\itshape Beneath the surface, the shark moves with silent certainty, sensing what cannot be seen. It does not rush blindly—it circles, tests, and closes in with deliberate intent. A sudden strike ends the encounter in a burst of motion and blood, vanishing again into the depths just as quickly. In its domain, escape is uncertain and footing is lost. In darker interpretations, it feels like an unseen force of the deep, drawn to weakness and disturbance, as if the water itself has turned against its prey.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{8} &
-    \foestat{\trans{movement_label}}{6} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{2} &
-    \foestat{\trans{dexterity_label}}{3} &
-    \foestat{\trans{mind_label}}{1}
-\end{tabular*}
-\foerule
-\foeaction{Bite}{10}{Piercing 1}
-\end{foe}
-
-\begin{foe}{Hyena}
-{\small\itshape A cunning scavenger and opportunistic hunter, the hyena thrives where others falter. It survives through adaptability, endurance, and ruthless pragmatism, often circling conflict rather than initiating it. Hyenas test weakness relentlessly, harassing, outlasting, and exploiting any sign of vulnerability. Their eerie vocalizations and unsettling demeanor give them a reputation that borders on the unnatural. In darker interpretations, they feel mocking and cruel—creatures that revel in decay and the downfall of others.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{4} &
-    \foestat{\trans{movement_label}}{4} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{1} &
-    \foestat{\trans{dexterity_label}}{3} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
-\foerule
-\foeaction{Bite}{8}{Bleeding 1}
-\end{foe}
-
-\begin{foe}{Lion}
-{\small\itshape A dominant apex predator, the lion embodies strength, authority, and lethal precision. Unlike relentless pack hunters, it relies on bursts of overwhelming force, often striking from concealment or claiming territory through sheer presence. A lion does not chase endlessly—it decides when the hunt begins and ends. In harsher interpretations, it appears regal and terrifying, a symbol of power that tolerates no challenge.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{6} &
-    \foestat{\trans{movement_label}}{4} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{3} &
-    \foestat{\trans{dexterity_label}}{2} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
-\foerule
-\foeaction{Bite}{8}{Piercing 1, Bleeding 1}
-\foeaction{Claws}{6}{Piercing 1, Bleeding 2}
-\end{foe}
-
-
-\section{Human}
-
-
-\begin{foe}{Cultist}
-{\small\itshape A cultist, a member of some dark cult. They worship a dark deity, a powerful alien, or simply a lamb. They are not particularly clever, but they are many. And they can handle an Uzi. They probably eat children too!\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{10} &
-    \foestat{\trans{movement_label}}{4} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{2} &
-    \foestat{\trans{dexterity_label}}{2} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
-\foerule
-\foeaction{Ritual Dagger}{8}{Bleeding 1}
-\foeaction{Pistol}{6}{Piercing 0}
-\end{foe}
-
-
-\section{Mechanical}
-
-
-\begin{foe}{Alien spider}
-{\small\itshape The spider is a mechanical being in the form of a spider, created by an unknown power. The spiders usually appear in groups and are mostly harmless, although they can bite with mechanical teeth.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{3} &
-    \foestat{\trans{movement_label}}{7} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{1} &
-    \foestat{\trans{dexterity_label}}{3} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
-\foerule
-\foetrait{\trans{resistances_label}}{Fire, Shock}
-\foerule
-\foeaction{Bite}{3}{Shocked 1}
-\end{foe}
-
-\begin{foe}{Minoan Statue}
-{\small\itshape The statue of a minotaur guardian, finely crafted and life-size. It can be brought to life by Minaos Torq.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{8} &
-    \foestat{\trans{movement_label}}{2} &
-    \foestat{\trans{stress_label}}{0\,/\,1} \\[0.6ex]
-    \foestat{\trans{strength_label}}{3} &
-    \foestat{\trans{dexterity_label}}{1} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
-\foerule
-\foetrait{\trans{resistances_label}}{Magic, Fire, Poison, Shock}
-\foerule
-\foeaction{Sword blow}{6}{Pierce 1}
-\end{foe}
-
-\begin{foe}{Ultra Bot 5000}
-{\small\itshape The Ultra Bot 5000 was researched by the NEXUS as a combat robot in Victorian times. However, the project was later dropped. Not only was the robot very ponderous and slow, its electronic drive was far ahead of its time and the battery did not last long enough to be fit for combat use.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{12} &
-    \foestat{\trans{movement_label}}{3} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{5} &
-    \foestat{\trans{dexterity_label}}{1} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
-\foerule
-\foetrait{\trans{resistances_label}}{Fire, Shock}
-\foerule
-\foeaction{Bayonet}{8}{Piercing 1}
-\foeaction{12mm cannon}{8}{Piercing 1}
-\end{foe}
-
-
-\section{Magical}
-
-
-\begin{foe}{Werewolf}
-{\small\itshape The werewolf is a creature that is half wolf, half human. At full moon, the normal human transforms into a wolf, which can grow up to two steps tall and is extremely aggressive. Anyone can become a werewolf as soon as they are bitten by an already infected werewolf.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{12} &
-    \foestat{\trans{movement_label}}{8} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{5} &
-    \foestat{\trans{dexterity_label}}{3} &
-    \foestat{\trans{mind_label}}{3}
-\end{tabular*}
-\foerule
-\foeaction{Bite}{8}{Piercing 1, Bleeding 1}
-\foeaction{Claws}{8}{Bleeding 1}
-\end{foe}
-
-\begin{foe}{Compost fairy}
-{\small\itshape The Compost Fairy is a strange, magical creature. She once lived in the compost of the witch Mare, in the Middle Ages on earth, not far from the town of Aquisgrani. Mare and she share a special bond, which is also magical.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{2} &
-    \foestat{\trans{movement_label}}{8} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{2} &
-    \foestat{\trans{dexterity_label}}{5} &
-    \foestat{\trans{mind_label}}{3}
-\end{tabular*}
-\foerule
-\foetrait{\trans{resistances_label}}{Magic}
-\foerule
-\foeaction{Energy Orb}{2}{Piercing 2, Shocked 1}
-\end{foe}
-
-
-\section{Paranormal}
-
-
-\begin{foe}{Spectre}
-{\small\itshape The Spectre is a ghost-like apparition that can move freely in space. The creature can glide through walls. Its grip and breath are ice-cold, and can cause serious harm to a victim.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{4} &
-    \foestat{\trans{movement_label}}{8} &
-    \foestat{\trans{stress_label}}{1\,/\,2} \\[0.6ex]
-    \foestat{\trans{strength_label}}{2} &
-    \foestat{\trans{dexterity_label}}{3} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
-\foerule
-\foetrait{\trans{resistances_label}}{Magic, Physical Damage}
-\foerule
-\foeaction{Cold Breath}{3}{Penetration 4, Shock 2, Disoriented 1}
-\foeaction{Submerge}{4}{The Spector may submerge from the real world and appear at an arbitrary place at the start of the next round. Submerging and Appearing uses one action each.}
-\foeaction{Cold Grip}{7}{Shock 2}
-\end{foe}
-
-\begin{foe}{Stalker}
-{\small\itshape The stalker is a strange, paranormal being. He almost blurs into the background, and moves slowly without taking any steps. When he reaches a victim he strangles them, this seems to be his only interaction with the world.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{8} &
-    \foestat{\trans{movement_label}}{6} &
-    \foestat{\trans{stress_label}}{1\,/\,3} \\[0.6ex]
-    \foestat{\trans{strength_label}}{3} &
-    \foestat{\trans{dexterity_label}}{1} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
-\foerule
-\foetrait{\trans{resistances_label}}{Magic, Physical Damage}
-\foerule
-\foeaction{Choke}{7}{Shock 1}
-\end{foe}
-
-\begin{foe}{Phantomwarrior}
-{\small\itshape A phantom warrior is the undead spirit of a soldier or other skilled person-at-arms (i.e. a professional killer) who has died in violent conflict or before completing an assigned task. Although incorporeal, a phantom warrior carries ghostly armour, shield and weapon. A phantom warrior's memory of the days before his death is hazy at best.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{10} &
-    \foestat{\trans{movement_label}}{4} &
-    \foestat{\trans{stress_label}}{1\,/\,3} \\[0.6ex]
-    \foestat{\trans{strength_label}}{3} &
-    \foestat{\trans{dexterity_label}}{3} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
-\foerule
-\foetrait{\trans{resistances_label}}{Magic, Physical Damage}
-\foerule
-\foeaction{Sword Attack}{10}{Piercing 1}
+\foeaction{Grab and bite}{5}{Poisoned 1. Anyone who takes two or more hits is held and only gets free with an action and a Strength or Acrobatics roll.}
+\foeaction{Overrun}{5}{Force 1. The horde pushes over the target. Anyone who takes a wound goes down and needs an action to stand up again.}
 \end{foe}
 
 \end{multicols}

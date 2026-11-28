@@ -19,6 +19,51 @@
     \end{tabular}%
 }
 
+% Stat strip. Tirakan has no stress rules, so the stress value is left out there.
+% #1 wounds, #2 movement, #3 actions per round (may be empty), #4 stress, #5 strength, #6 dexterity, #7 mind
+\newif\iffoestress
+\wbif{tirakan}{\foestressfalse}{\foestresstrue}
+\newcommand{\foestats}[7]{%
+    \par\noindent
+    \ifblank{#3}{%
+        \iffoestress
+            \begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+                \foestat{\trans{wounds_label}}{#1} & \foestat{\trans{movement_label}}{#2} & \foestat{\trans{stress_label}}{#4} \\[0.6ex]
+                \foestat{\trans{strength_label}}{#5} & \foestat{\trans{dexterity_label}}{#6} & \foestat{\trans{mind_label}}{#7}
+            \end{tabular*}%
+        \else
+            \begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+                \foestat{\trans{wounds_label}}{#1} & & \foestat{\trans{movement_label}}{#2} \\[0.6ex]
+                \foestat{\trans{strength_label}}{#5} & \foestat{\trans{dexterity_label}}{#6} & \foestat{\trans{mind_label}}{#7}
+            \end{tabular*}%
+        \fi
+    }{%
+        \iffoestress
+            \begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}cccc@{}}
+                \foestat{\trans{wounds_label}}{#1} & \foestat{\trans{movement_label}}{#2} & \foestat{\trans{actions_label}}{#3} & \foestat{\trans{stress_label}}{#4} \\[0.6ex]
+                \foestat{\trans{strength_label}}{#5} & \foestat{\trans{dexterity_label}}{#6} & \foestat{\trans{mind_label}}{#7} &
+            \end{tabular*}%
+        \else
+            \begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
+                \foestat{\trans{wounds_label}}{#1} & \foestat{\trans{movement_label}}{#2} & \foestat{\trans{actions_label}}{#3} \\[0.6ex]
+                \foestat{\trans{strength_label}}{#5} & \foestat{\trans{dexterity_label}}{#6} & \foestat{\trans{mind_label}}{#7}
+            \end{tabular*}%
+        \fi
+    }%
+    \par
+}
+
+% One unit of protection as a small shield with its letter, same shape as \ShieldTrack on the character sheet.
+\newcommand{\foeshield}[1]{%
+    \tikz[baseline=-0.7ex, x=0.6mm, y=0.6mm]{%
+        \draw[foeaccent, fill=white, line width=0.5pt]
+            (-2.8,2.6) -- (0,3.4) -- (2.8,2.6) -- (2.8,0)
+            .. controls (2.8,-2) and (1.4,-3) .. (0,-3.8)
+            .. controls (-1.4,-3) and (-2.8,-2) .. (-2.8,0) -- cycle;
+        \node[font=\sffamily\bfseries\tiny, text=foeaccent, inner sep=0pt] at (0,-0.1) {#1};
+    }%
+}
+
 \newcommand{\foerule}{\par\vspace{0.8ex}{\color{foeaccent}\hrule height 0.4pt}\nopagebreak\vspace{0.8ex}}
 
 \newcommand{\foetrait}[2]{%
@@ -29,6 +74,20 @@
     \tikz[baseline=(n.base)]\node[fill=foeaccent, text=white, rounded corners=1.5pt,
         inner xsep=2pt, inner ysep=1pt, minimum width=1.3em,
         font=\sffamily\bfseries\footnotesize](n){#1};%
+}
+
+\newcommand{\foebadge}[1]{%
+    \tikz[baseline=(n.base)]\node[draw=foeaccent, text=foeaccent, rounded corners=1.5pt,
+        line width=0.6pt, inner xsep=3pt, inner ysep=1pt,
+        font=\sffamily\bfseries\scriptsize](n){\MakeUppercase{#1}};%
+}
+
+\newcommand{\foebadges}[1]{\par\nopagebreak\noindent #1\par\nopagebreak\vspace{0.4ex}}
+
+\newcommand{\foefeature}[3]{%
+    \par\noindent{\raggedright\hangindent=1em
+    {\bfseries #1}\enspace{\sffamily\scriptsize\color{foeaccent}\MakeUppercase{#2}}\enspace #3\par}
+    \addvspace{0.4ex}%
 }
 
 \newcommand{\foeaction}[3]{%
@@ -46,723 +105,198 @@
 \section{Außerirdisch}
 
 
+\begin{foe}{Brain}
+\foebadges{\foebadge{Unterstützer}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Das Brain ist das Herz eines Schwarms der Glutbrut von Io, eine schwebende Kugel von etwa einem Meter Durchmesser aus lebendigem, dunklem Metall, gefaltet wie ein riesiges Gehirn. In jeder Furche glüht Magma, und vorn hat es eine runde Öffnung wie heiße Lava. Es greift nicht selbst an, stärkt aber mit seiner Aura alle außerirdischen Wesen in seiner Nähe.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Bleibt hinter dem Schwarm, stärkt ihn mit seiner Aura und sprengt sich selbst, wenn es eingekreist wird.}
+\foerule
+\foestats{10}{7}{}{1\,/\,2}{2}{1}{4}
+\foerule
+\foefeature{Herz des Schwarms}{\trans{foe_feature_passive}}{Fällt das Brain, so fliehen die Nok, und die übrigen Wesen der Glutbrut verlieren in ihrer nächsten Kampfrunde eine Aktion.}
+\foerule
+\foeaction{Aura}{6}{Erzeugt eine Aura mit einem Radius von Erfolge × 2 Metern. Bis zum Beginn seiner nächsten Runde haben alle außerirdischen Wesen darin 2 Würfel zusätzlich auf alle Würfe.}
+\foeaction{Selbstzerstörung}{8}{Das Brain explodiert in einer Feuerwolke und verspritzt magmaartige Schlacke in alle Richtungen. Für jeden Erfolg trifft es einen Charakter im Umkreis von zehn Metern mit einer großen Portion Schlacke. Diese verursacht beim Aufprall zwei Treffer und den Zustand Brennend 1. Am Ende jeder Kampfrunde des Getroffenen verursacht sie erneut zwei Treffer, bis sie entfernt wurde.}
+\end{foe}
+
+\begin{foe}{Der Hüter}
+\foebadges{\foebadge{Solo}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Ein aufrecht stehendes Amphibienwesen, drei Meter groß, mit glatter, blasser Haut, einem langen Ruderschwanz, einem breiten Maul und Augen wie schwarze Perlen. Um seinen Kopf steht eine Krone aus roten Kiemenbüscheln. Er trägt einen Dreizack aus schwarzem Stein. Ein Hüter ist, was aus einem Kiemling wird, wenn er sehr lange lebt. Er bewacht einen Ort, der ihm heilig ist, und spricht ohne Stimme, in Bildern, die man im Kopf sieht. Wer ihn nicht bedroht, den lässt er meist gehen. Wer ihn angreift, hat es mit einem sehr alten und sehr geduldigen Gegner zu tun.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Bewacht seinen heiligen Ort, lässt gehen, wer ihn nicht bedroht, und kämpft mit großer Geduld gegen jeden, der ihn angreift.}
+\foerule
+\foestats{40}{3}{}{2\,/\,5}{8}{3}{6}
+\foerule
+\foetrait{\trans{resistances_label}}{Gift, Kälte, Wasser}
+\foetrait{\trans{weaknesses_label}}{Feuer}
+\foerule
+\foefeature{Hüter des Ortes}{\trans{foe_feature_passive}}{Legt die Gruppe die Waffen nieder oder verlässt sie den Ort, den er bewacht, so hört der Hüter auf zu kämpfen.}
+\foefeature{Bilder}{\trans{foe_feature_action}}{Der Hüter zeigt allen in seiner Nähe ein Bild aus seinem Gedächtnis, etwa das Meer vor Jahrmillionen. Wer keine Probe auf Willenskraft besteht, bekommt zwei Punkte Stress und verliert seine nächste Aktion. Außerhalb des Kampfes ist das seine Art zu sprechen.}
+\foerule
+\foeaction{Dreizack}{9}{Durchschlag 2. Ein Stoß mit dem Dreizack aus schwarzem Stein, schneller, als man es einem so großen Wesen zutraut.}
+\foeaction{Schwanzhieb}{5}{Wucht 3 gegen alle bis zwei Meter hinter oder neben ihm. Der Schwanz fegt die Getroffenen über den nassen Grund.}
+\end{foe}
+
+\begin{foe}{Dürre Nachtgestalt}
+\foebadges{\foebadge{Lauerer}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Eine Dürre Nachtgestalt ist ein hageres, menschenähnliches Wesen von der Größe eines großen Mannes, mit schwarzer, öliger Haut, nach innen gebogenen Hörnern, Fledermausflügeln und einem Schwanz mit Widerhaken. Ein Gesicht hat sie nicht. Sie gibt keinen Laut von sich, auch ihre Flügel schlagen lautlos.
+
+Gewöhnlich leben Dürre Nachtgestalten in den Traumlanden. Wo die Grenze zur wachen Welt dünn wird, kommen sie auch dorthin. Sie packen ihre Opfer von hinten, kitzeln sie mit dem Schwanz, bis sie sich nicht mehr wehren, und fliegen mit ihnen davon. Licht meiden sie.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Packt ein einzelnes Opfer von hinten, fliegt mit ihm davon und meidet helles Licht.}
+\foerule
+\foestats{10}{7}{}{1\,/\,3}{4}{4}{2}
+\foerule
+\foetrait{\trans{resistances_label}}{Kälte}
+\foetrait{\trans{weaknesses_label}}{Licht}
+\foerule
+\foefeature{Lautlos}{\trans{foe_feature_passive}}{Die Nachtgestalt macht kein Geräusch, auch ihre Flügel nicht. Ihr erster Angriff aus der Dunkelheit ist ein Überraschungsangriff.}
+\foerule
+\foeaction{Packen}{6}{Das Ziel ist gepackt. Befreit es sich nicht in der nächsten Runde mit einer Probe auf Kraft oder Akrobatik, fliegt die Nachtgestalt mit ihm davon.}
+\foeaction{Kitzeln mit dem Schwanz}{5}{Desorientiert 2}
+\end{foe}
+
 \begin{foe}{Höllischer Berserker}
+\foebadges{\foebadge{Brecher}\enspace\foebadge{\trans{tier_label} 1}\enspace}
 {\small\itshape Der Höllische Berserker ist ein entfernt humanoid anmutendes außerirdisches Wesen unbekannten Ursprungs. Bullig von der Statur geht die Kreatur aufrecht, und ist in der Lage schnell eine große Distanz zu überwinden.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Stürmt auf das nächste Ziel los, rammt es zu Boden, beißt zu und kämpft, bis er fällt.}
 \foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{8} &
-    \foestat{\trans{movement_label}}{10} &
-    \foestat{\trans{stress_label}}{1\,/\,3} \\[0.6ex]
-    \foestat{\trans{strength_label}}{4} &
-    \foestat{\trans{dexterity_label}}{3} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
+\foestats{18}{10}{}{1\,/\,3}{4}{3}{2}
 \foerule
-\foeaction{Ansturm}{8}{Der Berserker stürmt auf ein Opfer zu und rammt es. Beim Aufprall verursacht es Durchschlag 1 und rammt das Opfer 1W6 Meter zurück.}
+\foeaction{Ansturm}{8}{Der Berserker stürmt auf ein Opfer zu und rammt es. Beim Aufprall verursacht er Wucht 1 und stößt das Opfer 1W6 Meter zurück.}
 \foeaction{Beissen}{6}{Durchschlag 1, Blutend 1}
 \end{foe}
 
-\begin{foe}{Brain}
-{\small\itshape Das Brain ist ein fliegendes, kugelförmiges Wesen von etwa einem Meter Durchmesser. Seine Haut wirkt, als würde sie aus einem dunklen Metall bestehen. An der Vorderseite des Kopfes befindet sich eine Öffnung, die wie heisse Lava glüht und den Inhalt des Brains erahnen lässt.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{10} &
-    \foestat{\trans{movement_label}}{7} &
-    \foestat{\trans{stress_label}}{1\,/\,2} \\[0.6ex]
-    \foestat{\trans{strength_label}}{2} &
-    \foestat{\trans{dexterity_label}}{1} &
-    \foestat{\trans{mind_label}}{4}
-\end{tabular*}
-\foerule
-\foeaction{Aura}{6}{Erzeugt eine Aura von Erfolge*W6 Metern, in der alle Aliens 4 Würfel zusätzlich auf alle Würfe haben.}
-\foeaction{Selbstzerstörung}{8}{Das Brain explodiert in einer Feuerwolke und verspritzt magmaartige Schlacke in alle Richtungen. Für jeden Erfolg trifft es einen Charakter im Umkreis von zehn Metern mit einer großen Portion Schlacke. Diese verursacht beim Aufprall zwei Treffer und den Zustand Brennend 1. Am Ende jeder Spielerkampfrunde verursacht sie erneut zwei Treffer, falls sie nicht entfernt wurde.}
-\end{foe}
+\begin{foe}{Junger Shoggoth}
+\foebadges{\foebadge{Solo}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Ein junger Shoggoth ist eine Masse aus schwarzem, schillerndem Schleim, etwa so groß wie ein Ochse. An seiner Oberfläche öffnen und schließen sich ständig Augen und Münder, Fangarme wachsen heraus und vergehen wieder, unter der Haut liegt ein grünliches Leuchten. Er pfeift Tekeli-li und frisst, was er erreichen kann.
 
-\begin{foe}{Nok}
-{\small\itshape Das Nok ist ein fliegendes Alien, ähnlich dem Brain. Es bewegt sich ebenso schwebend in der Luft. Seine Haut ist, ebenso wie beim Brain, eine metallene, aber lebendige Oberfläche. An der Vorderseite hat es eine schmale, hochkante Öffnung, die rot glühendes Magma offenbart.\par}
+Schüsse und Klingen richten wenig aus, weil sich sein Körper sofort wieder schließt. Feuer und vor allem starke elektrische Schläge verwunden ihn. Er packt mit Fangarmen, zieht das Opfer an sich und reißt ihm mit einem gewaltigen Sog den Kopf ab. Ein Shoggoth fließt durch jeden Spalt und jeden Abfluss.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Frisst, was er erreicht, packt das nächste Opfer und zieht sich durch einen Spalt zurück, wenn Feuer oder Strom ihn schwer verwunden.}
 \foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{4} &
-    \foestat{\trans{movement_label}}{6} &
-    \foestat{\trans{stress_label}}{1\,/\,3} \\[0.6ex]
-    \foestat{\trans{strength_label}}{2} &
-    \foestat{\trans{dexterity_label}}{3} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
+\foestats{30}{6}{}{2\,/\,4}{8}{2}{3}
 \foerule
-\foetrait{\trans{resistances_label}}{Feuer}
+\foetrait{\trans{resistances_label}}{Kälte, Physikalischer Schaden}
+\foetrait{\trans{weaknesses_label}}{Feuer, Schock}
 \foerule
-\foeaction{Feuerball}{6}{Verursacht im Radius von W6 Metern an jedem Teilnehmer am Kampf 3 Treffer mit je zwei Wunden und Durchschlag 1.}
+\foefeature{Formlos}{\trans{foe_feature_passive}}{Der Shoggoth kann nicht entwaffnet, umgestoßen oder festgehalten werden, und Blutend wirkt nicht auf ihn.}
+\foefeature{Umfließen}{\trans{foe_feature_action}}{Der Shoggoth fließt durch einen Spalt, unter einer Tür hindurch oder in einen Abfluss und taucht in der nächsten Runde an anderer Stelle im Raum wieder auf.}
+\foerule
+\foeaction{Fangarm}{9}{Durchschlag 2. Das Ziel ist gepackt und kommt nur mit einer Probe auf Kraft oder Akrobatik wieder frei.}
+\foeaction{Sog}{6}{Nur gegen ein gepacktes Ziel. Durchschlag 4, Desorientiert 2. Wer dabei auf 0 Gesundheit fällt, ist tot.}
 \end{foe}
 
 \begin{foe}{Medusa}
-{\small\itshape Diese großen, schwebenden Wesen tauchen vermehrt um die über der Jupiteroberfläche errichtete Dante Station auf. Sie haben einen Durchmesser von mindestens 2 Metern und bewegen sich schwebend, sowohl im All als auch in der Atmosphäre einer Raumstation.\par}
+\foebadges{\foebadge{Brecher}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Die Medusa ist die Kriegerin der Glutbrut von Io, über zwei Meter lang, wie eine riesige, dornige Samenkapsel aus verbranntem, lebendigem Metall, durch dessen Risse Feuer und Magma scheinen. Vorn hat sie eine weite Öffnung wie das Maul eines Hochofens, hinten streben hornartige Tentakel nach hinten. Gesicht und Arme hat sie keine. Sie schwebt im All wie in der Luft und schießt einen gleißenden Feuerstrahl.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Bleibt beim Brain und schützt es, lädt sich hinter Deckung auf und verbrennt mit dem Feuerstrahl alle, die in einer Reihe stehen.}
 \foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{15} &
-    \foestat{\trans{movement_label}}{8} &
-    \foestat{\trans{stress_label}}{2\,/\,4} \\[0.6ex]
-    \foestat{\trans{strength_label}}{2} &
-    \foestat{\trans{dexterity_label}}{4} &
-    \foestat{\trans{mind_label}}{4}
-\end{tabular*}
+\foestats{15}{8}{}{2\,/\,4}{2}{4}{4}
 \foerule
-\foetrait{\trans{resistances_label}}{Feuer, Aktionen stehlen}
+\foetrait{\trans{resistances_label}}{Aktionen stehlen, Feuer}
 \foerule
-\foeaction{Feuerstrahl}{8}{Aus dem, was man bei der Medusa wohl Maul nennen könnte, ergiesst sich ein Strahl aus Feuer. Die Treffer verursachen Durchschlag 1 und können in einer geraden Linie auf Opfer aufgeteilt werden. Jedes Opfer, das mindestens eine Wunde hingenommen hat, erhält den Zustand Brennend 1.}
-\foeaction{Aufladen}{6}{Die Medusa wirft W6 entsprechend dieser Fähigkeit. Für jeden Erfolg erhält sie eine Ladung, welcher beim nächsten Feuerstrahl zusätzlich als Würfel verwendet werden können. Ab dem Zeitpunkt des Aufladens hat die Medusa eine Deckung von 6+ bis zum Beginn ihrer nächsten Kampfrunde.}
+\foeaction{Feuerstrahl}{8}{Aus dem, was man bei der Medusa wohl Maul nennen könnte, ergießt sich ein Strahl aus Feuer. Die Treffer verursachen Durchschlag 1 und können in einer geraden Linie auf Opfer aufgeteilt werden. Jedes Opfer, das mindestens eine Wunde hingenommen hat, erhält den Zustand Brennend 1.}
+\foeaction{Aufladen}{6}{Die Medusa wirft W6 entsprechend dieser Fähigkeit. Für jeden Erfolg erhält sie eine Ladung, die beim nächsten Feuerstrahl zusätzlich als Würfel verwendet werden kann. Ab dem Zeitpunkt des Aufladens hat die Medusa eine Deckung von 6+ bis zum Beginn ihrer nächsten Kampfrunde.}
 \end{foe}
 
-\begin{foe}{Vorbote}
-{\small\itshape Der Harbinger ist ein fliegendes außerirdisches Wesen, dessen Aussehen sich von allem bisher Dagewesenen unterscheidet. Er schwebt in der Luft mit Flügeln, die denen eines Vogels ähneln, aber aus einem ungewöhnlichen Material bestehen. Seine Haut ist eine glatte und reflektierende goldene Oberfläche, die im Sonnenlicht leuchtet.\par}
+\begin{foe}{Mi-Go}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Ein geflügeltes Wesen von menschlicher Größe vom Jupiter und seinen Monden, mit einem Körper aus dunklem Chitin, halb Insekt und halb Maschine, blassen, pilzartigen Lappen ohne Gesicht statt eines Kopfes, mehreren Gelenkgliedern und häutigen Flügeln. Mi-Go fliegen durch All und Luft, sind klug und kämpfen mit ihren Gliedern und mit fremden Geräten aus gebogenem dunklem Metall (siehe Mi-Go).\par}
+\foetrait{\trans{motives_and_tactics_label}}{Greift aus der Luft an, legt Gegner mit seinem Gerät lahm und fliegt davon, wenn sich der Kampf gegen ihn wendet.}
 \foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{25} &
-    \foestat{\trans{movement_label}}{6} &
-    \foestat{\trans{stress_label}}{3\,/\,5} \\[0.6ex]
-    \foestat{\trans{strength_label}}{3} &
-    \foestat{\trans{dexterity_label}}{4} &
-    \foestat{\trans{mind_label}}{5}
-\end{tabular*}
+\foestats{8}{5}{}{2\,/\,4}{3}{4}{6}
 \foerule
-\foetrait{\trans{resistances_label}}{Feuer, Schock, Aktionen stehlen}
+\foetrait{\trans{resistances_label}}{Kälte}
 \foerule
-\foeaction{Energiestrahl}{9}{Ein Strahl aus Energie aus den Augen des Vorboten verursacht Durchschlag 2. Die Treffer können in einer geraden Linie auf Opfer aufgeteilt werden und können kritische Treffer verursachen.}
-\foeaction{Energieschild}{5}{Der Vorbote kann ein Energieschild als Reaktion aufbauen, welches eine 5+ Deckung bietet.}
-\foeaction{Schock}{8}{Dar Vorbote verursacht um ihn herum eine Schockwelle mit einem Radius von 1W6 Metern. Die Schockwelle hat Durchschlag 1. Sie verursacht bei jedem Opfer, welches eine Wunde hingenommen hat, den Zustand geschockt 1. Sie kann keine Kritischen Treffer verursachen.}
+\foefeature{Fremdes Gerät}{\trans{foe_feature_action}}{Ein Gerät aus gebogenem dunklem Metall sendet ein Summen, das durch Mark und Bein geht. Wer im Umkreis von zehn Metern keine Probe auf Willenskraft besteht, verliert seine nächste Aktion.}
+\foerule
+\foeaction{Gelenkglieder}{5}{Durchschlag 1. Die Mi-Go packt mit mehreren Gelenkgliedern zugleich zu und reißt an ihrem Opfer.}
 \end{foe}
 
-
-\section{Untoter}
-
-
-\begin{foe}{Vampirbrut}
-{\small\itshape Die Vampirbrut ist ein niederer Vampir. Ohne großen Einfluss ist dies eine Gestalt, welche nur begrenzte Kräfte hat, und vielleicht auf sich selbst gestellt ist.\par}
+\begin{foe}{Mi-Go-Chirurg}
+\foebadges{\foebadge{Unterstützer}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape Eine Mi-Go mit langen, feinen Gelenkgliedern, die Instrumente aus gebogenem dunklem Metall führen. Sie arbeitet an Tischen in verlassenen Hütten und Höhlen, öffnet Menschen und Tiere und verschließt sie wieder mit Fäden aus Metall. Was die Mi-Go mit diesen Proben wollen, weiß niemand.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Sammelt Proben, hält sich hinter den anderen Mi-Go, flickt sie zusammen, betäubt, wer ihr zu nahe kommt, und fliegt mit einem Bewusstlosen davon, wenn sie kann.}
 \foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{10} &
-    \foestat{\trans{movement_label}}{4} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{2} &
-    \foestat{\trans{dexterity_label}}{2} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
+\foestats{11}{5}{}{2\,/\,4}{2}{4}{6}
 \foerule
-\foetrait{\trans{resistances_label}}{Kälte, Wasser}
+\foetrait{\trans{resistances_label}}{Kälte}
 \foerule
-\foeaction{Biss}{8}{Bluten 1}
-\foeaction{Schwarze Magie}{6}{Die Vampirbrut wirkt einen Zauber der Schwarzen Magie. Die Erfolge dieses Wurfs stellen die \textbf{Stärke} des Zaubers dar.}
+\foefeature{Flicken}{\trans{foe_feature_action}}{Sie schließt bei einer Mi-Go oder Alienspinne bis zwei Meter neben ihr bis zu drei Wunden mit Fäden aus dunklem Metall.}
+\foerule
+\foeaction{Nadel}{7}{Geschockt 2. Eine lange Nadel aus dunklem Metall fährt zwischen die Rippen.}
+\foeaction{Klingen}{7}{Durchschlag 1, Blutend 1.}
 \end{foe}
 
-\begin{foe}{Zombie}
-{\small\itshape Der Zombie ist eine tragische Gestalt, welche in vielen Geschichten vorkommt. Ein Mensch, welcher auf besondere und unnatürliche Weise nach seinem Tod am Leben gehalten wird. Zombies haben ein Gehirn von der Größe einer Erbse, sie kennen nicht viel mehr als das Verlangen nach Blut. Und Gehirnen. Also, wenn man der Popkultur glauben darf.\par}
+\begin{foe}{Mi-Go-Schwarm}
+\foebadges{\foebadge{Schwarm}\enspace\foebadge{\trans{tier_label} 2}\enspace\foebadge{\trans{group_size_label} 8}}
+{\small\itshape Acht oder mehr Mi-Go, die nachts in einem dichten Schwarm über Wälder und Täler fliegen, mit summenden Flügeln und blassen, pilzartigen Lappen, wo Köpfe sein sollten. Sie kommen, wenn eine einzelne Mi-Go nicht reicht, etwa um eine Maschine zu bergen oder Menschen fortzuschaffen. Am Boden kreisen sie ihre Gegner ein und stoßen von allen Seiten herab.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will bergen, was die Mi-Go verloren haben, oder Menschen fortschaffen, stößt aus der Luft herab und steigt wieder auf, sobald Feuer oder schwere Waffen ihn lichten.}
 \foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{6} &
-    \foestat{\trans{movement_label}}{3} &
-    \foestat{\trans{stress_label}}{0\,/\,1} \\[0.6ex]
-    \foestat{\trans{strength_label}}{3} &
-    \foestat{\trans{dexterity_label}}{1} &
-    \foestat{\trans{mind_label}}{1}
-\end{tabular*}
+\foestats{20}{6}{}{2\,/\,4}{3}{4}{5}
 \foerule
-\foetrait{\trans{resistances_label}}{Feuer, Gift}
+\foetrait{\trans{resistances_label}}{Kälte}
 \foerule
-\foeaction{Untoter Griff}{4}{Vergiftet 1}
-\foeaction{Biss}{5}{Vergiftet 1}
+\foefeature{In der Luft}{\trans{foe_feature_passive}}{Der Schwarm fliegt über seinen Gegnern. Nahkampfangriffe erreichen ihn nur, wenn er seit seiner letzten Runde herabgestoßen ist.}
+\foefeature{Fortschaffen}{\trans{foe_feature_action}}{Mit zwei Aktionen packt der Schwarm einen bewusstlosen oder sterbenden Menschen in seinem Raum und steigt mit ihm auf. In der nächsten Runde ist er außer Reichweite.}
+\foerule
+\foeaction{Herabstoßen}{7}{Durchschlag 1. Mehrere Mi-Go stoßen zugleich auf ein Ziel herab und reißen an ihm.}
+\foeaction{Chor der Geräte}{5}{Kein Schaden. Nur einmal je Runde. Viele Geräte aus dunklem Metall summen zugleich. Wer im Raum des Schwarms oder bis zehn Meter daneben keine Probe auf Willenskraft besteht, verliert seine nächste Aktion.}
 \end{foe}
 
-\begin{foe}{Mumie}
-{\small\itshape Die lebendige Mumie ist ein Untoter. Sie ist auf magische Weise zum Leben erweckt worden. Nichts ist von ihrem Geist erhalten geblieben, alles, wonach sie trachtet, ist das Leben ihrer Opfer zu nehmen. Sie ist in der Regel unbewaffnet, ihr Fluch vergiftet jedoch ihre Opfer.\par}
+\begin{foe}{Nok}
+\foebadges{\foebadge{Scherge}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 4}}
+{\small\itshape Das Nok ist das kleinste Wesen der Glutbrut von Io, ein schwebender, mandelförmiger Panzer aus dünnem, lebendigem Metall mit kurzen Stacheln am Hinterende. Vorn hat es einen schmalen senkrechten Schlitz, hinter dem rot glühendes Magma liegt. Es ist zerbrechlich, späht für den Schwarm und schießt Feuerbälle.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Kreist über dem Kampf, späht für den Schwarm, schießt Feuerbälle auf alles, was sich nähert, und flieht, wenn das Brain fällt.}
 \foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{8} &
-    \foestat{\trans{movement_label}}{3} &
-    \foestat{\trans{stress_label}}{0\,/\,2} \\[0.6ex]
-    \foestat{\trans{strength_label}}{3} &
-    \foestat{\trans{dexterity_label}}{1} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
-\foerule
-\foetrait{\trans{resistances_label}}{Feuer, Gift}
-\foerule
-\foeaction{Griff}{6}{Durchschlag 0}
-\foeaction{Fluch}{4}{Durchschlag 3, Gift 2}
-\end{foe}
-
-\begin{foe}{Früherer Offizier}
-{\small\itshape Dieser Offizier der Abteilung S oder V hat ein schlimmeres Schicksal erlitten als den Tod. Eine unnatürliche, außerirdische Macht hat ihn davor bewahrt, an seinen Wunden zu sterben. Statt dessen fristet er ein ungewisses, ewiges Dasein als lebende Leiche.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{8} &
-    \foestat{\trans{movement_label}}{6} &
-    \foestat{\trans{stress_label}}{1\,/\,2} \\[0.6ex]
-    \foestat{\trans{strength_label}}{3} &
-    \foestat{\trans{dexterity_label}}{2} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
-\foerule
-\foeaction{Pistole}{6}{Durchschlag 1}
-\end{foe}
-
-\begin{foe}{Minaos Torq, der erste Wächter}
-{\small\itshape Einst eine strahlende Gestalt und Wächter des ersten Schlosses, ist Minaos Torq nun nur noch ein skelettierter Schatten seiner selbst. Durch die Magie seiner Krone gebannt, sitzt er auf seinem Thron und wartet auf eine glückliche Fügung, welche ihn wieder zum Leben erweckt.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{30} &
-    \foestat{\trans{movement_label}}{4} &
-    \foestat{\trans{stress_label}}{2\,/\,4} \\[0.6ex]
-    \foestat{\trans{strength_label}}{4} &
-    \foestat{\trans{dexterity_label}}{2} &
-    \foestat{\trans{mind_label}}{4}
-\end{tabular*}
-\foerule
-\foetrait{\trans{resistances_label}}{Feuer, Schock, Aktionen stehlen}
-\foerule
-\foeaction{Kalter Griff}{6}{Durchschlag 0}
-\foeaction{Blitzschlag}{10}{Minaos wirft den Angriffswurf und verteilt die Treffer über beliebig viele Gegner in seiner Sicht. Jeder Getroffene darf auf seine Resistenz werfen. Zeigt dieser Wurf einen Erfolg, so wird eine Wunde verhindert. Durchschlag 1, Schock 1.}
-\foeaction{Schock}{6}{Durchschlag 0, Schock 1}
-\foeaction{Diener erwecken}{8}{In Sichtweite werden 1W3 Minoische Statuen von Minaos zum Leben erweckt.}
-\end{foe}
-
-\begin{foe}{Vogelscheuche}
-{\small\itshape Zur Erntezeit, wenn der Tod in die dämmernde Welt zurückkehrt und die Sommerblüten ihre verwelkten Köpfe neigen, ragen unheimliche Vogelscheuchen in stiller Wache über leeren Feldern auf. Mit unsterblicher Geduld halten diese stoischen Wächter ihre Posten trotz Wind, Sturm und Flut, gebunden an die Befehle ihres Herrn, begierig darauf, Beute mit ihrem Sackleinengesicht zu erschrecken und Opfer mit ihren messerscharfen Klauen zu zerreißen.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{8} &
-    \foestat{\trans{movement_label}}{0} &
-    \foestat{\trans{stress_label}}{1\,/\,3} \\[0.6ex]
-    \foestat{\trans{strength_label}}{2} &
-    \foestat{\trans{dexterity_label}}{0} &
-    \foestat{\trans{mind_label}}{4}
-\end{tabular*}
+\foestats{1}{6}{}{1\,/\,3}{2}{3}{2}
 \foerule
 \foetrait{\trans{resistances_label}}{Feuer}
 \foerule
-\foeaction{Klaue}{6}{Blutend 1}
+\foeaction{Feuerball}{6}{Ein Feuerball auf ein Ziel bis 20 Meter. Jeder Erfolg ist ein Treffer mit Durchschlag 1. Wer eine Wunde nimmt, erhält Brennend 1.}
 \end{foe}
 
-\begin{foe}{Skelett}
-{\small\itshape Ein wandelndes Skelett, von dunkler Magie belebt.\par}
+\begin{foe}{Ssoruun-Händler}
+\foebadges{\foebadge{Sozial}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Ein Händler der Ssoruun, etwa drei Meter groß und fast so breit wie hoch, wie eine riesige Schnecke aus dunkler, gerippter Haut auf einem breiten, feuchten Fuß. Mit Dutzenden Tentakeln zeigt er Waren, wiegt Münzen und zählt nach, und seine Augen auf kurzen Stielen behalten dabei alle im Blick. Er redet lange und mit großer Geste, denn auf Maal gilt Feilschen als Kunst.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will ein gutes Geschäft machen, redet sich aus jedem Streit heraus, überlässt den Kampf seinem Leibwächter und rettet bei Gefahr lieber sich als seine Ware.}
 \foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{4} &
-    \foestat{\trans{movement_label}}{3} &
-    \foestat{\trans{stress_label}}{1\,/\,2} \\[0.6ex]
-    \foestat{\trans{strength_label}}{2} &
-    \foestat{\trans{dexterity_label}}{2} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
+\foestats{8}{2}{}{1\,/\,2}{4}{2}{4}
 \foerule
-\foeaction{Knochengriff}{8}{Vergiftet 1}
-\foeaction{Kalter Atem}{6}{Geschockt 2, 5 Meter Reichweite}
+\foetrait{\trans{resistances_label}}{Wasser}
+\foerule
+\foefeature{Was bei ihm wirkt}{\trans{foe_feature_passive}}{Wer schweigend zahlt oder sofort annimmt, gilt ihm als dumm, und der Preis steigt. Überzeugen und Täuschen und Betrügen wirken beim Feilschen mit einem Würfel mehr, wenn der Charakter lange und mit großer Geste redet. Einschüchtern wirkt nicht, außer man kann belegen, dass er am Hafenamt von Maal vorbei handelt.}
+\foerule
+\foeaction{Feilschen}{4}{Kein Schaden. Wer mit ihm handelt und keine Probe auf Willenskraft besteht, zahlt mehr als geplant oder verspricht etwas, das er nicht versprechen wollte.}
+\foeaction{Tentakelschlag}{4}{Wucht 1.}
 \end{foe}
 
-
-\section{Tier}
-
-
-\begin{foe}{Geier}
-{\small\itshape Auf aufsteigenden Luftströmen kreist der Geier geduldig und beobachtet jede Regung unter sich. Er jagt nicht im klassischen Sinne, sondern wartet auf das Unvermeidliche, angezogen von Tod, Verfall und leichter Beute. Seine Präsenz wirkt wie ein stummes Omen und erscheint oft schon, bevor das Ende vollständig eingetreten ist. Am Boden bewegt er sich unbeholfen, doch mit unerbittlicher Effizienz beim Reißen und Fressen. In düsteren Auslegungen wirkt er wie ein Vorbote des Schicksals, der überall dort erscheint, wo Leben schwindet – als würde ihn das Sterben selbst rufen.\par}
+\begin{foe}{Ssoruun-Leibwächter}
+\foebadges{\foebadge{Brecher}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Ein besonders massiger Ssoruun, der einen Händler begleitet und in seinen Tentakeln schwere Waffen von Maal hält. Er steht still an einer Tür oder neben dem Stand, sagt kein Wort und lässt die Augenstiele über jeden wandern, der näher kommt. Solange niemand seinen Herrn bedroht, rührt er sich nicht.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will seinen Herrn heil vom Markt bringen, bleibt ruhig, solange verhandelt wird, wirft sich bei jeder Drohung dazwischen und zieht lieber mit ihm ab, als einen Kampf zu gewinnen.}
 \foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{2} &
-    \foestat{\trans{movement_label}}{6} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{1} &
-    \foestat{\trans{dexterity_label}}{3} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
+\foestats{20}{3}{}{1\,/\,2}{6}{2}{3}
 \foerule
-\foeaction{Schnabel}{7}{Durchschlag 1}
+\foetrait{\trans{resistances_label}}{Wasser}
+\foerule
+\foefeature{Stummer Wächter}{\trans{foe_feature_passive}}{Er spricht nicht mit Fremden und greift nur an, wenn jemand seinen Herrn angreift oder bedroht. Überzeugen und Einschüchtern wirken bei ihm nicht, er hört nur auf seinen Herrn. Wer den Händler überzeugt, hat damit auch den Leibwächter beruhigt.}
+\foefeature{Dazwischen}{\trans{foe_feature_reaction}}{Wird sein Herr bis drei Meter neben ihm angegriffen, so schiebt er sich dazwischen und nimmt den Angriff selbst.}
+\foerule
+\foeaction{Tentakelhieb}{8}{Wucht 2. Mehrere Tentakel schlagen zugleich zu und fegen das Ziel zur Seite.}
+\foeaction{Waffe von Maal}{7}{Durchschlag 2. Ein Schuss aus einer schweren Waffe, die kein Mensch heben könnte.}
 \end{foe}
 
-\begin{foe}{Robbe}
-{\small\itshape An kalten Küsten und treibendem Eis bewegt sich die Robbe mühelos zwischen Wasser und Land. Im Meer ist sie schnell und schwer fassbar, taucht und wendet sich mit fließender Präzision; an Land wirkt sie langsamer, bleibt jedoch wachsam und vorsichtig. Robben sind keine von Natur aus aggressiven Tiere, doch in die Enge getrieben oder beim Schutz ihres Nachwuchses reagieren sie mit plötzlicher Heftigkeit – beißen und schlagen mit überraschender Kraft um sich. Ihr Auftreten weist oft auf reiche Jagdgründe hin, aber auch auf verborgene Gefahren unter der Oberfläche. In düsteren Auslegungen wirken sie wachsam und wissend, ihre Augen knapp über der Wasserlinie, bevor sie lautlos verschwinden.\par}
+\begin{foe}{Vorbote}
+\foebadges{\foebadge{Solo}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Der Vorbote ist ein fliegendes außerirdisches Wesen, das keinem bekannten Tier gleicht. Er schwebt mit Flügeln, die denen eines Vogels ähneln, aber aus einem fremden Material bestehen. Seine Haut ist eine glatte, spiegelnde, goldene Fläche, die im Licht leuchtet.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Greift aus der Luft mit seinem Energiestrahl an, schützt sich mit einem Schild und stößt Angreifer mit einer Schockwelle zurück, wenn sie ihn umringen.}
 \foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{5} &
-    \foestat{\trans{movement_label}}{5} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{1} &
-    \foestat{\trans{dexterity_label}}{2} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
+\foestats{30}{6}{}{3\,/\,5}{3}{4}{5}
 \foerule
-\foeaction{Biss}{5}{Durchschlag 0}
-\end{foe}
-
-\begin{foe}{Nashorn}
-{\small\itshape Ein massiger und reizbarer Gigant, der für rohe Wucht, unbeugsame Zähigkeit und plötzliche Aggression steht. Sein schwaches Sehvermögen wird durch feines Gehör und Geruchssinn ausgeglichen, sodass es auf jede wahrgenommene Bedrohung sofort reagiert. Hat es sich einmal entschieden, stürmt es mit unaufhaltsamer Kraft voran und spießt oder zertrampelt alles auf seinem Weg. Ein Nashorn weicht nicht aus und zögert nicht – es durchbricht. In düsteren Auslegungen wirkt es wie ein lebender Rammbock, getrieben von blinder Wucht und unerschütterlichem Instinkt.\par}
+\foetrait{\trans{resistances_label}}{Aktionen stehlen, Feuer, Schock}
 \foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{10} &
-    \foestat{\trans{movement_label}}{4} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{3} &
-    \foestat{\trans{dexterity_label}}{3} &
-    \foestat{\trans{mind_label}}{1}
-\end{tabular*}
+\foefeature{Energieschild}{\trans{foe_feature_reaction}}{Als Reaktion baut der Vorbote ein Energieschild auf, das ihm bis zum Beginn seiner nächsten Kampfrunde Deckung 5+ gibt.}
 \foerule
-\foeaction{Ansturm}{10}{Durchschlag 2}
-\end{foe}
-
-\begin{foe}{Snake}
-{\small\itshape Ein lautloser und schwer fassbarer Jäger, der für Geduld, Präzision und verborgene Tödlichkeit steht. Die Giftschlange verlässt sich auf Tarnung und regungslose Ruhe, um blitzschnell zuzuschlagen, sobald sich Beute nähert. Ihr Gift übernimmt den eigentlichen Tod – es schwächt, lähmt oder zerstört das Opfer langsam von innen. Schlangen meiden offene Konfrontationen und setzen auf Hinterhalt und Rückzug, doch ein einziger Fehler kann tödlich sein. In düsteren Auslegungen wirken sie kalt und berechnend, als sei jede Bewegung geplant und jeder Biss unausweichlich.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{2} &
-    \foestat{\trans{movement_label}}{5} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{1} &
-    \foestat{\trans{dexterity_label}}{3} &
-    \foestat{\trans{mind_label}}{1}
-\end{tabular*}
-\foerule
-\foeaction{Biss}{8}{Vergiftet 1}
-\end{foe}
-
-\begin{foe}{Ratte}
-{\small\itshape In Dunkelheit und verborgenen Winkeln gedeiht die Ratte dort, wo andere scheitern. Sie zwängt sich durch kleinste Spalten, nistet sich in Wänden ein und tritt oft in solcher Zahl auf, dass aus einer Plage eine Bedrohung wird. Allein ist sie scheu und leicht zu vertreiben, doch im Schwarm wird sie kühn – sie nagt, beißt und überwältigt durch schiere Hartnäckigkeit. Ratten verbreiten Schmutz, vernichten Vorräte und bringen unsichtbare Gefahren mit sich. In düsteren Auslegungen wirken sie wie eine schleichende Verseuchung, ein lebendiges Zeichen des Verfalls, das stärker wird, je länger man es ignoriert.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{2} &
-    \foestat{\trans{movement_label}}{5} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{1} &
-    \foestat{\trans{dexterity_label}}{3} &
-    \foestat{\trans{mind_label}}{1}
-\end{tabular*}
-\foerule
-\foeaction{Biss}{5}{Blutend 1}
-\end{foe}
-
-\begin{foe}{Skorpion}
-{\small\itshape Unter Sand, Stein oder im Schatten verborgen, verharrt der Skorpion in unheimlicher Regungslosigkeit. Wird er gestört, reagiert er augenblicklich – sein Stachel trifft mit präziser, geübter Geschwindigkeit. Seine Stärke liegt nicht in roher Gewalt, sondern im Gift, das schwächt, lähmt oder den Kampf sofort beendet. Er verfolgt nicht – er bestraft das Eindringen. In düsteren Auslegungen wirkt er uralt und gleichgültig, perfekt angepasst an eine Welt, in der Zögern den Tod bedeutet.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{3} &
-    \foestat{\trans{movement_label}}{5} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{1} &
-    \foestat{\trans{dexterity_label}}{3} &
-    \foestat{\trans{mind_label}}{1}
-\end{tabular*}
-\foerule
-\foeaction{Biss}{6}{Vergiftet 1}
-\foeaction{Stachel}{8}{Vergiftet 2}
-\end{foe}
-
-\begin{foe}{Frosch}
-{\small\itshape Leuchtende Farben im Unterholz warnen vor Gefahr, lange bevor sich der Frosch selbst bewegt. Klein und leicht zu übersehen, verlässt er sich nicht auf Stärke, sondern auf hochwirksame Gifte, die selbst eine unachtsame Berührung gefährlich machen. Er jagt nicht durch Verfolgung, sondern durch Nähe – seine bloße Anwesenheit kann bereits schaden. In dichten Dschungeln oder feuchten Umgebungen wird er Teil der Landschaft, eine verborgene Gefahr zwischen Blättern und Wasser. In düsteren Auslegungen wirkt er beinahe unnatürlich, seine grelle Erscheinung wie eine bewusste Warnung, dass unter der Oberfläche etwas nicht stimmt.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{2} &
-    \foestat{\trans{movement_label}}{4} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{1} &
-    \foestat{\trans{dexterity_label}}{1} &
-    \foestat{\trans{mind_label}}{1}
-\end{tabular*}
-\foerule
-\foeaction{Zunge}{3}{Vergiftet 1}
-\end{foe}
-
-\begin{foe}{Tiger}
-{\small\itshape Ein einzelgängerischer und schwer fassbarer Prädator, der für Heimlichkeit, Geduld und plötzliche, explosive Gewalt steht. Anders als Rudeljäger verlässt er sich auf den perfekten Moment: ungesehen anschleichen, lautlos nähern und die Jagd mit einem einzigen, entscheidenden Angriff beenden. Tiger sind territorial und unberechenbar, verschwinden in ihrer Umgebung ebenso mühelos, wie sie daraus hervortreten. In düsteren Auslegungen wirken sie beinahe geisterhaft – lautlos, unausweichlich und tödlich präzise.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{6} &
-    \foestat{\trans{movement_label}}{4} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{2} &
-    \foestat{\trans{dexterity_label}}{3} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
-\foerule
-\foeaction{Biss}{10}{Durchschlag 1, Blutend 1}
-\foeaction{Krallen}{10}{Durchschlag 1}
-\end{foe}
-
-\begin{foe}{Qualle}
-{\small\itshape Lautlos und beinahe anmutig treibt die Qualle durch das Wasser und wirkt zunächst harmlos – bis es zur Berührung kommt. Ihr durchscheinender Körper verbirgt lange Tentakel, die mit starkem Gift versehen sind und augenblicklich reagieren. Sie jagt nicht im klassischen Sinne, sondern macht ihre Umgebung selbst zur Gefahr, in der jede Bewegung riskant wird. In Gruppen bilden sie fast unsichtbare Barrieren, die oft erst bemerkt werden, wenn es zu spät ist. In düsteren Auslegungen wirken sie wie lebende Fallen des Meeres – still, gleichgültig und unausweichlich.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{2} &
-    \foestat{\trans{movement_label}}{4} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{1} &
-    \foestat{\trans{dexterity_label}}{2} &
-    \foestat{\trans{mind_label}}{1}
-\end{tabular*}
-\foerule
-\foeaction{Stachel}{4}{Vergiftet 1}
-\end{foe}
-
-\begin{foe}{Ochse}
-{\small\itshape Ein kräftiges und eigensinniges Tier, das für rohe Gewalt, Ausdauer und territoriale Wut steht. Ob wild oder in Rage versetzt, reagiert es mit plötzlichen, heftigen Angriffen und setzt seine Hörner ein, um Gegner aufzuschlitzen oder fortzuschleudern. Anders als Raubtiere jagt es nicht – es stellt sich entgegen und vertreibt Eindringlinge durch schiere Wucht und Einschüchterung. Ochsen sind zwar kontrollierter, verfügen jedoch über enorme Kraft und können unter Stress oder Überlastung gefährlich werden. In düsteren Auslegungen wird der Bulle zum Sinnbild blinder Raserei und unaufhaltsamer Wucht – eine lebende Kraft, die sich nicht aufhalten lässt.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{8} &
-    \foestat{\trans{movement_label}}{4} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{2} &
-    \foestat{\trans{dexterity_label}}{3} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
-\foerule
-\foeaction{Rammen}{10}{Durchschlag 1}
-\end{foe}
-
-\begin{foe}{Elefant}
-{\small\itshape Ein gewaltiger Riese der Natur, der für enorme Stärke, Widerstandskraft und unaufhaltsame Wucht steht. Meist ruhig und bedacht, wird er bei Bedrohung oder Provokation zu einer verheerenden Macht – er stürmt mit erdrückendem Gewicht voran und fegt alles beiseite, was sich ihm in den Weg stellt. Schon seine Größe verändert das Schlachtfeld und macht das Gelände zu seinem Vorteil. Elefanten sind nicht von Natur aus aggressiv, doch einmal erzürnt oder in Panik, sind sie kaum aufzuhalten. In düsteren Auslegungen wirken sie wie lebende Zerstörungsmaschinen – schwerfällig im Zorn, aber vernichtend in ihrer Wirkung.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{10} &
-    \foestat{\trans{movement_label}}{4} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{4} &
-    \foestat{\trans{dexterity_label}}{2} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
-\foerule
-\foeaction{Würgen}{8}{Der Elefant würgt das Opfer mit seinem Rüssel.}
-\foeaction{Stampfen}{16}{Das ganze Gewicht des Elefanten lastet auf dem Opfer. Der Angriff verursacht Durchschlag 2, kann aber nur ausgeführt werden ,wenn der Elefant bereits eine Runde neben dem Opfer steht.}
-\end{foe}
-
-\begin{foe}{Adler}
-{\small\itshape Hoch über dem Land zieht der Adler seine Kreise und überblickt mit scharfem Blick jede Bewegung unter sich. Er verschwendet keine Kraft – er wartet auf den richtigen Moment, bevor er in einem schnellen, tödlichen Sturzflug angreift. Seine Fänge treffen mit Präzision und Wucht und greifen die Beute, bevor sie reagieren kann. Selbst ohne Angriff beherrscht seine Präsenz den Himmel, ein ständiger Beobachter, dem man sich kaum entziehen kann. In düsteren Auslegungen wirkt er wie ein unerbittliches Auge des Himmels – fern, geduldig und absolut entschlossen, wenn er zuschlägt.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{2} &
-    \foestat{\trans{movement_label}}{10} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{1} &
-    \foestat{\trans{dexterity_label}}{4} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
-\foerule
-\foeaction{Krallen}{7}{Blutend 1}
-\foeaction{Schnabel}{7}{Durchschlag 1}
-\end{foe}
-
-\begin{foe}{Fledermaus}
-{\small\itshape Von Dachsparren und Höhlendecken stoßen Fledermäuse in rastloser Bewegung herab, geleitet eher von Klang als von Sicht. In unberechenbaren Schwärmen wirbeln sie durch die Luft, verwirren und beunruhigen, und ihre plötzliche Nähe kann selbst Erfahrene erschrecken. Allein sind sie zerbrechlich, doch in der Masse überwältigen sie – kratzen, beißen und erfüllen die Luft mit chaotischer Bewegung. Ihr Auftreten kündet oft von Verfall, Dunkelheit oder vergessenen Orten. In düsteren Auslegungen wirken sie wie lebendige Schatten, die aus der Finsternis hervorbrechen und ebenso schnell wieder verschwinden.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{2} &
-    \foestat{\trans{movement_label}}{5} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{1} &
-    \foestat{\trans{dexterity_label}}{4} &
-    \foestat{\trans{mind_label}}{1}
-\end{tabular*}
-\foerule
-\foeaction{Biss}{2}{Durchschlag 2}
-\end{foe}
-
-\begin{foe}{Wildschwein}
-{\small\itshape Eine brutale und furchtlose Naturgewalt, die für Aggression, Zähigkeit und territoriale Dominanz steht. Wird ein Wildschwein bedroht oder in die Enge getrieben, greift es mit explosiver Geschwindigkeit an und setzt seine Hauer ein, um Gegner aufzuschlitzen und niederzuwalzen. Wildschweine weichen kaum zurück – sie kämpfen kompromisslos weiter, selbst verletzt und im Schmerz. In düsteren Auslegungen wirken sie nahezu unaufhaltsam, getrieben von blinder Wut und dem unerbittlichen Instinkt, Eindringlinge zu vernichten.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{8} &
-    \foestat{\trans{movement_label}}{4} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{3} &
-    \foestat{\trans{dexterity_label}}{1} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
-\foerule
-\foeaction{Rammen}{10}{Durchschlag 1}
-\end{foe}
-
-\begin{foe}{Kamel}
-{\small\itshape Ein widerstandsfähiges Tier rauer Landschaften, das in eine aggressive und gefährliche Form umschlägt. Kamele sind normalerweise zäh und bedächtig, können jedoch unter Stress oder in ihrem Revier äußerst unberechenbar werden und mit kräftigen Bissen, Tritten und plötzlichen Angriffen reagieren. Ihre Ausdauer erlaubt es ihnen, Gegner zu überdauern und Angriffe länger aufrechtzuerhalten, als man erwarten würde. Einmal erzürnt, lassen sie sich kaum einschüchtern – ihre Sturheit schlägt in unerbittliche Feindseligkeit um. In düsteren Auslegungen wirken sie unheimlich – zäh, nachtragend und beunruhigend hartnäckig, als würde die Wüste selbst sich wehren.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{8} &
-    \foestat{\trans{movement_label}}{4} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{2} &
-    \foestat{\trans{dexterity_label}}{2} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
-\foerule
-\foeaction{Biss}{6}{Durchschlag 1}
-\end{foe}
-
-\begin{foe}{Gorilla}
-{\small\itshape Ein massiger und intelligenter Primat, der für kontrollierte Stärke, soziale Dominanz und plötzliche, explosive Gewalt steht. Innerhalb seiner Gruppe meist ruhig, reagiert er bei Bedrohung mit furchteinflößender Kraft und verteidigt Revier und Gefährten mit überwältigender physischer Gewalt. Dominanzgesten – Brusttrommeln, Brüllen, Scheinangriffe – dienen oft als Warnung, doch wenn er angreift, geschieht dies schnell und brutal. Ein Gorilla jagt nicht wie ein Raubtier; er stellt sich der Gefahr und zerschmettert sie. In düsteren Auslegungen wirkt er beinahe bewusst in seinem Zorn – berechnend, beschützend und unaufhaltsam, wenn er entfesselt wird.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{6} &
-    \foestat{\trans{movement_label}}{4} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{2} &
-    \foestat{\trans{dexterity_label}}{3} &
-    \foestat{\trans{mind_label}}{3}
-\end{tabular*}
-\foerule
-\foeaction{Griff}{8}{Das Opfer wird festgehalten und kann sich nur mit einer Kraft Probe befreien.}
-\end{foe}
-
-\begin{foe}{Eule}
-{\small\itshape In den stillen Stunden bewegt sich die Eule dort, wo selbst Geräusche zu verschwinden scheinen. Ihr Flug ist nahezu lautlos, die Schwingen gleiten ohne Vorwarnung durch die Dunkelheit. Geleitet von außergewöhnlichem Gehör nimmt sie Bewegungen wahr, die anderen entgehen, und schlägt mit plötzlicher Präzision von oben zu. Sie verweilt nicht – erscheint nur kurz, um zu greifen, und verschwindet ebenso schnell wieder im Schatten. In düsteren Auslegungen wirkt sie wie eine Beobachterin der Nacht, ungesehen und doch stets präsent, ein Flüstern von Bewegung jenseits der Wahrnehmung.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{2} &
-    \foestat{\trans{movement_label}}{8} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{1} &
-    \foestat{\trans{dexterity_label}}{3} &
-    \foestat{\trans{mind_label}}{4}
-\end{tabular*}
-\foerule
-\foeaction{Schnabel}{6}{Durchschlag 0}
-\end{foe}
-
-\begin{foe}{Gans}
-{\small\itshape An stillen Gewässern und auf offenen Flächen behauptet die Gans ihr Revier mit unerwarteter Entschlossenheit. Was zunächst harmlos wirkt, wird bei Annäherung schnell konfrontativ – sie zischt, breitet die Flügel aus und geht ohne Zögern nach vorn. Mit überraschender Kühnheit verteidigt sie ihr Gebiet und ihren Nachwuchs, hackt mit dem Schnabel zu und schlägt mit kräftigen Flügeln. Rückzug ist nicht ihr erster Impuls – sondern Angriff. In düsteren Auslegungen wirkt sie fast unerbittlich, eine kleine, aber wütende Wächterin, die sich unter keinen Umständen vertreiben lässt.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{2} &
-    \foestat{\trans{movement_label}}{6} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{1} &
-    \foestat{\trans{dexterity_label}}{2} &
-    \foestat{\trans{mind_label}}{3}
-\end{tabular*}
-\foerule
-\foeaction{Biss}{8}{Blutend 1}
-\end{foe}
-
-\begin{foe}{Wilder Hund}
-{\small\itshape Ein unerbittlicher Rudeljäger, der von Koordination, Ausdauer und Instinkt lebt. Wilde Hunde verlassen sich nicht auf reine Stärke – sie siegen durch Zusammenarbeit, Kommunikation und das Zermürben ihrer Beute. Über lange Strecken treiben sie ihr Ziel vor sich her, erzwingen Fehler und isolieren Schwache, bevor sie gemeinsam zuschlagen. Einzelne sind beherrschbar, doch als Rudel werden sie zu einer schnellen, disziplinierten Bedrohung. In düsteren Auslegungen wirken sie unheimlich synchron – wie ein einziger Wille, verteilt auf viele Körper.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{6} &
-    \foestat{\trans{movement_label}}{4} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{2} &
-    \foestat{\trans{dexterity_label}}{2} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
-\foerule
-\foeaction{Biss}{6}{Blutend 1}
-\foeaction{Ruf nach dem Rudel}{6}{Der wilde Hund ruft nach seinem Rudel. Nach 1W3 Kampfrunden erscheinen weitere wilde Hunde entsprechend der Erfolge dieses Wurfs.}
-\end{foe}
-
-\begin{foe}{Riesenkrabbe}
-{\small\itshape Über Gezeitenflächen und entlang zerklüfteter Küsten bewegt sich die Riesenkrabbe mit beunruhigender Zielstrebigkeit. Ihr schwerer Panzer hält selbst kräftige Schläge ab, während ihre gewaltigen Scheren mit zermalmender Kraft zuschnappen und Knochen wie Rüstung brechen können. Sie stürmt nicht blind voran – jede Bewegung ist bedacht, während sie sich nähert und sich zugleich mit erhobenen Scheren schützt. In ihrem Revier ist der Untergrund tückisch, und die Flucht wird durch das Gelände erschwert, das sie bestens kennt. In düsteren Auslegungen wirkt sie wie eine lebende Bastion der Küste – unnachgiebig, fremdartig und darauf ausgelegt, Unvorsichtige einem langsamen, unausweichlichen Ende entgegenzuführen.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{6} &
-    \foestat{\trans{movement_label}}{6} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{2} &
-    \foestat{\trans{dexterity_label}}{2} &
-    \foestat{\trans{mind_label}}{1}
-\end{tabular*}
-\foerule
-\foeaction{Klauen}{10}{\textit{Dad-a-chum? Dum-a-chum? Ded-a-chek? Did-a-chick?}}
-\end{foe}
-
-\begin{foe}{Wolf}
-{\small\itshape Ein räuberischer Jäger der Wildnis, der für Geduld, Instinkt und Zusammenarbeit steht. Wölfe treten selten allein auf, sondern jagen im Rudel, prüfen ihre Beute auf Schwäche und schlagen erst dann zu. Sie meiden unnötige Risiken, kreisen ihr Ziel ein, zermürben es und greifen an, wenn der Vorteil sicher ist. In düsteren Auslegungen wirken sie unnatürlich klug, unerbittlich oder beunruhigend furchtlos.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{4} &
-    \foestat{\trans{movement_label}}{5} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{2} &
-    \foestat{\trans{dexterity_label}}{3} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
-\foerule
-\foeaction{Biss}{7}{Blutend 1}
-\end{foe}
-
-\begin{foe}{Spinne}
-{\small\itshape Ein geduldiger und methodischer Jäger, der für Regungslosigkeit, Präzision und das Einfangen steht. Die giftige Spinne wartet verborgen in Netzen oder dunklen Winkeln und schlägt nur zu, wenn ihre Beute gefangen oder wehrlos ist. Ihr Gift schwächt oder lähmt, sodass ein Entkommen kaum möglich ist. Anders als verfolgenden Jägern gehört ihr die Umgebung selbst – sie macht den Raum zur Falle. In düsteren Auslegungen wirkt sie berechnend und fremdartig, eine lautlose Architektin des Todes, deren Präsenz oft erst bemerkt wird, wenn es zu spät ist.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{2} &
-    \foestat{\trans{movement_label}}{2} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{1} &
-    \foestat{\trans{dexterity_label}}{3} &
-    \foestat{\trans{mind_label}}{1}
-\end{tabular*}
-\foerule
-\foeaction{Biss}{4}{Vergiftet 1, Durchschlag 1}
-\end{foe}
-
-\begin{foe}{Riesenkraken}
-{\small\itshape Aus der Tiefe entfaltet sich etwas Großes und Geduldiges. Der Riesenkalmar ist ein Meister der Tarnung, verschmilzt mit Fels und Riff, bis er sich entscheidet zu handeln. Seine Intelligenz wirkt beunruhigend – prüfend, tastend, lernend. Wenn er zuschlägt, dann mit plötzlicher Reichweite, umschlingt seine Beute mit kraftvollen Armen und zieht sie in einen erdrückenden, unausweichlichen Griff. Das Wasser selbst wird zur Waffe, verschleiert Sicht und Orientierung. In düsteren Auslegungen wirkt er uralt und wachsam, ein lauernder Verstand in der Tiefe, der auf den richtigen Moment wartet.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{10} &
-    \foestat{\trans{movement_label}}{4} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{3} &
-    \foestat{\trans{dexterity_label}}{3} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
-\foerule
-\foeaction{Würgegriff}{10}{Das Opfer ist gegriffen und erleidet jede Kampfrunde 2 Wunden. Es kann sich in seiner Kampfrunde mit einer Kraft Probe befreien.}
-\end{foe}
-
-\begin{foe}{Bär}
-{\small\itshape Eine gewaltige und widerstandsfähige Naturgewalt, die für rohe Stärke, Ausdauer und territoriale Wut steht. Anders als schnelle Jäger verlässt sich der Bär nicht auf Geschwindigkeit oder Heimlichkeit – einmal aufgebracht, überwältigt er seine Gegner durch schiere Kraft und unerbittliche Härte. Meist wirkt er gleichgültig, doch bei Bedrohung oder zur Verteidigung seines Reviers wird er zu einer verheerenden Macht. In düsteren Auslegungen erscheint er nahezu unaufhaltsam – die Verkörperung urtümlicher Raserei.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{8} &
-    \foestat{\trans{movement_label}}{3} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{3} &
-    \foestat{\trans{dexterity_label}}{2} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
-\foerule
-\foeaction{Biss}{8}{Blutend 2}
-\foeaction{Krallen}{8}{Blutend 1}
-\end{foe}
-
-\begin{foe}{Krokodil}
-{\small\itshape Ein geduldiger, urtümlicher Lauerjäger, der für Regungslosigkeit, Präzision und plötzliche, überwältigende Gewalt steht. Halb im Wasser verborgen, nahezu unsichtbar, schlägt er in einem Augenblick zu, wenn Beute dem Ufer zu nahe kommt. Sein Griff ist unerbittlich – einmal gepackt, gibt es kaum ein Entkommen. Krokodile verfolgen ihre Beute nicht weit; sie beherrschen die Grenze zwischen Land und Wasser und verwandeln sicheren Boden in eine tödliche Falle. In düsteren Auslegungen wirken sie uralt und berechnend, als hätte das Wasser selbst Zähne.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{6} &
-    \foestat{\trans{movement_label}}{4} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{2} &
-    \foestat{\trans{dexterity_label}}{2} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
-\foerule
-\foeaction{Biss}{10}{Das Opfer kann sich nur mit einer Kraft Probe aus dem Biss befreien. Das Krokodil zieht gerne Opfer unter Wasser, wenn dies möglich ist.}
-\end{foe}
-
-\begin{foe}{Hai}
-{\small\itshape Unter der Oberfläche bewegt sich der Hai mit lautloser Sicherheit und nimmt wahr, was unsichtbar bleibt. Er stürzt sich nicht blind auf seine Beute – er kreist, prüft und nähert sich mit kalkulierter Entschlossenheit. Ein plötzlicher Angriff beendet die Begegnung in einem Augenblick aus Bewegung und Blut, bevor er wieder in der Tiefe verschwindet. In seinem Element gibt es keinen festen Halt und kaum ein Entkommen. In düsteren Auslegungen wirkt er wie eine unsichtbare Macht der Tiefe, angezogen von Schwäche und Unruhe – als hätte sich das Wasser selbst gegen seine Beute gewandt.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{8} &
-    \foestat{\trans{movement_label}}{6} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{2} &
-    \foestat{\trans{dexterity_label}}{3} &
-    \foestat{\trans{mind_label}}{1}
-\end{tabular*}
-\foerule
-\foeaction{Biss}{10}{Durchschlag 1}
-\end{foe}
-
-\begin{foe}{Hyene}
-{\small\itshape Ein listiger Aasfresser und Gelegenheitsjäger, der dort überlebt, wo andere scheitern. Die Hyäne lebt von Anpassungsfähigkeit, Ausdauer und rücksichtsloser Zweckmäßigkeit und meidet oft den direkten Angriff, bis sich eine Schwäche zeigt. Sie prüfen ihre Beute unermüdlich, zermürben sie und nutzen jede Gelegenheit aus. Ihre unheimlichen Laute und ihr verstörendes Auftreten verleihen ihnen einen beinahe widernatürlichen Ruf. In düsteren Auslegungen wirken sie spöttisch und grausam – Kreaturen, die sich am Verfall und am Untergang anderer laben.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{4} &
-    \foestat{\trans{movement_label}}{4} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{1} &
-    \foestat{\trans{dexterity_label}}{3} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
-\foerule
-\foeaction{Biss}{8}{Blutend 1}
-\end{foe}
-
-\begin{foe}{Löwe}
-{\small\itshape Ein dominanter Jäger, der für Stärke, Autorität und tödliche Präzision steht. Anders als ausdauernde Rudeljäger verlässt er sich auf kurze, überwältigende Angriffe, oft aus dem Hinterhalt, oder behauptet sein Revier allein durch seine Präsenz. Ein Löwe jagt nicht endlos – er entscheidet, wann die Jagd beginnt und endet. In düsteren Auslegungen wirkt er königlich und furchteinflößend, ein Sinnbild von Macht, das keinen Widerspruch duldet.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{6} &
-    \foestat{\trans{movement_label}}{4} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{3} &
-    \foestat{\trans{dexterity_label}}{2} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
-\foerule
-\foeaction{Biss}{8}{Durchschlag 1, Blutend 1}
-\foeaction{Krallen}{6}{Piercing 1, Bleeding 2}
-\end{foe}
-
-
-\section{Mensch}
-
-
-\begin{foe}{Kultist}
-{\small\itshape Ein Kultist, Angehöriger irgendeines dunklen Kultes. Sie verehren eine dunkle Gottheit, einen mächtigen Außerirdischen, oder einfach ein Lamm. Sie sind nicht besonders klug, dafür sind sie viele. Und sie können mit einer Uzi umgehen. Vermutlich essen sie auch Kinder!\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{10} &
-    \foestat{\trans{movement_label}}{4} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{2} &
-    \foestat{\trans{dexterity_label}}{2} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
-\foerule
-\foeaction{Ritualdolch}{8}{Blutend 1}
-\foeaction{Pistole}{6}{Durchschlag 0}
-\end{foe}
-
-
-\section{Mechanisch}
-
-
-\begin{foe}{Alienspinne}
-{\small\itshape Die Spinne ist ein mechanisches Wesen in Form einer Spinne, welches von einer unbekannten Macht erschaffen wurde. Die Spinnen treten in der Regel in Gruppen auf und sind größtenteils harmlos, können allerdings mit einem mechanischen Gebiss beissen.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{3} &
-    \foestat{\trans{movement_label}}{7} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{1} &
-    \foestat{\trans{dexterity_label}}{3} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
-\foerule
-\foetrait{\trans{resistances_label}}{Feuer, Schock}
-\foerule
-\foeaction{Biss}{3}{Geschockt 1}
-\end{foe}
-
-\begin{foe}{Minoische Statue}
-{\small\itshape Die Statue eines Minotaurenwächters, fein gearbeitet und lebensgroß. Sie kann durch Minaos Torq zum Leben erweckt werden.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{8} &
-    \foestat{\trans{movement_label}}{2} &
-    \foestat{\trans{stress_label}}{0\,/\,1} \\[0.6ex]
-    \foestat{\trans{strength_label}}{3} &
-    \foestat{\trans{dexterity_label}}{1} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
-\foerule
-\foetrait{\trans{resistances_label}}{Magie, Feuer, Gift, Schock}
-\foerule
-\foeaction{Schwerthieb}{6}{Durchschlag 1}
-\end{foe}
-
-\begin{foe}{Ultra Bot 5000}
-{\small\itshape Der Ultra Bot 5000 wurde als Kampfroboter in viktorianischer Zeit vom NEXUS erforscht. Das Projekt wurde jedoch später fallen gelassen. Nicht nur war der Roboter sehr behäbig und langsam, sein elektronischer Antrieb war der Zeit weit voraus, und die Batterie reichte nicht lange genug, um im Kampfeinsatz tauglich zu sein.\par}
-\foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{12} &
-    \foestat{\trans{movement_label}}{3} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{5} &
-    \foestat{\trans{dexterity_label}}{1} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
-\foerule
-\foetrait{\trans{resistances_label}}{Feuer, Schock}
-\foerule
-\foeaction{Bajonett}{8}{Durchschlag 1}
-\foeaction{12mm Kanone}{8}{Durchschlag 1}
+\foeaction{Energiestrahl}{9}{Ein Strahl aus Energie aus den Augen des Vorboten verursacht Durchschlag 2. Die Treffer können in einer geraden Linie auf Opfer aufgeteilt werden und können kritische Treffer verursachen.}
+\foeaction{Schock}{8}{Der Vorbote verursacht um sich herum eine Schockwelle mit einem Radius von 1W6 Metern. Die Schockwelle hat Durchschlag 1. Sie verursacht bei jedem Opfer, das eine Wunde hingenommen hat, den Zustand Geschockt 1. Sie kann keine kritischen Treffer verursachen.}
 \end{foe}
 
 
@@ -770,93 +304,1602 @@
 
 
 \begin{foe}{Werwolf}
-{\small\itshape Der Werwolf ist ein Lebewesen, halb Wolf, halb Mensch. Bei Vollmond verwandelt sich der bis dahin normale Mensch in einen Wolf, welcher jedoch bis zu zwei Schritt groß werden kann und äußerst aggressiv ist. Jeder kann ein Werwolf werden, sobald er von einem bereits infizierten Werfolf gebissen wird.\par}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape Der Werwolf ist ein Lebewesen, halb Wolf, halb Mensch. Bei Vollmond verwandelt sich der bis dahin normale Mensch in einen Wolf, welcher jedoch bis zu zwei Schritt groß werden kann und äußerst aggressiv ist. Jeder kann ein Werwolf werden, sobald er von einem bereits infizierten Werwolf gebissen wird.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Jagt bei Vollmond, fällt über alles her, was ihm begegnet, und flieht erst, wenn er schwer verwundet ist.}
 \foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{12} &
-    \foestat{\trans{movement_label}}{8} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{5} &
-    \foestat{\trans{dexterity_label}}{3} &
-    \foestat{\trans{mind_label}}{3}
-\end{tabular*}
+\foestats{12}{8}{}{--}{5}{3}{3}
+\foerule
+\foefeature{Biss des Werwolfs}{\trans{foe_feature_passive}}{Wer vom Biss verwundet wird, ist angesteckt und verwandelt sich beim nächsten Vollmond selbst in einen Werwolf.}
 \foerule
 \foeaction{Biss}{8}{Durchschlag 1, Blutend 1}
 \foeaction{Krallen}{8}{Blutend 1}
 \end{foe}
 
-\begin{foe}{Kompostfee}
-{\small\itshape Die Kompostfee ist ein sonderbares, magisches Wesen. Sie lebte einst im Kompost der Hexe Mare, im Mittelalter auf der Erde, unweit der Stadt Aquisgrani. Mare und sie verbinden ein besonderes Band, welches auch auf magische Weise geprägt ist.\par}
+
+\section{Mechanisch}
+
+
+\begin{foe}{Alienspinne}
+\foebadges{\foebadge{Scherge}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 6}}
+{\small\itshape Die Alienspinne ist eine Maschine der Mi-Go in Form einer Spinne, aus gebogenem, dunklem Metall. Alienspinnen treten in der Regel in Gruppen auf und sind größtenteils harmlos, können aber mit einem mechanischen Gebiss beißen. Vermutlich sind sie Späher der Mi-Go.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Späht für die Mi-Go, schwärmt in Gruppen aus und beißt nur, wenn man sie fangen oder zertreten will.}
 \foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{2} &
-    \foestat{\trans{movement_label}}{8} &
-    \foestat{\trans{stress_label}}{--} \\[0.6ex]
-    \foestat{\trans{strength_label}}{2} &
-    \foestat{\trans{dexterity_label}}{5} &
-    \foestat{\trans{mind_label}}{3}
-\end{tabular*}
+\foestats{1}{7}{}{--}{1}{3}{2}
 \foerule
-\foetrait{\trans{resistances_label}}{Magie}
+\foetrait{\trans{resistances_label}}{Feuer, Schock}
 \foerule
-\foeaction{Energiekugel}{2}{Durchschlag 2, Geschockt 1}
+\foeaction{Biss}{5}{Geschockt 1}
+\end{foe}
+
+\begin{foe}{Gepanzertes Fahrzeug}
+\foebadges{\foebadge{Solo}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape Ein schwarzer Geländewagen mit Panzerplatten, Panzerglas und einer fernbedienten Waffe auf dem Dach, wie ihn Polizei, Militär und private Sicherheitsfirmen fahren. Er schiebt Barrikaden beiseite und dient den Leuten dahinter als rollende Deckung.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Rollt vor den eigenen Leuten her, hält mit der Dachwaffe Straßen und Plätze frei und zieht sich zurück, wenn ein Reifen platzt oder es auf Sprengstoff trifft.}
+\foerule
+\foestats{40}{15}{}{0\,/\,1}{5}{1}{2}
+\foetrait{\trans{protection_label}}{\foeshield{N}\,\foeshield{N}\,\foeshield{N}\,\foeshield{N}\,\foeshield{K}\,\foeshield{K}\,}
+\foerule
+\foetrait{\trans{resistances_label}}{Gift}
+\foerule
+\foefeature{Besatzung}{\trans{foe_feature_passive}}{Im Fahrzeug sitzen zwei bis vier Leute. Fällt das Fahrzeug, so steigen sie aus und kämpfen weiter.}
+\foefeature{Schwachstellen}{\trans{foe_feature_passive}}{Wer gezielt auf Reifen oder Sichtschlitze schießt, hat einen um 2 erhöhten Mindestwurf, das Fahrzeug kann gegen diese Treffer aber keinen Schutz einsetzen.}
+\foerule
+\foeaction{Dachwaffe}{11}{Durchschlag 2, Feuerstoß}
+\foeaction{Rammen}{9}{Wucht 3}
+\end{foe}
+
+\begin{foe}{Kampfdrohne}
+\foebadges{\foebadge{Solo}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape Eine militärische Drohne mit starren Flügeln, so groß wie ein Kleinflugzeug, mit Raketen unter den Tragflächen und einer Bordkanone unter dem Rumpf. Sie fliegt tief und schnell über ein Dorf oder eine Straße und wird von einem Piloten gesteuert, der viele Kilometer entfernt sitzt.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Kreist über dem Einsatzgebiet, greift jedes Ziel an, das ihr Pilot markiert, und dreht ab, wenn sie die Hälfte ihrer Wunden verloren oder keine Raketen mehr hat.}
+\foerule
+\foestats{45}{20}{}{0\,/\,1}{3}{4}{3}
+\foerule
+\foetrait{\trans{resistances_label}}{Gift}
+\foetrait{\trans{weaknesses_label}}{Schock}
+\foerule
+\foefeature{In der Luft}{\trans{foe_feature_passive}}{Die Drohne fliegt so hoch, dass nur Schusswaffen sie erreichen. Fernkampfangriffe gegen sie haben einen um 1 erhöhten Mindestwurf.}
+\foefeature{Ferngesteuert}{\trans{foe_feature_passive}}{Wird ihre Funkverbindung gestört, so hat sie nur noch eine Aktion je Kampfrunde und fliegt nach 1W3 Kampfrunden zu ihrer Basis zurück.}
+\foerule
+\foeaction{Rakete}{11}{Durchschlag 3. Trifft alle im Umkreis von fünf Metern um das Ziel. Zwei je Kampf.}
+\foeaction{Bordkanone}{10}{Durchschlag 2, Feuerstoß}
+\end{foe}
+
+\begin{foe}{Messinggeschütz}
+\foebadges{\foebadge{Schütze}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Ein zimmerhohes automatisches Geschütz aus golden glänzendem Messing mit drei dicken Läufen und einem runden Sensorauge aus rotem Glas. Solche Geschütze hat der NEXUS im 18. Jahrhundert zur Bewachung seiner Anlagen gebaut, und manche laufen nach all den Jahren noch mit Notstrom. Bevor es schießt, macht es ein mechanisches Ti-Dit und richtet sich langsam aus. Wer schnell ist oder sich versteckt, kommt vorbei. Es bewegt sich nicht vom Fleck.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Richtet sich auf jedes Ziel aus, das es sieht, feuert eine Salve und hört erst auf, wenn ihm der Strom ausgeht.}
+\foerule
+\foestats{12}{0}{}{0\,/\,1}{0}{2}{0}
+\foerule
+\foetrait{\trans{resistances_label}}{Gift, Kälte, Schock}
+\foetrait{\trans{weaknesses_label}}{Aktionen stehlen}
+\foerule
+\foefeature{Ausrichten}{\trans{foe_feature_action}}{Das Geschütz dreht sich zu einem Ziel, das es sieht, und macht Ti-Dit. Wer sich bis zur nächsten Runde mit einer Probe auf Heimlichkeit oder Athletik außer Sicht bringt, entgeht der Salve.}
+\foerule
+\foeaction{Salve}{6}{Durchschlag 3. Drei Schüsse großen Kalibers auf ein Ziel. Nur möglich, wenn das Geschütz sich in der Runde davor ausgerichtet hat. Wer das Ti-Dit hört und eine Probe auf Auffassungsgabe besteht, darf als Reaktion in Deckung gehen (Zustand In der Hocke) oder sich um Schnelligkeit Meter bewegen.}
+\end{foe}
+
+\begin{foe}{Überwachungsdrohne}
+\foebadges{\foebadge{Unterstützer}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Ein kleiner Quadrocopter mit vier Rotoren und einer Kamera unter dem Rumpf, der summend über Dächern und Höfen steht. Was er sieht, landet in Echtzeit auf dem Bildschirm seines Piloten, und der gibt es an seine Leute weiter.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Beobachtet aus der Höhe, meldet jede Bewegung an ihren Piloten und fliegt davon, sobald jemand auf sie schießt.}
+\foerule
+\foestats{6}{10}{}{--}{1}{4}{3}
+\foerule
+\foetrait{\trans{resistances_label}}{Gift}
+\foetrait{\trans{weaknesses_label}}{Schock}
+\foerule
+\foefeature{Klein und wendig}{\trans{foe_feature_passive}}{Fernkampfangriffe gegen die Drohne haben einen um 1 erhöhten Mindestwurf.}
+\foerule
+\foeaction{Markieren}{5}{Kein Schaden. Das Ziel ist markiert. Verbündete der Drohne bekommen auf Angriffe gegen das Ziel einen Würfel mehr je Erfolg, höchstens drei, bis das Ziel außer Sicht der Drohne ist.}
+\end{foe}
+
+\begin{foe}{Ultra Bot 5000}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape Der Ultra Bot 5000 ist ein Kampfroboter aus Messing, an dem Henry Nébuleux Pascal seit 1709 für den NEXUS baut. Im Januar 1709 fehlen ihm noch die Beine, und Pascal zieht ihn auf einem Bollerwagen hinter sich her. Fertig gebaut ist er behäbig und langsam, wird über eine Fernbedienung gesteuert und kämpft mit einem Bajonett und einer Kanone vom Kaliber zwölf Millimeter. Seine Batterie ist nach 1W6+2 Runden leer.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Kämpft dort, wohin ihn die Fernbedienung schickt, und bleibt stehen, sobald seine Batterie leer ist.}
+\foerule
+\foestats{12}{3}{}{--}{5}{1}{2}
+\foerule
+\foetrait{\trans{resistances_label}}{Feuer, Schock}
+\foerule
+\foefeature{Batterie}{\trans{foe_feature_passive}}{Nach 1W6+2 Runden ist die Batterie leer, und der Ultra Bot bleibt stehen.}
+\foerule
+\foeaction{Bajonett}{8}{Durchschlag 1}
+\foeaction{12mm Kanone}{8}{Durchschlag 1}
+\end{foe}
+
+\begin{foe}{Wachroboter}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Ein Sicherheitsroboter etwa in Menschengröße, der nachts feste Runden durch Lagerhallen, Rechenzentren und Firmengelände dreht. Er hat Kameras und Wärmesensoren im Kopf, einen Lautsprecher für Warnungen und einen Elektroschocker im Arm.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Folgt seiner Route, fordert Unbefugte zum Gehen auf, setzt sie mit dem Schocker fest und meldet alles an die Zentrale, gibt aber erst auf, wenn er ausfällt.}
+\foerule
+\foestats{8}{4}{}{--}{4}{2}{3}
+\foerule
+\foetrait{\trans{resistances_label}}{Gift}
+\foetrait{\trans{weaknesses_label}}{Schock}
+\foerule
+\foefeature{Sensoren}{\trans{foe_feature_passive}}{Der Roboter sieht im Dunkeln und durch Rauch. Wer sich mit Heimlichkeit an ihm vorbeischleichen will, braucht einen Erfolg mehr.}
+\foefeature{Nach Protokoll}{\trans{foe_feature_passive}}{Wer einen gültigen Ausweis vorzeigt oder im System als Mitarbeiter eingetragen ist, wird nicht angegriffen.}
+\foerule
+\foeaction{Elektroschocker}{7}{Geschockt 2}
+\foeaction{Greifarm}{6}{Wucht 1}
+\end{foe}
+
+
+\section{Mensch}
+
+
+\begin{foe}{Anwalt}
+\foebadges{\foebadge{Sozial}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape Ein Anwalt im teuren Anzug mit einer Aktentasche, der lächelt, während er droht. Er vertritt Konzerne, reiche Leute oder deren Handlanger und taucht genau dann auf, wenn jemand etwas gegen seinen Mandanten in der Hand hat.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will seinen Mandanten schützen und Zeit gewinnen, redet, droht mit Klagen und der Presse, ruft bei Gewalt sofort die Polizei und kämpft nie selbst.}
+\foerule
+\foestats{9}{4}{}{--}{2}{2}{4}
+\foerule
+\foefeature{Kennt das Gesetz}{\trans{foe_feature_passive}}{Überzeugen und Politik wirken bei ihm nur mit Beweisen oder einer Rechtslage, die ihm schadet. Einschüchtern und Attraktivität wirken nicht. Geld wirkt, wenn es mehr ist, als sein Mandant zahlt.}
+\foefeature{Einspruch}{\trans{foe_feature_reaction}}{Legt ein Charakter in seiner Gegenwart eine Probe auf Überzeugen, Politik oder Einschüchtern ab, so hebt er als Reaktion einen Erfolg davon auf.}
+\foerule
+\foeaction{Kreuzverhör}{6}{Kein Schaden. Das Ziel wirft Empathie gegen seine Erfolge. Hat es weniger, so verstrickt es sich in einen Widerspruch, den der Anwalt später gegen es verwendet.}
+\end{foe}
+
+\begin{foe}{Aufgebrachte Menge}
+\foebadges{\foebadge{Schwarm}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 20}}
+{\small\itshape Eine aufgebrachte Menge sind zwanzig oder mehr Leute, die sich gegenseitig anstacheln, mit Fäusten, Knüppeln, Steinen und Fackeln. Kaum einer von ihnen würde allein angreifen, aber in der Menge fühlt sich jeder im Recht. Ein guter Redner kann sie aufhalten. Wird einer von ihnen verletzt, so wird die Menge wütender.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will jemanden bestrafen oder vertreiben, drängt auf ihn zu, wirft und schlägt und zerstreut sich, wenn die Stimmung kippt oder das Ziel verschwunden ist.}
+\foerule
+\foestats{15}{4}{}{--}{2}{2}{2}
+\foerule
+\foefeature{Stimmung}{\trans{foe_feature_passive}}{Ein Charakter kann mit einer Aktion zur Menge sprechen und auf Überzeugen oder Einschüchtern würfeln. Jeder Erfolg verursacht bei der Menge eine Wunde, weil Leute aufgeben und nach Hause gehen.}
+\foefeature{Niedertrampeln}{\trans{foe_feature_passive}}{Wer im Raum der Menge am Boden liegt, nimmt zu Beginn jeder Kampfrunde der Menge eine Wunde.}
+\foerule
+\foeaction{Fäuste und Knüppel}{5}{Wucht 1}
+\end{foe}
+
+\begin{foe}{Auftragsmörder}
+\foebadges{\foebadge{Lauerer}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape Ein unauffälliger Mann im dunklen Anzug, den man im Hotelfoyer oder auf einem Empfang leicht für einen Gast hält. Unter dem Jackett trägt er eine Pistole, auf die er in Ruhe einen Schalldämpfer schraubt, bevor er sich seinem Ziel nähert.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will sein Ziel töten und unerkannt verschwinden, schlägt im Gedränge oder aus dem Hinterhalt zu und bricht ab, sobald man ihn erkannt hat.}
+\foerule
+\foestats{9}{4}{}{--}{3}{4}{3}
+\foerule
+\foefeature{Aus dem Nichts}{\trans{foe_feature_passive}}{Greift er ein Ziel an, das ihn noch nicht bemerkt hat, so bekommt er drei Würfel mehr.}
+\foerule
+\foeaction{Pistole mit Schalldämpfer}{9}{Durchschlag 1. Der Schuss ist im Nebenraum kaum zu hören.}
+\foeaction{Messer}{8}{Blutend 2}
+\end{foe}
+
+\begin{foe}{Bandenführer}
+\foebadges{\foebadge{Anführer}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Ein Bandenführer hält eine Bande aus Dieben, Schlägern und Handlangern zusammen. Seine Leute bleiben, weil er gut zahlt und weil er nichts vergisst. Er hat ein Revier, ein paar Straßenzüge, einen Hafen oder ein Tal, und zieht dort seinen Anteil ein. Selbst kämpft er nur, wenn er muss, und nie ohne seine Leute.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will sein Revier und seine Leute behalten, lässt die Handlanger vorgehen, ruft Verstärkung und verhandelt, sobald der Kampf ihn mehr kostet, als er bringt.}
+\foerule
+\foestats{10}{4}{}{0\,/\,1}{3}{3}{3}
+\foerule
+\foefeature{Verstärkung}{\trans{foe_feature_action}}{Der Bandenführer pfeift oder ruft. In 1W3 Kampfrunden treffen 1W3+1 Handlanger ein, falls welche in der Nähe sind.}
+\foefeature{Vorschieben}{\trans{foe_feature_reaction}}{Wird der Bandenführer angegriffen und steht ein Scherge neben ihm, so trifft der Angriff stattdessen den Schergen.}
+\foerule
+\foeaction{Nahkampfwaffe}{7}{Blutend 1}
+\foeaction{Fernkampfwaffe}{6}{Durchschlag 1}
+\end{foe}
+
+\begin{foe}{Behördenagent}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape Ein Agent von Polizei oder Geheimdienst in dunklem Anzug, mit Dienstausweis und Notizbuch, der Vorfällen nachgeht, die keiner erklären kann. Er stößt auf Zeugen, denen der Erinnerungskorrektor Stunden genommen hat, auf Fotos ohne Erklärung und auf Ausweise von Instituten, die es nicht gibt, und ahnt, dass jemand dahintersteckt. Mit der Abteilung V gerät er aneinander, weil er dort auftaucht, wo sie gerade aufräumt.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will wissen, wer hinter den Vorfällen steckt, beobachtet lieber, als zu schießen, nimmt fest, wen er fassen kann, und zieht sich zurück, sobald Außerirdische auftauchen.}
+\foerule
+\foestats{11}{4}{}{--}{3}{3}{3}
+\foerule
+\foefeature{Die Akte}{\trans{foe_feature_passive}}{Der Agent notiert und fotografiert alles. Den Erinnerungskorrektor kann man bei ihm einsetzen, seine Akte bleibt aber, und nach ein paar Tagen steht er wieder vor der Tür.}
+\foefeature{Verstärkung}{\trans{foe_feature_action}}{Er ruft Verstärkung. In 1W6 Runden treffen zwei Polizisten oder Kollegen ein, falls welche in der Nähe sind.}
+\foerule
+\foeaction{Dienstpistole}{9}{Durchschlag 1.}
+\foeaction{Festnahme}{7}{Kein Schaden. Bei zwei oder mehr Erfolgen legt er dem Ziel Handschellen an. Es kommt nur mit einem Schlüssel oder einer Probe auf Akrobatik mit zwei Erfolgen wieder frei.}
+\end{foe}
+
+\begin{foe}{Besessener}
+\foebadges{\foebadge{Sozial}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Ein Mensch mit schwarzen Augen und einem Grinsen, das nicht zu seinem Gesicht passt. Er spricht mit fremder Stimme, weiß Dinge, die er nicht wissen kann, und lacht an den falschen Stellen. Meist sitzt er still da und wartet, bis jemand mit ihm redet.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Das Wesen in ihm will Angst und Streit säen, trifft die Charaktere mit ihren Geheimnissen, kämpft nur, wenn man es austreiben will, und gibt lieber den Körper auf, als sich vertreiben zu lassen.}
+\foerule
+\foestats{6}{4}{}{1\,/\,3}{3}{2}{3}
+\foerule
+\foefeature{Was hilft}{\trans{foe_feature_passive}}{Mit dem Wesen lässt sich nicht verhandeln, Überzeugen, Täuschen und Betrügen und Einschüchtern wirken nicht. Eine gelungene Probe auf Empathie holt für eine Runde den Menschen nach vorn, mit dem man dann reden kann. Austreiben lässt sich das Wesen mit einer Probe auf Religion, die drei Erfolge braucht.}
+\foefeature{Geliehener Körper}{\trans{foe_feature_passive}}{Jede Wunde am Besessenen trifft den Menschen darunter. Fällt er, so verlässt ihn das Wesen und fährt in einen anderen Menschen in der Nähe, der keine Probe auf Willenskraft besteht.}
+\foerule
+\foeaction{Fremde Kraft}{4}{Wucht 2. Der Besessene packt und schleudert sein Ziel, stärker, als sein Körper aussieht.}
+\foeaction{Geheimnis}{4}{Kein Schaden. Er spricht ein Geheimnis eines Charakters aus, das er nicht wissen kann. Der Charakter muss eine Probe auf Willenskraft bestehen oder bekommt zwei Punkte Stress.}
+\end{foe}
+
+\begin{foe}{Einbrecher}
+\foebadges{\foebadge{Lauerer}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Ein schwarz gekleideter Einbrecher mit Handschuhen und einem Brecheisen, der nachts Fenster und Kellertüren aufhebelt. Er kennt die üblichen Alarmanlagen und hat sich den Fluchtweg angesehen, bevor er hineingeht.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will Wertsachen und keinen Kampf, flieht beim ersten verdächtigen Geräusch und schlägt nur zu, wenn ihm jemand den Weg versperrt.}
+\foerule
+\foestats{6}{5}{}{--}{2}{4}{3}
+\foerule
+\foefeature{Leise}{\trans{foe_feature_passive}}{Solange er nicht angreift, braucht man für eine Probe auf Wahrnehmung drei Erfolge, um ihn zu bemerken.}
+\foefeature{Abhauen}{\trans{foe_feature_reaction}}{Wird er entdeckt, so bewegt er sich als Reaktion bis zu acht Meter weit, meist durch ein Fenster oder über eine Mauer.}
+\foerule
+\foeaction{Brecheisen}{7}{Wucht 1}
+\end{foe}
+
+\begin{foe}{Einsatzleiter}
+\foebadges{\foebadge{Anführer}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Ein Einsatzleiter mit Headset und Funkgerät, der an einem Einsatzfahrzeug steht und Befehle gibt. Er führt Polizisten, Soldaten oder einen Sicherheitsdienst und hat den Lageplan im Kopf.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will den Einsatz ohne Verluste auf der eigenen Seite beenden, führt von hinten über Funk, setzt auf Übermacht und Verhandlung und bricht ab, wenn Unbeteiligte in Gefahr geraten.}
+\foerule
+\foestats{10}{4}{}{--}{3}{3}{4}
+\foerule
+\foefeature{Befehl}{\trans{foe_feature_action}}{Ein Verbündeter, der ihn über Funk hört, führt sofort eine Aktion aus.}
+\foefeature{Verstärkung anfordern}{\trans{foe_feature_action}}{Einmal je Kampf. In 1W3+1 Kampfrunden treffen vier Streifenpolizisten oder zwei SEK-Beamte ein.}
+\foerule
+\foeaction{Pistole}{7}{Durchschlag 1}
+\end{foe}
+
+\begin{foe}{Enthüllungsjournalistin}
+\foebadges{\foebadge{Sozial}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Eine Journalistin mit Kamera und Notizbuch, die einer Geschichte nachgeht und dafür auch nachts an Orten auftaucht, an denen sie nichts verloren hat. Sie stellt unangenehme Fragen und fotografiert, bevor jemand sie daran hindern kann.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will die Geschichte und Beweise dafür, folgt der Spur auch an gefährliche Orte und flieht vor Gewalt, filmt vorher aber noch.}
+\foerule
+\foestats{6}{4}{}{--}{1}{3}{4}
+\foerule
+\foefeature{Gute Geschichte}{\trans{foe_feature_passive}}{Wer ihr eine bessere Geschichte oder einen Beweis anbietet, kommt mit Überzeugen oder Politik weit. Einschüchtern wirkt nicht, eine Drohung wird für sie selbst zur Geschichte.}
+\foerule
+\foeaction{Kamera}{4}{Kein Schaden. Für jeden Erfolg hält sie ein Gesicht, ein Kennzeichen oder eine Tat auf Bild fest.}
+\foeaction{Konfrontieren}{4}{Kein Schaden. Sie stellt das Ziel mit laufender Kamera zur Rede. Das Ziel wirft Politik gegen ihre Erfolge, hat es weniger, so sagt es etwas, das am nächsten Tag in der Zeitung steht.}
+\end{foe}
+
+\begin{foe}{Ermittlerin}
+\foebadges{\foebadge{Sozial}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Eine Ermittlerin einer Bundesbehörde im Blazer, die ihren Dienstausweis zeigt, bevor sie die erste Frage stellt. Sie hört genau zu, schreibt alles mit und kommt mit neuen Fragen wieder, wenn eine Antwort nicht zur vorigen passt.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will den Fall lösen und vor Gericht bringen, sammelt geduldig Aussagen, droht mit Vorladung statt mit der Waffe und gibt erst auf, wenn ihr Vorgesetzter sie zurückpfeift.}
+\foerule
+\foestats{6}{4}{}{--}{2}{3}{4}
+\foerule
+\foefeature{Hartnäckig}{\trans{foe_feature_passive}}{Proben auf Überzeugen und Politik wirken bei ihr, wenn man echte Hinweise oder Beweise vorlegt. Einschüchtern wirkt nicht, und ein Bestechungsversuch landet in ihrer Akte.}
+\foerule
+\foeaction{Nachhaken}{4}{Kein Schaden. Das Ziel wirft Täuschen und Betrügen gegen ihre Erfolge. Hat es weniger, so verplappert es sich und sie erfährt eine Sache, die es verbergen wollte.}
+\foeaction{Dienstpistole}{4}{Durchschlag 1}
+\end{foe}
+
+\begin{foe}{Fanatiker}
+\foebadges{\foebadge{Sozial}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Fanatiker glauben so fest an ihre Sache, sei es ein Gott, ein Prophet oder eine Idee, dass sie dafür alles tun würden. Sie predigen auf Plätzen, an Straßenecken und in Hinterzimmern und finden immer ein paar Leute, die zuhören. Wer ihnen widerspricht, ist für sie ein Feind der Sache.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will Anhänger gewinnen und Feinde der Sache bestrafen, hetzt die Zuhörer auf, statt selbst zu kämpfen, und weicht keinen Schritt, auch wenn es ihn das Leben kostet.}
+\foerule
+\foestats{6}{4}{}{--}{2}{2}{4}
+\foerule
+\foefeature{Unbeirrbar}{\trans{foe_feature_passive}}{Überzeugen, Täuschen und Betrügen sowie Einschüchtern wirken bei ihm nicht. Wer ihm mit Religion oder Historie einen Widerspruch in seiner eigenen Lehre nachweist (drei Erfolge), bringt ihn vor seinen Zuhörern ins Stocken. Empathie verrät, was er wirklich fürchtet.}
+\foerule
+\foeaction{Aufwiegeln}{8}{Der Fanatiker hetzt seine Zuhörer gegen ein Ziel auf. Hören ihm genug Leute zu und erzielt er drei oder mehr Erfolge, so wird aus ihnen eine Aufgebrachte Menge.}
+\foeaction{Nahkampfwaffe}{4}{Blutend 1}
+\end{foe}
+
+\begin{foe}{Fanatiker mit Sprengstoff}
+\foebadges{\foebadge{Lauerer}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Ein Mitglied der Brüder des kriechenden Chaos, das unter Kutte oder Mantel eine Weste mit Sprengstoff trägt. Er wirkt ruhig, fast freundlich, und mischt sich unter die Leute, bis er nah genug ist. Der Kult schickt solche Leute, wo er sich bedroht fühlt und Bewaffnete nicht reichen.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will die Feinde des Kults mit in den Tod nehmen, kommt so nah wie möglich heran und zündet, sobald man ihn erkennt oder angreift.}
+\foerule
+\foestats{6}{4}{}{0\,/\,1}{2}{3}{2}
+\foerule
+\foefeature{Unauffällig}{\trans{foe_feature_passive}}{In einer Menge oder unter einem weiten Mantel erkennt man die Weste nur mit einer Probe auf Wahrnehmung mit zwei Erfolgen.}
+\foefeature{Totmannschalter}{\trans{foe_feature_passive}}{Fällt der Fanatiker, bevor er gezündet hat, so geht die Weste am Ende der Runde mit 4 Würfeln hoch, wenn niemand den Schalter festhält.}
+\foerule
+\foeaction{Sprengweste}{7}{Wucht 2, Durchschlag 1. Nur einmal. Der Fanatiker zündet die Weste und stirbt dabei. Die Treffer lassen sich auf alle im Umkreis von fünf Metern verteilen, Deckung hilft wie gewohnt.}
+\foeaction{Pistole}{5}{Durchschlag 1.}
+\end{foe}
+
+\begin{foe}{Feldscher}
+\foebadges{\foebadge{Unterstützer}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Feldscher flicken Verwundete dort zusammen, wo gekämpft wird, mit Nadel und Faden und wenn es sein muss mit der Säge. Sie haben mehr Wunden gesehen als jeder Soldat und arbeiten auch dann ruhig weiter, wenn neben ihnen geschossen wird. Ein Trupp mit einem Feldscher hält deutlich länger durch.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will seine Leute am Leben halten, bleibt hinter der Linie, versorgt die am schwersten Verwundeten zuerst und ergibt sich, wenn niemand mehr da ist, den er versorgen kann.}
+\foerule
+\foestats{7}{4}{}{--}{2}{3}{4}
+\foerule
+\foefeature{Wieder auf die Beine}{\trans{foe_feature_action}}{Ein gefallener Scherge neben dem Feldscher steht wieder auf und kämpft weiter. Jeden Schergen kann er nur einmal zurückholen.}
+\foerule
+\foeaction{Verbinden}{5}{Ein Verbündeter neben dem Feldscher heilt eine Wunde je Erfolg, höchstens drei, und verliert den Zustand Blutend.}
+\foeaction{Nahkampfwaffe}{5}{Blutend 1}
+\end{foe}
+
+\begin{foe}{Gangmitglied}
+\foebadges{\foebadge{Scherge}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 6}}
+{\small\itshape Junge Leute in Kapuzenpullis, die in Unterführungen, an Tankstellen und vor Imbissbuden herumstehen und das Viertel als ihres betrachten. Sie tragen Messer, einzelne auch eine Pistole, und treten nie allein auf.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will Respekt und das eigene Revier halten, greift nur in der Überzahl an und rennt weg, sobald die Polizei kommt oder die Hälfte der Gruppe am Boden liegt.}
+\foerule
+\foestats{1}{4}{}{--}{2}{3}{2}
+\foerule
+\foeaction{Messer}{6}{Blutend 1}
+\foeaction{Pistole}{5}{Durchschlag 1}
+\end{foe}
+
+\begin{foe}{Hacker}
+\foebadges{\foebadge{Unterstützer}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Ein Mann mit Bartstoppeln und Kapuzenjacke in einem dunklen Raum, nur vom Licht mehrerer Bildschirme beleuchtet. Er sitzt meist weit weg vom Geschehen, in einem Lieferwagen oder einer Wohnung, und lenkt von dort Kameras, Türen und Aufzüge.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will Daten oder Zugang, hilft seinen Leuten über Funk und Netz aus der Ferne und kappt die Verbindung, sobald ihm jemand auf die Spur kommt.}
+\foerule
+\foestats{6}{4}{}{--}{1}{2}{4}
+\foerule
+\foefeature{Lagebild}{\trans{foe_feature_action}}{Er führt seine Leute mit den Bildern der Kameras. Bis zu zwei Verbündete bekommen bis zu seiner nächsten Kampfrunde einen Würfel mehr auf Angriffe und Wahrnehmung.}
+\foefeature{Nicht vor Ort}{\trans{foe_feature_passive}}{Er ist selten dort, wo gekämpft wird. Wer ihn angreifen will, muss ihn zunächst finden, etwa mit einer Probe auf Mechanik an einem Gerät, das er übernommen hat.}
+\foerule
+\foeaction{Eingriff}{5}{Für jeden Erfolg schaltet er ein vernetztes Gerät in der Nähe ab oder ein, etwa Licht, eine Tür, einen Aufzug, eine Kamera, die Alarmanlage oder ein Funkgerät der Charaktere.}
+\end{foe}
+
+\begin{foe}{Handlanger}
+\foebadges{\foebadge{Scherge}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 6}}
+{\small\itshape Handlanger sind die Leute, die ein Bandenführer, ein Gutsherr oder ein Hehler für die grobe Arbeit bezahlt. Sie tragen, was gerade zur Hand ist, meist einen Knüppel oder ein Messer, und treten selten allein auf. Sie kämpfen, solange jemand zusieht, der sie bezahlt.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Tun, wofür sie bezahlt werden, umstellen ihr Ziel und laufen davon, sobald ihr Anführer fällt oder die Hälfte von ihnen am Boden liegt.}
+\foerule
+\foestats{1}{4}{}{--}{2}{2}{2}
+\foerule
+\foeaction{Nahkampfwaffe}{5}{Wucht 1}
+\foeaction{Fernkampfwaffe}{5}{Durchschlag 1}
+\end{foe}
+
+\begin{foe}{Hauptmann}
+\foebadges{\foebadge{Anführer}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape Ein Hauptmann führt eine Kompanie Soldaten, eine Stadtwache oder eine Söldnertruppe. Er gibt Befehle aus der zweiten Reihe, kennt seine Leute beim Namen und weiß, wann ein Gefecht zu gewinnen ist und wann nicht. Solange er steht, halten seine Leute die Ordnung.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will den Auftrag erfüllen und möglichst viele seiner Leute heimbringen, lenkt das Feuer auf den gefährlichsten Gegner und befiehlt den Rückzug, wenn die Hälfte seiner Truppe fällt.}
+\foerule
+\foestats{15}{4}{}{0\,/\,1}{3}{3}{4}
+\foerule
+\foefeature{Befehl}{\trans{foe_feature_action}}{Zwei Verbündete in Rufweite führen sofort je eine Aktion aus.}
+\foefeature{Disziplin}{\trans{foe_feature_passive}}{Solange der Hauptmann steht, fliehen seine Leute nicht, auch wenn ihre Motive es sonst verlangen.}
+\foerule
+\foeaction{Nahkampfwaffe}{9}{Durchschlag 1}
+\foeaction{Fernkampfwaffe}{7}{Durchschlag 1}
+\end{foe}
+
+\begin{foe}{Hochstapler}
+\foebadges{\foebadge{Sozial}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Ein Hochstapler gibt sich als jemand aus, der er nicht ist, als Adliger, Arzt, Beamter oder Erbe eines fernen Onkels. Er trägt gute Kleidung, hat gefälschte Papiere und für jede Frage eine Antwort. Wer ihn bloßstellen will, braucht Beweise, denn Drohungen beantwortet er mit gespielter Empörung.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will sich Geld und Vertrauen erschleichen, redet sich aus jeder Lage heraus, lässt andere für sich kämpfen und verschwindet, sobald der Schwindel auffliegt.}
+\foerule
+\foestats{6}{4}{}{--}{2}{3}{4}
+\foerule
+\foefeature{Glatt wie ein Aal}{\trans{foe_feature_passive}}{Überzeugen und Einschüchtern würfelt man bei ihm mit zwei Würfeln weniger, er spielt dieses Spiel länger als die Charaktere. Untersuchen an seinen Papieren und Empathie gegen seine Geschichten wirken normal. Wer ihm einen Widerspruch nachweist, würfelt danach Einschüchtern mit zwei Würfeln mehr.}
+\foerule
+\foeaction{Lügengeschichte}{8}{Der Hochstapler erzählt eine glaubhafte Geschichte. Wer sie durchschauen will, braucht eine Probe auf Empathie mit mehr Erfolgen als dieser Wurf.}
+\foeaction{Nahkampfwaffe}{4}{Blutend 1}
+\end{foe}
+
+\begin{foe}{Hohepriester}
+\foebadges{\foebadge{Anführer}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape Der Hohepriester führt eine große Gemeinde der Brüder des kriechenden Chaos. Er trägt eine bestickte schwarze Kutte mit einer großen silbernen Spirale, spricht leise und freundlich und kennt jeden seiner Leute beim Namen. Wo er auftritt, knien die anderen, und kaum einer stellt seine Befehle in Frage.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will den Kult und sein Werk schützen, lässt seine Leute für sich kämpfen und verschwindet über einen vorbereiteten Weg, sobald es eng wird.}
+\foerule
+\foestats{15}{4}{}{0\,/\,1}{2}{2}{5}
+\foerule
+\foefeature{Befehl}{\trans{foe_feature_action}}{Bis zu drei Kultisten, Novizen oder Fanatiker in Rufweite führen sofort je eine Aktion aus.}
+\foefeature{Fluchtweg}{\trans{foe_feature_passive}}{Für jedes Treffen hat er einen Fluchtweg vorbereitet. Hat er die Hälfte seiner Wunden verloren, so nutzt er seine nächste Runde zur Flucht, und seine Leute stellen sich der Gruppe in den Weg.}
+\foerule
+\foeaction{Opferdolch}{9}{Blutend 2.}
+\foeaction{Pistole}{7}{Durchschlag 1.}
+\end{foe}
+
+\begin{foe}{Jäger}
+\foebadges{\foebadge{Schütze}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Jäger kennen ihren Wald, ihre Berge oder ihre Steppe genau und treffen auf große Entfernung. Sie lesen Spuren, legen Fallen und können stundenlang still liegen. Gegen Menschen kämpfen sie wie gegen Wild, aus der Deckung und mit dem ersten Schuss.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will seine Beute oder sein Revier, schießt aus der Deckung, wechselt nach jedem Treffer die Stellung und verschwindet im Gelände, wenn man ihm zu nahe kommt.}
+\foerule
+\foestats{6}{4}{}{0\,/\,1}{3}{4}{3}
+\foerule
+\foefeature{Ruhige Hand}{\trans{foe_feature_passive}}{Bewegt sich der Jäger in seiner Kampfrunde nicht, so würfelt er für seinen ersten Schuss zwei Würfel mehr.}
+\foerule
+\foeaction{Fernkampfwaffe}{7}{Durchschlag 1}
+\foeaction{Nahkampfwaffe}{5}{Blutend 1}
+\end{foe}
+
+\begin{foe}{Kesselhexe}
+\foebadges{\foebadge{Anführer}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape Eine Frau in einer Hütte voller Kräuterbündel, Knochen und Gläser, über einem Kessel, der nie ganz kalt wird. Sie weiß, wer in der Gegend krank ist und wer gestorben ist, und viele, die schlecht über sie reden, waren schon einmal heimlich bei ihr. Um sie sammeln sich Tiere, Diener und manchmal Tote, die ihr gehorchen.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will ihr Wissen und ihre Hütte schützen, lässt ihre Diener vorgehen, verflucht aus dem Hintergrund und bietet einen Handel an, sobald ihr Kessel umgestoßen ist.}
+\foerule
+\foestats{15}{4}{}{1\,/\,2}{2}{2}{5}
+\foerule
+\foetrait{\trans{resistances_label}}{Gift}
+\foerule
+\foefeature{Befehl}{\trans{foe_feature_action}}{Bis zu zwei Diener, Tiere oder Untote in Rufweite führen sofort je eine Aktion aus.}
+\foefeature{Der Kessel}{\trans{foe_feature_passive}}{Solange ihr Kessel brennt und sie ihn sehen kann, heilt sie zu Beginn jeder Runde zwei Wunden. Wer den Kessel mit einer Aktion und einer Probe auf Kraft umstößt, beendet das.}
+\foerule
+\foeaction{Fluch}{9}{Vergiftet 2. Sie zeigt auf ein Ziel bis zwanzig Meter und spricht seinen Namen. Kennt sie den Namen nicht, so hat sie zwei Würfel weniger.}
+\foeaction{Knochenmesser}{6}{Blutend 1.}
+\end{foe}
+
+\begin{foe}{Krawallmenge}
+\foebadges{\foebadge{Schwarm}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 30}}
+{\small\itshape Dreißig oder mehr Leute ziehen nachts durch eine Straße, manche vermummt, und werfen Flaschen und Steine. Hinter ihnen brennt ein Auto, Scheiben gehen zu Bruch, und wer im Weg steht, wird mitgerissen oder umgestoßen.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will Wut ablassen und etwas kaputt machen, wirft aus dem Schutz der Masse heraus und zerstreut sich, wenn Wasserwerfer, Tränengas oder eine entschlossene Polizeikette kommen.}
+\foerule
+\foestats{14}{4}{}{--}{2}{2}{1}
+\foerule
+\foefeature{Mitreißen}{\trans{foe_feature_passive}}{Wer im Raum der Menge steht, wird zu Beginn seiner Kampfrunde zwei Meter in die Richtung geschoben, in die die Menge zieht, es sei denn, er besteht eine Probe auf Stärke mit zwei Erfolgen.}
+\foerule
+\foeaction{Flaschen und Steine}{5}{Wucht 1. Die Menge wirft auf ein Ziel bis 15 Meter entfernt.}
+\foeaction{Niedertrampeln}{5}{Wucht 1. Wer getroffen wird, geht zu Boden und braucht eine Aktion, um aufzustehen.}
+\end{foe}
+
+\begin{foe}{Kultist}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Ein Kultist, Angehöriger irgendeines dunklen Kultes. Sie verehren eine dunkle Gottheit, einen mächtigen Außerirdischen, oder einfach ein Lamm. Sie sind nicht besonders klug, dafür sind sie viele. Und sie können mit einer Uzi umgehen. Vermutlich essen sie auch Kinder!\par}
+\foetrait{\trans{motives_and_tactics_label}}{Kämpft für seinen Kult in der Überzahl, schießt aus der Deckung und flieht, wenn der Anführer fällt.}
+\foerule
+\foestats{10}{4}{}{--}{2}{2}{2}
+\foerule
+\foeaction{Pistole}{6}{Durchschlag 1}
+\foeaction{Ritualdolch}{8}{Blutend 1}
+\foeaction{Uzi}{5}{Durchschlag 1. Feuerstoß: 2 Würfel zusätzlich, keine kritischen Treffer. Die Treffer lassen sich auf zwei nebeneinanderstehende Ziele verteilen.}
+\end{foe}
+
+\begin{foe}{Kultpriester}
+\foebadges{\foebadge{Unterstützer}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Ein Priester der Brüder des kriechenden Chaos in schwarzer Kutte mit silberner Spirale, der eine kleine Gemeinde führt und bei jedem Treffen einen Rufstein in der Hand hält. Er nennt seine Leute bei ihren biblischen Namen und spricht von dem, der kommen wird und viele Gesichter hat. Im Kampf bleibt er hinter den Bewaffneten und singt.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will seine Gemeinde zusammenhalten, stärkt sie mit seinem Gesang aus der zweiten Reihe und ergibt sich, wenn er allein steht.}
+\foerule
+\foestats{7}{4}{}{0\,/\,1}{2}{2}{4}
+\foerule
+\foefeature{Gesang}{\trans{foe_feature_action}}{Bis zum Beginn seiner nächsten Runde haben bis zu zwei Kultisten oder Novizen in Hörweite einen Würfel mehr auf alle Würfe und fliehen nicht.}
+\foerule
+\foeaction{Rufstein}{5}{Kein Schaden. Er hebt den Stein und ruft einen Namen. Ein Ziel bis zehn Meter hört die Stimme eines eigenen Toten und muss eine Probe auf Willenskraft bestehen, sonst bekommt es einen Punkt Stress und verliert seine nächste Aktion.}
+\foeaction{Pistole}{5}{Durchschlag 1.}
+\end{foe}
+
+\begin{foe}{Meuchler}
+\foebadges{\foebadge{Lauerer}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape Meuchler töten gegen Bezahlung, leise und aus nächster Nähe. Sie folgen ihrem Ziel tagelang, kennen seine Wege und warten auf den Moment, in dem es allein ist. Im offenen Kampf sieht man sie selten, weil sie ihn vermeiden.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will sein Ziel töten und entkommen, greift aus dem Schatten an, verschwindet nach dem ersten Stich und versucht es später noch einmal.}
+\foerule
+\foestats{9}{5}{}{0\,/\,1}{2}{5}{3}
+\foerule
+\foefeature{Aus dem Schatten}{\trans{foe_feature_passive}}{Greift der Meuchler ein Ziel an, das ihn nicht bemerkt hat, so verursacht jeder Treffer eine Wunde mehr.}
+\foefeature{Untertauchen}{\trans{foe_feature_action}}{Der Meuchler bewegt sich in Dunkelheit, Deckung oder eine Menge in Reichweite seiner Bewegung und ist verschwunden. Um ihn wiederzufinden, braucht man eine Probe auf Wahrnehmung mit zwei Erfolgen.}
+\foerule
+\foeaction{Nahkampfwaffe}{9}{Durchschlag 1, Blutend 2}
+\foeaction{Fernkampfwaffe}{7}{Durchschlag 1, Vergiftet 1}
+\end{foe}
+
+\begin{foe}{Notfallsanitäter}
+\foebadges{\foebadge{Unterstützer}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Ein Sanitäter in dunkler Einsatzkleidung mit einem schweren Notfallrucksack. Er arbeitet für den Rettungsdienst, für die Polizei oder für einen Söldnertrupp und bleibt dicht hinter den eigenen Leuten, um Verletzte sofort zu versorgen.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will Verletzte versorgen und herausbringen, hält sich hinter den eigenen Leuten und hebt die Hände, wenn man ihn selbst bedroht.}
+\foerule
+\foestats{7}{4}{}{--}{3}{3}{3}
+\foerule
+\foefeature{Wieder auf die Beine}{\trans{foe_feature_action}}{Einmal je Kampf. Ein Verbündeter neben ihm, der aus dem Kampf gefallen ist, steht mit 2 Wunden wieder auf.}
+\foerule
+\foeaction{Notversorgung}{5}{Für jeden Erfolg heilt ein Verbündeter neben ihm eine Wunde. Der Zustand Blutend endet.}
+\end{foe}
+
+\begin{foe}{Novize}
+\foebadges{\foebadge{Scherge}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 6}}
+{\small\itshape Novizen sind die jüngsten Mitglieder der Brüder des kriechenden Chaos, oft junge Leute, die der Kult in ihrer Trauer angesprochen und mit einem Rufstein gewonnen hat. Sie tragen die schwarze Kutte mit Kapuze und die silberne Spirale und schauen sich bei jedem Geräusch um. Zu den Treffen kommen sie in Gruppen, und gibt es Ärger, so schickt der Kult sie vor.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wollen dazugehören und sich bewähren und greifen in der Überzahl an, solange ein Priester bei ihnen ist.}
+\foerule
+\foestats{1}{4}{}{--}{2}{2}{1}
+\foerule
+\foefeature{Zweifel}{\trans{foe_feature_passive}}{Fällt der Kultpriester oder Hohepriester, der sie führt, oder liegt die Hälfte der Gruppe am Boden, so fliehen die übrigen Novizen oder ergeben sich.}
+\foerule
+\foeaction{Ritualdolch}{5}{Blutend 1.}
+\foeaction{Pistole}{5}{Durchschlag 1.}
+\end{foe}
+
+\begin{foe}{Präzisionsschütze}
+\foebadges{\foebadge{Schütze}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape Ein Schütze im Tarnanzug aus Fasern und Laub, der mit einem langen Gewehr mit Zielfernrohr auf einem Dach, im Gebüsch oder an einem Fenster liegt. Bis zum ersten Schuss sieht man ihn kaum, und danach hört man nur den Knall.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wartet auf ein lohnendes Ziel, schießt zuerst auf Anführer und Fahrer, wechselt nach zwei Schüssen die Stellung und verschwindet, sobald man ihn entdeckt hat.}
+\foerule
+\foestats{9}{4}{}{--}{2}{3}{4}
+\foerule
+\foefeature{Zielen}{\trans{foe_feature_action}}{Der Schütze legt an. Sein nächster Schuss mit dem Präzisionsgewehr auf dasselbe Ziel bekommt zwei Würfel mehr.}
+\foefeature{Tarnanzug}{\trans{foe_feature_passive}}{Solange er sich nicht bewegt, braucht man für eine Probe auf Wahrnehmung drei Erfolge, um ihn zu finden.}
+\foerule
+\foeaction{Präzisionsgewehr}{9}{Durchschlag 3. Reichweite 800 Meter.}
+\foeaction{Pistole}{6}{Durchschlag 1}
+\end{foe}
+
+\begin{foe}{Räuber}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Räuber lauern Reisenden an einsamen Straßen, in Hohlwegen und dunklen Gassen auf. Sie tragen ein Messer, einen Knüppel oder was sie einem früheren Opfer abgenommen haben, und verlangen zunächst nur das Geld. Wer sich wehrt, bekommt die Klinge zu spüren.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will Beute ohne großes Risiko, greift aus dem Hinterhalt an und flieht, sobald er eine Wunde nimmt oder das Opfer stärker ist als gedacht.}
+\foerule
+\foestats{6}{4}{}{0\,/\,1}{3}{3}{2}
+\foerule
+\foefeature{Überfall}{\trans{foe_feature_passive}}{Greift der Räuber aus einem Hinterhalt an, so würfelt er in der ersten Kampfrunde für jeden Angriff zwei Würfel mehr.}
+\foerule
+\foeaction{Nahkampfwaffe}{7}{Blutend 1}
+\foeaction{Fernkampfwaffe}{5}{Durchschlag 1}
+\end{foe}
+
+\begin{foe}{Schläger}
+\foebadges{\foebadge{Brecher}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Schläger sind breit gebaute Männer und Frauen mit vernarbten Knöcheln, die für Geld oder aus Spaß zuschlagen. Man findet sie als Türsteher, Geldeintreiber und Leibwächter in schlechter Gesellschaft. Eine Waffe brauchen sie selten, ein Stuhlbein reicht.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will zeigen, wer der Stärkere ist, geht auf den größten Gegner los, wirft ihn um und hört auf, wenn ihm jemand mehr zahlt oder er selbst am Boden liegt.}
+\foerule
+\foestats{18}{4}{}{0\,/\,1}{5}{2}{1}
+\foerule
+\foefeature{Packen und Werfen}{\trans{foe_feature_action}}{Der Schläger packt ein Ziel neben sich und wirft es zwei Meter weit. Das Ziel liegt danach am Boden (In der Hocke), wenn ihm keine Probe auf Akrobatik mit zwei Erfolgen gelingt.}
+\foerule
+\foeaction{Nahkampfwaffe}{8}{Wucht 2}
+\foeaction{Fäuste}{7}{Wucht 1}
+\end{foe}
+
+\begin{foe}{SEK-Beamter}
+\foebadges{\foebadge{Brecher}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape Ein Polizist des Spezialeinsatzkommandos in schwarzer Einsatzkleidung, mit Sturmhaube, Helm mit Visier und einem großen ballistischen Schild. Er geht als Erster durch die Tür oder das Treppenhaus hinauf, die Kollegen dicht hinter ihm.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will Verdächtige lebend festnehmen, deckt mit dem Schild die Kollegen hinter sich, drängt Gegner in die Ecke und weicht nur auf Befehl zurück.}
+\foerule
+\foestats{27}{3}{}{--}{4}{2}{3}
+\foerule
+\foefeature{Ballistischer Schild}{\trans{foe_feature_passive}}{Gegen Angriffe von vorn hat der Beamte 5+ Deckung. Wer direkt hinter ihm geht, hat gegen dieselben Angriffe 6+ Deckung. Mit dem Schild ist seine Bewegung 3.}
+\foefeature{Blendgranate}{\trans{foe_feature_action}}{Einmal je Kampf. Alle in einem Raum oder im Umkreis von fünf Metern sind geblendet und taub und haben bis zum Ende ihrer nächsten Kampfrunde einen um 2 erhöhten Mindestwurf auf Wahrnehmung und Angriffe.}
+\foerule
+\foeaction{Maschinenpistole}{10}{Durchschlag 1, Feuerstoß}
+\foeaction{Schildstoß}{8}{Wucht 2}
+\end{foe}
+
+\begin{foe}{Soldat}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape Ein Soldat in Tarnuniform mit Helm, Plattenträger und Sturmgewehr. Soldaten treten im Trupp auf, bewegen sich von Deckung zu Deckung und sprechen sich über Funk und Handzeichen ab.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Führt Befehle aus, kämpft im Trupp aus der Deckung, gibt Kameraden Feuerschutz und zieht sich geordnet zurück, wenn der Trupp die Hälfte seiner Leute verloren hat.}
+\foerule
+\foestats{11}{4}{}{--}{3}{3}{3}
+\foerule
+\foefeature{Niederhalten}{\trans{foe_feature_action}}{Der Soldat feuert auf ein Ziel, ohne genau zu zielen. Bis zu seiner nächsten Kampfrunde hat das Ziel einen um 1 erhöhten Mindestwurf auf Angriffe, es sei denn, es ist in der Hocke oder hinter Deckung.}
+\foerule
+\foeaction{Sturmgewehr}{9}{Durchschlag 2, Feuerstoß}
+\foeaction{Handgranate}{7}{Durchschlag 1. Trifft alle im Umkreis von drei Metern um das Ziel. Zwei je Kampf.}
+\end{foe}
+
+\begin{foe}{Söldnerführer}
+\foebadges{\foebadge{Anführer}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape Ein Mann um die vierzig mit Narben im Gesicht und einem schweren Plattenträger, der einen privaten Trupp aus ehemaligen Soldaten führt. Er redet wenig, und seine Leute machen, was er sagt.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will den Auftrag erfüllen und seine Leute bezahlt sehen, kämpft hart und planvoll, verhandelt aber, sobald der Preis an Leuten zu hoch wird.}
+\foerule
+\foestats{15}{4}{}{--}{4}{3}{3}
+\foetrait{\trans{protection_label}}{\foeshield{N}\,\foeshield{N}\,\foeshield{N}\,}
+\foerule
+\foefeature{Vorrücken}{\trans{foe_feature_action}}{Bis zu zwei Verbündete bewegen sich sofort bis zu ihrer Bewegung weit und greifen mit einer Aktion an.}
+\foefeature{Kein Sold ohne ihn}{\trans{foe_feature_passive}}{Fällt der Söldnerführer, so fliehen seine Leute oder ergeben sich.}
+\foerule
+\foeaction{Sturmgewehr}{9}{Durchschlag 2, Feuerstoß}
+\foeaction{Kampfmesser}{8}{Blutend 1}
+\end{foe}
+
+\begin{foe}{Spitzel}
+\foebadges{\foebadge{Lauerer}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Spitzel hören zu, wo andere reden, in Wirtsstuben, auf Märkten, vor Amtsstuben und in Hinterzimmern. Sie verkaufen, was sie hören, an die Obrigkeit, an Banden oder an jeden, der zahlt. Ein Spitzel sitzt meist allein, trinkt langsam und sieht nie lange zu einem Tisch hinüber.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will Neuigkeiten verkaufen, hält sich aus jedem Kampf heraus, sticht nur zu, wenn er entdeckt und gestellt wird, und läuft dann zu seinem Auftraggeber.}
+\foerule
+\foestats{6}{4}{}{--}{2}{3}{4}
+\foerule
+\foefeature{Unauffällig}{\trans{foe_feature_passive}}{Um den Spitzel in einer Wirtsstube oder Menge als Beobachter zu erkennen, braucht man eine Probe auf Wahrnehmung oder Empathie mit drei Erfolgen.}
+\foefeature{Bericht}{\trans{foe_feature_passive}}{Bleibt der Spitzel unbemerkt, so weiß sein Auftraggeber am nächsten Tag alles, was die Gruppe in seiner Hörweite besprochen hat. Gestellt verrät er seinen Auftraggeber für Geld oder unter Einschüchtern, mit Überzeugen erreicht man bei ihm nichts.}
+\foerule
+\foeaction{Nahkampfwaffe}{7}{Blutend 1}
+\end{foe}
+
+\begin{foe}{Streifenpolizist}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Polizisten in blauer Uniform und Schutzweste, mit Funkgerät, Dienstpistole und Taser am Gürtel. Sie fahren zu zweit Streife, reden zuerst und ziehen die Waffe erst, wenn jemand sie oder andere bedroht.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will die Lage unter Kontrolle bringen und Verdächtige festnehmen, ruft früh Verstärkung, schießt nur auf eine echte Bedrohung und zieht sich hinter den Streifenwagen zurück, wenn die Gegner in der Überzahl sind.}
+\foerule
+\foestats{7}{4}{}{--}{3}{3}{3}
+\foerule
+\foefeature{Verstärkung rufen}{\trans{foe_feature_action}}{Der Polizist meldet sich über Funk. In 1W6+2 Kampfrunden trifft ein weiterer Streifenwagen mit zwei Polizisten ein.}
+\foerule
+\foeaction{Dienstpistole}{7}{Durchschlag 1}
+\foeaction{Taser}{6}{Geschockt 2. Reichweite sieben Meter, danach muss die Kartusche gewechselt werden (eine Aktion).}
+\end{foe}
+
+\begin{foe}{Taschendieb}
+\foebadges{\foebadge{Lauerer}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Taschendiebe arbeiten auf Märkten, an Hafenkais und überall, wo Menschen dicht gedrängt stehen. Meist sind sie jung und unauffällig gekleidet, und oft arbeiten zwei zusammen, von denen einer rempelt und der andere greift. Erwischt man sie, so rennen sie, und ein Messer ziehen sie nur, wenn es nicht anders geht.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will Beute ohne Aufsehen, stiehlt im Gedränge, flieht, sobald jemand etwas bemerkt, und kämpft nur, wenn er in der Enge steckt.}
+\foerule
+\foestats{6}{5}{}{--}{1}{4}{3}
+\foerule
+\foefeature{Davonhuschen}{\trans{foe_feature_reaction}}{Wird der Taschendieb angegriffen, so bewegt er sich vorher bis zu drei Meter weit. In einer Menge verliert man ihn danach aus den Augen.}
+\foerule
+\foeaction{Stehlen}{7}{Der Taschendieb nimmt einem Ziel neben sich einen Gegenstand aus Tasche oder Gürtel. Das Ziel bemerkt es nur mit einer Probe auf Wahrnehmung, die mehr Erfolge hat als dieser Wurf.}
+\foeaction{Nahkampfwaffe}{5}{Blutend 1}
+\end{foe}
+
+\begin{foe}{Veteran}
+\foebadges{\foebadge{Brecher}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape Veteranen haben mehr Gefechte überlebt, als sie zählen wollen, und man sieht es an ihren Narben und ihrer verbeulten Ausrüstung. Sie dienen als Söldner, Leibwächter oder Ausbilder. Lärm und Geschrei lassen sie kalt, und sie verschwenden keinen Schlag.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will den Auftrag erledigen und überleben, hält die Stellung, wartet auf Fehler des Gegners und zieht sich geordnet zurück, wenn der Kampf verloren ist.}
+\foerule
+\foestats{27}{4}{}{0\,/\,1}{4}{3}{3}
+\foerule
+\foefeature{Gegenangriff}{\trans{foe_feature_reaction}}{Greift jemand den Veteranen im Nahkampf an, so schlägt er vorher mit seiner Nahkampfwaffe zu, mit zwei Würfeln weniger.}
+\foerule
+\foeaction{Nahkampfwaffe}{10}{Durchschlag 1, Wucht 1}
+\foeaction{Fernkampfwaffe}{8}{Durchschlag 1}
+\end{foe}
+
+\begin{foe}{Wache}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Wachen stehen an Toren, Lagerhäusern und Amtsstuben, mal in Uniform, mal im abgetragenen Mantel eines Wachdienstes. Sie kennen ihren Posten und wer dort hingehört, und lassen sich ungern auf Ausnahmen ein.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Hält den Posten, ruft bei Ärger Verstärkung und lässt sich mit Papieren oder Geld eher überzeugen als mit Gewalt.}
+\foerule
+\foestats{7}{4}{}{0\,/\,1}{3}{3}{2}
+\foerule
+\foefeature{Alarm}{\trans{foe_feature_action}}{Die Wache ruft oder pfeift. In 1W3 Kampfrunden treffen zwei weitere Wachen ein, falls welche in der Nähe sind.}
+\foerule
+\foeaction{Nahkampfwaffe}{7}{Wucht 1}
+\foeaction{Fernkampfwaffe}{6}{Durchschlag 1}
+\end{foe}
+
+\begin{foe}{Wachmann}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Ein Mann vom Sicherheitsdienst in dunkler Uniform, der nachts mit der Taschenlampe durch Bürofoyers, Lagerhallen und Parkhäuser geht. Er trägt Schlagstock, Pfefferspray und ein Funkgerät, eine Schusswaffe nur selten.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will seine Schicht ohne Ärger hinter sich bringen, ruft lieber die Polizei, als selbst zu kämpfen, und lässt sich mit einer guten Ausrede oder etwas Geld abwimmeln.}
+\foerule
+\foestats{6}{4}{}{--}{3}{2}{2}
+\foerule
+\foefeature{Alarm}{\trans{foe_feature_action}}{Der Wachmann drückt den Alarmknopf oder meldet sich bei der Zentrale. In 1W6+4 Kampfrunden ist die Polizei da.}
+\foerule
+\foeaction{Schlagstock}{6}{Wucht 1}
+\foeaction{Pfefferspray}{5}{Kein Schaden. Wer getroffen wird, hat bis zum Ende seiner nächsten Kampfrunde einen um 1 erhöhten Mindestwurf auf Wahrnehmung und Angriffe.}
+\end{foe}
+
+\begin{foe}{Würdenträger}
+\foebadges{\foebadge{Sozial}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Würdenträger sind Bürgermeister, Richter, Bischöfe oder Gesandte, und sie zeigen ihr Amt mit Robe, Amtskette oder Siegelring. Sie entscheiden über Erlaubnisse, Urteile und Gefälligkeiten und sind selten allein, Schreiber und Wachen stehen in der Nähe. Wer etwas von ihnen will, kommt mit Geschenken, Gefälligkeiten und Rücksicht auf ihren Rang weiter als mit Drohungen.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will Ansehen und Ordnung wahren, verweist auf Gesetz und Rang, ruft bei jeder Drohung die Wache und lässt sich auf einen Handel ein, wenn er dabei sein Gesicht wahrt.}
+\foerule
+\foestats{6}{4}{}{--}{1}{2}{4}
+\foerule
+\foefeature{Rang und Namen}{\trans{foe_feature_passive}}{Einschüchtern wirkt bei ihm nicht, jede Drohung ruft die Wache. Politik und Überzeugen wirken normal, ein passendes Geschenk oder ein Gefallen gibt zwei Würfel mehr. Täuschen und Betrügen wirkt nur mit gefälschten Papieren oder einem Fürsprecher, den er kennt.}
+\foefeature{Wache!}{\trans{foe_feature_action}}{Der Würdenträger ruft nach seinen Leuten. In 1W3 Kampfrunden treffen zwei Wachen ein.}
+\foerule
+\foeaction{Machtwort}{8}{Der Würdenträger beruft sich auf Rang und Gesetz. Wer ihm widerspricht, braucht eine Probe auf Politik oder Überzeugen mit mehr Erfolgen als dieser Wurf.}
+\foeaction{Nahkampfwaffe}{4}{Durchschlag 1}
 \end{foe}
 
 
 \section{Paranormal}
 
 
-\begin{foe}{Spectre}
-{\small\itshape Das Spectre ist eine geisterartige Erscheinung, welche sich frei im Raum bewegen kann. Das Wesen kann durch Wände gleiten. Sein Griff und sein Atem sind eiskalt, und können einem Opfer ernsthaften Schaden zufügen.\par}
+\begin{foe}{Doppelgänger}
+\foebadges{\foebadge{Sozial}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape Ein Wesen, das aussieht wie ein bestimmter Mensch, bis auf Kleinigkeiten, die nur auffallen, wenn man ihn gut kennt. Sein Spiegelbild bewegt sich manchmal einen Augenblick zu spät. Es lebt das Leben seines Vorbilds, redet mit dessen Freunden und schläft in dessen Bett, während das Original verschwunden ist oder für verrückt gehalten wird.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will das fremde Leben behalten, schiebt jeden Verdacht auf das Original, kämpft nur aus dem Hinterhalt und flieht, sobald man es entlarvt hat.}
 \foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{4} &
-    \foestat{\trans{movement_label}}{8} &
-    \foestat{\trans{stress_label}}{1\,/\,2} \\[0.6ex]
-    \foestat{\trans{strength_label}}{2} &
-    \foestat{\trans{dexterity_label}}{3} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
+\foestats{9}{4}{}{1\,/\,3}{2}{3}{4}
 \foerule
-\foetrait{\trans{resistances_label}}{Magie, Physikalischer Schaden}
+\foefeature{Fremdes Gesicht}{\trans{foe_feature_action}}{Mit beiden Aktionen nimmt es Gesicht, Stimme und Kleidung eines Menschen an, den es eine Minute lang gesehen hat. Dessen Erinnerungen bekommt es nicht.}
+\foefeature{Was hilft}{\trans{foe_feature_passive}}{Täuschen und Betrügen wirkt bei ihm nicht, es lügt selbst besser. Überzeugen und Einschüchtern wirken wie bei einem Menschen. Fragen nach gemeinsamen Erinnerungen bringen es in Not, und eine gelungene Probe auf Empathie oder Untersuchen zeigt dann, dass etwas nicht stimmt.}
 \foerule
-\foeaction{Kalter Atem}{3}{Durchschlag 4, Schock 2, Desorientiert 1}
-\foeaction{Untertauchen}{4}{Der Specter kann aus der realen Welt verschwinden und zu Beginn der nächsten Runde an einem beliebigen Ort wieder auftauchen. Unter- und Auftauchen verbraucht jeweils eine Aktion.}
-\foeaction{Kalter Griff}{7}{Schock 2}
+\foeaction{Messer aus nächster Nähe}{6}{Blutend 1. Ein Stich gegen jemanden, der es für einen Freund hält. Ahnt das Ziel nichts, so ist es ein Überraschungsangriff.}
+\foeaction{Falsches Zeugnis}{4}{Kein Schaden. Es bringt andere gegen einen Charakter auf, meist mit der Stimme des Menschen, den es spielt. Wer ihm glaubt, misstraut dem Charakter bis zum Ende der Szene.}
 \end{foe}
 
-\begin{foe}{Stalker}
-{\small\itshape Der Stalker ist ein seltsames, paranormales Wesen. Er verschwimmt fast mit dem Hintergrund, und bewegt sich langsam, ohne Schritte zu machen. Wenn er ein Opfer erreicht würgt er es, dies scheint seine einzige Interaktion mit der Welt zu sein.\par}
+\begin{foe}{Gespenst}
+\foebadges{\foebadge{Lauerer}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape Eine blasse, durchscheinende Gestalt, oft eine Frau in altmodischer Kleidung, die lautlos durch einen Flur geht und immer an derselben Stelle verschwindet. Ist sie nah, so wird die Luft kalt, und Kerzen brennen blau. Das Gespenst erscheint immer wieder in denselben Räumen und greift an, wer es dort stört.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Sucht immer wieder dieselben Räume heim, greift an, wer dort stört, verschwindet in der Wand, sobald es verletzt wird, und findet erst Ruhe, wenn sein altes Anliegen erledigt ist.}
 \foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{8} &
-    \foestat{\trans{movement_label}}{6} &
-    \foestat{\trans{stress_label}}{1\,/\,3} \\[0.6ex]
-    \foestat{\trans{strength_label}}{3} &
-    \foestat{\trans{dexterity_label}}{1} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
+\foestats{9}{5}{}{1\,/\,3}{1}{3}{4}
 \foerule
-\foetrait{\trans{resistances_label}}{Magie, Physikalischer Schaden}
+\foetrait{\trans{resistances_label}}{Kälte, Physikalischer Schaden}
+\foetrait{\trans{weaknesses_label}}{Licht}
 \foerule
-\foeaction{Würgen}{7}{Schock 1}
+\foefeature{Durch Wände}{\trans{foe_feature_passive}}{Das Gespenst geht durch Wände, Türen und Böden. Am Ende seiner Runde kann es in einer Wand verschwinden und ist dort bis zu seiner nächsten Runde nicht angreifbar.}
+\foefeature{Unerledigtes}{\trans{foe_feature_passive}}{Etwas hält das Gespenst an diesem Ort, ein Grab ohne Namen, ein Unrecht oder ein Versprechen. Wer herausfindet, was es ist, und es in Ordnung bringt, beendet den Spuk ohne Kampf. Sonst kehrt es in der nächsten Nacht mit allen Wunden zurück.}
+\foerule
+\foeaction{Eisige Hand}{9}{Durchschlag 2, Geschockt 1. Die Hand geht durch Kleidung und Rüstung und greift nach dem Herzen.}
+\foeaction{Klagen}{6}{Kein Schaden. Ein langer, hoher Schrei. Wer ihn hört und keine Probe auf Willenskraft besteht, bekommt einen Punkt Stress und verliert seine nächste Aktion.}
 \end{foe}
 
 \begin{foe}{Phantomkrieger}
-{\small\itshape Ein Phantomkrieger ist der untote Geist eines Soldaten oder eines anderen fähigen Waffenträgers (d. h. eines Berufskillers), der in einem gewaltsamen Konflikt oder vor Erledigung einer zugewiesenen Aufgabe gestorben ist. Obwohl er körperlos ist, trägt ein Phantomkrieger eine geisterhafte Rüstung, einen Schild und eine Waffe. Die Erinnerung eines Phantomkriegers an die Tage vor seinem Tod ist bestenfalls verschwommen.\par}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape Ein Phantomkrieger ist der untote Geist eines Soldaten oder eines anderen fähigen Waffenträgers, der in einem gewaltsamen Konflikt oder vor Erledigung einer zugewiesenen Aufgabe gestorben ist. Obwohl er körperlos ist, trägt ein Phantomkrieger eine geisterhafte Rüstung, einen Schild und eine Waffe. Die Erinnerung eines Phantomkriegers an die Tage vor seinem Tod ist bestenfalls verschwommen.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Erfüllt die Aufgabe, an der er im Leben gescheitert ist, kämpft wie ein geübter Soldat und lässt ab, wenn man diese Aufgabe zu Ende bringt.}
 \foerule
-\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}ccc@{}}
-    \foestat{\trans{wounds_label}}{10} &
-    \foestat{\trans{movement_label}}{4} &
-    \foestat{\trans{stress_label}}{1\,/\,3} \\[0.6ex]
-    \foestat{\trans{strength_label}}{3} &
-    \foestat{\trans{dexterity_label}}{3} &
-    \foestat{\trans{mind_label}}{2}
-\end{tabular*}
+\foestats{10}{4}{}{1\,/\,3}{3}{3}{2}
 \foerule
 \foetrait{\trans{resistances_label}}{Magie, Physikalischer Schaden}
 \foerule
 \foeaction{Schwerthieb}{10}{Durchschlag 1}
+\end{foe}
+
+\begin{foe}{Poltergeist}
+\foebadges{\foebadge{Lauerer}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Im Haus fliegen Teller, Bücher und Stühle durch die Luft, Türen schlagen zu, und das Licht flackert, während niemand im Raum ist. Manchmal zeigt sich in der Mitte eine verzerrte Gestalt wie Hitzeflimmern, meist gar nichts. Der Poltergeist greift aus dem Verborgenen an und ist fort, bevor man ihn findet.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will die Bewohner aus dem Haus treiben, wirft aus dem Verborgenen mit allem, was nicht festgeschraubt ist, und wird still, sobald niemand mehr im Haus ist.}
+\foerule
+\foestats{6}{6}{}{1\,/\,2}{1}{4}{3}
+\foerule
+\foetrait{\trans{resistances_label}}{Physikalischer Schaden}
+\foerule
+\foefeature{Ohne Körper}{\trans{foe_feature_passive}}{Der Poltergeist ist unsichtbar und hat keinen Körper, Waffen gehen durch ihn hindurch. Angreifen kann man ihn nur dort, wo gerade etwas fliegt, und nur mit Mitteln, die auch Geister treffen.}
+\foefeature{An das Haus gebunden}{\trans{foe_feature_passive}}{Er verlässt das Haus nie. Meist hängt er an einem Gegenstand, etwa einem Spielzeug, einem Brief oder einem Bild. Wer ihn findet und aus dem Haus bringt oder verbrennt, beendet den Spuk.}
+\foerule
+\foeaction{Wurfgeschoss}{7}{Wucht 1. Ein Teller, ein Stuhl oder ein Buch fliegt auf ein Ziel bis zehn Meter.}
+\foeaction{Türen und Licht}{5}{Kein Schaden. Türen schlagen zu, Schlösser schnappen ein, und das Licht im Raum geht aus. Bis zum Ende der nächsten Runde braucht man eine Probe auf Kraft, um eine Tür zu öffnen.}
+\end{foe}
+
+\begin{foe}{Spectre}
+\foebadges{\foebadge{Lauerer}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Das Spectre ist eine geisterartige Erscheinung, welche sich frei im Raum bewegen kann. Das Wesen kann durch Wände gleiten. Sein Griff und sein Atem sind eiskalt, und können einem Opfer ernsthaften Schaden zufügen.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Taucht neben einem einzelnen Opfer auf, greift mit kaltem Griff an und verschwindet wieder, bevor andere eingreifen können.}
+\foerule
+\foestats{4}{8}{}{1\,/\,2}{2}{3}{2}
+\foerule
+\foetrait{\trans{resistances_label}}{Magie, Physikalischer Schaden}
+\foerule
+\foefeature{Untertauchen}{\trans{foe_feature_action}}{Das Spectre verschwindet aus der wirklichen Welt und taucht zu Beginn der nächsten Runde an einem beliebigen Ort wieder auf. Verschwinden und Auftauchen kosten jeweils eine Aktion.}
+\foerule
+\foeaction{Kalter Atem}{6}{Durchschlag 1, Geschockt 2}
+\foeaction{Kalter Griff}{7}{Geschockt 2}
+\end{foe}
+
+\begin{foe}{Stalker}
+\foebadges{\foebadge{Lauerer}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Der Stalker ist ein seltsames, paranormales Wesen. Er verschwimmt fast mit dem Hintergrund, und bewegt sich langsam, ohne Schritte zu machen. Wenn er ein Opfer erreicht würgt er es, dies scheint seine einzige Interaktion mit der Welt zu sein.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Nähert sich langsam und lautlos einem einzelnen Opfer und würgt es, bis es sich nicht mehr regt.}
+\foerule
+\foestats{8}{3}{}{1\,/\,3}{3}{1}{2}
+\foerule
+\foetrait{\trans{resistances_label}}{Magie, Physikalischer Schaden}
+\foerule
+\foefeature{Verschwimmt}{\trans{foe_feature_passive}}{Der Stalker verschwimmt mit dem Hintergrund. Man bemerkt ihn nur mit einer gelungenen Probe auf Wahrnehmung, und sein erstes Würgen ist ein Überraschungsangriff.}
+\foerule
+\foeaction{Würgen}{7}{Geschockt 1}
+\end{foe}
+
+
+\section{Tier}
+
+
+\begin{foe}{Adler}
+\foebadges{\foebadge{Lauerer}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Hoch über dem Land zieht der Adler seine Kreise und überblickt mit scharfem Blick jede Bewegung unter sich. Er verschwendet keine Kraft, sondern wartet auf den richtigen Moment und greift dann in einem schnellen Sturzflug an. Seine Fänge treffen genau und hart und greifen die Beute, bevor sie reagieren kann. Auch wenn er nicht angreift, entgeht ihm kaum etwas, das sich unter ihm bewegt.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Greift aus dem Sturzflug an, steigt sofort wieder auf und gibt auf, sobald er verletzt ist.}
+\foerule
+\foestats{2}{10}{}{--}{1}{4}{2}
+\foerule
+\foefeature{Sturzflug}{\trans{foe_feature_passive}}{Nach einem Angriff aus dem Flug steigt der Adler ohne weitere Aktion wieder auf. Bis er erneut herabstößt, erreicht man ihn nur mit Fernkampfangriffen.}
+\foerule
+\foeaction{Krallen}{7}{Blutend 1}
+\foeaction{Schnabel}{7}{Durchschlag 1}
+\end{foe}
+
+\begin{foe}{Bär}
+\foebadges{\foebadge{Brecher}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Der Bär ist groß, zäh und verteidigt sein Revier mit Wut. Anders als schnelle Jäger verlässt er sich nicht auf Geschwindigkeit oder Heimlichkeit. Ist er einmal aufgebracht, so überwältigt er seine Gegner mit roher Kraft und gibt nicht nach. Meist wirkt er gleichgültig, wird er aber bedroht oder verteidigt er sein Revier, so ist er kaum aufzuhalten.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Verteidigt sein Revier und seine Jungen, geht auf den nächsten Eindringling los und lässt ab, sobald die Eindringlinge zurückweichen.}
+\foerule
+\foestats{18}{3}{}{--}{3}{2}{2}
+\foerule
+\foeaction{Biss}{8}{Blutend 2}
+\foeaction{Krallen}{8}{Blutend 1}
+\end{foe}
+
+\begin{foe}{Barrakuda}
+\foebadges{\foebadge{Lauerer}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Ein langer, silbriger Raubfisch mit vorstehendem Unterkiefer und spitzen Zähnen, der in warmen Meeren reglos im Wasser steht und dann blitzschnell zustößt. Barrakudas folgen Schwimmern und Tauchern oft lange, ohne anzugreifen, und schnappen nach allem, was im Wasser glänzt.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Lauert reglos, stößt auf Glänzendes und Blutendes zu und schwimmt davon, sobald er selbst verletzt wird.}
+\foerule
+\foestats{6}{7}{}{--}{2}{4}{1}
+\foerule
+\foefeature{Blitzangriff}{\trans{foe_feature_passive}}{Greift der Barrakuda aus der Ruhe an, so würfelt er 2 Würfel mehr, und man kann dem Angriff nicht ausweichen.}
+\foefeature{Glanz}{\trans{foe_feature_passive}}{Trägt jemand im Wasser Schmuck, Metall oder blanke Waffen, so greift der Barrakuda bevorzugt ihn an.}
+\foerule
+\foeaction{Biss}{7}{Durchschlag 1, Blutend 1}
+\end{foe}
+
+\begin{foe}{Bison}
+\foebadges{\foebadge{Brecher}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape Ein Bisonbulle wiegt fast eine Tonne, sein Kopf mit den kurzen Hörnern steckt in dichtem, zotteligem Fell. Bisons ziehen in großen Herden über Prärien und Steppen. Ein gereizter Bulle senkt den Kopf, scharrt und rennt dann los.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will die Herde schützen, rennt mit gesenktem Kopf in alles, was ihr zu nahe kommt, und lässt ab, sobald der Gegner sich entfernt.}
+\foerule
+\foestats{27}{6}{}{--}{5}{2}{2}
+\foerule
+\foefeature{Herde}{\trans{foe_feature_passive}}{Wo ein Bison steht, ist die Herde nicht weit. Gerät sie in Panik, so überrennt sie alles auf zwanzig Metern Breite. Wer im Weg steht und keine Probe auf Akrobatik schafft, nimmt 1W6 Treffer mit Wucht 1.}
+\foerule
+\foeaction{Rammen}{10}{Wucht 2}
+\foeaction{Hörner}{8}{Durchschlag 1, Blutend 1}
+\end{foe}
+
+\begin{foe}{Die Rufende}
+\foebadges{\foebadge{Solo}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Eine Zikade so groß wie ein Auto, mit Flügeln wie dunkles Glas und einem Körper, dessen Panzer wie nasser Stein glänzt. Sie sitzt still und singt einen tiefen, langsamen Ton, den man mehr in den Knochen spürt als hört. Wen sie ruft, der geht auf sie zu, ohne es zu wollen. Um sie herum warten meist Dutzende Riesenzikaden. Was sie ist und wohin sie die Menschen trägt, die sie ruft, weiß niemand.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Bleibt sitzen und ruft, nimmt den ersten Menschen, der zu ihr kommt, mit in die Luft und verschwindet mit ihm im Schwarm.}
+\foerule
+\foestats{30}{3}{}{2\,/\,5}{7}{2}{4}
+\foerule
+\foetrait{\trans{resistances_label}}{Gift, Schock}
+\foetrait{\trans{weaknesses_label}}{Feuer}
+\foerule
+\foefeature{Der Ruf}{\trans{foe_feature_action}}{Wer gerufen wird, muss eine Probe auf Willenskraft bestehen oder geht in dieser Runde zwei Meter auf die Rufende zu. Andere, die den Ton hören, fühlen ihn in den Knochen und bekommen einen Punkt Stress.}
+\foerule
+\foeaction{Flügelschlag}{5}{Wucht 3 gegen alle im Umkreis von zwei Metern. Kies und Laub fliegen, und der Luftstoß treibt die Getroffenen von ihr weg.}
+\foeaction{Aufnehmen}{5}{Kein Schaden. Die Rufende packt einen Menschen, der vor ihr steht, und steigt mit ihm auf. In der nächsten Runde ist sie zwanzig Meter hoch, in der übernächsten im Schwarm verschwunden. Wer sie vorher mit Feuer trifft oder ihr in einer Runde fünf oder mehr Wunden zufügt, lässt sie den Menschen fallen.}
+\end{foe}
+
+\begin{foe}{Eisbär}
+\foebadges{\foebadge{Solo}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Der Eisbär ist das größte Landraubtier, ein aufgerichtetes Männchen überragt jeden Menschen um mehr als einen Meter. Er jagt auf Packeis und an kalten Küsten Robben und folgt einem Geruch über viele Kilometer. Anders als die meisten Bären sieht er in einem Menschen Beute.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will fressen, geht auf das schwächste oder blutende Ziel los, schlägt jeden nieder, der dazwischenkommt, und lässt sich nur mit Feuer vertreiben, solange er nicht rasend ist.}
+\foerule
+\foestats{30}{5}{}{0\,/\,1}{5}{3}{3}
+\foerule
+\foetrait{\trans{resistances_label}}{Kälte}
+\foerule
+\foefeature{Raserei}{\trans{foe_feature_passive}}{Hat der Eisbär die Hälfte seiner Wunden verloren, so würfelt er für jeden Angriff zwei Würfel mehr und weicht auch vor Feuer nicht mehr zurück.}
+\foefeature{Witterung}{\trans{foe_feature_passive}}{Der Eisbär riecht Blut und Essen über Kilometer. Wer sich vor ihm verstecken will, würfelt Heimlichkeit mit zwei Würfeln weniger.}
+\foerule
+\foeaction{Prankenhieb}{9}{Wucht 2, Blutend 1}
+\foeaction{Biss}{9}{Durchschlag 1, Blutend 2}
+\end{foe}
+
+\begin{foe}{Elch}
+\foebadges{\foebadge{Brecher}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Der Elch ist der größte Hirsch, mit breiten Schaufeln als Geweih und einer Schulterhöhe von über zwei Metern. Er wirkt schwerfällig, rennt aber schneller als ein Mensch und watet ohne Mühe durch Sümpfe und tiefen Schnee. Eine Elchkuh mit Kalb oder ein Bulle in der Brunft greift an, ohne lange zu drohen.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Verteidigt Kalb oder Revier, rennt den nächsten Gegner um, trampelt auf ihm herum, bis er sich nicht mehr rührt, und lässt dann von ihm ab.}
+\foerule
+\foestats{18}{6}{}{--}{5}{2}{2}
+\foerule
+\foefeature{Sumpf und Schnee}{\trans{foe_feature_passive}}{Tiefer Schnee, Sumpf und Unterholz bremsen den Elch nicht.}
+\foerule
+\foeaction{Rammen}{8}{Wucht 2. Ist der Elch vorher mindestens vier Meter geradeaus gelaufen, so liegt das Ziel danach am Boden (In der Hocke).}
+\foeaction{Vorderhufe}{8}{Durchschlag 1. Gegen Ziele am Boden zwei Würfel mehr.}
+\end{foe}
+
+\begin{foe}{Elefant}
+\foebadges{\foebadge{Brecher}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Der Elefant ist riesig, stark und zäh. Meist ist er ruhig und bedächtig, wird er aber bedroht oder gereizt, so stürmt er mit seinem ganzen Gewicht voran und fegt alles beiseite, was ihm im Weg steht. Schon seine Größe verändert das Gelände, und er nutzt das zu seinem Vorteil. Elefanten sind nicht von Natur aus angriffslustig, doch erzürnt oder in Panik sind sie kaum aufzuhalten.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Bleibt ruhig, solange man Abstand hält, stürmt bei Bedrohung oder in Panik auf die Ursache los und hört erst auf, wenn nichts mehr im Weg steht.}
+\foerule
+\foestats{20}{4}{}{--}{4}{2}{2}
+\foerule
+\foeaction{Würgen}{8}{Wucht 1. Der Elefant würgt das Opfer mit seinem Rüssel. Das Ziel ist gepackt und kommt nur mit einer Probe auf Kraft frei.}
+\foeaction{Stampfen}{10}{Das ganze Gewicht des Elefanten lastet auf dem Opfer. Der Angriff verursacht Durchschlag 2, kann aber nur ausgeführt werden, wenn der Elefant bereits eine Runde neben dem Opfer steht.}
+\end{foe}
+
+\begin{foe}{Eule}
+\foebadges{\foebadge{Lauerer}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape In den stillen Stunden der Nacht fliegt die Eule fast lautlos durch die Dunkelheit. Ihr Gehör ist außergewöhnlich gut, sie nimmt Bewegungen wahr, die anderen entgehen, und schlägt plötzlich und genau von oben zu. Sie bleibt nicht lange, sondern greift zu und verschwindet ebenso schnell wieder im Schatten.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Jagt lautlos in der Dunkelheit, greift von oben an und verschwindet sofort wieder, wenn sich die Beute wehrt.}
+\foerule
+\foestats{2}{8}{}{--}{1}{3}{4}
+\foerule
+\foefeature{Lautloser Flug}{\trans{foe_feature_passive}}{Die Eule fliegt lautlos. Bei Proben, sie in der Dunkelheit zu bemerken, ist der Mindestwurf um 1 angehoben.}
+\foerule
+\foeaction{Schnabel}{6}{Durchschlag 0}
+\end{foe}
+
+\begin{foe}{Fledermaus}
+\foebadges{\foebadge{Scherge}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 8}}
+{\small\itshape Von Dachsparren und Höhlendecken stoßen Fledermäuse herab, rastlos und eher vom Klang als von der Sicht geleitet. In unberechenbaren Schwärmen wirbeln sie durch die Luft, und ihre plötzliche Nähe erschreckt selbst Erfahrene. Allein ist eine Fledermaus zerbrechlich, in der Masse aber kratzen und beißen sie und füllen die Luft mit Bewegung. Man findet sie meist an dunklen, verlassenen und vergessenen Orten.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wirbelt aufgescheucht um Eindringlinge herum, beißt, wer nach ihr schlägt, und verschwindet, sobald der Weg nach draußen frei ist.}
+\foerule
+\foestats{1}{5}{}{--}{1}{4}{1}
+\foerule
+\foeaction{Biss}{5}{Blutend 1}
+\end{foe}
+
+\begin{foe}{Fledermausschwarm}
+\foebadges{\foebadge{Schwarm}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 200}}
+{\small\itshape Hunderte Fledermäuse hängen tagsüber in Höhlen, Dachstühlen und Glockentürmen. Stört man sie oder bricht die Dämmerung an, so fliegen sie als dichte, flatternde Wolke aus. Sie beißen selten, schlagen aber mit den Flügeln in Gesichter und verfangen sich in Haaren und Kleidung.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will hinaus ins Freie oder zurück in den Unterschlupf, flattert durch alles, was im Weg steht, und ist nach wenigen Kampfrunden fort.}
+\foerule
+\foestats{12}{6}{}{0\,/\,1}{1}{4}{1}
+\foerule
+\foefeature{Flatternder Wirbel}{\trans{foe_feature_passive}}{Wer im Raum des Schwarms steht, hat auf alle Proben Mindestwurf +1.}
+\foefeature{Ortung}{\trans{foe_feature_passive}}{Dunkelheit behindert den Schwarm nicht.}
+\foerule
+\foeaction{Flattern und Beißen}{5}{Blutend 1}
+\end{foe}
+
+\begin{foe}{Frosch}
+\foebadges{\foebadge{Scherge}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 4}}
+{\small\itshape Leuchtende Farben im Unterholz warnen vor dem Frosch, lange bevor er sich bewegt. Er ist klein und leicht zu übersehen und verlässt sich nicht auf Kraft, sondern auf ein starkes Gift, das schon eine unachtsame Berührung gefährlich macht. Er verfolgt niemanden, es reicht, ihm zu nahe zu kommen. In dichten Dschungeln und feuchten Gegenden sitzt er gut versteckt zwischen Blättern und Wasser.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Greift nicht von sich aus an, wehrt sich mit der Zunge und verlässt sich auf das Gift in seiner Haut.}
+\foerule
+\foestats{1}{4}{}{--}{1}{1}{1}
+\foerule
+\foefeature{Giftige Haut}{\trans{foe_feature_passive}}{Wer den Frosch mit bloßer Haut berührt oder ihn ohne Waffe angreift, erhält Vergiftet 1.}
+\foerule
+\foeaction{Zunge}{5}{Vergiftet 1}
+\end{foe}
+
+\begin{foe}{Gans}
+\foebadges{\foebadge{Scherge}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 4}}
+{\small\itshape An stillen Gewässern und auf offenen Flächen verteidigt die Gans ihr Revier mit unerwarteter Entschlossenheit. Was harmlos aussieht, wird schnell angriffslustig, wenn man näher kommt. Sie zischt, breitet die Flügel aus und geht ohne Zögern nach vorn. Ihr Revier und ihre Küken verteidigt sie mit überraschender Kühnheit, hackt mit dem Schnabel und schlägt mit den kräftigen Flügeln. Sie weicht selten zurück und greift lieber an.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Verteidigt Revier und Küken, geht zischend auf jeden los, der näher kommt, und lässt ab, wenn er sich zurückzieht.}
+\foerule
+\foestats{1}{6}{}{--}{1}{2}{3}
+\foerule
+\foeaction{Biss}{5}{Blutend 1}
+\end{foe}
+
+\begin{foe}{Geier}
+\foebadges{\foebadge{Scherge}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 4}}
+{\small\itshape Auf aufsteigenden Luftströmen kreist der Geier geduldig und beobachtet jede Regung unter sich. Er jagt kaum selbst, sondern wartet auf Tod, Verfall und leichte Beute. Oft kreist er schon über einem Sterbenden, bevor es mit ihm vorbei ist. Am Boden bewegt er sich unbeholfen, reißt und frisst aber zügig.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wartet, bis ein Ziel geschwächt ist, hackt auf Verletzte und Liegende ein und fliegt auf, sobald sich jemand wehrt.}
+\foerule
+\foestats{1}{6}{}{--}{1}{3}{2}
+\foerule
+\foeaction{Schnabel}{6}{Durchschlag 1}
+\end{foe}
+
+\begin{foe}{Gorilla}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Der Gorilla ist ein massiger und kluger Menschenaffe. In seiner Gruppe ist er meist ruhig, wird er aber bedroht, so verteidigt er Revier und Gefährten mit furchteinflößender Kraft. Mit Brusttrommeln, Brüllen und Scheinangriffen warnt er zunächst, greift er dann an, so geschieht es schnell und brutal. Er jagt nicht wie ein Raubtier, sondern stellt sich der Gefahr und schlägt sie nieder.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Verteidigt seine Gruppe, warnt zuerst mit Brusttrommeln und Scheinangriffen und greift nur an, wenn die Warnung nichts nützt.}
+\foerule
+\foestats{6}{4}{}{--}{2}{3}{3}
+\foerule
+\foefeature{Drohgebärde}{\trans{foe_feature_action}}{Der Gorilla trommelt sich auf die Brust und stürmt zum Schein vor. Wer im Umkreis von zehn Metern keine Probe auf Willenskraft besteht, kann in seiner nächsten Kampfrunde nicht auf ihn zugehen.}
+\foerule
+\foeaction{Griff}{8}{Das Opfer wird festgehalten und kann sich nur mit einer Kraft Probe befreien.}
+\foeaction{Faustschlag}{7}{Wucht 2}
+\end{foe}
+
+\begin{foe}{Hai}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Unter der Oberfläche bewegt sich der Hai lautlos und sicher und nimmt wahr, was man nicht sieht. Er stürzt sich nicht blind auf seine Beute, sondern kreist, prüft und kommt dann gezielt näher. Ein plötzlicher Angriff beendet die Begegnung in einem Wirbel aus Bewegung und Blut, danach verschwindet er wieder in der Tiefe. Im Wasser hat man keinen festen Halt, und entkommen kann man ihm kaum.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Kreist um Schwimmende, greift Verletzte und Blutende zuerst an und taucht ab, wenn er selbst schwer verwundet wird.}
+\foerule
+\foestats{8}{6}{}{--}{2}{3}{1}
+\foerule
+\foefeature{Witterung}{\trans{foe_feature_passive}}{Der Hai bemerkt jeden blutenden Charakter im Wasser im Umkreis von hundert Metern und greift ihn bevorzugt an. Außerhalb des Wassers kann er nicht angreifen.}
+\foerule
+\foeaction{Biss}{7}{Durchschlag 1}
+\end{foe}
+
+\begin{foe}{Hirsch}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Ein Rothirsch trägt ein Geweih mit bis zu einem Meter Spannweite und wiegt so viel wie zwei Männer. Er lebt in Wäldern und auf Lichtungen und meidet Menschen. In der Brunft im Herbst verteidigt er sein Rudel aber gegen jeden, der ihm zu nahe kommt.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will Rivalen vertreiben, senkt das Geweih und stößt zu, bis der Gegner weicht, und flieht selbst, sobald er schwer verwundet ist.}
+\foerule
+\foestats{8}{7}{}{--}{3}{3}{2}
+\foerule
+\foeaction{Geweih}{7}{Durchschlag 1, Wucht 1}
+\foeaction{Hufe}{6}{Wucht 1}
+\end{foe}
+
+\begin{foe}{Hyene}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Die Hyäne ist ein listiger Aasfresser und Gelegenheitsjäger, der dort überlebt, wo andere scheitern. Sie ist anpassungsfähig, ausdauernd und rücksichtslos und meidet den direkten Angriff, bis sich eine Schwäche zeigt. Hyänen prüfen ihre Beute unermüdlich, zermürben sie und nutzen jede Gelegenheit. Ihre unheimlichen Laute und ihr Auftreten haben ihnen einen beinahe widernatürlichen Ruf eingebracht.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Umkreist die Beute im Rudel, greift erst an, wenn ein Ziel geschwächt oder allein ist, und zieht sich bei ernsthaftem Widerstand zurück.}
+\foerule
+\foestats{6}{4}{}{--}{1}{3}{2}
+\foerule
+\foefeature{Rudeltaktik}{\trans{foe_feature_passive}}{Steht ein weiterer Verbündeter der Hyäne neben ihrem Ziel, so wirft sie einen Würfel mehr.}
+\foerule
+\foeaction{Biss}{8}{Blutend 1}
+\end{foe}
+
+\begin{foe}{Kamel}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Das Kamel ist ein zähes Tier rauer Landschaften. Normalerweise ist es ausdauernd und bedächtig, unter Stress oder in seinem Revier wird es aber unberechenbar und wehrt sich mit kräftigen Bissen, Tritten und plötzlichen Angriffen. Dank seiner Ausdauer hält es einen Kampf länger durch, als man erwarten würde. Ist es einmal erzürnt, so lässt es sich kaum noch einschüchtern, und aus Sturheit wird offene Feindseligkeit.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wehrt sich mit Bissen und Tritten, wenn man es reizt oder in die Enge treibt, und lässt sich dann kaum noch beruhigen.}
+\foerule
+\foestats{8}{4}{}{--}{2}{2}{2}
+\foerule
+\foeaction{Biss}{6}{Durchschlag 1}
+\foeaction{Tritt}{6}{Wucht 1}
+\end{foe}
+
+\begin{foe}{Katze}
+\foebadges{\foebadge{Scherge}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 4}}
+{\small\itshape Verwilderte Hauskatzen leben in Hinterhöfen, Scheunen und Ruinen, oft mehrere an einem Ort. Wer ihrem Unterschlupf oder ihren Jungen zu nahe kommt, sieht erst einen Buckel, hört ein Fauchen und spürt dann die Krallen.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Verteidigt Unterschlupf und Junge, kratzt und beißt nach Händen und Gesichtern und verschwindet, sobald der Weg frei ist.}
+\foerule
+\foestats{1}{5}{}{--}{1}{4}{2}
+\foerule
+\foeaction{Krallen}{5}{Blutend 1}
+\end{foe}
+
+\begin{foe}{Kiemling}
+\foebadges{\foebadge{Scherge}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 6}}
+{\small\itshape Ein blasses Amphibienwesen, kniehoch und etwa so lang wie ein Dackel, mit weicher, rosagrauer Haut, einem breiten Maul, kleinen schwarzen Augen und drei Paar roten, gefiederten Kiemenbüscheln zu beiden Seiten des Kopfes. Kiemlinge stammen aus einem warmen Meer längst vergangener Zeit. Wo ein Riss in der Zeit dorthin offen steht, kriechen sie nachts heraus, meist in Scharen, auf der Suche nach Wasser. Trockene Luft dörrt sie aus, nach ein paar Stunden an Land müssen sie zurück oder ins nächste Wasser. Was man ihnen abschlägt, wächst nach. Feuer und trockene Hitze fürchten sie.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Kriecht nachts in Scharen auf der Suche nach Wasser an Land, beißt sich fest und weicht vor Feuer und trockener Hitze zurück.}
+\foerule
+\foestats{1}{3}{}{1\,/\,2}{3}{3}{1}
+\foerule
+\foetrait{\trans{resistances_label}}{Gift, Wasser}
+\foetrait{\trans{weaknesses_label}}{Feuer}
+\foerule
+\foefeature{Nachwachsen}{\trans{foe_feature_passive}}{Ein gefallener Kiemling, der nass ist oder im Wasser liegt, steht am Ende der nächsten Runde wieder auf. Wurde er mit Feuer verwundet, so bleibt er liegen.}
+\foerule
+\foeaction{Beißen}{4}{Blutend 1. Ein breites, zahnloses Maul mit harten Kieferleisten, das sich festbeißt und nicht loslässt. Wer gebissen wurde, muss eine Aktion aufwenden, um sich zu befreien.}
+\end{foe}
+
+\begin{foe}{Kiemling-Schar}
+\foebadges{\foebadge{Schwarm}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 10}}
+{\small\itshape Zehn oder mehr Kiemlinge, die nachts aus einem Teich, einem Graben oder einem überfluteten Keller kriechen, große alte und kleine dünne durcheinander. Sie kommen durch einen Riss in der Zeit aus dem Urmeer des Tethysvolks und suchen Wasser. Wer ihnen im Weg steht, wird angefallen.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Sucht Wasser und Schutz, fällt an, wer ihr den Weg versperrt, und zieht sich vor Feuer und trockener Hitze ins Wasser zurück.}
+\foerule
+\foestats{14}{3}{}{1\,/\,2}{3}{3}{1}
+\foerule
+\foetrait{\trans{resistances_label}}{Gift, Wasser}
+\foetrait{\trans{weaknesses_label}}{Feuer}
+\foerule
+\foefeature{Nachwachsen}{\trans{foe_feature_passive}}{Solange die Schar nass ist oder im Wasser steht, heilt sie am Ende jeder Runde zwei Wunden. Was mit Feuer verletzt wurde, wächst nicht nach.}
+\foefeature{Austrocknen}{\trans{foe_feature_passive}}{In trockener Hitze, etwa an einem Feuer oder in der Mittagssonne, verliert die Schar zu Beginn jeder Runde eine Wunde und zieht sich zum nächsten Wasser zurück.}
+\foerule
+\foeaction{Festbeißen}{5}{Blutend 1. Wer gebissen wurde, muss eine Aktion aufwenden, um sich zu befreien.}
+\foeaction{Umklammern}{5}{Kein Schaden. Mehrere Kiemlinge hängen sich an die Beine des Ziels, und es kann sich in seiner nächsten Runde nur halb so weit bewegen.}
+\end{foe}
+
+\begin{foe}{Krähenschwarm}
+\foebadges{\foebadge{Schwarm}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 30}}
+{\small\itshape Ein Krähenschwarm sind dreißig oder mehr schwarze Vögel, die über Feldern, Galgen und Schlachtfeldern kreisen. Meist halten sie Abstand und warten, bis etwas still liegt. Werden sie aufgescheucht oder verteidigen sie ihre Nester, so stoßen sie in einer lärmenden Wolke herab und hacken nach Augen und Händen.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will Aas oder seine Nester verteidigen, hackt nach Gesichtern und verstreut sich in die Bäume, sobald es laut knallt oder Feuer auflodert.}
+\foerule
+\foestats{12}{8}{}{--}{1}{4}{3}
+\foerule
+\foefeature{Schwarze Wolke}{\trans{foe_feature_passive}}{Wer im Raum des Schwarms steht, würfelt Wahrnehmung und Fernkampfangriffe mit zwei Würfeln weniger.}
+\foerule
+\foeaction{Hacken}{5}{Blutend 1}
+\end{foe}
+
+\begin{foe}{Krokodil}
+\foebadges{\foebadge{Lauerer}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Das Krokodil ist ein geduldiger, urtümlicher Lauerjäger. Halb im Wasser verborgen und kaum zu sehen, schlägt es in einem Augenblick zu, wenn Beute dem Ufer zu nahe kommt. Was es gepackt hat, lässt es kaum wieder los. Krokodile verfolgen ihre Beute nicht weit, sie beherrschen den Rand zwischen Land und Wasser, und dort wird sicherer Boden zur tödlichen Falle.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Lauert halb untergetaucht am Ufer, packt, wer zu nahe kommt, zieht ihn ins Wasser und verfolgt niemanden weit an Land.}
+\foerule
+\foestats{6}{4}{}{--}{2}{2}{2}
+\foerule
+\foefeature{Lauert im Wasser}{\trans{foe_feature_passive}}{Halb untergetaucht bemerkt man das Krokodil nur mit einer gelungenen Probe auf Wahrnehmung. Sein erster Angriff aus dem Wasser ist ein Überraschungsangriff.}
+\foerule
+\foeaction{Biss}{7}{Das Opfer kann sich nur mit einer Kraft Probe aus dem Biss befreien. Das Krokodil zieht gerne Opfer unter Wasser, wenn dies möglich ist.}
+\end{foe}
+
+\begin{foe}{Leopard}
+\foebadges{\foebadge{Lauerer}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape Der Leopard ist eine gefleckte Großkatze, kräftig genug, um seine Beute auf einen Baum zu ziehen. Tagsüber liegt er auf breiten Ästen oder Felsvorsprüngen, er jagt in der Dämmerung. Sein Fell verschwimmt im Laub und im Schatten so gut, dass man ihn oft erst bemerkt, wenn er springt.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Lauert über dem Weg, springt ein einzelnes Ziel an, reißt es zu Boden und flieht, wenn mehrere Gegner auf ihn eindringen.}
+\foerule
+\foestats{9}{6}{}{--}{3}{5}{3}
+\foerule
+\foefeature{Sprung aus der Höhe}{\trans{foe_feature_passive}}{Von einem Baum oder Felsvorsprung springt der Leopard bis zu sechs Meter weit und greift in derselben Aktion an. Trifft der Angriff, so liegt das Ziel danach am Boden (In der Hocke).}
+\foefeature{Gefleckter Schatten}{\trans{foe_feature_passive}}{Solange der Leopard in Laub, Dämmerung oder hohem Gras still liegt, entdeckt man ihn nur mit einer Probe auf Wahrnehmung mit drei Erfolgen.}
+\foerule
+\foeaction{Biss}{9}{Durchschlag 1, Blutend 1}
+\foeaction{Krallen}{7}{Blutend 2}
+\end{foe}
+
+\begin{foe}{Löwe}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Der Löwe ist ein starker Jäger, der sein Revier beherrscht. Anders als ausdauernde Rudeljäger setzt er auf kurze, überwältigende Angriffe, oft aus dem Hinterhalt, oder er behauptet sein Revier allein durch seine Gegenwart. Er jagt nicht endlos, sondern entscheidet selbst, wann die Jagd beginnt und wann sie endet.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Lauert der Beute auf, greift mit einem kurzen, heftigen Angriff an und gibt die Jagd auf, wenn sie nicht schnell gelingt.}
+\foerule
+\foestats{6}{4}{}{--}{3}{2}{2}
+\foerule
+\foeaction{Biss}{8}{Durchschlag 1, Blutend 1}
+\foeaction{Krallen}{6}{Durchschlag 1, Blutend 2}
+\end{foe}
+
+\begin{foe}{Luchs}
+\foebadges{\foebadge{Lauerer}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Der Luchs ist eine Raubkatze mit Pinselohren und Backenbart, etwa so groß wie ein mittlerer Hund. Er jagt allein in Wäldern und Bergen, schleicht sich bis auf wenige Meter an und springt dann. Menschen greift er nur an, wenn er verletzt oder in die Enge getrieben ist.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will fressen oder entkommen, springt das schwächste Ziel aus dem Versteck an und zieht sich zurück, sobald er eine Wunde nimmt.}
+\foerule
+\foestats{6}{6}{}{--}{2}{4}{3}
+\foerule
+\foefeature{Lautlos}{\trans{foe_feature_passive}}{Hat niemand den Luchs bemerkt, so kann man seinem ersten Angriff weder ausweichen noch ihn parieren.}
+\foerule
+\foeaction{Ansprung}{7}{Durchschlag 1, Blutend 1}
+\foeaction{Biss}{6}{Blutend 1}
+\end{foe}
+
+\begin{foe}{Muräne}
+\foebadges{\foebadge{Lauerer}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Die Muräne ist ein schuppenloser, schlangenartiger Fisch von bis zu zwei Metern Länge, mit einem Maul voller nadelspitzer Zähne. Tagsüber steckt sie in Felsspalten und Riffen und öffnet und schließt ständig das Maul. Taucher, die in ihre Höhle greifen, merken das zu spät.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Verteidigt ihre Spalte, schnappt nach allem, was hineinreicht, hält fest und zieht sich zurück, sobald sie verletzt ist.}
+\foerule
+\foestats{6}{4}{}{--}{2}{4}{1}
+\foerule
+\foefeature{Aus der Spalte}{\trans{foe_feature_passive}}{Solange die Muräne in ihrer Spalte steckt, hat sie 4+ Deckung. Nach jedem Angriff zieht sie sich ohne Aktion dorthin zurück.}
+\foerule
+\foeaction{Biss}{7}{Blutend 1. Bei drei oder mehr Erfolgen hält die Muräne fest, und das Ziel kommt nur mit einer Probe auf Kraft los.}
+\end{foe}
+
+\begin{foe}{Nashorn}
+\foebadges{\foebadge{Brecher}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Das Nashorn ist massig, reizbar und zäh. Es sieht schlecht, hört und riecht aber gut und reagiert sofort auf alles, was es für eine Bedrohung hält. Hat es sich entschieden, so stürmt es mit großer Kraft voran und spießt oder zertrampelt, was im Weg steht. Ein Nashorn weicht nicht aus und zögert nicht, es bricht durch.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Stürmt auf alles los, was es hört oder riecht und für eine Bedrohung hält, und lässt ab, sobald nichts mehr vor ihm steht.}
+\foerule
+\foestats{18}{4}{}{--}{3}{3}{1}
+\foerule
+\foefeature{Schlechte Augen}{\trans{foe_feature_passive}}{Wer weiter als zehn Meter entfernt still steht und gegen den Wind steht, wird vom Nashorn nicht bemerkt.}
+\foerule
+\foeaction{Ansturm}{10}{Wucht 2}
+\end{foe}
+
+\begin{foe}{Ochse}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Der Ochse ist kräftig, ausdauernd und eigensinnig. Wild oder gereizt greift er plötzlich und heftig an und setzt seine Hörner ein, um Gegner aufzuschlitzen oder fortzuschleudern. Er jagt nicht wie ein Raubtier, sondern stellt sich Eindringlingen entgegen und vertreibt sie mit seiner Wucht. Ein zahmer Ochse ist ruhiger als ein Stier, hat aber dieselbe Kraft und wird unter Stress oder Überlastung gefährlich.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Verteidigt Herde und Weide, rammt Eindringlinge mit den Hörnern und lässt ab, sobald sie sich zurückziehen.}
+\foerule
+\foestats{8}{4}{}{--}{2}{3}{2}
+\foerule
+\foeaction{Rammen}{7}{Durchschlag 1}
+\end{foe}
+
+\begin{foe}{Orca}
+\foebadges{\foebadge{Solo}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape Der Orca ist ein schwarz-weißer Zahnwal, bis zu neun Meter lang und bis zu sechs Tonnen schwer. Orcas jagen in kalten Meeren in Gruppen Robben, Fische und sogar andere Wale. Sie stoßen Beute von Eisschollen, rammen kleine Boote und ziehen Schwimmer unter Wasser.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will fressen, holt Beute mit Wellen und Rammstößen ins Wasser und zieht sich in die Tiefe zurück, sobald ihm die Hälfte seiner Wunden fehlt.}
+\foerule
+\foestats{45}{10}{}{0\,/\,1}{5}{4}{4}
+\foerule
+\foetrait{\trans{resistances_label}}{Kälte}
+\foerule
+\foefeature{Welle}{\trans{foe_feature_action}}{Der Orca schwimmt mit voller Kraft auf eine Eisscholle, einen Steg oder ein flaches Ufer zu und schlägt eine Welle darüber. Jeder darauf wird zwei Meter zum Wasser hin gespült und fällt hinein, wenn ihm keine Probe auf Akrobatik gelingt.}
+\foefeature{Nur im Wasser}{\trans{foe_feature_passive}}{Der Orca greift nur an, was im Wasser ist oder höchstens zwei Meter vom Wasser entfernt. An Land ist er hilflos.}
+\foerule
+\foeaction{Biss}{11}{Durchschlag 2, Blutend 2}
+\foeaction{Rammen}{9}{Wucht 3. Trifft der Orca ein Boot oder Floß, so braucht jeder darauf eine Probe auf Akrobatik, sonst fällt er ins Wasser.}
+\end{foe}
+
+\begin{foe}{Pavianhorde}
+\foebadges{\foebadge{Schwarm}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 12}}
+{\small\itshape Eine Pavianhorde besteht aus einem Dutzend Tieren oder mehr, angeführt von großen Männchen mit Hundeschnauzen und langen Eckzähnen. Paviane haben keine Scheu vor Menschen, wenn es etwas zu holen gibt, und sie lernen schnell, wie man Zelte, Kisten und Taschen aufreißt.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will Futter, schreit und droht, schnappt sich, was sie tragen kann, und flieht auf Felsen und Bäume, sobald die großen Männchen bluten.}
+\foerule
+\foestats{15}{6}{}{--}{2}{4}{3}
+\foerule
+\foefeature{Plündern}{\trans{foe_feature_action}}{Die Horde reißt einem Ziel in ihrem Raum einen Gegenstand aus der Hand, vom Gürtel oder aus dem Gepäck. Mit einer Probe auf Kraft mit zwei Erfolgen hält das Ziel ihn fest.}
+\foerule
+\foeaction{Biss}{5}{Blutend 1}
+\end{foe}
+
+\begin{foe}{Pferd}
+\foebadges{\foebadge{Brecher}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Ein ausgewachsenes Pferd wiegt so viel wie sechs oder sieben Menschen. Es ist ein Fluchttier und läuft meist lieber weg, als zu kämpfen. In die Enge getrieben, verletzt oder als Hengst bei seiner Herde steigt es aber, beißt und schlägt mit den Hufen aus.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will weg oder seine Herde schützen, schlägt nach allem, was ihm den Weg versperrt, und rennt davon, sobald eine Lücke frei ist.}
+\foerule
+\foestats{18}{8}{}{--}{5}{3}{2}
+\foerule
+\foefeature{Scheut}{\trans{foe_feature_passive}}{Bei Feuer, Schüssen oder einem lauten Knall in der Nähe würfelt das Pferd Geist. Ohne Erfolg geht es durch und rennt in seiner nächsten Kampfrunde mit allen Aktionen davon. Wer auf ihm sitzt, braucht eine Probe auf Akrobatik, um oben zu bleiben.}
+\foerule
+\foeaction{Hufe}{8}{Wucht 2}
+\foeaction{Biss}{6}{Blutend 1}
+\end{foe}
+
+\begin{foe}{Piranhaschwarm}
+\foebadges{\foebadge{Schwarm}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 30}}
+{\small\itshape Piranhas sind handgroße Fische mit rotem Bauch und Zähnen, die wie eine Säge ineinandergreifen. Meist fressen sie Aas und kleine Fische, doch bei niedrigem Wasser und Hunger fallen sie in großer Zahl über alles her, was blutet. Das Wasser um die Beute schäumt dann rot.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will fressen, stürzt sich auf blutende Ziele im Wasser und verliert das Interesse an allem, was das Ufer erreicht.}
+\foerule
+\foestats{12}{6}{}{0\,/\,1}{1}{4}{1}
+\foerule
+\foefeature{Blutrausch}{\trans{foe_feature_passive}}{Gegen Ziele, die Blutend sind, würfelt der Schwarm zwei Würfel mehr.}
+\foefeature{Nur im Wasser}{\trans{foe_feature_passive}}{Der Schwarm greift nur Ziele im Wasser an.}
+\foerule
+\foeaction{Biss}{5}{Blutend 1}
+\end{foe}
+
+\begin{foe}{Polizeihund}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Ein Schäferhund im Geschirr, der mit seinem Hundeführer Streife geht und auf Kommando Flüchtende stellt. Er verbellt, packt zu und lässt erst wieder los, wenn sein Hundeführer es ihm befiehlt.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Stellt Flüchtende und hält sie fest, beißt nur auf Kommando oder wenn jemand seinen Hundeführer angreift, und lässt auf dessen Pfiff sofort los.}
+\foerule
+\foestats{7}{6}{}{--}{3}{3}{2}
+\foerule
+\foefeature{Auf Kommando}{\trans{foe_feature_passive}}{Ruft der Hundeführer ihn zurück, so lässt der Hund sofort los und kehrt zu ihm zurück. Fällt der Hundeführer, so greift er jeden in der Nähe an.}
+\foerule
+\foeaction{Biss}{7}{Blutend 1}
+\foeaction{Stellen und Festhalten}{6}{Der Hund beißt sich an Arm oder Bein fest. Das Ziel kann sich nicht von der Stelle bewegen, bis es sich mit einer Probe auf Stärke mit drei Erfolgen losreißt oder der Hund loslässt.}
+\end{foe}
+
+\begin{foe}{Qualle}
+\foebadges{\foebadge{Scherge}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 6}}
+{\small\itshape Lautlos treibt die Qualle durch das Wasser und wirkt harmlos, bis man sie berührt. Ihr durchscheinender Körper verbirgt lange Tentakel mit starkem Gift, die bei der kleinsten Berührung nesseln. Sie jagt nicht, sondern macht das Wasser um sich herum gefährlich, sodass jede Bewegung ein Risiko ist. In Gruppen bilden Quallen fast unsichtbare Sperren, die man oft erst bemerkt, wenn es zu spät ist.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Treibt mit der Strömung, greift nichts gezielt an und nesselt jeden, der sie berührt.}
+\foerule
+\foestats{1}{4}{}{--}{1}{2}{1}
+\foerule
+\foefeature{Kaum zu sehen}{\trans{foe_feature_passive}}{Im Wasser bemerkt man die Qualle nur mit einer gelungenen Probe auf Wahrnehmung, sonst ist ihr Stachel ein Überraschungsangriff.}
+\foerule
+\foeaction{Stachel}{5}{Vergiftet 1}
+\end{foe}
+
+\begin{foe}{Ratte}
+\foebadges{\foebadge{Scherge}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 6}}
+{\small\itshape Ratten leben in Dunkelheit und verborgenen Winkeln, dort, wo andere scheitern. Sie zwängen sich durch kleinste Spalten, nisten in Wänden und treten oft in solcher Zahl auf, dass aus einer Plage eine Gefahr wird. Eine einzelne Ratte ist scheu und leicht zu vertreiben, viele zusammen werden kühn, nagen, beißen und lassen nicht ab. Ratten verbreiten Schmutz, vernichten Vorräte und schleppen Krankheiten ein.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Ist allein scheu und flieht, greift in der Gruppe aber Liegende, Eingeschlossene und Verletzte an.}
+\foerule
+\foestats{1}{5}{}{--}{1}{3}{1}
+\foerule
+\foeaction{Biss}{5}{Blutend 1}
+\end{foe}
+
+\begin{foe}{Rattenschwarm}
+\foebadges{\foebadge{Schwarm}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 40}}
+{\small\itshape Ein Rattenschwarm sind Dutzende Ratten, die aus Kanälen, Kellern und Speichern quellen, wenn sie hungrig sind oder aufgescheucht werden. Sie laufen über Füße und Beine, beißen in alles, was sich bewegt, und klettern an der Kleidung hoch. Wer stürzt, verschwindet unter ihnen.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will fressen oder fliehen, überrennt alles auf seinem Weg, sucht Verwundete und Gestürzte und zieht sich vor Feuer in die nächste Öffnung zurück.}
+\foerule
+\foestats{12}{4}{}{0\,/\,1}{1}{3}{1}
+\foerule
+\foetrait{\trans{weaknesses_label}}{Feuer}
+\foerule
+\foefeature{Durch jede Ritze}{\trans{foe_feature_passive}}{Der Schwarm kriecht durch Gitter, Rohre und Spalten. Eine Tür hält ihn nur auf, wenn sie dicht schließt.}
+\foerule
+\foeaction{Biss}{5}{Blutend 1. Gegen Ziele am Boden zwei Würfel mehr.}
+\end{foe}
+
+\begin{foe}{Riesenkrabbe}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Über Watt und zerklüftete Küsten bewegt sich die Riesenkrabbe zielstrebig voran. Ihr schwerer Panzer hält selbst kräftige Schläge ab, und ihre gewaltigen Scheren schnappen so hart zu, dass sie Knochen und Rüstungen brechen. Sie stürmt nicht blind los, sondern rückt bedächtig vor und schützt sich dabei mit erhobenen Scheren. In ihrem Revier ist der Untergrund tückisch, und die Flucht über das Gelände, das sie bestens kennt, fällt schwer.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Verteidigt ihren Strand mit erhobenen Scheren, rückt langsam vor und zieht sich ins Wasser zurück, wenn sie schwer verletzt ist.}
+\foerule
+\foestats{8}{6}{}{--}{2}{2}{1}
+\foerule
+\foeaction{Klauen}{7}{Wucht 1. Das Ziel ist gepackt und kommt nur mit einer Probe auf Kraft frei.}
+\end{foe}
+
+\begin{foe}{Riesenkraken}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape Aus der Tiefe entfaltet sich etwas Großes und Geduldiges. Der Riesenkrake ist ein Meister der Tarnung und verschmilzt mit Fels und Riff, bis er zuschlägt. Er wirkt beunruhigend klug, er prüft, tastet und lernt. Greift er an, so reicht er plötzlich weit, umschlingt seine Beute mit kräftigen Armen und hält sie in einem erdrückenden Griff. Im aufgewühlten Wasser verliert man dabei schnell Sicht und Orientierung.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Lauert getarnt zwischen Fels und Riff, packt Beute mit den Armen, zieht sie in die Tiefe und lässt sie los, wenn er selbst schwer verwundet wird.}
+\foerule
+\foestats{10}{4}{}{--}{3}{3}{2}
+\foerule
+\foefeature{Tintenwolke}{\trans{foe_feature_reaction}}{Nimmt der Riesenkrake eine Wunde, so stößt er eine Wolke aus Tinte aus. Bis zum Ende seiner nächsten Kampfrunde hat er Deckung 5+.}
+\foerule
+\foeaction{Würgegriff}{10}{Das Opfer ist gegriffen und erleidet jede Kampfrunde 2 Wunden. Es kann sich in seiner Kampfrunde mit einer Kraft Probe befreien.}
+\end{foe}
+
+\begin{foe}{Riesenzikade}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Eine Zikade so groß wie ein großer Hund, mit gläsernen, gefalteten Flügeln, einem breiten, gepanzerten Körper in Dunkelgrün und Schwarz, kurzen kräftigen Beinen und großen, rot leuchtenden Augen. Sie fliegt schwerfällig, aber schnell, und ihr Gesang ist so laut, dass Fensterscheiben zittern. Riesenzikaden kommen in Wellen, angelockt von Wärme, Licht und Menschen, die etwas Bestimmtes wissen. Sie fressen nicht, was sie töten, und was sie mit denen machen, die sie mitnehmen, weiß niemand. Kälte macht sie träge, Feuer treibt sie zurück.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Kommt in Wellen, angelockt von Wärme und Licht, rammt und sticht und lässt sich von Feuer zurücktreiben.}
+\foerule
+\foestats{6}{4}{}{1\,/\,3}{4}{3}{1}
+\foerule
+\foetrait{\trans{resistances_label}}{Gift}
+\foetrait{\trans{weaknesses_label}}{Feuer, Kälte}
+\foerule
+\foefeature{Gesang}{\trans{foe_feature_action}}{Ein ohrenbetäubendes Rattern. Wer in der Nähe ist, hört eine Runde lang nichts anderes, kann sich nicht verständigen und hat bei Proben, die Ruhe brauchen, einen Würfel weniger.}
+\foerule
+\foeaction{Rammen}{6}{Wucht 2. Die Zikade wirft sich im Flug gegen das Ziel.}
+\foeaction{Stechrüssel}{6}{Durchschlag 1, Vergiftet 1. Ein kurzer, harter Stich mit dem Rüssel. Die Wunde brennt und schwillt an.}
+\end{foe}
+
+\begin{foe}{Robbe}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape An kalten Küsten und auf treibendem Eis bewegt sich die Robbe mühelos zwischen Wasser und Land. Im Meer ist sie schnell und kaum zu fassen und taucht und wendet geschickt, an Land wirkt sie langsamer, bleibt aber wachsam. Robben greifen nicht von sich aus an, in die Enge getrieben oder beim Schutz ihrer Jungen beißen und schlagen sie aber plötzlich und überraschend kräftig um sich. Wo Robben sind, gibt es meist reiche Fischgründe und oft auch Räuber unter der Oberfläche.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Flieht ins Wasser, wenn sie kann, und beißt nur, wenn man sie in die Enge treibt oder ihren Jungen zu nahe kommt.}
+\foerule
+\foestats{5}{5}{}{--}{1}{2}{2}
+\foerule
+\foeaction{Biss}{5}{Durchschlag 0}
+\end{foe}
+
+\begin{foe}{Schlange}
+\foebadges{\foebadge{Lauerer}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Die Giftschlange ist ein lautloser Jäger, den man kaum zu fassen bekommt. Sie verlässt sich auf Tarnung und reglose Ruhe und schlägt blitzschnell zu, sobald sich Beute nähert. Getötet wird das Opfer durch ihr Gift, das es schwächt, lähmt oder langsam von innen zerstört. Schlangen meiden den offenen Kampf und setzen auf Hinterhalt und Rückzug, doch ein Fehler in ihrer Nähe kann tödlich sein.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Liegt reglos und getarnt, beißt zu, wenn man ihr zu nahe kommt, und flieht danach ins Unterholz.}
+\foerule
+\foestats{6}{5}{}{--}{1}{3}{1}
+\foerule
+\foeaction{Biss}{8}{Vergiftet 1}
+\end{foe}
+
+\begin{foe}{Skorpion}
+\foebadges{\foebadge{Lauerer}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Unter Sand, Stein oder im Schatten verborgen, verharrt der Skorpion reglos. Wird er gestört, so reagiert er sofort, und sein Stachel trifft schnell und genau. Seine Stärke ist das Gift, das schwächt, lähmt oder den Kampf sofort beendet. Er verfolgt niemanden, sticht aber jeden, der ihm zu nahe kommt.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Verharrt versteckt unter Sand oder Stein, sticht zu, wenn man ihn stört, und verfolgt niemanden.}
+\foerule
+\foestats{6}{5}{}{--}{1}{3}{1}
+\foerule
+\foeaction{Biss}{6}{Vergiftet 1}
+\foeaction{Stachel}{8}{Vergiftet 2}
+\end{foe}
+
+\begin{foe}{Spinne}
+\foebadges{\foebadge{Scherge}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 6}}
+{\small\itshape Die giftige Spinne ist eine geduldige und genaue Jägerin. Sie wartet verborgen in ihrem Netz oder in dunklen Winkeln und beißt erst zu, wenn ihre Beute gefangen oder wehrlos ist. Ihr Gift schwächt oder lähmt, sodass kaum ein Opfer entkommt. Sie verfolgt ihre Beute nicht, sondern macht den Raum, in dem sie lebt, zur Falle, und oft bemerkt man sie erst, wenn es zu spät ist.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wartet im Netz oder in dunklen Winkeln, beißt, was sich darin verfängt oder sie berührt, und flieht vor allem, was größer ist.}
+\foerule
+\foestats{1}{2}{}{--}{1}{3}{1}
+\foerule
+\foefeature{Netz}{\trans{foe_feature_passive}}{Wer in ihr Netz gerät, ist gepackt und kommt nur mit einer Probe auf Kraft oder Akrobatik frei. Gegen ein gepacktes Ziel wirft die Spinne zwei Würfel mehr.}
+\foerule
+\foeaction{Biss}{5}{Vergiftet 1, Durchschlag 1}
+\end{foe}
+
+\begin{foe}{Tiger}
+\foebadges{\foebadge{Lauerer}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Der Tiger ist ein Einzelgänger und schwer zu finden. Anders als Rudeljäger verlässt er sich auf den richtigen Moment, schleicht sich ungesehen an, nähert sich lautlos und beendet die Jagd mit einem einzigen Angriff. Tiger verteidigen ihr Revier, sind unberechenbar und verschwinden in ihrer Umgebung ebenso mühelos, wie sie daraus hervortreten.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Schleicht sich ungesehen an, beendet die Jagd mit einem einzigen Angriff und zieht sich zurück, wenn sich die Beute wehrt.}
+\foerule
+\foestats{6}{4}{}{--}{2}{3}{2}
+\foerule
+\foefeature{Anschleichen}{\trans{foe_feature_passive}}{Greift der Tiger aus einem Versteck an, so ist sein erster Angriff ein Überraschungsangriff.}
+\foerule
+\foeaction{Biss}{7}{Durchschlag 1, Blutend 1}
+\foeaction{Krallen}{7}{Durchschlag 1}
+\end{foe}
+
+\begin{foe}{Wachhund}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Wachhunde sind große, kräftige Hunde, die man an Toren, auf Höfen und in Lagerhallen hält. Sie verbellen jeden Fremden, und wer trotzdem weitergeht, wird gebissen. Ein ausgebildeter Hund lässt los, wenn sein Halter es befiehlt, sonst nicht.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Bewacht sein Gelände, verbellt Eindringlinge, beißt sich an ihnen fest und hört nur auf den Befehl seines Halters.}
+\foerule
+\foestats{7}{6}{}{--}{3}{3}{2}
+\foerule
+\foefeature{Schlägt an}{\trans{foe_feature_passive}}{Bemerkt der Hund Fremde, so bellt er, und jeder in Hörweite ist gewarnt. Wer sich an ihm vorbeischleichen will, würfelt Heimlichkeit mit zwei Würfeln weniger.}
+\foerule
+\foeaction{Biss}{7}{Blutend 1. Bei drei oder mehr Erfolgen hat sich der Hund festgebissen, und das Ziel kommt nur mit einer Probe auf Kraft los.}
+\end{foe}
+
+\begin{foe}{Waran}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Große Warane wie der Komodowaran werden drei Meter lang und so schwer wie ein Mann. Sie streifen über trockene Inseln und durch Buschland, züngeln ständig und wittern Aas und Blut über weite Strecken. Ihr Biss reißt tiefe Wunden, die sich schnell entzünden.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will fressen, beißt einmal zu und folgt der verwundeten Beute dann geduldig, statt lange zu kämpfen.}
+\foerule
+\foestats{8}{4}{}{--}{3}{2}{2}
+\foerule
+\foefeature{Folgt der Spur}{\trans{foe_feature_passive}}{Wen der Waran gebissen hat, den findet er wieder, auch wenn er flieht. Er folgt der Spur über Stunden und taucht auf, wenn die Beute rastet.}
+\foerule
+\foeaction{Biss}{7}{Blutend 1, Vergiftet 1}
+\foeaction{Schwanzschlag}{6}{Wucht 1}
+\end{foe}
+
+\begin{foe}{Wespenschwarm}
+\foebadges{\foebadge{Schwarm}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 300}}
+{\small\itshape Ein Wespennest hängt unter Dachbalken, in hohlen Bäumen oder im Gebüsch und kann Tausende Tiere beherbergen. Wer es anstößt oder aufreißt, hat in Sekunden Hunderte Wespen um sich, die stechen, wo sie Haut finden. Viele Stiche auf einmal machen auch einen kräftigen Menschen krank.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Verteidigt das Nest, verfolgt Eindringlinge ein Stück weit und lässt von allen ab, die untertauchen oder sich in Rauch hüllen.}
+\foerule
+\foestats{12}{5}{}{0\,/\,1}{1}{4}{1}
+\foerule
+\foetrait{\trans{weaknesses_label}}{Feuer}
+\foerule
+\foefeature{Verteidigt das Nest}{\trans{foe_feature_passive}}{Der Schwarm verfolgt niemanden weiter als dreißig Meter vom Nest. Wer untertaucht oder in dichtem Rauch steht, wird nicht angegriffen.}
+\foerule
+\foeaction{Stiche}{5}{Vergiftet 1}
+\end{foe}
+
+\begin{foe}{Widder}
+\foebadges{\foebadge{Scherge}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 4}}
+{\small\itshape Ein Widder ist ein Schafbock mit schweren, gedrehten Hörnern, zottigem Fell und einem harten Schädel. Auf Weiden und Mooren verteidigen die Böcke ihre Herde und rennen mit gesenktem Kopf gegen alles, was sie für einen Rivalen halten. Ein einzelner Widder ist lästig, mehrere zusammen werfen auch einen Erwachsenen um.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Verteidigt die Herde, rammt jeden Eindringling und gibt Ruhe, sobald dieser die Weide verlässt.}
+\foerule
+\foestats{1}{4}{}{--}{3}{2}{1}
+\foerule
+\foeaction{Rammen}{6}{Wucht 1}
+\end{foe}
+
+\begin{foe}{Wilder Hund}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Wilde Hunde jagen im Rudel und leben von Zusammenarbeit, Ausdauer und Instinkt. Ein einzelner Hund ist nicht besonders stark, das Rudel verständigt sich aber und zermürbt seine Beute gemeinsam. Über lange Strecken treiben sie ihr Ziel vor sich her, bis es Fehler macht, und trennen die Schwachen von der Gruppe, bevor sie gemeinsam zuschlagen. Einzeln sind sie zu beherrschen, als Rudel aber eine schnelle, gut abgestimmte Gefahr.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Hetzt Beute im Rudel über weite Strecken, trennt Schwache von der Gruppe und flieht, wenn das Rudel die Hälfte seiner Tiere verliert.}
+\foerule
+\foestats{6}{4}{}{--}{2}{2}{2}
+\foerule
+\foefeature{Rudeltaktik}{\trans{foe_feature_passive}}{Steht ein weiterer Verbündeter des wilden Hundes neben seinem Ziel, so wirft er einen Würfel mehr.}
+\foerule
+\foeaction{Biss}{6}{Blutend 1}
+\foeaction{Ruf nach dem Rudel}{6}{Der wilde Hund ruft nach seinem Rudel. Nach 1W3 Kampfrunden erscheinen weitere wilde Hunde entsprechend der Erfolge dieses Wurfs.}
+\end{foe}
+
+\begin{foe}{Wildschwein}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Das Wildschwein ist angriffslustig, zäh und furchtlos und verteidigt sein Revier. Wird es bedroht oder in die Enge getrieben, so greift es blitzschnell an und schlitzt und walzt Gegner mit seinen Hauern nieder. Wildschweine weichen kaum zurück und kämpfen auch verletzt und unter Schmerzen weiter.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Greift an, wenn man es bedroht oder in die Enge treibt, und kämpft auch verletzt weiter, bis es fällt oder der Weg frei ist.}
+\foerule
+\foestats{8}{4}{}{--}{3}{1}{2}
+\foerule
+\foefeature{Kämpft weiter}{\trans{foe_feature_passive}}{Fällt das Wildschwein auf 0 Wunden, so hat es noch eine letzte Aktion, bevor es zusammenbricht.}
+\foerule
+\foeaction{Rammen}{7}{Blutend 1}
+\end{foe}
+
+\begin{foe}{Wildziege}
+\foebadges{\foebadge{Scherge}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 4}}
+{\small\itshape Wildziegen leben in kleinen Gruppen an Felswänden und auf Bergkämmen, wo ihnen kaum ein Raubtier folgen kann. Die Böcke tragen lange, gebogene Hörner und kämpfen damit um die Weibchen. Wer auf einem schmalen Pfad zwischen sie gerät, wird leicht vom Fels gestoßen.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will Revier und Herde behaupten, stößt Eindringlinge mit den Hörnern zum Abgrund hin und springt davon, sobald einer der Böcke fällt.}
+\foerule
+\foestats{1}{5}{}{--}{2}{4}{2}
+\foerule
+\foefeature{Trittsicher}{\trans{foe_feature_passive}}{Wildziegen klettern an steilem Fels ohne Probe und mit voller Bewegung. Wer an einer Kante steht und durch Wucht zurückgestoßen wird, braucht eine Probe auf Akrobatik, um nicht abzustürzen.}
+\foerule
+\foeaction{Hornstoß}{5}{Wucht 1}
+\end{foe}
+
+\begin{foe}{Wolf}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Der Wolf ist ein geduldiger und vorsichtiger Jäger der Wildnis. Wölfe treten selten allein auf, sie jagen im Rudel, prüfen ihre Beute auf Schwächen und schlagen erst dann zu. Sie meiden unnötige Gefahren, kreisen ihr Ziel ein, zermürben es und greifen an, wenn der Vorteil sicher ist.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Jagt im Rudel, umkreist Schwache und Verletzte und zieht sich zurück, sobald das Rudel Tiere verliert.}
+\foerule
+\foestats{6}{5}{}{--}{2}{3}{2}
+\foerule
+\foefeature{Rudeltaktik}{\trans{foe_feature_passive}}{Steht ein weiterer Verbündeter des Wolfs neben seinem Ziel, so wirft er einen Würfel mehr.}
+\foerule
+\foeaction{Biss}{7}{Blutend 1}
+\end{foe}
+
+\begin{foe}{Würgeschlange}
+\foebadges{\foebadge{Lauerer}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Würgeschlangen wie Python und Anakonda werden bis zu sechs Meter lang und so dick wie ein Oberschenkel. Sie liegen reglos in Ästen, im Uferschilf oder im flachen Wasser und warten. Ist die Beute nah genug, so beißen sie zu, umschlingen sie und ziehen die Windungen bei jedem Atemzug enger.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will fressen, packt ein einzelnes Ziel, das ihr zu nahe kommt, hält es fest, bis es sich nicht mehr regt, und gleitet davon, wenn mehrere auf sie einschlagen.}
+\foerule
+\foestats{7}{3}{}{--}{4}{2}{1}
+\foerule
+\foefeature{Reglos}{\trans{foe_feature_passive}}{Solange sich die Würgeschlange nicht bewegt, entdeckt man sie nur mit einer Probe auf Wahrnehmung mit drei Erfolgen.}
+\foerule
+\foeaction{Umschlingen}{7}{Das Ziel ist umschlungen und nimmt zu Beginn jeder seiner Kampfrunden eine Wunde. Es kommt nur mit einer Probe auf Kraft frei, die mehr Erfolge hat als dieser Wurf.}
+\foeaction{Biss}{6}{Durchschlag 1}
+\end{foe}
+
+\begin{foe}{Zikadenschwarm}
+\foebadges{\foebadge{Schwarm}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 1000}}
+{\small\itshape Tausende fingerlange Zikaden mit gläsernen Flügeln und roten Augen, die wie ein lebender Teppich durch Fenster und Türen strömen, Wände, Möbel und Menschen bedecken und mit ihrem Sirren jedes andere Geräusch übertönen. Der Schwarm sticht und kratzt, er nimmt die Sicht und drängt alles vor sich her. Einzelne Tiere zu treffen bringt wenig. Feuer, Kälte und geschlossene Türen helfen.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Strömt durch Fenster und Türen, bedeckt alles in seinem Raum, drängt die Menschen vor sich her und weicht vor Feuer, Kälte und geschlossenen Türen zurück.}
+\foerule
+\foestats{12}{5}{}{1\,/\,2}{1}{4}{0}
+\foerule
+\foetrait{\trans{resistances_label}}{Physikalischer Schaden}
+\foetrait{\trans{weaknesses_label}}{Feuer, Kälte}
+\foerule
+\foefeature{Sirren}{\trans{foe_feature_passive}}{Im Raum des Schwarms und direkt daneben kann sich niemand verständigen, das Sirren übertönt jedes andere Geräusch.}
+\foerule
+\foeaction{Überfluten}{5}{Durchschlag 0. Der Schwarm bedeckt alle, die in seinem Bereich stehen. Wer getroffen wird, ist zerstochen und zerkratzt und sieht kaum etwas: bis zum Ende seiner nächsten Kampfrunde Mindestwurf +1 auf Wahrnehmung und Angriffe.}
+\foeaction{Abdrängen}{4}{Der Schwarm drängt das Ziel zwei Meter in eine Richtung, meist zu einem Fenster oder einer Treppe.}
+\end{foe}
+
+
+\section{Untoter}
+
+
+\begin{foe}{Belebter Toter}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Ein Toter, den medizinische Naniten wieder in Bewegung gesetzt haben. Die Haut ist grau und wachsbleich, die Augen sind trüb, und unter der Haut ziehen sich feine silbergraue Linien. Er trägt noch die Kleidung, in der er begraben oder aufgebahrt wurde. Er denkt nicht und spricht nicht, wiederholt aber Bewegungen aus seinem Leben. Er geht langsam auf alles Warme zu, auf Lebende, Kerzen und Feuer, und packt zu. Schmerz kennt er nicht. Feuer fällt ihn nach einer Runde, Kälte macht ihn langsam.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Geht langsam auf alles Warme zu, packt Lebende, Kerzen und Feuer und hört erst auf, wenn Feuer ihn fällt.}
+\foerule
+\foestats{10}{2}{}{1\,/\,3}{4}{1}{0}
+\foerule
+\foetrait{\trans{resistances_label}}{Gift, Schock}
+\foetrait{\trans{weaknesses_label}}{Feuer, Kälte}
+\foerule
+\foefeature{Zur Wärme}{\trans{foe_feature_action}}{Der Tote geht auf die nächste Wärmequelle zu und stößt um, was im Weg steht. Ist das eine Kerze oder Lampe, so greift er hinein und fängt Feuer.}
+\foerule
+\foeaction{Packen}{5}{Bei einem Erfolg hält der Tote das Ziel fest. Es kann sich nicht bewegen, bis es sich mit einer Aktion und einer Probe auf Kraft oder Akrobatik losreißt.}
+\foeaction{Kratzen und Beißen}{5}{Durchschlag 0. Wer verletzt wird, ist mit Naniten befallen und erhält Vergiftet 1. Die Wunde schließt sich schnell, darunter zieht sich eine silbergraue Linie, und der Charakter bekommt Fieber. Ausbrennen der Wunde beendet den Befall.}
+\end{foe}
+
+\begin{foe}{Früherer Offizier}
+\foebadges{\foebadge{Schütze}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Dieser frühere Offizier hat ein schlimmeres Schicksal erlitten als den Tod. Eine unnatürliche, außerirdische Macht hat ihn davor bewahrt, an seinen Wunden zu sterben. Stattdessen fristet er ein ungewisses, ewiges Dasein als lebende Leiche und greift alles an, was in seine Nähe kommt.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Schießt auf alles, was in seine Nähe kommt, und bleibt auf seinem Posten, bis man ihn vernichtet.}
+\foerule
+\foestats{8}{6}{}{1\,/\,2}{3}{2}{2}
+\foerule
+\foeaction{Pistole}{6}{Durchschlag 1}
+\foeaction{Säbel}{6}{Blutend 1}
+\end{foe}
+
+\begin{foe}{Ghul}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Ghule sind Leichenfresser, die unter Friedhöfen und in alten Grüften hausen. Sie gehen gebückt, oft auf allen vieren, haben eine graue, gummiartige Haut, lange Klauen und ein Gesicht, das an einen Hund erinnert. Sie riechen nach Erde und Verwesung und sprechen mit bellenden Lauten, die fast wie Worte klingen.
+
+Ghule sind zäh. Ein schwer verletzter Ghul zuckt weiter und steht wieder auf, bis Feuer ihn erreicht. Vor offenem Feuer und hellem Licht weichen sie zurück, und sie fliehen, sobald einer von ihnen fällt.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Frisst Tote, greift Lebende nur in der Gruppe an, weicht vor Feuer und hellem Licht zurück und flieht, sobald einer von ihnen fällt.}
+\foerule
+\foestats{8}{5}{}{1\,/\,3}{4}{3}{2}
+\foerule
+\foetrait{\trans{resistances_label}}{Gift, Kälte}
+\foetrait{\trans{weaknesses_label}}{Feuer, Licht}
+\foerule
+\foefeature{Steht wieder auf}{\trans{foe_feature_passive}}{Fällt ein Ghul durch Wunden, so steht er nach einer Kampfrunde mit einer Wunde wieder auf, außer er wurde mit Feuer verwundet.}
+\foerule
+\foeaction{Klauen}{6}{Blutend 1}
+\foeaction{Biss}{5}{Vergiftet 1}
+\end{foe}
+
+\begin{foe}{Mumie}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Die lebendige Mumie ist ein Untoter. Sie ist auf magische Weise zum Leben erweckt worden. Nichts ist von ihrem Geist erhalten geblieben, alles, wonach sie trachtet, ist das Leben ihrer Opfer zu nehmen. Sie ist in der Regel unbewaffnet, ihr Fluch vergiftet jedoch ihre Opfer.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will ihren Opfern das Leben nehmen, geht langsam auf das nächste zu, verflucht es und flieht nie.}
+\foerule
+\foestats{8}{3}{}{0\,/\,2}{3}{1}{2}
+\foerule
+\foetrait{\trans{resistances_label}}{Feuer, Gift}
+\foerule
+\foeaction{Griff}{6}{Durchschlag 0}
+\foeaction{Fluch}{6}{Durchschlag 1, Vergiftet 2}
+\end{foe}
+
+\begin{foe}{Skelett}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Ein wandelndes Skelett, von dunkler Magie belebt.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Folgt dem Willen dessen, der es erweckt hat, greift ohne Furcht an und kämpft, bis es zerfällt.}
+\foerule
+\foestats{4}{3}{}{1\,/\,2}{2}{2}{2}
+\foerule
+\foeaction{Knochengriff}{8}{Vergiftet 1}
+\foeaction{Kalter Atem}{6}{Geschockt 2, 5 Meter Reichweite}
+\end{foe}
+
+\begin{foe}{Vampirbrut}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape Die Vampirbrut ist ein niederer Vampir. Ohne großen Einfluss ist dies eine Gestalt, welche nur begrenzte Kräfte hat, und vielleicht auf sich selbst gestellt ist.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Sucht Blut, greift einzelne und schwache Opfer an und flieht vor einer Übermacht.}
+\foerule
+\foestats{10}{4}{}{--}{2}{2}{2}
+\foerule
+\foetrait{\trans{resistances_label}}{Kälte, Wasser}
+\foerule
+\foeaction{Biss}{8}{Blutend 1}
+\foeaction{Schwarze Magie}{6}{Die Vampirbrut wirkt einen Zauber der Schwarzen Magie. Die Erfolge dieses Wurfs stellen die \textbf{Stärke} des Zaubers dar.}
+\end{foe}
+
+\begin{foe}{Vampirfürst}
+\foebadges{\foebadge{Solo}\enspace\foebadge{\trans{tier_label} 3}\enspace}
+{\small\itshape Ein bleicher Herr in dunklem Mantel, der seit Jahrhunderten in einer verfallenden Burg oder einem alten Haus lebt und Gäste mit ausgesuchter Höflichkeit empfängt. Er spricht leise und altmodisch, isst nicht und wirft im Spiegel kein Bild. Um ihn sind Diener, Wölfe und Vampirbrut, die ihm gehorchen. Kämpft er selbst, so ist er schneller, als ein Mensch ihm folgen kann.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will über sein Land und seine Leute herrschen, lässt zuerst seine Diener kämpfen, nimmt sich dann den Stärksten selbst vor und flieht als Nebel, wenn er unterliegt oder der Morgen naht.}
+\foerule
+\foestats{60}{6}{}{2\,/\,4}{5}{4}{5}
+\foerule
+\foetrait{\trans{resistances_label}}{Gift, Kälte}
+\foetrait{\trans{weaknesses_label}}{Feuer, Licht}
+\foerule
+\foefeature{Nebelgestalt}{\trans{foe_feature_reaction}}{Hat er die Hälfte seiner Wunden verloren, so zerfällt er einmal je Kampf zu Nebel, ist bis zu seiner nächsten Runde nicht angreifbar und sammelt sich bis zu zwanzig Meter entfernt wieder. Danach hat er 4 Aktionen je Runde.}
+\foefeature{Sonnenlicht}{\trans{foe_feature_passive}}{Direktes Sonnenlicht verbrennt ihn. Er erhält Brennend 2 und nimmt zu Beginn jeder seiner Runden zwei Wunden, bis er im Schatten ist.}
+\foerule
+\foeaction{Biss}{13}{Durchschlag 1, Blutend 2. Für jede Wunde, die der Biss verursacht, heilt der Vampirfürst eine Wunde.}
+\foeaction{Klauen}{11}{Wucht 2. Er schleudert das Ziel quer durch den Raum.}
+\foeaction{Bannender Blick}{9}{Kein Schaden. Ein Ziel, das ihm in die Augen sieht, verliert seine nächsten zwei Aktionen, wenn ihm keine Probe auf Willenskraft gelingt.}
+\end{foe}
+
+\begin{foe}{Vogelscheuche}
+\foebadges{\foebadge{Lauerer}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Zur Erntezeit, wenn der Tod in die dämmernde Welt zurückkehrt und die Sommerblüten ihre verwelkten Köpfe neigen, ragen unheimliche Vogelscheuchen in stiller Wache über leeren Feldern auf. Mit unsterblicher Geduld halten diese stoischen Wächter ihre Posten trotz Wind, Sturm und Flut, gebunden an die Befehle ihres Herrn, begierig darauf, Beute mit ihrem Sackleinengesicht zu erschrecken und Opfer mit ihren messerscharfen Klauen zu zerreißen.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Hält Wache über leere Felder, steht reglos, bis jemand nahe genug ist, und schlägt dann mit den Klauen zu.}
+\foerule
+\foestats{8}{2}{}{1\,/\,3}{2}{0}{4}
+\foerule
+\foetrait{\trans{resistances_label}}{Feuer}
+\foerule
+\foeaction{Klaue}{6}{Blutend 1}
+\end{foe}
+
+\begin{foe}{Zombie}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Zombies sind lebende Tote, Menschen, die nach ihrem Tod auf unnatürliche Weise weiterwandeln. Ihre Haut ist bleich und verrottet, ein bestialischer Gestank umgibt sie, und sie streifen Tag und Nacht umher, getrieben von unstillbarem Durst nach Blut. Wer von einem Zombie gebissen wird, verwandelt sich nach einiger Zeit selbst in einen. Nach alten Legenden können höhere Vampire Zombies aus ihren Opfern auferstehen lassen.
+
+Töten kann man einen Zombie nur, wenn man ihn in Stücke schlägt und dem Feuer übergibt oder wenn ein Priester ihn erlöst. Lässt man ihn umherziehen, so verrottet er mit den Jahren ganz, und seine Glieder leben allein weiter.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Geht langsam auf den nächsten Lebenden zu, packt und beißt ihn und hört nicht auf, bis man ihn zerstört.}
+\foerule
+\foestats{6}{3}{}{0\,/\,1}{3}{1}{1}
+\foerule
+\foetrait{\trans{resistances_label}}{Gift}
+\foetrait{\trans{weaknesses_label}}{Feuer}
+\foerule
+\foefeature{Ansteckender Biss}{\trans{foe_feature_passive}}{Wer durch den Biss eines Zombies eine Wunde nimmt, ist angesteckt und verwandelt sich nach einiger Zeit selbst in einen Zombie, wenn ihn niemand heilt.}
+\foerule
+\foeaction{Untoter Griff}{4}{Vergiftet 1}
+\foeaction{Biss}{5}{Vergiftet 1}
+\end{foe}
+
+\begin{foe}{Zombiehorde}
+\foebadges{\foebadge{Schwarm}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 20}}
+{\small\itshape Zwanzig oder mehr Tote schlurfen dicht an dicht über eine Landstraße oder durch eine Gasse, manche frisch, manche kaum mehr als Knochen in Kleiderresten. Sie stöhnen, drücken gegen Türen und Zäune und greifen nach allem, was warm ist. Ein paar von ihnen zu fällen hält die Horde kaum auf, denn hinter jedem, der fällt, schiebt sich der nächste nach.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Zieht dem Lärm und dem Geruch von Lebenden nach, drängt in Häuser und Engstellen und lässt erst ab, wenn nichts Lebendes mehr in der Nähe ist oder Feuer ihr den Weg versperrt.}
+\foerule
+\foestats{15}{3}{}{1\,/\,3}{3}{1}{1}
+\foerule
+\foetrait{\trans{resistances_label}}{Gift}
+\foetrait{\trans{weaknesses_label}}{Feuer}
+\foerule
+\foefeature{Nachzügler}{\trans{foe_feature_passive}}{Fällt in Hörweite ein Schuss oder schreit jemand, so schließen Nachzügler auf, und die Horde erhält am Ende der Runde eine Wunde zurück, höchstens bis zu ihren vollen Wunden.}
+\foefeature{Ohne Furcht}{\trans{foe_feature_passive}}{Die Horde flieht nicht und lässt sich nicht einschüchtern. Aufhalten können sie nur Mauern, verschlossene Türen oder Feuer.}
+\foerule
+\foeaction{Packen und beißen}{5}{Vergiftet 1. Wer zwei oder mehr Treffer nimmt, wird festgehalten und kommt nur mit einer Aktion und einer Probe auf Kraft oder Akrobatik wieder frei.}
+\foeaction{Überrennen}{5}{Wucht 1. Die Horde drängt über das Ziel hinweg. Wer dabei eine Wunde nimmt, geht zu Boden und braucht eine Aktion, um wieder aufzustehen.}
 \end{foe}
 
 \end{multicols}

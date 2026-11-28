@@ -1,5 +1,7 @@
 \documentclass[11pt, open=right]{scrbook}
 \directlua{MEDIA = "print"}
-\input{document-body.tex}
 
-\newcommand{\mediaonline}[1]{\directlua{tex.sprint([[\unexpanded{#2}]])}}
+% Usage: \mediaonline{online only}{print only}
+\newcommand{\mediaonline}[2]{#2}
+
+\input{document-body.tex}
