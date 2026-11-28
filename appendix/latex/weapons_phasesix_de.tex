@@ -4012,7 +4012,7 @@ Ein Bündel aus langen, schweren Stahlläufen dominiert die Gatling, angeordnet 
     \textbf{Schadenspotential} & 4\\
     \textbf{Durchschlag} & 1\\
     \textbf{Nachladeaktionen} & 3\\
-    \textbf{Kapazität} & 100\\
+    \textbf{Kapazität} & 240\\
     \textbf{Verborgenheit} & 10\\
     \textbf{Aktionen zum Bereitmachen} & 3\\
     \textbf{Reichweite} & 800\\
@@ -4278,6 +4278,122 @@ Ein klobiger Werfer für die Schulter, der ein beschwertes Netz verschießt. Ein
 \wbif{phasesix}{
     \vspace{3mm}
 \faIcon{satellite-dish}\hspace{0.5em}}{}
+
+
+
+\subsection*{Schiffskanone}
+
+\begin{pexample}
+Ein Vorderlader aus Gusseisen oder Bronze, zwei bis drei Meter lang, auf einer Holzlafette mit vier kleinen Rädern. Taue an Ringen in der Bordwand fangen die Kanone ab, wenn sie nach dem Schuss zurückrollt. Geladen wird von vorn: Pulverkartusche, Kugel und Pfropfen kommen mit dem Ladestock ins Rohr, dann rollt die Mannschaft die Kanone wieder an die Stückpforte. Eine Kanone braucht vier bis sechs Leute, wer sie allein bedient, braucht doppelt so viele Nachladeaktionen.
+
+Die Kugel schlägt durch Planken und Schanzkleid, auf dem Deck dahinter fliegen Holzsplitter. Gebaut ist die Kanone gegen Schiffe und Mauern, auf einzelne Menschen schießt man mit Schrot aus der Drehbasse.
+\end{pexample}
+
+    {\small Einzelschuss}\\
+
+\begin{tabular}{@{}ll@{}}
+    \textbf{\trans{weight_label}:} & 2200.00 kg \\
+    \textbf{\trans{price_label}:} & 2500 \\
+    \textbf{Schadenspotential} & 8\\
+    \textbf{Durchschlag} & 3\\
+    \textbf{Wucht} & 2\\
+    \textbf{Nachladeaktionen} & 6\\
+    \textbf{Kapazität} & 1\\
+    \textbf{Verborgenheit} & 30\\
+    \textbf{Aktionen zum Bereitmachen} & 3\\
+    \textbf{Reichweite} & 1000\\
+\end{tabular}
+
+\wbif{phasesix}{
+    \vspace{3mm}
+\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}}{}
+
+
+
+\subsection*{Drehbasse}
+
+\begin{pexample}
+Eine kleine Kanone auf einem Gabelzapfen, den man in ein Loch in der Reling, im Bug eines Bootes oder auf einer Mauerkrone steckt. Mit einem Stiel am Ende des Rohrs schwenkt der Schütze sie in jede Richtung. Geladen wird von hinten mit einer eisernen Kammer, in der Pulver und Ladung schon stecken. Wer schnell sein will, legt sich zwei oder drei fertige Kammern zurecht.
+
+Meist schießt die Drehbasse Schrot, Nägel und Eisenstücke auf die Leute in einem Boot, das zum Entern längsseits kommt. Mit einer Kugel schlägt sie Löcher in Ruderboote und Barkassen, gegen die Bordwand eines großen Schiffes richtet sie wenig aus.
+\end{pexample}
+
+    {\small Einzelschuss}\\
+
+\begin{tabular}{@{}ll@{}}
+    \textbf{\trans{weight_label}:} & 120.00 kg \\
+    \textbf{\trans{price_label}:} & 600 \\
+    \textbf{Schadenspotential} & 5\\
+    \textbf{Durchschlag} & 1\\
+    \textbf{Wucht} & 1\\
+    \textbf{Nachladeaktionen} & 2\\
+    \textbf{Kapazität} & 1\\
+    \textbf{Verborgenheit} & 15\\
+    \textbf{Aktionen zum Bereitmachen} & 1\\
+    \textbf{Reichweite} & 200\\
+\end{tabular}
+
+\wbif{phasesix}{
+    \vspace{3mm}
+\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}}{}
+
+
+
+\subsection*{Laserkanone}
+
+\begin{pexample}
+Ein Geschütz aus einem langen Rohr voller Linsen und Spiegel, das seine Energie aus dem Reaktor eines Raumschiffs oder einer Station bezieht. Im Vakuum ist der Strahl unsichtbar, man sieht ihn erst, wenn er auf einen Rumpf trifft und das Metall verdampft. Nach zwanzig Schüssen muss die Kanone abkühlen, das dauert vier Aktionen. Ohne Reaktor schießt sie nicht.
+
+Ein Treffer brennt sich durch Panzerplatten und Schilde, auch auf große Entfernung verliert der Strahl kaum an Kraft. Gegen Menschen setzt man die Laserkanone nur ein, wenn ein Schiff ein Landungsfeld freischießt.
+\end{pexample}
+
+    {\small Feuerstoß}\\
+    {\small Einzelschuss}\\
+
+\begin{tabular}{@{}ll@{}}
+    \textbf{\trans{weight_label}:} & 900.00 kg \\
+    \textbf{\trans{price_label}:} & 300000 \\
+    \textbf{Schadenspotential} & 6\\
+    \textbf{Durchschlag} & 4\\
+    \textbf{Nachladeaktionen} & 4\\
+    \textbf{Kapazität} & 20\\
+    \textbf{Verborgenheit} & 25\\
+    \textbf{Aktionen zum Bereitmachen} & 2\\
+    \textbf{Reichweite} & 5000\\
+\end{tabular}
+
+\wbif{phasesix}{
+    \vspace{3mm}
+\faIcon{space-shuttle}\hspace{0.5em}}{}
+
+
+
+\subsection*{Raumtorpedo}
+
+\begin{pexample}
+Ein Startrohr für Torpedos, die mit eigenem Antrieb auf ein Raumschiff zufliegen und im Rumpf explodieren. Bevor der Torpedo startet, braucht sein Suchkopf zwei Aktionen, um das Ziel zu erfassen, danach folgt er ihm über viele Kilometer. Das Magazin hält zwei Torpedos, das Nachladen aus dem Lager dauert sechs Aktionen. Ein Torpedo kostet etwa 20.000.
+
+Gegen Frachter, Stationen und große Kriegsschiffe ist der Raumtorpedo die stärkste Waffe. Wendigen Zielen folgt er schlecht: Gegen ein Fahrzeug mit Handling +1 oder mehr gilt Mindestwurf +1.
+\end{pexample}
+
+    {\small Einzelschuss}\\
+
+\begin{tabular}{@{}ll@{}}
+    \textbf{\trans{weight_label}:} & 1800.00 kg \\
+    \textbf{\trans{price_label}:} & 250000 \\
+    \textbf{Schadenspotential} & 10\\
+    \textbf{Durchschlag} & 6\\
+    \textbf{Wucht} & 3\\
+    \textbf{Nachladeaktionen} & 6\\
+    \textbf{Kapazität} & 2\\
+    \textbf{Verborgenheit} & 30\\
+    \textbf{Aktionen zum Bereitmachen} & 2\\
+    \textbf{Reichweite} & 10000\\
+\end{tabular}
+
+\wbif{phasesix}{
+    \vspace{3mm}
+\faIcon{space-shuttle}\hspace{0.5em}}{}
 
 
 
