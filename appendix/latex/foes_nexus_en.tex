@@ -19,10 +19,10 @@
     \end{tabular}%
 }
 
-% Stat strip. Tirakan has no stress rules, so the stress value is left out there.
+% Stat strip. Tirakan and Sternlos have no stress rules, so the stress value is left out there.
 % #1 wounds, #2 movement, #3 actions per round (may be empty), #4 stress, #5 strength, #6 dexterity, #7 mind
 \newif\iffoestress
-\wbif{tirakan}{\foestressfalse}{\foestresstrue}
+\wbif{tirakan,sternlos}{\foestressfalse}{\foestresstrue}
 \newcommand{\foestats}[7]{%
     \par\noindent
     \ifblank{#3}{%
