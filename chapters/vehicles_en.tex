@@ -24,7 +24,7 @@
     \gdef\vehtempotwo{carriage, riding horse, sailing ship, cargo drone}
     \gdef\vehtemposix{jet aircraft, space fighter}
     \gdef\vehknowledge{Aircraft also require the knowledge \textit{Aeronautics}, ships \textit{Seafaring} and spaceships \textit{Astronomy}.}
-    \gdef\vehfuel{electricity, diesel, hydrogen, wind, fodder for the draught animals or fuel for the reactor}
+    \gdef\vehfuel{electricity, diesel, hydrogen or fuel for the reactor}
     \gdef\vehlargetitle{Large vehicles and spaceships}
     \gdef\vehengineering{Every success restores one unit of shield or holds off one effect from the damage table for one round.}
     \gdef\vehextrarows{%
@@ -177,7 +177,7 @@ When the structure drops to half or below, the vehicle starts to show it, and th
     \toprule
     d6 & Effect \\
     \midrule
-    1--2 & Engine: speed $-1$ \\
+    1--2 & Drive: speed $-1$ \\
     3--4 & Steering: handling $-1$ \\
     5 & One mount fails. \\
     6 & Fire: the vehicle burns and loses 1 structure every round until someone puts it out. \\
@@ -202,19 +202,24 @@ Anyone handy with tools can get a vehicle going again on the road. A roll on \te
 \section{Fuel}
 \index{Vehicles!fuel}\index{Fuel}
 
-Nobody at the table wants to count litres and kilometres. Fuel is therefore only tracked roughly with a gauge of four levels: full, half, reserve and empty. After a long drive or a chase, the gauge drops by one level. On reserve, the driver drives sparingly, and the minimum roll for manoeuvres is increased by 1. When the tank is empty, the vehicle stops at the end of the scene.
+Nobody at the table wants to count litres and kilometres. The fuel of a vehicle with an engine is therefore only tracked roughly with a gauge of four levels: full, half, reserve and empty. After a long drive or a chase, the gauge drops by one level. On reserve, the driver drives sparingly, and the minimum roll for manoeuvres is increased by 1. When the tank is empty, the vehicle stops at the end of the scene.
 
 Refuelling is a question of place and money. Depending on the drive, the vehicle needs \vehfuel.
+\wbif{sternlos}{}{
+Carriages, carts, rowing boats and sailing ships have no gauge. Draught animals need fodder, and sails need wind (see \textit{\nameref{sec:vehicles-animals}}).
+}
 
-\section{Drones, autopilot and riggers}
-\index{Drones}\index{Autopilot}\index{Riggers}
+\section{Drones, autopilot and wire pilots}
+\index{Drones}\index{Autopilot}\index{Wire pilots}
 \label{sec:vehicles-drones}
 
 Not every vehicle needs a driver. If nobody is at the wheel, it acts with its \textit{autopilot} dice instead of \textit{Driving} and has one action per round. An autopilot only follows simple orders, such as ``drive there'', ``follow that car'' or ``shoot at anything chasing us''. A drone without a driver acts in the round of whoever steers it or gave it the order.
 
 Whoever controls a vehicle remotely over the network rolls on \textit{Driving} with minimum roll +1, because the images arrive with a delay. The same applies to the drone's sensors and mounts.
 
-\textit{Riggers} jack directly into the vehicle through a datajack. They steer without the remote-control penalty, get one extra die on \textit{Driving}, and the vehicle gets an additional action. The close connection has a price. If the vehicle crashes, the rigger gains \textit{Shocked 2}.
+\textit{Wire pilots} jack directly into the vehicle through a datajack. The datajack is a body modification (see \cref{ch:appendix-bodymodifications}), and jacking in costs one action, just like jacking out. While jacked in, a wire pilot steers without the remote-control penalty, gets one extra die on \textit{Driving} and likewise on rolls with the sensors and the weapons on the mounts, and the vehicle gets an additional action. A wire pilot can only be jacked into one vehicle at a time. Jacking into a second one jacks them out of the first.
+
+The close connection has a price. If the vehicle crashes, the wire pilot gains \textit{Shocked 2}. If the datajack fails, for example because of ICE or an energy deficit, the wire pilot is jacked out at once (see \cref{subsec:networked-modifications}).
 
 Remote-controlled vehicles are networked and therefore vulnerable. ICE can attack and take them over (see \cref{sec:foes-programs}), and a jammer or an EMP grenade disables them. Drones in the air then land wherever they are.
 
@@ -235,6 +240,7 @@ In a large vehicle, one person cannot do everything at once. Large vehicles ther
 
 \section{Draught animals and sails}
 \index{Draught animals}\index{Sailing ships}
+\label{sec:vehicles-animals}
 
 Carriages and carts are pulled by draught animals. The animals set the speed and need fodder instead of fuel. They scare easily. When a shot is fired nearby, or there is an explosion or a fire, the coachman rolls on \textit{Driving}. On a failure, the animals bolt, speed rises by 1 and handling drops by 2, until someone calms them with another roll.
 

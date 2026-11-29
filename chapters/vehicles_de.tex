@@ -24,7 +24,7 @@
     \gdef\vehtempotwo{Kutsche, Reitpferd, Segelschiff, Lastendrohne}
     \gdef\vehtemposix{Düsenflugzeug, Raumjäger}
     \gdef\vehknowledge{Für Flugzeuge braucht man zusätzlich das Wissen \textit{Luftfahrt}, für Schiffe \textit{Seefahrt}, für Raumschiffe \textit{Astronomie}.}
-    \gdef\vehfuel{Strom, Diesel, Wasserstoff, Wind, Futter für die Zugtiere oder Brennstoff für den Reaktor}
+    \gdef\vehfuel{Strom, Diesel, Wasserstoff oder Brennstoff für den Reaktor}
     \gdef\vehlargetitle{Große Fahrzeuge und Raumschiffe}
     \gdef\vehengineering{Jeder Erfolg gibt eine Einheit Schild zurück oder hält eine Folge aus der Schadenstabelle eine Runde lang auf.}
     \gdef\vehextrarows{%
@@ -177,7 +177,7 @@ Fällt die Struktur auf die Hälfte oder darunter, so zeigt das Fahrzeug Wirkung
     \toprule
     W6 & Folge \\
     \midrule
-    1--2 & Motor: Tempo $-1$ \\
+    1--2 & Antrieb: Tempo $-1$ \\
     3--4 & Lenkung: Handling $-1$ \\
     5 & Ein Aufbau fällt aus. \\
     6 & Brand: Das Fahrzeug brennt und verliert jede Runde 1 Struktur, bis jemand löscht. \\
@@ -202,19 +202,24 @@ Wer schrauben kann, bringt ein Fahrzeug auch unterwegs wieder in Gang. Eine Prob
 \section{Treibstoff}
 \index{Fahrzeuge!Treibstoff}\index{Treibstoff}
 
-Am Spieltisch will niemand Liter und Kilometer zählen. Der Treibstoff wird deshalb nur grob über eine Anzeige mit vier Stufen geführt: voll, halb, Reserve und leer. Nach einer langen Fahrt oder einer Verfolgungsjagd sinkt die Anzeige um eine Stufe. Auf Reserve fährt der Fahrer sparsam, und der Mindestwurf für Manöver ist um 1 erhöht. Ist der Tank leer, so bleibt das Fahrzeug am Ende der Szene stehen.
+Am Spieltisch will niemand Liter und Kilometer zählen. Der Treibstoff eines Fahrzeugs mit Motor wird deshalb nur grob über eine Anzeige mit vier Stufen geführt: voll, halb, Reserve und leer. Nach einer langen Fahrt oder einer Verfolgungsjagd sinkt die Anzeige um eine Stufe. Auf Reserve fährt der Fahrer sparsam, und der Mindestwurf für Manöver ist um 1 erhöht. Ist der Tank leer, so bleibt das Fahrzeug am Ende der Szene stehen.
 
 Tanken ist eine Frage von Ort und Geld. Je nach Antrieb braucht das Fahrzeug \vehfuel.
+\wbif{sternlos}{}{
+Kutschen, Karren, Ruderboote und Segelschiffe haben keine Anzeige. Zugtiere brauchen Futter, und Segel brauchen Wind (siehe \textit{\nameref{sec:vehicles-animals}}).
+}
 
-\section{Drohnen, Autopilot und Rigger}
-\index{Drohnen}\index{Autopilot}\index{Rigger}
+\section{Drohnen, Autopilot und Kabelpiloten}
+\index{Drohnen}\index{Autopilot}\index{Kabelpilot}
 \label{sec:vehicles-drones}
 
 Nicht jedes Fahrzeug braucht einen Fahrer. Sitzt niemand am Steuer, so handelt es mit seinen \textit{Autopilot}-Würfeln statt mit \textit{Fahren} und hat eine Aktion pro Runde. Ein Autopilot folgt nur einfachen Befehlen, etwa ``fahre dorthin'', ``folge dem Wagen'' oder ``schieße auf alles, was uns verfolgt''. Eine Drohne ohne Fahrer handelt in der Runde dessen, der sie steuert oder ihr den Befehl gegeben hat.
 
 Wer ein Fahrzeug über das Netz fernsteuert, würfelt auf \textit{Fahren} mit Mindestwurf +1, weil die Bilder mit Verzögerung ankommen. Dasselbe gilt für die Sensoren und Aufbauten der Drohne.
 
-\textit{Rigger} klinken sich über eine Datenbuchse direkt in das Fahrzeug ein. Sie steuern ohne den Malus der Fernsteuerung, erhalten einen Würfel mehr auf \textit{Fahren}, und das Fahrzeug bekommt eine zusätzliche Aktion. Die enge Verbindung hat einen Preis. Crasht das Fahrzeug, so erhält der Rigger \textit{Geschockt 2}.
+\textit{Kabelpiloten} klinken sich über eine Datenbuchse direkt in das Fahrzeug ein. Die Datenbuchse ist eine Körpermodifikation (siehe \cref{ch:appendix-bodymodifications}), und das Einklinken kostet ebenso eine Aktion wie das Ausklinken. Eingeklinkt steuert ein Kabelpilot ohne den Malus der Fernsteuerung, er erhält einen Würfel mehr auf \textit{Fahren} und ebenso auf Proben mit den Sensoren und den Waffen der Aufbauten, und das Fahrzeug bekommt eine zusätzliche Aktion. Ein Kabelpilot kann immer nur in einem Fahrzeug eingeklinkt sein. Klinkt er sich in ein zweites ein, so ist er aus dem ersten ausgeklinkt.
+
+Die enge Verbindung hat einen Preis. Crasht das Fahrzeug, so erhält der Kabelpilot \textit{Geschockt 2}. Fällt die Datenbuchse aus, etwa durch ICE oder ein Energiedefizit, so ist der Kabelpilot sofort ausgeklinkt (siehe \cref{subsec:networked-modifications}).
 
 Ferngesteuerte Fahrzeuge sind vernetzt und damit angreifbar. ICE kann sie angreifen und übernehmen (siehe \cref{sec:foes-programs}), ein Störsender oder eine EMP-Granate legt sie lahm. Drohnen in der Luft landen dann dort, wo sie gerade sind.
 
@@ -235,6 +240,7 @@ In einem großen Fahrzeug kann ein Einzelner nicht alles zugleich tun. Große Fa
 
 \section{Zugtiere und Segel}
 \index{Zugtiere}\index{Segelschiffe}
+\label{sec:vehicles-animals}
 
 Kutschen und Karren werden von Zugtieren gezogen. Die Tiere bestimmen das Tempo und brauchen Futter statt Treibstoff. Sie erschrecken leicht. Fällt in der Nähe ein Schuss, gibt es eine Explosion oder ein Feuer, so würfelt der Kutscher auf \textit{Fahren}. Misslingt der Wurf, so gehen die Tiere durch, das Tempo steigt um 1 und das Handling sinkt um 2, bis jemand sie mit einer weiteren Probe beruhigt.
 
