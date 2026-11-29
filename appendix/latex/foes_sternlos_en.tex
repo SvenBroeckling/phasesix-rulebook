@@ -219,7 +219,7 @@
 \foerule
 \foefeature{Motionless}{\trans{foe_feature_passive}}{As long as the constrictor does not move, it can only be spotted with a Perception roll scoring three successes.}
 \foerule
-\foeaction{Constrict}{7}{The target is caught in the coils and takes one wound at the start of each of its combat rounds. It only breaks free with a Strength roll scoring more successes than this roll.}
+\foeaction{Constrict}{7}{The target is caught in the coils and Grappled and takes one wound at the start of each of its combat rounds. It only breaks free with a Strength roll scoring more successes than this roll.}
 \foeaction{Bite}{6}{Piercing 1}
 \end{foe}
 
@@ -232,7 +232,7 @@
 \foerule
 \foefeature{Lurking in the water}{\trans{foe_feature_passive}}{Half-submerged, the crocodile can only be noticed with a successful Perception test. Its first attack from the water is a surprise attack.}
 \foerule
-\foeaction{Bite}{7}{The victim can only break free from the bite with a Strength test. The crocodile will try to drag its victim underwater whenever possible.}
+\foeaction{Bite}{7}{The victim is Grappled and can only break free from the bite with a Strength test. The crocodile will try to drag its victim underwater whenever possible.}
 \end{foe}
 
 \begin{foe}{Crow swarm}
@@ -267,7 +267,7 @@
 \foerule
 \foestats{20}{4}{}{--}{4}{2}{2}
 \foerule
-\foeaction{Choke}{7}{Force 1. The elephant chokes the victim with its trunk. The target is seized and only gets free with a Strength test.}
+\foeaction{Choke}{7}{Force 1. The elephant chokes the victim with its trunk. The target is Grappled and only gets free with a Strength test.}
 \foeaction{Stomp}{8}{The elephant’s full weight bears down on the victim. The attack has Piercing 2, but can only be used if the elephant has already been adjacent to the target for one round.}
 \end{foe}
 
@@ -290,7 +290,7 @@
 \foerule
 \foestats{8}{6}{}{--}{2}{2}{1}
 \foerule
-\foeaction{Claws}{7}{Force 1. The target is seized and only gets free with a Strength test.}
+\foeaction{Claws}{7}{Force 1. The target is Grappled and only gets free with a Strength test.}
 \end{foe}
 
 \begin{foe}{Giant Octopus}
@@ -302,7 +302,7 @@
 \foerule
 \foefeature{Ink cloud}{\trans{foe_feature_reaction}}{When the giant octopus takes a wound, it releases a cloud of ink. Until the end of its next combat round it has 5+ cover.}
 \foerule
-\foeaction{Grip}{10}{The victim is grappled and suffers 2 Wounds each combat round. It can break free on its turn with a Strength test.}
+\foeaction{Grip}{10}{The victim is Grappled and suffers 2 Wounds each combat round. It can break free on its turn with a Strength test.}
 \end{foe}
 
 \begin{foe}{Goose}
@@ -324,7 +324,7 @@
 \foerule
 \foefeature{Display}{\trans{foe_feature_action}}{The gorilla beats its chest and makes a mock charge. Anyone within ten metres who fails a Willpower test cannot move towards it in their next combat round.}
 \foerule
-\foeaction{Grip}{8}{The victim is held fast and can only break free with a Strength test.}
+\foeaction{Grip}{8}{The victim is Grappled and can only break free with a Strength test.}
 \foeaction{Punch}{7}{Force 2}
 \end{foe}
 
@@ -337,7 +337,7 @@
 \foerule
 \foefeature{Alert bark}{\trans{foe_feature_passive}}{If the dog notices strangers, it barks, and everyone within earshot is warned. Anyone trying to sneak past it rolls Stealth with two fewer dice.}
 \foerule
-\foeaction{Bite}{7}{Bleeding 1. With three or more successes the dog has locked its jaws, and the target can only break free with a Strength roll.}
+\foeaction{Bite}{7}{Bleeding 1. With three or more successes the dog has locked its jaws, the target is Grappled and can only break free with a Strength roll.}
 \end{foe}
 
 \begin{foe}{Horse}
@@ -384,7 +384,7 @@
 \foerule
 \foestats{9}{6}{}{--}{3}{5}{3}
 \foerule
-\foefeature{Leap from above}{\trans{foe_feature_passive}}{From a tree or ledge the leopard leaps up to six metres and attacks in the same action. If the attack hits, the target is knocked down (Hunkered).}
+\foefeature{Leap from above}{\trans{foe_feature_passive}}{From a tree or ledge the leopard leaps up to six metres and attacks in the same action. If the attack hits, the target is Prone afterwards.}
 \foefeature{Spotted shadow}{\trans{foe_feature_passive}}{As long as the leopard lies still in foliage, dusk or tall grass, it can only be spotted with a Perception roll scoring three successes.}
 \foerule
 \foeaction{Bite}{9}{Piercing 1, Bleeding 1}
@@ -437,7 +437,7 @@
 \foerule
 \foefeature{Swamp and snow}{\trans{foe_feature_passive}}{Deep snow, swamp and undergrowth do not slow the moose down.}
 \foerule
-\foeaction{Ram}{8}{Force 2. If the moose ran at least four metres in a straight line beforehand, the target is knocked down afterwards (Hunkered).}
+\foeaction{Ram}{8}{Force 2. If the moose ran at least four metres in a straight line beforehand, the target is Prone afterwards.}
 \foeaction{Forehooves}{8}{Piercing 1. Two extra dice against targets on the ground.}
 \end{foe}
 
@@ -450,7 +450,7 @@
 \foerule
 \foefeature{From the crevice}{\trans{foe_feature_passive}}{While the moray is in its crevice it has 4+ cover. After each attack it pulls back into it without spending an action.}
 \foerule
-\foeaction{Bite}{7}{Bleeding 1. With three or more successes the moray holds on, and the target can only break free with a Strength roll.}
+\foeaction{Bite}{7}{Bleeding 1. With three or more successes the target is Grappled and can only break free with a Strength roll.}
 \end{foe}
 
 \begin{foe}{Orca}
@@ -545,7 +545,7 @@
 \foefeature{On command}{\trans{foe_feature_passive}}{If the handler calls him back, the dog lets go at once and returns to him. If the handler falls, he attacks anyone nearby.}
 \foerule
 \foeaction{Bite}{7}{Bleeding 1}
-\foeaction{Seize and hold}{6}{The dog bites into an arm or leg and holds on. The target cannot move from the spot until it tears free with an action or the dog lets go. Opposed roll: the foe rolls Strength against the target's Strength.}
+\foeaction{Seize and hold}{6}{The dog bites into an arm or leg and holds on. The target is Grappled until it tears free with an action or the dog lets go. Opposed roll: the foe rolls Strength against the target's Strength.}
 \end{foe}
 
 \begin{foe}{Ram}
@@ -644,7 +644,7 @@
 \foerule
 \foestats{1}{2}{}{--}{1}{3}{1}
 \foerule
-\foefeature{Web}{\trans{foe_feature_passive}}{Anyone caught in its web is seized and only gets free with a Strength or Acrobatics test. Against a seized target the spider rolls two more dice.}
+\foefeature{Web}{\trans{foe_feature_passive}}{Anyone caught in its web is Grappled and only gets free with a Strength or Acrobatics test. Against a Grappled target the spider rolls two more dice.}
 \foerule
 \foeaction{Bite}{5}{Poisoned 1, Piercing 1}
 \end{foe}
@@ -772,7 +772,7 @@
 \foerule
 \foestats{18}{4}{}{0\,/\,1}{5}{2}{1}
 \foerule
-\foefeature{Grab and throw}{\trans{foe_feature_action}}{The brawler grabs a target next to him and throws it two metres. The target ends up on the ground (Hunkered) unless it succeeds at an Acrobatics roll with two successes.}
+\foefeature{Grab and throw}{\trans{foe_feature_action}}{The brawler grabs a target next to him and throws it two metres. The target is Prone afterwards unless it succeeds at an Acrobatics roll with two successes.}
 \foerule
 \foeaction{Melee weapon}{8}{Force 2}
 \foeaction{Fists}{7}{Force 1}
@@ -985,7 +985,7 @@
 \foefeature{Recovery suit}{\trans{foe_feature_passive}}{The heavy suits absorb blows. An attack without Piercing needs two hits to drop a member of the crew.}
 \foefeature{Without lights}{\trans{foe_feature_passive}}{The helmets see in the dark. Darkness makes no roll harder for the crew.}
 \foerule
-\foeaction{Lifting grip}{8}{The target is held and cannot move. Breaking free costs an action and an Acrobatics roll with minimum roll +1.}
+\foeaction{Lifting grip}{8}{The target is Grappled and cannot move. Breaking free costs an action and an Acrobatics roll with minimum roll +1.}
 \foeaction{Shock baton}{7}{Shocked 1}
 \end{foe}
 
@@ -1187,7 +1187,7 @@
 \foefeature{Swept along}{\trans{foe_feature_passive}}{Anyone standing in the mob's space is pushed two metres in the direction the mob is moving at the start of their combat round, unless they win an opposed roll: the foe rolls Strength against the target's Strength.}
 \foerule
 \foeaction{Bottles and stones}{5}{Force 1. The mob throws at a target up to 15 metres away.}
-\foeaction{Trample}{5}{Force 1. Anyone hit falls down and needs an action to get up.}
+\foeaction{Trample}{5}{Force 1. Anyone hit is Prone and needs an action to get up.}
 \end{foe}
 
 \begin{foe}{Robber}
@@ -1305,7 +1305,7 @@
 \foestats{27}{3}{}{--}{4}{2}{3}
 \foerule
 \foefeature{Ballistic shield}{\trans{foe_feature_passive}}{Against attacks from the front the officer has 5+ cover. Anyone walking directly behind him has 6+ cover against the same attacks. With the shield his movement is 3.}
-\foefeature{Flashbang}{\trans{foe_feature_action}}{Once per fight. Everyone in a room or within five metres is blinded and deafened, and their minimum roll for Perception and attacks is raised by 2 until the end of their next combat round.}
+\foefeature{Flashbang}{\trans{foe_feature_action}}{Once per fight. Everyone in a room or within five metres is Blind 2 and deafened until the end of their next combat round, and for as long their Perception rolls by ear also have their minimum roll raised by 2.}
 \foerule
 \foeaction{Submachine gun}{10}{Piercing 1, Burst}
 \foeaction{Shield bash}{8}{Force 2}
@@ -1371,7 +1371,7 @@
 \foefeature{To the letter}{\trans{foe_feature_passive}}{It follows its maker's last order word for word and listens to nobody else. Whoever knows the exact wording often finds a gap in it.}
 \foerule
 \foeaction{Clay fist}{8}{Force 2.}
-\foeaction{Crush}{6}{Piercing 1. The target is grabbed and only gets free with a Strength roll with two successes.}
+\foeaction{Crush}{6}{Piercing 1. The target is Grappled and only gets free with a Strength roll with two successes.}
 \end{foe}
 
 \begin{foe}{Dead-Zone Spirit}
@@ -1409,7 +1409,7 @@
 
 \begin{foe}{Gargoyle}
 \foebadges{\foebadge{Skulk}\enspace\foebadge{\trans{tier_label} 2}\enspace}
-{\small\itshape A gargoyle is a winged stone figure with a grotesque face, horns and claws, of the kind that sits on church roofs and towers. At night it leaves its pedestal, crawls over roof edges and swoops down on its prey. When it keeps still, it looks like any other figure on the roof.\par}
+{\small\itshape A gargoyle is a winged stone figure with a grotesque face, horns and claws, of the kind that sits on temple roofs, churches and towers. At night it leaves its pedestal, crawls over roof edges and swoops down on its prey. When it keeps still, it looks like any other figure on the roof.\par}
 \foetrait{\trans{motives_and_tactics_label}}{Watches over a roof or a tower, waits motionless until someone is alone, swoops down, flies up again and returns to its pedestal before daybreak.}
 \foerule
 \foestats{10}{6}{}{1\,/\,2}{4}{4}{2}
@@ -1453,7 +1453,7 @@
 \foefeature{Lead astray}{\trans{foe_feature_action}}{A person, animal or machine in the field loses its way and moves wherever the Roggenmuhme wants during its next combat round. A person can resist with a Willpower roll scoring two successes, autonomous harvesters and drones never resist.}
 \foerule
 \foeaction{Cutting stalks}{9}{Bleeding 1}
-\foeaction{Into the grain}{8}{The target is dragged three metres into the field and is held. Breaking free costs an action and an Acrobatics roll with minimum roll +1.}
+\foeaction{Into the grain}{8}{The target is dragged three metres into the field and is Grappled. Breaking free costs an action and an Acrobatics roll with minimum roll +1.}
 \end{foe}
 
 \begin{foe}{Will-o'-the-wisp}
@@ -1526,7 +1526,7 @@
 \foerule
 \foeaction{Cutter bar}{13}{Bleeding 2, Force 2. Hits everyone in a row eight metres wide in front of the machine.}
 \foeaction{Spray nozzles}{11}{Poisoned 2. Hits everyone up to six metres to either side of the machine.}
-\foeaction{Run over}{11}{Force 3. Whoever is hit goes down and needs an action to get up.}
+\foeaction{Run over}{11}{Force 3. Whoever is hit is Prone and needs an action to get up.}
 \end{foe}
 
 \begin{foe}{Armoured vehicle}

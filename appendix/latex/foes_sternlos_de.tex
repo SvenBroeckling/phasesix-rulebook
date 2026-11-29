@@ -154,7 +154,7 @@
 
 \begin{foe}{Gargoyle}
 \foebadges{\foebadge{Lauerer}\enspace\foebadge{\trans{tier_label} 2}\enspace}
-{\small\itshape Ein Gargoyle ist eine geflügelte Steinfigur mit Fratze, Hörnern und Krallen, wie sie an Kirchendächern und Türmen sitzt. Bei Nacht löst er sich von seinem Sockel, kriecht über Dachkanten und stößt auf seine Beute herab. Regungslos sieht er aus wie jede andere Figur am Dach.\par}
+{\small\itshape Ein Gargoyle ist eine geflügelte Steinfigur mit Fratze, Hörnern und Krallen, wie sie an Tempeldächern, Kirchen und Türmen sitzt. Bei Nacht löst er sich von seinem Sockel, kriecht über Dachkanten und stößt auf seine Beute herab. Regungslos sieht er aus wie jede andere Figur am Dach.\par}
 \foetrait{\trans{motives_and_tactics_label}}{Wacht über ein Dach oder einen Turm, wartet regungslos, bis jemand allein ist, stößt herab, fliegt wieder auf und kehrt vor Tagesanbruch auf seinen Sockel zurück.}
 \foerule
 \foestats{10}{6}{}{1\,/\,2}{4}{4}{2}
@@ -246,7 +246,7 @@
 \foefeature{Irreführen}{\trans{foe_feature_action}}{Ein Mensch, ein Tier oder eine Maschine im Feld verliert die Richtung und bewegt sich in seiner nächsten Kampfrunde dorthin, wohin die Muhme will. Ein Mensch kann mit einer Probe auf Willenskraft mit zwei Erfolgen widerstehen, autonome Erntemaschinen und Drohnen widerstehen nie.}
 \foerule
 \foeaction{Schneidende Halme}{9}{Blutend 1}
-\foeaction{Ins Korn ziehen}{8}{Das Ziel wird drei Meter ins Feld gezogen und ist festgehalten. Sich zu lösen kostet eine Aktion und eine Probe auf Akrobatik mit Mindestwurf +1.}
+\foeaction{Ins Korn ziehen}{8}{Das Ziel wird drei Meter ins Feld gezogen und ist Gepackt. Sich zu lösen kostet eine Aktion und eine Probe auf Akrobatik mit Mindestwurf +1.}
 \end{foe}
 
 
@@ -270,7 +270,7 @@
 \foerule
 \foeaction{Mähwerk}{13}{Blutend 2, Wucht 2. Trifft alle in einer Reihe von acht Metern Breite vor der Maschine.}
 \foeaction{Sprühdüsen}{11}{Vergiftet 2. Trifft alle bis sechs Meter seitlich der Maschine.}
-\foeaction{Überrollen}{11}{Wucht 3. Wer getroffen wird, geht zu Boden und braucht eine Aktion, um aufzustehen.}
+\foeaction{Überrollen}{11}{Wucht 3. Wer getroffen wird, ist Am Boden und braucht eine Aktion, um aufzustehen.}
 \end{foe}
 
 \begin{foe}{Gepanzertes Fahrzeug}
@@ -568,7 +568,7 @@
 \foefeature{Bergungsanzug}{\trans{foe_feature_passive}}{Die schweren Anzüge fangen Schläge ab. Ein Angriff ohne Durchschlag braucht zwei Treffer, um ein Mitglied des Trupps fallen zu lassen.}
 \foefeature{Ohne Licht}{\trans{foe_feature_passive}}{Die Helme sehen im Dunkeln. Dunkelheit erschwert dem Trupp keine Probe.}
 \foerule
-\foeaction{Hebegriff}{8}{Das Ziel ist festgehalten und kann sich nicht bewegen. Sich zu lösen kostet eine Aktion und eine Probe auf Akrobatik mit Mindestwurf +1.}
+\foeaction{Hebegriff}{8}{Das Ziel ist Gepackt und kann sich nicht bewegen. Sich zu lösen kostet eine Aktion und eine Probe auf Akrobatik mit Mindestwurf +1.}
 \foeaction{Schockstab}{7}{Geschockt 1}
 \end{foe}
 
@@ -767,7 +767,7 @@
 \foefeature{Mitreißen}{\trans{foe_feature_passive}}{Wer im Raum der Menge steht, wird zu Beginn seiner Kampfrunde zwei Meter in die Richtung geschoben, in die die Menge zieht, es sei denn, er gewinnt eine vergleichende Probe: Der Gegner würfelt Stärke gegen Kraft des Ziels.}
 \foerule
 \foeaction{Flaschen und Steine}{5}{Wucht 1. Die Menge wirft auf ein Ziel bis 15 Meter entfernt.}
-\foeaction{Niedertrampeln}{5}{Wucht 1. Wer getroffen wird, geht zu Boden und braucht eine Aktion, um aufzustehen.}
+\foeaction{Niedertrampeln}{5}{Wucht 1. Wer getroffen wird, ist Am Boden und braucht eine Aktion, um aufzustehen.}
 \end{foe}
 
 \begin{foe}{Meuchler}
@@ -883,7 +883,7 @@
 \foerule
 \foestats{18}{4}{}{0\,/\,1}{5}{2}{1}
 \foerule
-\foefeature{Packen und Werfen}{\trans{foe_feature_action}}{Der Schläger packt ein Ziel neben sich und wirft es zwei Meter weit. Das Ziel liegt danach am Boden (In der Hocke), wenn ihm keine Probe auf Akrobatik mit zwei Erfolgen gelingt.}
+\foefeature{Packen und Werfen}{\trans{foe_feature_action}}{Der Schläger packt ein Ziel neben sich und wirft es zwei Meter weit. Das Ziel ist danach Am Boden, wenn ihm keine Probe auf Akrobatik mit zwei Erfolgen gelingt.}
 \foerule
 \foeaction{Nahkampfwaffe}{8}{Wucht 2}
 \foeaction{Fäuste}{7}{Wucht 1}
@@ -924,7 +924,7 @@
 \foestats{27}{3}{}{--}{4}{2}{3}
 \foerule
 \foefeature{Ballistischer Schild}{\trans{foe_feature_passive}}{Gegen Angriffe von vorn hat der Beamte 5+ Deckung. Wer direkt hinter ihm geht, hat gegen dieselben Angriffe 6+ Deckung. Mit dem Schild ist seine Bewegung 3.}
-\foefeature{Blendgranate}{\trans{foe_feature_action}}{Einmal je Kampf. Alle in einem Raum oder im Umkreis von fünf Metern sind geblendet und taub und haben bis zum Ende ihrer nächsten Kampfrunde einen um 2 erhöhten Mindestwurf auf Wahrnehmung und Angriffe.}
+\foefeature{Blendgranate}{\trans{foe_feature_action}}{Einmal je Kampf. Alle in einem Raum oder im Umkreis von fünf Metern sind bis zum Ende ihrer nächsten Kampfrunde Blind 2 und taub, auch ihre Würfe auf Wahrnehmung mit den Ohren haben so lange einen um 2 erhöhten Mindestwurf.}
 \foerule
 \foeaction{Maschinenpistole}{10}{Durchschlag 1, Feuerstoß}
 \foeaction{Schildstoß}{8}{Wucht 2}
@@ -1255,7 +1255,7 @@
 \foerule
 \foefeature{Sumpf und Schnee}{\trans{foe_feature_passive}}{Tiefer Schnee, Sumpf und Unterholz bremsen den Elch nicht.}
 \foerule
-\foeaction{Rammen}{8}{Wucht 2. Ist der Elch vorher mindestens vier Meter geradeaus gelaufen, so liegt das Ziel danach am Boden (In der Hocke).}
+\foeaction{Rammen}{8}{Wucht 2. Ist der Elch vorher mindestens vier Meter geradeaus gelaufen, so ist das Ziel danach Am Boden.}
 \foeaction{Vorderhufe}{8}{Durchschlag 1. Gegen Ziele am Boden zwei Würfel mehr.}
 \end{foe}
 
@@ -1346,7 +1346,7 @@
 \foerule
 \foefeature{Drohgebärde}{\trans{foe_feature_action}}{Der Gorilla trommelt sich auf die Brust und stürmt zum Schein vor. Wer im Umkreis von zehn Metern keine Probe auf Willenskraft besteht, kann in seiner nächsten Kampfrunde nicht auf ihn zugehen.}
 \foerule
-\foeaction{Griff}{8}{Das Opfer wird festgehalten und kann sich nur mit einer Kraft Probe befreien.}
+\foeaction{Griff}{8}{Das Opfer ist Gepackt und kann sich nur mit einer Kraft Probe befreien.}
 \foeaction{Faustschlag}{7}{Wucht 2}
 \end{foe}
 
@@ -1427,7 +1427,7 @@
 \foerule
 \foefeature{Lauert im Wasser}{\trans{foe_feature_passive}}{Halb untergetaucht bemerkt man das Krokodil nur mit einer gelungenen Probe auf Wahrnehmung. Sein erster Angriff aus dem Wasser ist ein Überraschungsangriff.}
 \foerule
-\foeaction{Biss}{7}{Das Opfer kann sich nur mit einer Probe auf Kraft aus dem Biss befreien. Das Krokodil zieht gerne Opfer unter Wasser, wenn dies möglich ist.}
+\foeaction{Biss}{7}{Das Opfer ist Gepackt und kann sich nur mit einer Probe auf Kraft aus dem Biss befreien. Das Krokodil zieht gerne Opfer unter Wasser, wenn dies möglich ist.}
 \end{foe}
 
 \begin{foe}{Leopard}
@@ -1437,7 +1437,7 @@
 \foerule
 \foestats{9}{6}{}{--}{3}{5}{3}
 \foerule
-\foefeature{Sprung aus der Höhe}{\trans{foe_feature_passive}}{Von einem Baum oder Felsvorsprung springt der Leopard bis zu sechs Meter weit und greift in derselben Aktion an. Trifft der Angriff, so liegt das Ziel danach am Boden (In der Hocke).}
+\foefeature{Sprung aus der Höhe}{\trans{foe_feature_passive}}{Von einem Baum oder Felsvorsprung springt der Leopard bis zu sechs Meter weit und greift in derselben Aktion an. Trifft der Angriff, so ist das Ziel danach Am Boden.}
 \foefeature{Gefleckter Schatten}{\trans{foe_feature_passive}}{Solange der Leopard in Laub, Dämmerung oder hohem Gras still liegt, entdeckt man ihn nur mit einer Probe auf Wahrnehmung mit drei Erfolgen.}
 \foerule
 \foeaction{Biss}{9}{Durchschlag 1, Blutend 1}
@@ -1477,7 +1477,7 @@
 \foerule
 \foefeature{Aus der Spalte}{\trans{foe_feature_passive}}{Solange die Muräne in ihrer Spalte steckt, hat sie 4+ Deckung. Nach jedem Angriff zieht sie sich ohne Aktion dorthin zurück.}
 \foerule
-\foeaction{Biss}{7}{Blutend 1. Bei drei oder mehr Erfolgen hält die Muräne fest, und das Ziel kommt nur mit einer Probe auf Kraft los.}
+\foeaction{Biss}{7}{Blutend 1. Bei drei oder mehr Erfolgen ist das Ziel Gepackt und kommt nur mit einer Probe auf Kraft los.}
 \end{foe}
 
 \begin{foe}{Nashorn}
@@ -1566,7 +1566,7 @@
 \foefeature{Auf Kommando}{\trans{foe_feature_passive}}{Ruft der Hundeführer ihn zurück, so lässt der Hund sofort los und kehrt zu ihm zurück. Fällt der Hundeführer, so greift er jeden in der Nähe an.}
 \foerule
 \foeaction{Biss}{7}{Blutend 1}
-\foeaction{Stellen und Festhalten}{6}{Der Hund beißt sich an Arm oder Bein fest. Das Ziel kann sich nicht von der Stelle bewegen, bis es sich mit einer Aktion losreißt oder der Hund loslässt. Vergleichende Probe: Der Gegner würfelt Stärke gegen Kraft des Ziels.}
+\foeaction{Stellen und Festhalten}{6}{Der Hund beißt sich an Arm oder Bein fest. Das Ziel ist Gepackt, bis es sich mit einer Aktion losreißt oder der Hund loslässt. Vergleichende Probe: Der Gegner würfelt Stärke gegen Kraft des Ziels.}
 \end{foe}
 
 \begin{foe}{Qualle}
@@ -1624,7 +1624,7 @@
 \foerule
 \foefeature{Tintenwolke}{\trans{foe_feature_reaction}}{Nimmt der Riesenkrake eine Wunde, so stößt er eine Wolke aus Tinte aus. Bis zum Ende seiner nächsten Kampfrunde hat er Deckung 5+.}
 \foerule
-\foeaction{Würgegriff}{10}{Das Opfer ist gegriffen und erleidet jede Kampfrunde 2 Wunden. Es kann sich in seiner Kampfrunde mit einer Probe auf Kraft befreien.}
+\foeaction{Würgegriff}{10}{Das Opfer ist Gepackt und erleidet jede Kampfrunde 2 Wunden. Es kann sich in seiner Kampfrunde mit einer Probe auf Kraft befreien.}
 \end{foe}
 
 \begin{foe}{Robbe}
@@ -1707,7 +1707,7 @@
 \foerule
 \foefeature{Schlägt an}{\trans{foe_feature_passive}}{Bemerkt der Hund Fremde, so bellt er, und jeder in Hörweite ist gewarnt. Wer sich an ihm vorbeischleichen will, würfelt Heimlichkeit mit zwei Würfeln weniger.}
 \foerule
-\foeaction{Biss}{7}{Blutend 1. Bei drei oder mehr Erfolgen hat sich der Hund festgebissen, und das Ziel kommt nur mit einer Probe auf Kraft los.}
+\foeaction{Biss}{7}{Blutend 1. Bei drei oder mehr Erfolgen hat sich der Hund festgebissen, das Ziel ist Gepackt und kommt nur mit einer Probe auf Kraft los.}
 \end{foe}
 
 \begin{foe}{Waran}
@@ -1805,7 +1805,7 @@
 \foerule
 \foefeature{Reglos}{\trans{foe_feature_passive}}{Solange sich die Würgeschlange nicht bewegt, entdeckt man sie nur mit einer Probe auf Wahrnehmung mit drei Erfolgen.}
 \foerule
-\foeaction{Umschlingen}{7}{Das Ziel ist umschlungen und nimmt zu Beginn jeder seiner Kampfrunden eine Wunde. Es kommt nur mit einer Probe auf Kraft frei, die mehr Erfolge hat als dieser Wurf.}
+\foeaction{Umschlingen}{7}{Das Ziel ist umschlungen und Gepackt und nimmt zu Beginn jeder seiner Kampfrunden eine Wunde. Es kommt nur mit einer Probe auf Kraft frei, die mehr Erfolge hat als dieser Wurf.}
 \foeaction{Biss}{6}{Durchschlag 1}
 \end{foe}
 

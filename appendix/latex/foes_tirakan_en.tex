@@ -257,7 +257,7 @@
 \foerule
 \foefeature{Motionless}{\trans{foe_feature_passive}}{As long as the constrictor does not move, it can only be spotted with a Perception roll scoring three successes.}
 \foerule
-\foeaction{Constrict}{7}{The target is caught in the coils and takes one wound at the start of each of its combat rounds. It only breaks free with a Strength roll scoring more successes than this roll.}
+\foeaction{Constrict}{7}{The target is caught in the coils and Grappled and takes one wound at the start of each of its combat rounds. It only breaks free with a Strength roll scoring more successes than this roll.}
 \foeaction{Bite}{6}{Piercing 1}
 \end{foe}
 
@@ -270,7 +270,7 @@
 \foerule
 \foefeature{Lurking in the water}{\trans{foe_feature_passive}}{Half-submerged, the crocodile can only be noticed with a successful Perception test. Its first attack from the water is a surprise attack.}
 \foerule
-\foeaction{Bite}{7}{The victim can only break free from the bite with a Strength test. The crocodile will try to drag its victim underwater whenever possible.}
+\foeaction{Bite}{7}{The victim is Grappled and can only break free from the bite with a Strength test. The crocodile will try to drag its victim underwater whenever possible.}
 \end{foe}
 
 \begin{foe}{Crow swarm}
@@ -318,7 +318,7 @@
 \foerule
 \foestats{20}{4}{}{--}{4}{2}{2}
 \foerule
-\foeaction{Choke}{7}{Force 1. The elephant chokes the victim with its trunk. The target is seized and only gets free with a Strength test.}
+\foeaction{Choke}{7}{Force 1. The elephant chokes the victim with its trunk. The target is Grappled and only gets free with a Strength test.}
 \foeaction{Stomp}{8}{The elephant’s full weight bears down on the victim. The attack has Piercing 2, but can only be used if the elephant has already been adjacent to the target for one round.}
 \end{foe}
 
@@ -341,7 +341,7 @@
 \foerule
 \foestats{8}{6}{}{--}{2}{2}{1}
 \foerule
-\foeaction{Claws}{7}{Force 1. The target is seized and only gets free with a Strength test.}
+\foeaction{Claws}{7}{Force 1. The target is Grappled and only gets free with a Strength test.}
 \end{foe}
 
 \begin{foe}{Giant Octopus}
@@ -353,7 +353,7 @@
 \foerule
 \foefeature{Ink cloud}{\trans{foe_feature_reaction}}{When the giant octopus takes a wound, it releases a cloud of ink. Until the end of its next combat round it has 5+ cover.}
 \foerule
-\foeaction{Grip}{10}{The victim is grappled and suffers 2 Wounds each combat round. It can break free on its turn with a Strength test.}
+\foeaction{Grip}{10}{The victim is Grappled and suffers 2 Wounds each combat round. It can break free on its turn with a Strength test.}
 \end{foe}
 
 \begin{foe}{Goat}
@@ -386,7 +386,7 @@
 \foerule
 \foefeature{Display}{\trans{foe_feature_action}}{The gorilla beats its chest and makes a mock charge. Anyone within ten metres who fails a Willpower test cannot move towards it in their next combat round.}
 \foerule
-\foeaction{Grip}{8}{The victim is held fast and can only break free with a Strength test.}
+\foeaction{Grip}{8}{The victim is Grappled and can only break free with a Strength test.}
 \foeaction{Punch}{7}{Force 2}
 \end{foe}
 
@@ -399,7 +399,7 @@
 \foerule
 \foefeature{Alert bark}{\trans{foe_feature_passive}}{If the dog notices strangers, it barks, and everyone within earshot is warned. Anyone trying to sneak past it rolls Stealth with two fewer dice.}
 \foerule
-\foeaction{Bite}{7}{Bleeding 1. With three or more successes the dog has locked its jaws, and the target can only break free with a Strength roll.}
+\foeaction{Bite}{7}{Bleeding 1. With three or more successes the dog has locked its jaws, the target is Grappled and can only break free with a Strength roll.}
 \end{foe}
 
 \begin{foe}{Hadidim Lizard}
@@ -493,7 +493,7 @@
 \foerule
 \foefeature{Sure-Footed}{\trans{foe_feature_passive}}{Muddy ground, scree fields and steep rocky sections do not hinder the Klamm goat, it moves there without penalties.}
 \foerule
-\foeaction{Impact}{8}{Piercing 0, Shocked 1
+\foeaction{Impact}{8}{Shocked 1
 
 The Klamm goat rams its target with its massive horns. Unless the target passes a Deftness test, it loses its footing and stumbles.}
 \end{foe}
@@ -507,7 +507,7 @@ The Klamm goat rams its target with its massive horns. Unless the target passes 
 \foerule
 \foetrait{\trans{resistances_label}}{Fire, Poison}
 \foerule
-\foeaction{Web}{8}{The target cannot move until it breaks free with an action. Opposed roll: the foe rolls Strength against the target's Strength.}
+\foeaction{Web}{8}{The target is Grappled until it breaks free with an action. Opposed roll: the foe rolls Strength against the target's Strength.}
 \foeaction{Bite}{8}{Poisoned 1}
 \end{foe}
 
@@ -518,7 +518,7 @@ The Klamm goat rams its target with its massive horns. Unless the target passes 
 \foerule
 \foestats{9}{6}{}{--}{3}{5}{3}
 \foerule
-\foefeature{Leap from above}{\trans{foe_feature_passive}}{From a tree or ledge the leopard leaps up to six metres and attacks in the same action. If the attack hits, the target is knocked down (Hunkered).}
+\foefeature{Leap from above}{\trans{foe_feature_passive}}{From a tree or ledge the leopard leaps up to six metres and attacks in the same action. If the attack hits, the target is Prone afterwards.}
 \foefeature{Spotted shadow}{\trans{foe_feature_passive}}{As long as the leopard lies still in foliage, dusk or tall grass, it can only be spotted with a Perception roll scoring three successes.}
 \foerule
 \foeaction{Bite}{9}{Piercing 1, Bleeding 1}
@@ -582,7 +582,7 @@ The Klamm goat rams its target with its massive horns. Unless the target passes 
 \foerule
 \foefeature{Swamp and snow}{\trans{foe_feature_passive}}{Deep snow, swamp and undergrowth do not slow the moose down.}
 \foerule
-\foeaction{Ram}{8}{Force 2. If the moose ran at least four metres in a straight line beforehand, the target is knocked down afterwards (Hunkered).}
+\foeaction{Ram}{8}{Force 2. If the moose ran at least four metres in a straight line beforehand, the target is Prone afterwards.}
 \foeaction{Forehooves}{8}{Piercing 1. Two extra dice against targets on the ground.}
 \end{foe}
 
@@ -595,7 +595,7 @@ The Klamm goat rams its target with its massive horns. Unless the target passes 
 \foerule
 \foefeature{From the crevice}{\trans{foe_feature_passive}}{While the moray is in its crevice it has 4+ cover. After each attack it pulls back into it without spending an action.}
 \foerule
-\foeaction{Bite}{7}{Bleeding 1. With three or more successes the moray holds on, and the target can only break free with a Strength roll.}
+\foeaction{Bite}{7}{Bleeding 1. With three or more successes the target is Grappled and can only break free with a Strength roll.}
 \end{foe}
 
 \begin{foe}{Nahrz'gu}
@@ -669,7 +669,7 @@ The Klamm goat rams its target with its massive horns. Unless the target passes 
 \foetrait{\trans{resistances_label}}{Cold}
 \foetrait{\trans{weaknesses_label}}{Fire, Poison}
 \foerule
-\foefeature{Stubbornness}{\trans{foe_feature_passive}}{Against effects that cause fear, confusion or panic (such as loud explosions or tremors in the tunnel), the pit mule rolls its Mind tests with two extra dice.}
+\foefeature{Stubbornness}{\trans{foe_feature_passive}}{Loud explosions and tremors in the tunnel do not unsettle the pit mule. Shocked and Disoriented have no effect on it.}
 \foerule
 \foeaction{Hoofbeat}{8}{Force 1. The pit mule kicks backward or forward with precision and raw power.}
 \end{foe}
@@ -758,7 +758,7 @@ The Klamm goat rams its target with its massive horns. Unless the target passes 
 \foetrait{\trans{resistances_label}}{Fire}
 \foerule
 \foeaction{Claws}{8}{Piercing 1, Bleeding 1}
-\foeaction{Fire beam}{10}{Riding dragons are capable of spitting a jet of fire about 10 paces long. Anyone within the range of this beam receives the hits of this roll with Piercing 0.}
+\foeaction{Fire beam}{10}{Riding dragons are capable of spitting a jet of fire about 10 paces long. Anyone within the range of this beam receives the hits of this roll.}
 \end{foe}
 
 \begin{foe}{Sand viper}
@@ -843,7 +843,7 @@ The Klamm goat rams its target with its massive horns. Unless the target passes 
 \foerule
 \foestats{1}{2}{}{--}{1}{3}{1}
 \foerule
-\foefeature{Web}{\trans{foe_feature_passive}}{Anyone caught in its web is seized and only gets free with a Strength or Acrobatics test. Against a seized target the spider rolls two more dice.}
+\foefeature{Web}{\trans{foe_feature_passive}}{Anyone caught in its web is Grappled and only gets free with a Strength or Acrobatics test. Against a Grappled target the spider rolls two more dice.}
 \foerule
 \foeaction{Bite}{5}{Poisoned 1, Piercing 1}
 \end{foe}
@@ -954,7 +954,7 @@ In alchemy, various parts of the swamp lizard are highly valued. Its scales can 
 \foestats{10}{6}{}{--}{4}{2}{2}
 \foerule
 \foeaction{Claws}{5}{Piercing 1}
-\foeaction{Choke}{10}{With its strong arms, the tree ripper can strangle its victim and move at the same time. The strangling has Piercing 0. Breaking free from the grip takes a Strength roll with minimum roll +1.}
+\foeaction{Choke}{10}{With its strong arms, the tree ripper can strangle its victim and move at the same time. Breaking free from the grip takes a Strength roll with minimum roll +1.}
 \end{foe}
 
 \begin{foe}{Troll}
@@ -969,7 +969,7 @@ In alchemy, various parts of the swamp lizard are highly valued. Its scales can 
 \foefeature{Troll Cherries}{\trans{foe_feature_passive}}{If someone throws a troll the berries of the troll cherry, it eats them instead of attacking until none are left.}
 \foerule
 \foeaction{Club}{8}{Force 2}
-\foeaction{Grab and Throw}{4}{A target up to human size is seized and hurled up to five paces. Force 1, the target is knocked down.}
+\foeaction{Grab and Throw}{4}{A target up to human size is seized and hurled up to five paces. Force 1, the target is Prone.}
 \end{foe}
 
 \begin{foe}{Vulture}
@@ -1145,7 +1145,7 @@ In alchemy, various parts of the swamp lizard are highly valued. Its scales can 
 \foerule
 \foestats{18}{4}{}{0\,/\,1}{5}{2}{1}
 \foerule
-\foefeature{Grab and throw}{\trans{foe_feature_action}}{The brawler grabs a target next to him and throws it two metres. The target ends up on the ground (Hunkered) unless it succeeds at an Acrobatics roll with two successes.}
+\foefeature{Grab and throw}{\trans{foe_feature_action}}{The brawler grabs a target next to him and throws it two metres. The target is Prone afterwards unless it succeeds at an Acrobatics roll with two successes.}
 \foerule
 \foeaction{Melee weapon}{8}{Force 2}
 \foeaction{Fists}{7}{Force 1}
@@ -1158,7 +1158,7 @@ In alchemy, various parts of the swamp lizard are highly valued. Its scales can 
 \foerule
 \foestats{6}{4}{}{0\,/\,1}{3}{3}{2}
 \foerule
-\foefeature{Rope across the road}{\trans{foe_feature_action}}{The brigand pulls a rope taut across the road. Anyone crossing it on horseback or at a run must pass an Acrobatics roll or fall and be Hunkered until they stand up with an action.}
+\foefeature{Rope across the road}{\trans{foe_feature_action}}{The brigand pulls a rope taut across the road. Anyone crossing it on horseback or at a run must pass an Acrobatics roll or fall and be Prone until they stand up with an action.}
 \foerule
 \foeaction{Cudgel}{7}{Force 1. From hiding he rolls two more dice.}
 \foeaction{Knife}{5}{Bleeding 1}
@@ -1381,7 +1381,7 @@ In a fight they keep the line closed and cover each other with their shields. Mo
 \foefeature{Keep at bay}{\trans{foe_feature_reaction}}{When an opponent comes within two metres of the man-at-arms, he can strike first with the halberd using a saved action.}
 \foerule
 \foeaction{Halberd}{7}{Piercing 1. Reach two metres.}
-\foeaction{Hook}{6}{With two or more successes he pulls a rider off the horse or a target to the ground. The target is Hunkered until it stands up with an action.}
+\foeaction{Hook}{6}{With two or more successes he pulls a rider off the horse or a target to the ground. The target is Prone until it stands up with an action.}
 \end{foe}
 
 \begin{foe}{Mercenary Guard}
@@ -1395,7 +1395,7 @@ What they guard is all the same to them as long as the pay is right. They fight 
 \foerule
 \foefeature{For Sale}{\trans{foe_feature_passive}}{Bribery works on the mercenary guard with one extra die. Whoever offers more than her employer wins her over with a successful test.}
 \foerule
-\foeaction{Club Strike}{6}{On three or more successes the target goes down dazed and loses its next action.}
+\foeaction{Club Strike}{6}{On three or more successes the target is Prone and loses its next action.}
 \foeaction{Knife Stab}{5}{Bleeding 1}
 \end{foe}
 
@@ -1605,15 +1605,15 @@ The unfeeling obey their rules literally. Money, threats, and pity mean nothing 
 
 \begin{foe}{Witch commissioner}
 \foebadges{\foebadge{Social}\enspace\foebadge{\trans{tier_label} 2}\enspace}
-{\small\itshape A scholar in a black gown, sent by the prince or the bishop to track down witchcraft, with the Malleus Maleficarum under his arm and a scribe at his side. He asks questions that have no right answer and has every answer written down. Bailiffs stand behind him, and the executioner waits in the cellar of the town hall.\par}
+{\small\itshape A scholar in a black gown, sent by the prince or a high priest to track down witchcraft, with a witch hunter's handbook under his arm and a scribe at his side. He asks questions that have no right answer and has every answer written down. Bailiffs stand behind him, and the executioner waits in the cellar of the town hall.\par}
 \foetrait{\trans{motives_and_tactics_label}}{Wants confessions and names, twists every word against whoever said it and has the bailiffs fetch anyone he believes guilty.}
 \foerule
 \foestats{9}{4}{}{0\,/\,1}{2}{2}{5}
 \foerule
-\foefeature{Everything is a sign}{\trans{foe_feature_passive}}{Religion and History rolls work on him if one argues against him with canon law, the Bible or the Malleus Maleficarum itself. Intimidation and Deception do not work, and whoever tries them makes themselves a suspect in his eyes. He accepts bribes and has them written down.}
+\foefeature{Everything is a sign}{\trans{foe_feature_passive}}{Religion and History rolls work on him if one argues against him with sacred law, holy scriptures or his witch hunter's handbook itself. Intimidation and Deception do not work, and whoever tries them makes themselves a suspect in his eyes. He accepts bribes and has them written down.}
 \foerule
 \foeaction{Accusation}{6}{No damage. He accuses a target of witchcraft in front of witnesses. Until the accusation is refuted, the target has one die fewer per success on social rolls against local people, at most three.}
-\foeaction{Interrogation}{6}{No damage. A target he questions must pass a Willpower roll or give away something it meant to keep quiet, or take two points of stress.}
+\foeaction{Interrogation}{6}{No damage. A target he questions must pass a Willpower roll or give away something it meant to keep quiet, or be Shocked 1.}
 \end{foe}
 
 \begin{foe}{Yadosian Border Guard}
@@ -1713,7 +1713,7 @@ A fight against him can hardly be won. It is better to avoid him.\par}
 \foefeature{Body of Stone}{\trans{foe_feature_passive}}{Force does not move Bhulu. With one action he tears down a door, a grate or a wall of wood or brick.}
 \foerule
 \foeaction{Stone Fist}{11}{Piercing 2, Shocked 1}
-\foeaction{Crush}{9}{Force 3. Bhulu seizes a target with both hands and squeezes. Opposed roll: the foe rolls Strength against the target's Strength. If the target loses, it stays seized and takes 2 wounds at the start of each of Bhulu's rounds until it wins this roll with an action.}
+\foeaction{Crush}{9}{Force 3. Bhulu seizes a target with both hands and squeezes. Opposed roll: the foe rolls Strength against the target's Strength. If the target loses, it stays Grappled and takes 2 wounds at the start of each of Bhulu's rounds until it wins this roll with an action.}
 \foeaction{Black Tear}{6}{Once per scene, a black tear drips from the dead eyes. If the roll succeeds, it transforms on the ground into a Soror (stats: foe Soror).}
 \end{foe}
 
@@ -1767,7 +1767,7 @@ A fight against him can hardly be won. It is better to avoid him.\par}
 \foefeature{To the letter}{\trans{foe_feature_passive}}{It follows its maker's last order word for word and listens to nobody else. Whoever knows the exact wording often finds a gap in it.}
 \foerule
 \foeaction{Clay fist}{8}{Force 2.}
-\foeaction{Crush}{6}{Piercing 1. The target is grabbed and only gets free with a Strength roll with two successes.}
+\foeaction{Crush}{6}{Piercing 1. The target is Grappled and only gets free with a Strength roll with two successes.}
 \end{foe}
 
 \begin{foe}{Common flying lizard}
@@ -1895,7 +1895,7 @@ The golem has no will of its own. It does what its creator commands and stands s
 
 \begin{foe}{Gargoyle}
 \foebadges{\foebadge{Skulk}\enspace\foebadge{\trans{tier_label} 2}\enspace}
-{\small\itshape A gargoyle is a winged stone figure with a grotesque face, horns and claws, of the kind that sits on church roofs and towers. At night it leaves its pedestal, crawls over roof edges and swoops down on its prey. When it keeps still, it looks like any other figure on the roof.\par}
+{\small\itshape A gargoyle is a winged stone figure with a grotesque face, horns and claws, of the kind that sits on temple roofs, churches and towers. At night it leaves its pedestal, crawls over roof edges and swoops down on its prey. When it keeps still, it looks like any other figure on the roof.\par}
 \foetrait{\trans{motives_and_tactics_label}}{Watches over a roof or a tower, waits motionless until someone is alone, swoops down, flies up again and returns to its pedestal before daybreak.}
 \foerule
 \foestats{10}{6}{}{1\,/\,2}{4}{4}{2}
@@ -1922,7 +1922,7 @@ Gharfaoy is old and patient. He watches for a long time, rarely attacks first an
 \foerule
 \foefeature{Patience of Stone}{\trans{foe_feature_passive}}{As long as Gharfaoy stands on stone or earth, 2 of his Wounds close at the end of each combat round. On wood, in water or when lifted off the ground, nothing heals.}
 \foerule
-\foeaction{Root Grasp}{8}{Piercing 1. The long fingers close around the victim like roots. It is grappled and suffers 2 Wounds each combat round until it breaks free on its turn with a Strength test.}
+\foeaction{Root Grasp}{8}{Piercing 1. The long fingers close around the victim like roots. It is Grappled and suffers 2 Wounds each combat round until it breaks free on its turn with a Strength test.}
 \foeaction{Black Dust}{6}{Gharfaoy shakes off a cloud of black stone dust that fills a circle of 5 paces around him and lingers for two combat rounds. Anyone inside coughs and can barely see: the minimum target of all their rolls is raised by 1. Anyone who ends their turn in the dust suffers 1 Wound.}
 \foeaction{Stone Growth}{6}{Gharfaoy makes smooth black stone grow out of the ground up to 20 paces away. Each success creates one pace of wall that gives cover and blocks the way. With three successes he can instead encase a target up to the chest in stone. It can break free on its turn with a Strength test.}
 \end{foe}
@@ -1940,8 +1940,8 @@ Gharfaoy is old and patient. He watches for a long time, rarely attacks first an
 \foefeature{Retreat into the Stone}{\trans{foe_feature_passive}}{Once the Ghotera has lost half its wounds and bright light falls on it, it dives into the rock at once and returns only in darkness.}
 \foerule
 \foeaction{Maw}{11}{Force 2, Bleeding 2}
-\foeaction{Swallow}{8}{A target up to human size disappears into the maw and suffers 3 wounds each round until it breaks free or the Ghotera loses 10 wounds. Breaking free costs the target one action. Opposed roll: the foe rolls Strength against the target's Strength.}
-\foeaction{Through the Rock}{7}{The Ghotera disappears into the rock and bursts out elsewhere the next round. Opposed roll against everyone within five paces: the foe rolls Dexterity against the target's Deftness. Whoever loses falls, Force 1.}
+\foeaction{Swallow}{8}{A target up to human size disappears into the maw, is Grappled and suffers 3 wounds each round until it breaks free or the Ghotera loses 10 wounds. Breaking free costs the target one action. Opposed roll: the foe rolls Strength against the target's Strength.}
+\foeaction{Through the Rock}{7}{The Ghotera disappears into the rock and bursts out elsewhere the next round. Opposed roll against everyone within five paces: the foe rolls Dexterity against the target's Deftness. Whoever loses takes Force 1 and is Prone.}
 \end{foe}
 
 \begin{foe}{Homunculus}
@@ -2008,7 +2008,7 @@ Weapons and spells tear the manifestation apart for a moment only. It fades when
 \foefeature{Cold of the Night}{\trans{foe_feature_passive}}{In the cold of night the Matach rolls all tests with two dice fewer and moves only half as far.}
 \foerule
 \foeaction{Leap}{8}{The Matach leaps up to eight paces and strikes as it lands. Force 2}
-\foeaction{Devour}{5}{A target up to human size is seized and takes 2 wounds each round until it breaks free with an action. Opposed roll: the foe rolls Strength against the target's Strength.}
+\foeaction{Devour}{5}{A target up to human size is Grappled and takes 2 wounds each round until it breaks free with an action. Opposed roll: the foe rolls Strength against the target's Strength.}
 \end{foe}
 
 \begin{foe}{Nightmare}
@@ -2056,7 +2056,7 @@ It comes with storms that tear into the world from Lhugghu's domain. One swarm c
 \foerule
 \foefeature{On the Storm}{\trans{foe_feature_passive}}{As long as a rift to Lhugghu's domain is open, a shattered swarm returns after two rounds with half its wounds. If the rift is closed, it stays shattered.}
 \foerule
-\foeaction{Eye Pecking}{5}{Bleeding 1. With three or more successes the target is blinded until the end of the next round and rolls all tests that need sight with two dice fewer.}
+\foeaction{Eye Pecking}{5}{Bleeding 1. With three or more successes the target is Blind 1 until the end of the next round.}
 \foeaction{Swarm}{5}{The swarm envelops everyone within three paces. Each target takes a hit and cannot make ranged attacks or cast spells that need line of sight this round.}
 \end{foe}
 
@@ -2072,11 +2072,11 @@ Ordinary heroes cannot win a fight against him, and it should remain the excepti
 \foetrait{\trans{resistances_label}}{Cold, Magic, Shock, Steal Actions, Water}
 \foerule
 \foefeature{Laughing Farewell}{\trans{foe_feature_passive}}{If his health drops below half, Robärthrunius loses two actions in the next round and usually vanishes, laughing, into the storm along with his ship.}
-\foefeature{Dance with the Wind}{\trans{foe_feature_passive}}{On his ship or in a storm, Robärthrunius may move to any place within sight at the start of each round. Anyone trying to hold or corner him needs more successes than his Dexterity.}
+\foefeature{Dance with the Wind}{\trans{foe_feature_passive}}{On his ship or in a storm, Robärthrunius may move to any place within sight at the start of each round. Anyone trying to grapple or corner him needs more successes than his Dexterity.}
 \foerule
 \foeaction{Cutlass}{12}{Piercing 2. Robärthrunius may attack from the rigging and land anywhere on deck afterwards.}
 \foeaction{Call of the Storm}{10}{Robärthrunius calls down wind and lightning. All enemies within 20 paces suffer 2d6 shock hits. Anyone standing on deck or in a boat must also pass a dexterity roll or go overboard.}
-\foeaction{The Ship Obeys}{8}{Ropes, sails and rudder grab at up to three enemies on board. Each target hit is bound and loses its next action, or two actions with three or more successes.}
+\foeaction{The Ship Obeys}{8}{Ropes, sails and rudder grab at up to three enemies on board. Each target hit is bound and Grappled and loses its next action, or two actions with three or more successes.}
 \end{foe}
 
 \begin{foe}{Scarecrow}
@@ -2254,7 +2254,7 @@ Tree plagues grow where the earth is sick, on old battlefields or in places wher
 \foerule
 \foeaction{Mirror image}{8}{Once per fight. The water elemental creates a clone of itself with the same stats but only half its wounds.}
 \foeaction{Growth}{6}{Once per fight. The water elemental grows, its maximum and its current wounds rise by 7.}
-\foeaction{Grip}{8}{If the water elemental attacks a victim, it pulls the victim into its body. The victim receives two wounds of suffocation damage in each of his combat rounds, but can free himself with a Strength or Acrobatics check after the damage.}
+\foeaction{Grip}{8}{If the water elemental attacks a victim, it pulls the victim into its body. The victim is Grappled and receives two wounds of suffocation damage in each of his combat rounds, but can free himself with a Strength or Acrobatics check after the damage.}
 \foeaction{Blow}{8}{Piercing 1}
 \end{foe}
 
@@ -2327,7 +2327,7 @@ In the Shadow World these beings are of a very different nature. There they appe
 \foefeature{Into the Shadows}{\trans{foe_feature_passive}}{Ordinary weapons deal only half damage. Magical or consecrated weapons and bright light hit it in full.}
 \foerule
 \foeaction{Strangle from the Shadows}{9}{Shocked 1. With two or more successes the target cannot breathe and loses its next action. Sleeping targets do not resist.}
-\foeaction{Nightmare}{5}{A sleeping or exhausted target nearby is tormented by nightmares. It wakes up exhausted and rolls all tests with one die fewer the next day. Whoever survives the nightmare remembers nothing but cold in the morning.}
+\foeaction{Nightmare}{5}{A sleeping or Exhausted target nearby is tormented by nightmares. It wakes up Exhausted 1. Whoever survives the nightmare remembers nothing but cold in the morning.}
 \end{foe}
 
 \begin{foe}{Phantom Warrior}
@@ -2418,7 +2418,7 @@ It is said their only aim is to hoard gold. But it has to come from plunder, rob
 \foerule
 \foefeature{Lust for Pain}{\trans{foe_feature_passive}}{Each time a target nearby is wounded or bleeds, the shadow man regains one point of health.}
 \foerule
-\foeaction{Tear Apart}{7}{Piercing 2. With three or more successes the shadow man holds the target fast, and it loses its next action.}
+\foeaction{Tear Apart}{7}{Piercing 2. With three or more successes the target is Grappled and loses its next action.}
 \end{foe}
 
 \begin{foe}{Shadow Minotaur}
@@ -2435,7 +2435,7 @@ Even Taurus had to swallow when he first saw his kin in the Shadow World.\par}
 \foerule
 \foefeature{Searing Hooves}{\trans{foe_feature_passive}}{Whoever starts their turn right next to the shadow minotaur suffers one hit of fire.}
 \foerule
-\foeaction{Trample}{10}{Piercing 2. The shadow minotaur charges in a straight line up to its full movement. A target that is hit is knocked down.}
+\foeaction{Trample}{10}{Piercing 2. The shadow minotaur charges in a straight line up to its full movement. A target that is hit is Prone.}
 \foeaction{Horns}{6}{Piercing 2, Burning 1.}
 \end{foe}
 
@@ -2455,7 +2455,7 @@ Even Taurus had to swallow when he first saw his kin in the Shadow World.\par}
 \foefeature{Standard}{\trans{foe_feature_passive}}{As long as the banner's standard stands, the Minotaurs do not flee and roll 1 more die for their attacks. If its bearer falls and no one takes up the standard, the effect ends.}
 \foerule
 \foeaction{Great battle axe}{11}{Piercing 2, Force 2}
-\foeaction{Horn charge}{9}{The chieftain charges straight ahead up to his movement and rams a target with his horns. Force 2, the target is knocked prone unless it succeeds on an Acrobatics roll.}
+\foeaction{Horn charge}{9}{The chieftain charges straight ahead up to his movement and rams a target with his horns. Force 2, the target is Prone unless it succeeds on an Acrobatics roll.}
 \end{foe}
 
 \begin{foe}{Giants}
@@ -2553,7 +2553,7 @@ They fight with discipline and withdraw when their leader falls. Whoever does no
 \foestats{12}{6}{}{1\,/\,3}{5}{3}{2}
 \foerule
 \foeaction{Battle Axe}{8}{Piercing 2.}
-\foeaction{Bull Charge}{6}{The scout charges straight ahead up to its movement and rams a target with its horns. The target takes a hit and is knocked prone unless it passes an Acrobatics test.}
+\foeaction{Bull Charge}{6}{The scout charges straight ahead up to its movement and rams a target with its horns. The target takes a hit and is Prone unless it passes an Acrobatics test.}
 \foeaction{War Cry}{5}{Once per fight. All enemies within earshot who fail a Bravery test lose their next action.}
 \end{foe}
 
@@ -2567,7 +2567,7 @@ They fight with discipline and withdraw when their leader falls. Whoever does no
 \foefeature{Bull fire}{\trans{foe_feature_passive}}{Once the warrior has lost half its wounds, the green fire in its eyes flares up and it rolls 2 more dice for the battle axe.}
 \foerule
 \foeaction{Battle axe}{10}{Piercing 2, Force 1}
-\foeaction{Horn charge}{8}{The warrior charges straight ahead up to its movement and rams a target with its horns. Force 2, the target is knocked prone unless it succeeds on an Acrobatics roll.}
+\foeaction{Horn charge}{8}{The warrior charges straight ahead up to its movement and rams a target with its horns. Force 2, the target is Prone unless it succeeds on an Acrobatics roll.}
 \end{foe}
 
 \begin{foe}{Morgalas Crossbowman}
@@ -2613,7 +2613,7 @@ In a fight they stay in the air, strike from above and are out of reach again be
 \foefeature{Alarm on the Mountain}{\trans{foe_feature_action}}{A guard flies off to warn the Houses of the Mountain. Two more guards arrive in 1d3 combat rounds if any are nearby.}
 \foerule
 \foeaction{Spear Thrust from Above}{6}{Piercing 1. After the attack the palace guard may withdraw up to its full movement without enemies on the ground being able to stop it.}
-\foeaction{Dive}{5}{The palace guard dives onto a target from above. With two or more successes the target is knocked down. On a steep slope an opposed roll follows: the foe rolls Dexterity against the target's Deftness. If the target loses, it slides down the slope.}
+\foeaction{Dive}{5}{The palace guard dives onto a target from above. With two or more successes the target is Prone. On a steep slope an opposed roll follows: the foe rolls Dexterity against the target's Deftness. If the target loses, it slides down the slope.}
 \end{foe}
 
 \begin{foe}{Rune Smith}
@@ -2685,8 +2685,8 @@ Like the zombie itself, they only perish when they are burned.\par}
 \foetrait{\trans{resistances_label}}{Cold, Poison}
 \foetrait{\trans{weaknesses_label}}{Fire}
 \foerule
-\foeaction{Grasp from the Earth}{5}{A hand seizes the target by the ankle. It can no longer move until it passes a strength check or the limb is destroyed. If the hand attacks from hiding, it rolls two more dice.}
-\foeaction{Strangle}{4}{Only against a target that is already held. Shocked 1.}
+\foeaction{Grasp from the Earth}{5}{A hand seizes the target by the ankle. It is Grappled and can no longer move until it passes a strength check or the limb is destroyed. If the hand attacks from hiding, it rolls two more dice.}
+\foeaction{Strangle}{4}{Only against a target that is already Grappled. Shocked 1.}
 \end{foe}
 
 \begin{foe}{Mummy of Mastabapolis}
@@ -2705,7 +2705,7 @@ It does not speak, but it knows its tomb and tolerates no one inside. Whoever to
 \foefeature{Restless}{\trans{foe_feature_passive}}{If the mummy falls, it rises again the next night with all its wounds, unless someone burns its body or a mummy pacifier lays it to rest.}
 \foerule
 \foeaction{Sceptre Blow}{8}{Force 2. The mummy strikes with the gold-capped sceptre that was laid in its tomb.}
-\foeaction{Grip of the Bandages}{7}{Piercing 1. The bandages wrap around the target. Opposed roll: the foe rolls Strength against the target's Strength. If the mummy wins, the target cannot move away from it until it breaks free with an action (the same opposed roll).}
+\foeaction{Grip of the Bandages}{7}{Piercing 1. The bandages wrap around the target. Opposed roll: the foe rolls Strength against the target's Strength. If the mummy wins, the target is Grappled until it breaks free with an action (the same opposed roll).}
 \foeaction{Curse of the Tomb}{6}{Poisoned 2, up to 10 paces, only against a target who has touched a grave good or carries one. The target's mouth and throat fill with sand.}
 \end{foe}
 

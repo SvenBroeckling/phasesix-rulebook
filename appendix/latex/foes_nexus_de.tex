@@ -176,7 +176,7 @@ Schüsse und Klingen richten wenig aus, weil sich sein Körper sofort wieder sch
 \foetrait{\trans{resistances_label}}{Kälte, Physikalischer Schaden}
 \foetrait{\trans{weaknesses_label}}{Feuer, Schock}
 \foerule
-\foefeature{Formlos}{\trans{foe_feature_passive}}{Der Shoggoth kann nicht entwaffnet, umgestoßen oder festgehalten werden, und Blutend wirkt nicht auf ihn.}
+\foefeature{Formlos}{\trans{foe_feature_passive}}{Der Shoggoth kann nicht entwaffnet werden, und Am Boden, Gepackt und Blutend wirken nicht auf ihn.}
 \foefeature{Umfließen}{\trans{foe_feature_action}}{Der Shoggoth fließt durch einen Spalt, unter einer Tür hindurch oder in einen Abfluss und taucht in der nächsten Runde an anderer Stelle im Raum wieder auf.}
 \foerule
 \foeaction{Fangarm}{9}{Durchschlag 2. Das Ziel ist gepackt und kommt nur mit einer Probe auf Kraft oder Akrobatik wieder frei.}
@@ -752,7 +752,7 @@ Eine Vogelscheuche bewacht, was ihr Herr ihr aufgetragen hat, meist ein Feld, ei
 \foefeature{Mitreißen}{\trans{foe_feature_passive}}{Wer im Raum der Menge steht, wird zu Beginn seiner Kampfrunde zwei Meter in die Richtung geschoben, in die die Menge zieht, es sei denn, er gewinnt eine vergleichende Probe: Der Gegner würfelt Stärke gegen Kraft des Ziels.}
 \foerule
 \foeaction{Flaschen und Steine}{5}{Wucht 1. Die Menge wirft auf ein Ziel bis 15 Meter entfernt.}
-\foeaction{Niedertrampeln}{5}{Wucht 1. Wer getroffen wird, geht zu Boden und braucht eine Aktion, um aufzustehen.}
+\foeaction{Niedertrampeln}{5}{Wucht 1. Wer getroffen wird, ist Am Boden und braucht eine Aktion, um aufzustehen.}
 \end{foe}
 
 \begin{foe}{Kultist}
@@ -855,7 +855,7 @@ Unter Jacke oder Kutte tragen sie eine Pistole oder eine Maschinenpistole, am G�
 \foerule
 \foestats{18}{4}{}{0\,/\,1}{5}{2}{1}
 \foerule
-\foefeature{Packen und Werfen}{\trans{foe_feature_action}}{Der Schläger packt ein Ziel neben sich und wirft es zwei Meter weit. Das Ziel liegt danach am Boden (In der Hocke), wenn ihm keine Probe auf Akrobatik mit zwei Erfolgen gelingt.}
+\foefeature{Packen und Werfen}{\trans{foe_feature_action}}{Der Schläger packt ein Ziel neben sich und wirft es zwei Meter weit. Das Ziel ist danach Am Boden, wenn ihm keine Probe auf Akrobatik mit zwei Erfolgen gelingt.}
 \foerule
 \foeaction{Nahkampfwaffe}{8}{Wucht 2}
 \foeaction{Fäuste}{7}{Wucht 1}
@@ -896,7 +896,7 @@ Unter Jacke oder Kutte tragen sie eine Pistole oder eine Maschinenpistole, am G�
 \foestats{27}{3}{}{--}{4}{2}{3}
 \foerule
 \foefeature{Ballistischer Schild}{\trans{foe_feature_passive}}{Gegen Angriffe von vorn hat der Beamte 5+ Deckung. Wer direkt hinter ihm geht, hat gegen dieselben Angriffe 6+ Deckung. Mit dem Schild ist seine Bewegung 3.}
-\foefeature{Blendgranate}{\trans{foe_feature_action}}{Einmal je Kampf. Alle in einem Raum oder im Umkreis von fünf Metern sind geblendet und taub und haben bis zum Ende ihrer nächsten Kampfrunde einen um 2 erhöhten Mindestwurf auf Wahrnehmung und Angriffe.}
+\foefeature{Blendgranate}{\trans{foe_feature_action}}{Einmal je Kampf. Alle in einem Raum oder im Umkreis von fünf Metern sind bis zum Ende ihrer nächsten Kampfrunde Blind 2 und taub, auch ihre Würfe auf Wahrnehmung mit den Ohren haben so lange einen um 2 erhöhten Mindestwurf.}
 \foerule
 \foeaction{Maschinenpistole}{10}{Durchschlag 1, Feuerstoß}
 \foeaction{Schildstoß}{8}{Wucht 2}
@@ -1213,7 +1213,7 @@ Ein Phantomkrieger weiß nicht mehr, wer er war, nur noch, was er tun sollte, et
 \foerule
 \foefeature{Sumpf und Schnee}{\trans{foe_feature_passive}}{Tiefer Schnee, Sumpf und Unterholz bremsen den Elch nicht.}
 \foerule
-\foeaction{Rammen}{8}{Wucht 2. Ist der Elch vorher mindestens vier Meter geradeaus gelaufen, so liegt das Ziel danach am Boden (In der Hocke).}
+\foeaction{Rammen}{8}{Wucht 2. Ist der Elch vorher mindestens vier Meter geradeaus gelaufen, so ist das Ziel danach Am Boden.}
 \foeaction{Vorderhufe}{8}{Durchschlag 1. Gegen Ziele am Boden zwei Würfel mehr.}
 \end{foe}
 
@@ -1304,7 +1304,7 @@ Ein Phantomkrieger weiß nicht mehr, wer er war, nur noch, was er tun sollte, et
 \foerule
 \foefeature{Drohgebärde}{\trans{foe_feature_action}}{Der Gorilla trommelt sich auf die Brust und stürmt zum Schein vor. Wer im Umkreis von zehn Metern keine Probe auf Willenskraft besteht, kann in seiner nächsten Kampfrunde nicht auf ihn zugehen.}
 \foerule
-\foeaction{Griff}{8}{Das Opfer wird festgehalten und kann sich nur mit einer Kraft Probe befreien.}
+\foeaction{Griff}{8}{Das Opfer ist Gepackt und kann sich nur mit einer Kraft Probe befreien.}
 \foeaction{Faustschlag}{7}{Wucht 2}
 \end{foe}
 
@@ -1376,7 +1376,7 @@ Ein Phantomkrieger weiß nicht mehr, wer er war, nur noch, was er tun sollte, et
 \foerule
 \foefeature{Nachwachsen}{\trans{foe_feature_passive}}{Ein gefallener Kiemling, der nass ist oder im Wasser liegt, steht am Ende der nächsten Runde wieder auf. Wurde er mit Feuer verwundet, so bleibt er liegen.}
 \foerule
-\foeaction{Beißen}{5}{Blutend 1. Ein breites, zahnloses Maul mit harten Kieferleisten, das sich festbeißt und nicht loslässt. Wer gebissen wurde, muss eine Aktion aufwenden, um sich zu befreien.}
+\foeaction{Beißen}{5}{Blutend 1. Ein breites, zahnloses Maul mit harten Kieferleisten, das sich festbeißt und nicht loslässt. Wer gebissen wurde, ist Gepackt und muss eine Aktion aufwenden, um sich zu befreien.}
 \end{foe}
 
 \begin{foe}{Kiemling-Schar}
@@ -1392,7 +1392,7 @@ Ein Phantomkrieger weiß nicht mehr, wer er war, nur noch, was er tun sollte, et
 \foefeature{Nachwachsen}{\trans{foe_feature_passive}}{Solange die Schar nass ist oder im Wasser steht, heilt sie am Ende jeder Runde zwei Wunden. Was mit Feuer verletzt wurde, wächst nicht nach.}
 \foefeature{Austrocknen}{\trans{foe_feature_passive}}{In trockener Hitze, etwa an einem Feuer oder in der Mittagssonne, verliert die Schar zu Beginn jeder Runde eine Wunde und zieht sich zum nächsten Wasser zurück.}
 \foerule
-\foeaction{Festbeißen}{5}{Blutend 1. Wer gebissen wurde, muss eine Aktion aufwenden, um sich zu befreien.}
+\foeaction{Festbeißen}{5}{Blutend 1. Wer gebissen wurde, ist Gepackt und muss eine Aktion aufwenden, um sich zu befreien.}
 \foeaction{Umklammern}{5}{Kein Schaden. Mehrere Kiemlinge hängen sich an die Beine des Ziels, und es kann sich in seiner nächsten Runde nur halb so weit bewegen.}
 \end{foe}
 
@@ -1417,7 +1417,7 @@ Ein Phantomkrieger weiß nicht mehr, wer er war, nur noch, was er tun sollte, et
 \foerule
 \foefeature{Lauert im Wasser}{\trans{foe_feature_passive}}{Halb untergetaucht bemerkt man das Krokodil nur mit einer gelungenen Probe auf Wahrnehmung. Sein erster Angriff aus dem Wasser ist ein Überraschungsangriff.}
 \foerule
-\foeaction{Biss}{7}{Das Opfer kann sich nur mit einer Probe auf Kraft aus dem Biss befreien. Das Krokodil zieht gerne Opfer unter Wasser, wenn dies möglich ist.}
+\foeaction{Biss}{7}{Das Opfer ist Gepackt und kann sich nur mit einer Probe auf Kraft aus dem Biss befreien. Das Krokodil zieht gerne Opfer unter Wasser, wenn dies möglich ist.}
 \end{foe}
 
 \begin{foe}{Leopard}
@@ -1427,7 +1427,7 @@ Ein Phantomkrieger weiß nicht mehr, wer er war, nur noch, was er tun sollte, et
 \foerule
 \foestats{9}{6}{}{--}{3}{5}{3}
 \foerule
-\foefeature{Sprung aus der Höhe}{\trans{foe_feature_passive}}{Von einem Baum oder Felsvorsprung springt der Leopard bis zu sechs Meter weit und greift in derselben Aktion an. Trifft der Angriff, so liegt das Ziel danach am Boden (In der Hocke).}
+\foefeature{Sprung aus der Höhe}{\trans{foe_feature_passive}}{Von einem Baum oder Felsvorsprung springt der Leopard bis zu sechs Meter weit und greift in derselben Aktion an. Trifft der Angriff, so ist das Ziel danach Am Boden.}
 \foefeature{Gefleckter Schatten}{\trans{foe_feature_passive}}{Solange der Leopard in Laub, Dämmerung oder hohem Gras still liegt, entdeckt man ihn nur mit einer Probe auf Wahrnehmung mit drei Erfolgen.}
 \foerule
 \foeaction{Biss}{9}{Durchschlag 1, Blutend 1}
@@ -1467,7 +1467,7 @@ Ein Phantomkrieger weiß nicht mehr, wer er war, nur noch, was er tun sollte, et
 \foerule
 \foefeature{Aus der Spalte}{\trans{foe_feature_passive}}{Solange die Muräne in ihrer Spalte steckt, hat sie 4+ Deckung. Nach jedem Angriff zieht sie sich ohne Aktion dorthin zurück.}
 \foerule
-\foeaction{Biss}{7}{Blutend 1. Bei drei oder mehr Erfolgen hält die Muräne fest, und das Ziel kommt nur mit einer Probe auf Kraft los.}
+\foeaction{Biss}{7}{Blutend 1. Bei drei oder mehr Erfolgen ist das Ziel Gepackt und kommt nur mit einer Probe auf Kraft los.}
 \end{foe}
 
 \begin{foe}{Nashorn}
@@ -1556,7 +1556,7 @@ Ein Phantomkrieger weiß nicht mehr, wer er war, nur noch, was er tun sollte, et
 \foefeature{Auf Kommando}{\trans{foe_feature_passive}}{Ruft der Hundeführer ihn zurück, so lässt der Hund sofort los und kehrt zu ihm zurück. Fällt der Hundeführer, so greift er jeden in der Nähe an.}
 \foerule
 \foeaction{Biss}{7}{Blutend 1}
-\foeaction{Stellen und Festhalten}{6}{Der Hund beißt sich an Arm oder Bein fest. Das Ziel kann sich nicht von der Stelle bewegen, bis es sich mit einer Aktion losreißt oder der Hund loslässt. Vergleichende Probe: Der Gegner würfelt Stärke gegen Kraft des Ziels.}
+\foeaction{Stellen und Festhalten}{6}{Der Hund beißt sich an Arm oder Bein fest. Das Ziel ist Gepackt, bis es sich mit einer Aktion losreißt oder der Hund loslässt. Vergleichende Probe: Der Gegner würfelt Stärke gegen Kraft des Ziels.}
 \end{foe}
 
 \begin{foe}{Qualle}
@@ -1614,7 +1614,7 @@ Ein Phantomkrieger weiß nicht mehr, wer er war, nur noch, was er tun sollte, et
 \foerule
 \foefeature{Tintenwolke}{\trans{foe_feature_reaction}}{Nimmt der Riesenkrake eine Wunde, so stößt er eine Wolke aus Tinte aus. Bis zum Ende seiner nächsten Kampfrunde hat er Deckung 5+.}
 \foerule
-\foeaction{Würgegriff}{10}{Das Opfer ist gegriffen und erleidet jede Kampfrunde 2 Wunden. Es kann sich in seiner Kampfrunde mit einer Probe auf Kraft befreien.}
+\foeaction{Würgegriff}{10}{Das Opfer ist Gepackt und erleidet jede Kampfrunde 2 Wunden. Es kann sich in seiner Kampfrunde mit einer Probe auf Kraft befreien.}
 \end{foe}
 
 \begin{foe}{Riesenzikade}
@@ -1698,7 +1698,7 @@ Ein Phantomkrieger weiß nicht mehr, wer er war, nur noch, was er tun sollte, et
 \foerule
 \foefeature{Schlägt an}{\trans{foe_feature_passive}}{Bemerkt der Hund Fremde, so bellt er, und jeder in Hörweite ist gewarnt. Wer sich an ihm vorbeischleichen will, würfelt Heimlichkeit mit zwei Würfeln weniger.}
 \foerule
-\foeaction{Biss}{7}{Blutend 1. Bei drei oder mehr Erfolgen hat sich der Hund festgebissen, und das Ziel kommt nur mit einer Probe auf Kraft los.}
+\foeaction{Biss}{7}{Blutend 1. Bei drei oder mehr Erfolgen hat sich der Hund festgebissen, das Ziel ist Gepackt und kommt nur mit einer Probe auf Kraft los.}
 \end{foe}
 
 \begin{foe}{Waran}
@@ -1796,7 +1796,7 @@ Ein Phantomkrieger weiß nicht mehr, wer er war, nur noch, was er tun sollte, et
 \foerule
 \foefeature{Reglos}{\trans{foe_feature_passive}}{Solange sich die Würgeschlange nicht bewegt, entdeckt man sie nur mit einer Probe auf Wahrnehmung mit drei Erfolgen.}
 \foerule
-\foeaction{Umschlingen}{7}{Das Ziel ist umschlungen und nimmt zu Beginn jeder seiner Kampfrunden eine Wunde. Es kommt nur mit einer Probe auf Kraft frei, die mehr Erfolge hat als dieser Wurf.}
+\foeaction{Umschlingen}{7}{Das Ziel ist umschlungen und Gepackt und nimmt zu Beginn jeder seiner Kampfrunden eine Wunde. Es kommt nur mit einer Probe auf Kraft frei, die mehr Erfolge hat als dieser Wurf.}
 \foeaction{Biss}{6}{Durchschlag 1}
 \end{foe}
 
@@ -1812,7 +1812,7 @@ Ein Phantomkrieger weiß nicht mehr, wer er war, nur noch, was er tun sollte, et
 \foerule
 \foefeature{Sirren}{\trans{foe_feature_passive}}{Im Raum des Schwarms und direkt daneben kann sich niemand verständigen, das Sirren übertönt jedes andere Geräusch.}
 \foerule
-\foeaction{Überfluten}{5}{Durchschlag 0. Der Schwarm bedeckt alle, die in seinem Bereich stehen. Wer getroffen wird, ist zerstochen und zerkratzt und sieht kaum etwas: bis zum Ende seiner nächsten Kampfrunde Mindestwurf +1 auf Wahrnehmung und Angriffe.}
+\foeaction{Überfluten}{5}{Der Schwarm bedeckt alle, die in seinem Bereich stehen. Wer getroffen wird, ist zerstochen und zerkratzt und sieht kaum etwas: bis zum Ende seiner nächsten Kampfrunde Mindestwurf +1 auf Wahrnehmung und Angriffe.}
 \foeaction{Abdrängen}{4}{Der Schwarm drängt das Ziel zwei Meter in eine Richtung, meist zu einem Fenster oder einer Treppe.}
 \end{foe}
 
@@ -1832,8 +1832,8 @@ Ein Phantomkrieger weiß nicht mehr, wer er war, nur noch, was er tun sollte, et
 \foerule
 \foefeature{Zur Wärme}{\trans{foe_feature_action}}{Der Tote geht auf die nächste Wärmequelle zu und stößt um, was im Weg steht. Ist das eine Kerze oder Lampe, so greift er hinein und fängt Feuer.}
 \foerule
-\foeaction{Packen}{5}{Bei einem Erfolg hält der Tote das Ziel fest. Es kann sich nicht bewegen, bis es sich mit einer Aktion und einer Probe auf Kraft oder Akrobatik losreißt.}
-\foeaction{Kratzen und Beißen}{5}{Durchschlag 0. Wer verletzt wird, ist mit Naniten befallen und erhält Vergiftet 1. Die Wunde schließt sich schnell, darunter zieht sich eine silbergraue Linie, und der Charakter bekommt Fieber. Ausbrennen der Wunde beendet den Befall.}
+\foeaction{Packen}{5}{Bei einem Erfolg ist das Ziel Gepackt. Es kann sich nicht bewegen, bis es sich mit einer Aktion und einer Probe auf Kraft oder Akrobatik losreißt.}
+\foeaction{Kratzen und Beißen}{5}{Wer verletzt wird, ist mit Naniten befallen und erhält Vergiftet 1. Die Wunde schließt sich schnell, darunter zieht sich eine silbergraue Linie, und der Charakter bekommt Fieber. Ausbrennen der Wunde beendet den Befall.}
 \end{foe}
 
 \begin{foe}{Früherer Offizier}
@@ -1960,8 +1960,8 @@ Töten kann man einen Zombie nur, wenn man ihn in Stücke schlägt und dem Feuer
 \foefeature{Nachzügler}{\trans{foe_feature_passive}}{Fällt in Hörweite ein Schuss oder schreit jemand, so schließen Nachzügler auf, und die Horde erhält am Ende der Runde eine Wunde zurück, höchstens bis zu ihren vollen Wunden.}
 \foefeature{Ohne Furcht}{\trans{foe_feature_passive}}{Die Horde flieht nicht und lässt sich nicht einschüchtern. Aufhalten können sie nur Mauern, verschlossene Türen oder Feuer.}
 \foerule
-\foeaction{Packen und beißen}{5}{Vergiftet 1. Wer zwei oder mehr Treffer nimmt, wird festgehalten und kommt nur mit einer Aktion und einer Probe auf Kraft oder Akrobatik wieder frei.}
-\foeaction{Überrennen}{5}{Wucht 1. Die Horde drängt über das Ziel hinweg. Wer dabei eine Wunde nimmt, geht zu Boden und braucht eine Aktion, um wieder aufzustehen.}
+\foeaction{Packen und beißen}{5}{Vergiftet 1. Wer zwei oder mehr Treffer nimmt, ist Gepackt und kommt nur mit einer Aktion und einer Probe auf Kraft oder Akrobatik wieder frei.}
+\foeaction{Überrennen}{5}{Wucht 1. Die Horde drängt über das Ziel hinweg. Wer dabei eine Wunde nimmt, ist Am Boden und braucht eine Aktion, um wieder aufzustehen.}
 \end{foe}
 
 \end{multicols}
