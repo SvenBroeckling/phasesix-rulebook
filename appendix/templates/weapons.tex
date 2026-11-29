@@ -29,6 +29,9 @@
 \begin{tabular}{@{}ll@{}}
     \textbf{\trans{weight_label}:} & << object.weight >> kg \\
     \textbf{\trans{price_label}:} & << object.price >> \\
+<% if object.rarity %>
+    \textbf{\trans{rarity_label}:} & << object.rarity >> \\
+<% endif %>
 <% for keyword in object.keywords %>
     \textbf{<< keyword.name >>} & << keyword.value >>\\
 <% endfor %>

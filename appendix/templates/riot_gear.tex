@@ -1,3 +1,4 @@
+<% from "appendix/templates/_macros.tex" import modifier_rows %>
 \worldchapter{\trans{riotgear_title}}{appendix-riotgear}
 \label{ch:appendix-riotgear}
 
@@ -25,6 +26,12 @@
 \begin{tabular}{@{}ll@{}}
     \textbf{\trans{weight_label}:} & << object.weight >> kg \\
     \textbf{\trans{price_label}:} & << object.price >> \\
+    <% if object.shield_cover %>
+    \textbf{\trans{cover_label}:} & << object.shield_cover >>+ \\
+    <% endif %>
+    <% if object.concealment %>
+    \textbf{\trans{concealment_label}:} & << object.concealment >> \\
+    <% endif %>
     <% if object.encumbrance %>
     \textbf{\trans{encumbrance_label}:} & << object.encumbrance >> \\
     <% endif %>
@@ -39,11 +46,7 @@
 
 <% if object.modifiers.items() %>
 \begin{tabular}{@{}ll@{}}
-    <% for cat in object.modifiers.items() %>
-    <% for modifier in cat.1.items() %>
-    \textbf{<< modifier.0 >>} & << modifier.1 >>\\
-    <% endfor %>
-    <% endfor %>
+<< modifier_rows(object.modifiers)|trim >>
 \end{tabular}
 <% endif %>
 

@@ -39,11 +39,11 @@ end
 \newif\ifwbif
 
 % Usage: \wbif{tirakan}{...}{...} or \wbif{nexus,sternlos}{...}{...}
-\newcommand{\wbif}[3]{
-    \directlua{set_wbif_conditional("#1")}
+\newcommand{\wbif}[3]{%
+    \directlua{set_wbif_conditional("#1")}%
     \ifwbif
-        #2
+        #2%
     \else
-        #3
+        #3%
     \fi
 }

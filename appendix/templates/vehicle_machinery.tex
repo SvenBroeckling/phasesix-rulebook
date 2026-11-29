@@ -29,7 +29,7 @@
 <% endif %>
 <% for key in ["handling", "speed", "size", "structure", "sensors", "shields"] %>
 <% if object.modifiers[key] %>
-    \textbf{\trans{<< key >>_label}:} & << "%+d"|format(object.modifiers[key]) >> \\
+    \textbf{\trans{<< "vehicle_size" if key == "size" else key >>_label}:} & << "%+d"|format(object.modifiers[key]) >> \\
 <% endif %>
 <% endfor %>
 <% if object.protections %>

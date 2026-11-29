@@ -34,7 +34,7 @@
 
     <% for modifier in object.modifiers %>
       <% if modifier.attribute %>
-        \textbf{\trans{attribute_label}:} << modifier.attribute >> << modifier.attribute_modifier >>\\
+        \textbf{<< modifier.attribute >>:} << "%+d"|format(modifier.attribute_modifier) >>\\
       <% endif %>
       <% if modifier.variant_change %>
         \textbf{\trans{variant_label}:} << modifier.variant_change.name >> << modifier.variant_change.value >>\\

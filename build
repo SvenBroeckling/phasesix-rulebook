@@ -592,8 +592,9 @@ def render_appendix():
         )
         environment.filters["markdown_to_latex"] = markdown_to_latex
         environment.filters["fa_icon"] = fa_icon
+        environment.filters["value"] = latex_value
         template = environment.get_template(template)
-        return template.render(categories=data)
+        return template.render(categories=data, world=world, language=language)
 
     jobs = [
         (obj, language, world)
@@ -624,6 +625,13 @@ FA_ICON_ALIASES = {
 
 def fa_icon(name):
     return FA_ICON_ALIASES.get(name, name)
+
+
+def latex_value(value):
+    # Booleans from the API print as a translated yes/no instead of True/False.
+    if isinstance(value, bool):
+        return r"\trans{yes_label}" if value else r"\trans{no_label}"
+    return value
 
 
 def markdown_to_latex(text):

@@ -21,12 +21,24 @@
     <% endif %>
 
     \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & << object.weight >> \\
+        \textbf{\trans{weight_label}:} & << object.weight >> kg \\
         \textbf{\trans{price_label}:} & << object.price >> \\
         \textbf{\trans{rarity_label}:} & << object.rarity >> \\
         \textbf{\trans{concealment_label}:} & << object.concealment >> \\
         <% if object.charges %>
         \textbf{\trans{charges_label}:} & << object.charges >>\\
+        <% endif %>
+        <% if object.attribute or object.skill or object.knowledge %>
+        \textbf{\trans{usage_label}:} & <% if object.knowledge %><< object.knowledge >><% if object.knowledge_skill %> (<< object.knowledge_skill >>)<% endif %><% elif object.skill %><< object.skill >><% endif %><% if object.attribute and (object.skill or object.knowledge) %>, <% endif %><% if object.attribute %><< object.attribute >><% endif %>\\
+        <% endif %>
+        <% if object.dice_roll_string %>
+        \textbf{\trans{dice_label}:} & << object.dice_roll_string|replace("d", "W") if language == "de" else object.dice_roll_string >>\\
+        <% endif %>
+        <% if object.usable_in_combat %>
+        \textbf{\trans{combat_usable_label}:} & \trans{yes_label}\\
+        <% endif %>
+        <% if object.brewing_effects and world in ["phasesix", "tirakan"] %>
+        \textbf{\trans{brewing_effects_label}:} & << object.brewing_effects|join(", ") >>\\
         <% endif %>
     \end{tabular}
 
