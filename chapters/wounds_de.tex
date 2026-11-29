@@ -4,16 +4,19 @@
 
 \begin{multicols}{2}
 
-Die körperliche Unversehrtheit des Charakters wird in Form von möglichen Wunden dargestellt. Ein Charakter kann eine bestimmte Anzahl von Wunden aushalten, ohne ohnmächtig zu werden.
+Die körperliche Unversehrtheit des Charakters wird in Form von möglichen Wunden dargestellt. Ein Charakter kann eine bestimmte Anzahl von Wunden aushalten, bevor er zusammenbricht.
 
 \section{Wunden und Boosts}
 \index{Wunden}\index{Boost}
 
-Betrachtet man den Charakterbogen eines unversehrten Charakters, so sieht man eine Leiste von gefüllten Herzen:
+Betrachtet man den Charakterbogen eines unversehrten Charakters, so sieht man eine Leiste von gefüllten Herzen. Ein Charakter, der 10 Wunden aushält, hat diese Leiste:
 
 \textcolor{red}{\large\faIcon{heart}~\faIcon{heart}~\faIcon{heart}~\faIcon{heart}~\faIcon{heart}~\faIcon{heart}~\faIcon{heart}~\faIcon{heart}~\faIcon{heart}~\faIcon{heart}}
 
-Diese 10 Herzen stellen die Wunden dar, die ein Charakter hinnehmen kann, ohne ohnmächtig zu werden. Jede Schadensquelle verursacht eine bestimmte Zahl von Wunden. Dies kann eine feste Zahl an Wunden sein, wie bei den meisten Waffen. Es kann jedoch auch eine Würfelformel verwendet werden.
+Jedes Herz steht für eine Wunde, die der Charakter hinnehmen kann. Wie viele Herzen er hat, geben seine \textit{maximalen Wunden} an. Sie ergeben sich aus seiner Abstammung und aus allen Schablonen, die den Wert \textit{Maximale Lebenspunkte} verändern.
+\index{Maximale Wunden}\index{Maximale Lebenspunkte}
+
+Jede Schadensquelle verursacht eine bestimmte Zahl von Wunden. Dies kann eine feste Zahl an Wunden sein, wie bei den meisten Waffen. Es kann jedoch auch eine Würfelformel verwendet werden.
 
 Die Herzen werden abgestrichen oder geleert, sobald der Charakter Wunden hinnimmt. So kann sich die Lebensanzeige nach einem Treffer einer Waffe folgendermaßen entwickeln:
 
@@ -35,30 +38,32 @@ Nimmt der Charakter Schaden, wird immer von rechts abgestrichen. Zunächst werde
 \section{Ohnmacht und Tod}
 \index{Ohnmacht}\index{Tod}
 
-Ein Charakter der weder volle Herzen noch Boosts hat, wird ohnmächtig und gilt als \textit{sterbend}. Bei dem Zustand weiter unten wird beschrieben wie hier genau zu verfahren ist.
+Sinken die Herzen eines Charakters auf 0 und hat er keine Boosts mehr, so erhält er den Zustand \textit{Sterbend}. Ein sterbender Charakter ist bewusstlos und kann nicht handeln. Wie es mit ihm weitergeht, ist bei dem Zustand weiter unten beschrieben.
 
 \section{Heilung}
 \index{Heilung}
 
-Es gibt unterschiedliche Arten der Heilung. Charaktere können durch Anwendung von \textit{Erster Hilfe}\wbif{nexus}{}{, durch einen Zauber} oder durch besondere Gegenstände mögliche Wunden zurückerhalten. \textit{Erste Hilfe} heilt, wenn es mit passenden Utensilien wie Bandagen ausgeführt wird, die Hälfte der Erfolge des Wurfes (aufgerundet).
+Es gibt unterschiedliche Arten der Heilung. Charaktere können durch Anwendung von \textit{Erster Hilfe}\wbif{nexus}{}{, durch einen Zauber} oder durch besondere Gegenstände mögliche Wunden zurückerhalten. \textit{Erste Hilfe} heilt, wenn sie mit passenden Utensilien wie Bandagen ausgeführt wird, die Hälfte der Erfolge des Wurfes (aufgerundet).
 
 \section{Die Rast}
 \index{Rast}
 
 Kommen die Charaktere zu einer Ruhepause von mindestens 6 Stunden, so gilt dies als \textit{Rast}.
 
-Bei einer Rast hat der Charakter die Möglichkeit Wunden zu heilen. Hierzu werden die Werte \textit{Resistenz}, \textit{Ausdauer} und \textit{Willenskraft} addiert. Es werden Würfel entsprechend der Summe geworfen, für jeden Erfolg heilt der Charakter eine Wunde.
+Kommt ein Charakter nicht zu seiner Rast von 6 Stunden oder bleibt er eine Nacht lang wach, etwa bei einer Nachtwache ohne Schlaf, so erhält er \textit{Erschöpfung 1} (siehe \cref{subsec:condition-exhausted}).
 
-Alle \textit{Bonuswürfel}, \textit{Schicksalswürfel} und \textit{Wiederholungswürfe} frischen auf, werden also auf das Maximum des Charakters gesetzt.
-
-Boost verfällt bei der Rast, alle vorhandenen Boosts werden bei der Rast entfernt.
+Bei einer Rast hat der Charakter die Möglichkeit, Wunden zu heilen. Hierzu werden die Werte \textit{Resistenz}, \textit{Ausdauer} und \textit{Willenskraft} addiert. Es werden Würfel entsprechend der Summe geworfen, für jeden Erfolg heilt der Charakter eine Wunde.
 
 \wbif{tirakan,sternlos}{
 Der Charakter wirft zudem auf die Summe der Werte \textit{Charme}, \textit{Gewissenhaftigkeit} und \textit{Willenskraft}. Für jeden Erfolg wird ein \textit{Arkana} wiederhergestellt.
 }{}
 \wbif{phasesix}{
-Wird die Magie Erweiterung verwendet, wirft der Charakter auf die Summe der Werte \textit{Charme}, \textit{Gewissenhaftigkeit} und \textit{Willenskraft}. Für jeden Erfolg wird ein \textit{Arkana} wiederhergestellt.
+Wird die Magie Erweiterung verwendet, wirft der Charakter zudem auf die Summe der Werte \textit{Charme}, \textit{Gewissenhaftigkeit} und \textit{Willenskraft}. Für jeden Erfolg wird ein \textit{Arkana} wiederhergestellt.
 }{}
+
+Alle \textit{Bonuswürfel}, \textit{Schicksalswürfel} und \textit{Wiederholungswürfe} frischen auf, werden also auf das Maximum des Charakters gesetzt.
+
+Boost verfällt bei der Rast, alle vorhandenen Boosts werden bei der Rast entfernt.
 
 \wbif{phasesix,nexus}{
 \wbif{phasesix}{
@@ -69,86 +74,134 @@ Zudem kann Stress abgebaut und mögliches Grauen aufgelöst werden.
 
 Der Stresslevel des Charakters wird dabei auf das Minimum, also entweder 0 oder den Basisstress, gesetzt.
 
-Ist der Charakter \textit{Von Grauen erfasst}, wird dieser Zustand aufgelöst. Hierzu wird ein Stresstest geworfen. Gelingt der Wurf, wird der Zustand aufgehoben. Misslingt der Wurf, wird der Basisstress des Charakters um eins erhöht und der Charakter erhält eine Eigenart. In jedem Fall wird der aktuelle Stress reduziert.
+Ist der Charakter \textit{Von Grauen erfasst}, so wird dieser Zustand bei der Rast in jedem Fall entfernt. Vorher wirft der Charakter einen Stresstest. Misslingt der Wurf, so wird sein Basisstress um eins erhöht, und er erhält eine Eigenart.
+}{}
+
+\subsection{Rastwürfe}
+\index{Rastwurf}\index{Rast!Rast-Mindestwurf}\index{Rast-Mindestwurf}
+
+\wbif{nexus}{Der Wurf auf Wunden bei der Rast heißt \textit{Rastwurf}.}{Die Würfe auf Wunden und Arkana bei der Rast heißen \textit{Rastwürfe}.} Für Rastwürfe gilt der Mindestwurf des Charakters. Schablonen mit dem Wert \textit{Rast-Mindestwurf} verändern ihn nur für Rastwürfe, \textit{Guter Schläfer} senkt ihn zum Beispiel um 1. Ein kritischer Erfolg zählt wie bei jeder Probe als zwei Erfolge (siehe \cref{ch:rolls}).
+
+\wbif{phasesix,nexus,sternlos}{
+Hat der Charakter Körpermodifikationen, so kann seine \textit{Biolast} die Ausdauer senken und damit die Würfel des Rastwurfs für Wunden verringern. Außerdem erhöht sie den Mindestwurf für die Heilung und für jeden Rastwurf (siehe \cref{ch:body_modifications}).
 }{}
 
 \section{Zustände}
 \index{Zustände}
 
-Ein Charakter kann verschiedene Zustände haben. Diese haben verschiedene Auswirkungen auf das Handeln des Charakters, aber auch Effekte über Zeit. Die Zustände werden auf dem Charakterbogen mit einem Zähler vermerkt.
+Ein Charakter kann verschiedene Zustände haben. Diese haben verschiedene Auswirkungen auf das Handeln des Charakters, aber auch Effekte über Zeit. Die meisten Zustände haben einen Wert, auch Stufe genannt, der auf dem Charakterbogen mit einem Zähler vermerkt wird.
 
-Einige Zustände haben Rettungswürfe, mit denen sie entfernt werden können. Diese Würfe sind in der Beschreibung des Zustands angegeben. Alle Einschränkungen und Erschwerungen, die durch Zustände verursacht werden gelten nicht für diese Rettungswürfe.
+Wirkt ein Zustand zu Beginn des Zuges, so ist der Zug des betroffenen Charakters gemeint. Das geschieht also einmal in jeder \textit{Kampfrunde} (siehe \cref{ch:combat}). Außerhalb eines Kampfes legt die Spielleiterin fest, wie oft diese Würfe stattfinden.
+
+Einige Zustände haben Rettungswürfe, mit denen sie entfernt werden können. Diese Würfe sind in der Beschreibung des Zustands angegeben. Einschränkungen und Erschwerungen, die durch Zustände verursacht werden, gelten nicht für diese Rettungswürfe.
+
+Nennt die Ursache eines Zustands eine eigene Dauer, etwa ``2W6+6 Runden lang Geschockt 1'' oder ``30 Minuten lang'', so hält der Zustand so lange an, und sein üblicher Rettungswurf entfällt.
 
 \subsection{Sterbend}
 \index{Zustand!Sterbend}\index{Sterbend}
 
-Dieser Zustand wird verursacht, wenn die Wunden des Charakters die maximalen Wunden übersteigen, die Herzen also auf 0 sinken. In diesem Moment wird der Wert dieses Zustands auf 1 gesetzt.
+Dieser Zustand entsteht, wenn die Wunden des Charakters seine maximalen Wunden erreichen, die Herzen also auf 0 sinken. In diesem Moment wird der Wert dieses Zustands auf 1 gesetzt, und alle anderen Zustände werden entfernt.
 
-Erhält ein Charakter den Zustand \textit{Sterbend}, so werden alle anderen Zustände entfernt.
+Ein sterbender Charakter ist bewusstlos. Er hat keine Aktionen und kann nicht reagieren.
 
-Ist der Wert des Zustands eins oder höher, so würfelt der Charakter zu Beginn jeder Runde auf seine \textit{Resistenz}. Gelingt dieser Wurf, so passiert nichts. Misslingt dieser Wurf, so wird der Wert des Zustands um eins angehoben.
+Zu Beginn seines Zuges würfelt der Charakter auf seine \textit{Resistenz}. Gelingt dieser Wurf, so passiert nichts. Misslingt er, so wird der Wert des Zustands um eins angehoben. Erreicht der Wert 6, so stirbt der Charakter.
 
-Erreicht der Wert des Zustands 6, so stirbt der Charakter.
+Für das Stabilisieren sind Erfolge entsprechend dem Wert von \textit{Sterbend} erforderlich. Hierbei kann es sich um einen Wurf auf \textit{Erste Hilfe}, Medizin oder etwas ähnlich Hilfreiches handeln. Sind genug Erfolge erreicht, so wird der Zustand \textit{Sterbend} entfernt. Der Charakter bleibt danach bewusstlos. Er erhält den Zustand \textit{Bewusstlos} mit dem Wert, den \textit{Sterbend} zuletzt hatte, und erwacht, wie bei \textit{Bewusstlos} beschrieben.
 
-Für das Stabilisieren sind Erfolge entsprechend dem ``Sterbend'' Wert des Charakters erforderlich. Hierbei kann es sich um einen Wurf auf Erste Hilfe, Medizin oder etwas ähnlich hilfreichem handeln. Sind genug Erfolge erreicht, wird der Zustand sterbend entfernt.
-
-Wird ein Charakter mit dem Zustand \textit{sterbend} angegriffen, wird der Wert \textit{Sterbend} um die Anzahl der zugefügten Wunden erhöht (siehe \cref{ch:combat}).
+Ein Angriff auf einen sterbenden Charakter ist ein \textit{Coup de grâce} (siehe \cref{subsec:coup-de-grace}). Nimmt ein stabilisierter Charakter eine weitere Wunde, bevor er Herzen zurückerhalten hat, so ist er wieder sterbend.
 
 \subsection{Bewusstlos}
 \index{Zustand!Bewusstlos}\index{Bewusstlos}
 
-Der Character ist zu keiner Handlung fähig (seine \textit{Aktionen} pro Runde sind null). Der Wert dieses Zustands zeigt die Tiefe der Bewusstlosigkeit an.
+Der Charakter ist zu keiner Handlung fähig. Er hat keine Aktionen und kann nicht reagieren. Der Wert dieses Zustands zeigt die Tiefe der Bewusstlosigkeit an.
 
-Zu Beginn jeder Runde kann der Charakter auf seine \textit{Willenskraft} werfen. Zeigt der Wurf Erfolge entsprechend dem Wert dieses Zustands, so wird der Wert auf 0 gesetzt und der Charakter erwacht.
+Zu Beginn seines Zuges kann der Charakter auf seine \textit{Willenskraft} werfen. Zeigt der Wurf mindestens so viele Erfolge, wie der Wert dieses Zustands beträgt, so wird der Zustand entfernt, und der Charakter erwacht.
 
 \subsection{Geschockt}
 \index{Zustand!Geschockt}\index{Geschockt}
 
-Der Charakter hat für jeden Wurf so viele Würfel weniger als der Wert dieses Zustands ist.
+Der Charakter hat für jeden Wurf so viele Würfel weniger, wie der Wert dieses Zustands beträgt.
 
-Zu Beginn jeder Runde kann der Charakter auf seine \textit{Ausdauer} werfen. Er kann den Wert des Zustands um die Anzahl der Erfolge verringern. Erreicht der Zustand dabei einen Wert von 0, so wird er entfernt.
+Zu Beginn seines Zuges kann der Charakter auf seine \textit{Ausdauer} werfen. Er kann den Wert des Zustands um die Anzahl der Erfolge verringern. Erreicht der Zustand dabei einen Wert von 0, so wird er entfernt.
 
 \subsection{Brennend}
 \index{Zustand!Brennend}\index{Brennend}
 
-Der Mindestwurf des Charakters ist für alle Würfe auf \textit{Wahrnehmung} und für alle Angriffe um den Wert dieses Zustands erhöht.
+Der Charakter steht in Flammen. Zu Beginn seines Zuges erhält er so viele Treffer durch Feuer, wie der Wert dieses Zustands beträgt. \textit{Schutz} hilft gegen diese Treffer wie gegen jeden anderen Treffer. Danach sinkt der Wert um 1. Erreicht er 0, so ist das Feuer erloschen, und der Zustand wird entfernt.
 
-Dieser Zustand endet, wenn der Charakter gelöscht wurde.
+Mit einer Aktion kann der Charakter das Feuer löschen, etwa indem er sich auf dem Boden wälzt, Wasser über sich gießt oder eine Decke um sich schlägt. Ein anderer Charakter in der Nähe kann ihn ebenso mit einer Aktion löschen. Der Zustand wird dann sofort entfernt.
 
 \subsection{Blutend}
 \index{Zustand!Blutend}\index{Blutend}
 
-Zu Beginn jeder Runde wirft der Charakter auf seine \textit{Ausdauer}. Misslingt der Wurf, so nimmt der Charakter je eine Wunde für jede Stufe dieses Zustands hin.
+Zu Beginn seines Zuges wirft der Charakter auf seine \textit{Ausdauer}. Misslingt der Wurf, so nimmt der Charakter je eine Wunde für jede Stufe dieses Zustands hin.
 
-Dieser Zustand endet, wenn der Charakter verbunden wurde (z.B. durch \textit{Erste Hilfe})
+Dieser Zustand endet, wenn der Charakter verbunden wurde, etwa durch \textit{Erste Hilfe}.
 
 \subsection{Vergiftet}
 \index{Zustand!Vergiftet}\index{Vergiftet}
 
 Der Mindestwurf des Charakters ist für alle Würfe um den Wert dieses Zustands erhöht.
 
-Zu Beginn jeder Runde kann der Charakter auf seine \textit{Resistenz} werfen. Er kann den Wert des Zustands um die Anzahl der Erfolge verringern. Erreicht der Zustand dabei einen Wert von 0, so wird er entfernt.
+Zu Beginn seines Zuges kann der Charakter auf seine \textit{Resistenz} werfen. Er kann den Wert des Zustands um die Anzahl der Erfolge verringern. Erreicht der Zustand dabei einen Wert von 0, so wird er entfernt.
 
 \subsection{Desorientiert}
 \index{Zustand!Desorientiert}\index{Desorientiert}
 
-Der Mindestwurf des Charakters ist für alle Würfe auf \textit{Wahrnehmung} und \textit{Orientierung} und für alle Angriffe mit Schuss- und Wurfwaffen um den Wert dieses Zustands erhöht.
+Der Charakter ist verwirrt und findet sich kaum zurecht. Sein Mindestwurf ist für alle Würfe auf \textit{Wahrnehmung} und \textit{Orientierung} und für alle Angriffe mit Schuss- und Wurfwaffen um den Wert dieses Zustands erhöht.
 
-Zu Beginn jeder Runde kann der Charakter auf seine \textit{Willenskraft} werfen. Er kann den Wert des Zustands um die Anzahl der Erfolge verringern. Erreicht der Zustand dabei einen Wert von 0, so wird er entfernt.
+Zu Beginn seines Zuges kann der Charakter auf seine \textit{Willenskraft} werfen. Er kann den Wert des Zustands um die Anzahl der Erfolge verringern. Erreicht der Zustand dabei einen Wert von 0, so wird er entfernt.
 
 \subsection{Gelähmt}
 \index{Zustand!Gelähmt}\index{Gelähmt}
 
-Zu Beginn jeder Runde kann der Charakter auf seine \textit{Resistenz} werfen. Er kann den Wert des Zustands um die Anzahl der Erfolge verringern. Erreicht der Zustand dabei einen Wert von 0, so wird er entfernt.
+Der Charakter kann sich kaum oder gar nicht bewegen. In jedem Zug verliert er so viele \textit{Aktionen}, wie der Wert dieses Zustands beträgt.
 
-Danach verliert der Charakter so viele \textit{Aktionen} dieser Runde, wie der Wert des Zustands noch beträgt.
+Zu Beginn seines Zuges kann der Charakter zuerst auf seine \textit{Resistenz} werfen. Er kann den Wert des Zustands um die Anzahl der Erfolge verringern. Erreicht der Zustand dabei einen Wert von 0, so wird er entfernt. Danach verliert der Charakter so viele Aktionen dieses Zuges, wie der Wert des Zustands noch beträgt.
+
+\subsection{Erschöpfung}
+\index{Zustand!Erschöpfung}\index{Erschöpfung}
+\label{subsec:condition-exhausted}
+
+Der Charakter ist am Ende seiner Kräfte. Für jede Stufe dieses Zustands würfelt er auf Physis-Attribute, Angriffe und körperliche Fertigkeiten einen Würfel weniger.
+
+Gegen Erschöpfung gibt es keinen Rettungswurf. Jede \textit{Rast} senkt den Wert um 1. Eine ganze Nacht mit 8 Stunden Schlaf entfernt den Zustand vollständig.
 
 \subsection{In der Hocke}
 \index{Zustand!In der Hocke}\index{In der Hocke}
 
-Der Charakter hat 6+ Deckung (siehe \cref{ch:combat}).
+Der Charakter hockt hinter einer Deckung oder liegt flach auf dem Boden, um ein kleineres Ziel zu bieten. Er hat eine Deckung von 6+ (siehe \cref{ch:combat}). Dieser Zustand hat keinen Wert.
 
-Alle Aktionen, welche körperliches Handeln erfordern (Physis Attribute, Angriffe und Fähigkeiten) haben einen um +1 erhöhten Mindestwurf.
+Würfe auf Physis-Attribute, Angriffe und körperliche Fertigkeiten haben einen um 1 erhöhten Mindestwurf.
 
-Es kostet eine Aktion, sich hinzulegen oder aufzustehen.
+Es kostet eine Aktion, in die Hocke zu gehen, sich hinzulegen oder aufzustehen. Steht der Charakter auf, so wird der Zustand entfernt.
+
+\subsection{Am Boden}
+\index{Zustand!Am Boden}\index{Am Boden}
+\label{subsec:condition-prone}
+
+Der Charakter wurde umgestoßen oder ist gestürzt und liegt am Boden. Dieser Zustand hat keinen Wert.
+
+Nahkampfangriffe gegen ihn erhalten einen Würfel mehr, Angriffe mit Schuss- und Wurfwaffen gegen ihn einen Würfel weniger. Seine eigenen Nahkampfangriffe haben einen um 1 erhöhten Mindestwurf.
+
+Bevor er gehen oder rennen kann, muss er aufstehen. Aufstehen kostet eine Aktion und entfernt den Zustand.
+
+\subsection{Gepackt}
+\index{Zustand!Gepackt}\index{Gepackt}
+\label{subsec:condition-grappled}
+
+Jemand hält den Charakter fest. Dieser Zustand hat keinen Wert.
+
+Der Charakter kann sich nicht von der Stelle bewegen. Angreifen kann er nur waffenlos oder mit sehr kurzen Waffen wie einem Messer oder Dolch.
+
+Sich loszureißen kostet eine Aktion und ist ein vergleichender Wurf. Der Charakter würfelt auf \textit{Kraft} oder \textit{Akrobatik}, wer ihn festhält, auf \textit{Kraft}. Ein Gegner würfelt auf \textit{Stärke}, wenn er festhält, und auf \textit{Stärke} oder \textit{Gewandtheit}, wenn er sich losreißt (siehe \cref{subsec:foes-opposed}). Hat der Gepackte mehr Erfolge, so ist er frei, und der Zustand wird entfernt. Bei Gleichstand bleibt er gepackt.
+
+Der Zustand endet auch, wenn der Packende loslässt oder selbst nicht mehr handeln kann.
+
+\subsection{Blind}
+\index{Zustand!Blind}\index{Blind}
+
+Der Charakter kann nicht oder nur schlecht sehen. Sein Mindestwurf ist für alle Würfe, für die er sehen muss, um den Wert dieses Zustands erhöht. Dazu gehören Angriffe, Ausweichen, Paraden, Lesen und \textit{Wahrnehmung} mit den Augen.
+
+Zu Beginn seines Zuges kann der Charakter auf seine \textit{Resistenz} werfen. Er kann den Wert des Zustands um die Anzahl der Erfolge verringern. Erreicht der Zustand dabei einen Wert von 0, so wird er entfernt.
 \end{multicols}

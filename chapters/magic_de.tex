@@ -17,7 +17,7 @@ Die Magie hat ein \textbf{Magieniveau}, welches die Stärke von Zaubern beeinflu
 \wbif{phasesix}{
 Deine Kampagne soll Magie enthalten? Also versteht mich nicht falsch, verwechselt Magie nicht mit göttlichem Wirken oder gar mit Körpermodifikationen. Magie ist eine sonderbare Macht, welche je nach Universum ganz anders dargestellt sein kann.
 
-In der Antike oder im Mittelalter kann das Hinzufügen von Magie dazu führen, dass die Kampagne sich eher wie eine Fantasywelt anfühlt. In der Moderne mag Magie zu einer cthulhuiden Geschichte beitragen, in der Zukunft kann sie zu einer Welt wie Sternlos führen, einem Europa des Jahres 2070. Dort ist die Magie seit etwa dreißig Jahren zurück, und Konzernmagier mit Magieschein streiten mit Straßenschamanen ohne Lizenz um diese seltene Macht.
+In der Antike oder im Mittelalter kann das Hinzufügen von Magie dazu führen, dass die Kampagne sich eher wie eine Fantasywelt anfühlt. In der Moderne mag Magie zu einer cthulhuiden Geschichte beitragen, und in der Zukunft kann sie neben Raumschiffen und Implantaten stehen.
 
 Die Magie Erweiterung ist unabhängig von Epochen oder anderen Erweiterungen. Sie kann zu jeder beliebigen Zeit dazu gewählt werden, um in der Kampagne Magie zu ermöglichen.
 }{}
@@ -44,9 +44,9 @@ Die Welt von Tirakan hat ein Magieniveau, welches sich über die Jahrhunderte en
 Das Magieniveau ist ein Spielwert, in der Welt hat es keine Zahl. Weil die Magie gerade erst zurückkehrt, ist es meist niedrig. Der MÜV misst die Stärke der Magie mit Stationen an Masten, Kirchtürmen und Waldrändern und warnt im Feed in drei Farben.
 \begin{itemize}
     \item Magieniveau 1: Konzerntürme und Rechenzentren voller Sensoren
-    \item Magieniveau 2: gewöhnliche Orte in Städten und auf dem Land, Warnstufe grün
-    \item Magieniveau 3: Kraftlinien, Funklöcher und der Teutoburger Wald, Warnstufe gelb
-    \item Magieniveau 4: Kraftorte wie die Externsteine, Warnstufe rot
+    \item Magieniveau 2: gewöhnliche Orte in Städten und auf dem Land, Kraftlinienwarnung Grün
+    \item Magieniveau 3: Kraftlinien, Funklöcher und der Teutoburger Wald, Kraftlinienwarnung Gelb
+    \item Magieniveau 4: Kraftorte wie die Externsteine, Kraftlinienwarnung Rot
     \item Magieniveau 5: Kraftorte in besonderen Nächten, etwa die Externsteine zur Sonnenwende
 \end{itemize}
 }{}
@@ -56,7 +56,7 @@ In der Welt herrscht ein gewisses \textit{Magieniveau} vor. Dieses verdeutlicht 
 
 Das aktuelle \textit{Magieniveau} hat Einfluss auf den jeweils ausgeführten Zauber. Die Beschreibung des Zaubers enthält in der Regel eine Angabe darüber, wie das \textit{Magieniveau} bei dem Zauber berücksichtigt wird.
 
-Liegt das Magieniveau über 5, so äußert sich die gewirkte Magie vollkommen chaotisch und unzuverlässig. Der Spielleiter entscheidet hierbei, wie ein Zauber genau ausgeführt wird. Zudem verursacht jeder bei einem Magieniveau von 6 oder höher gewirkte Zauber auf jeden Fall \textbf{Nebeneffekte}.
+Liegt das Magieniveau über 5, so äußert sich die gewirkte Magie vollkommen chaotisch und unzuverlässig. Die Spielleiterin entscheidet hierbei, wie ein Zauber genau ausgeführt wird. Zudem verursacht jeder bei einem Magieniveau von 6 oder höher gewirkte Zauber auf jeden Fall \textbf{Nebeneffekte}.
 
 \section{Grundlegende Attribute}
 \index{Grundlegende Attribute}
@@ -66,9 +66,9 @@ Die Magie basiert auf zwei grundlegenden Attributen, welche Charaktere haben und
 \subsection{Arkana}
 \index{Arkana}
 
-\textit{Arkana} spiegelt die Menge an Magie wider, die der Charakter in sich vereinen und speichern kann. Mit \textit{Arkana} wirkt der Charakter Zauber und führt Rituale aus. Schablonen wie ``Magisch Begabt'' steigern das maximal mögliche Arkana, welches ein Charakter haben kann.
+\textit{Arkana} spiegelt die Menge an Magie wider, die der Charakter in sich vereinen und speichern kann. Mit \textit{Arkana} wirkt der Charakter Zauber und führt Rituale aus (siehe \cref{subsec:rituals}). Schablonen wie ``Magisch Begabt'' steigern das maximal mögliche Arkana, welches ein Charakter haben kann.
 
-\textit{Arkana} regeneriert sich durch eine Rast.
+Bei einer Rast würfelt der Charakter auch für sein \textit{Arkana} und erhält für jeden Erfolg dieses Wurfs ein \textit{Arkana} zurück (siehe \cref{ch:wounds}).
 
 \subsection{Zauberpunkte}
 \index{Zauberpunkte}
@@ -89,42 +89,70 @@ Mit der Magie Erweiterung erhält jeder Charakter zwei neue Fertigkeiten, welche
 \subsection{Zaubern}
 \index{Fertigkeit!Zaubern}\index{Zaubern}
 
-Die Fertigkeit \textit{Zaubern} wird zum Ausführen von Zaubern und Ritualen verwendet. Sie setzt sich aus den Attributen \textit{Willenskraft} und \textit{Charme} zusammen und kann durch Schablonen gesteigert werden.
+Die Fertigkeit \textit{Zaubern} wird zum Ausführen von Zaubern und Ritualen (siehe \cref{subsec:rituals}) verwendet. Ihr Attribut ist \textit{Willenskraft}, und sie kann durch Schablonen gesteigert werden.
 
 \subsection{Magiekunde}
 \index{Fertigkeit!Magiekunde}\index{Magiekunde}
 
-\textit{Magiekunde} wird immer dann verwendet, wenn es um das Wissen um magische Begebenheiten oder Artefakte geht. Jeder Charakter hat diese Fertigkeit, welche sich aus \textit{Bildung} und \textit{Gewissenhaftigkeit} zusammensetzt.
+\textit{Magiekunde} wird immer dann verwendet, wenn es um das Wissen um magische Begebenheiten oder Artefakte geht. Jeder Charakter hat diese Fertigkeit, ihr Attribut ist \textit{Charme}.
 
 \section{Zauber erlernen}
 \index{Zauber erlernen}
 
-Um einen Zauber zu erlernen, benötigt ein Charakter zwei Dinge: Ruhe (es kann nur zwischen den Spielsitzungen ein Zauber erlernt werden) und verfügbare Zauberpunkte. Zudem benötigt er eine Thesis, eine Möglichkeit auch an das Wissen über diesen Zauber zu gelangen. Letzteres ist Sache der Kampagne, oder des Spielleiters.
+Zauber lernt ein Charakter zwischen den Spielsitzungen. Dafür braucht er nur genug verfügbare \textit{Zauberpunkte}.
 
 \textit{Zauberpunkte} sind dann verfügbar, wenn die Zahl der ausgegebenen \textit{Zauberpunkte} kleiner ist als die durch Schablonen erhaltenen \textit{Zauberpunkte}. Jeder Zauber hat bestimmte Punktekosten. Um ihn zu erlernen wird der Zauber auf dem Charakterbogen als gelernt vermerkt.
 
-Ein Zauber kann mehrfach gelernt werden. Dies ist möglich, da man Zauber durch Zauberschablonen verändern kann. So kann man zum Beispiel einen Energieblitz einmal als Energiezauber und einmal als Lichtzauber gestalten.
+Ein Zauber kann mehrfach gelernt werden. Dies ist möglich, da man Zauber durch Zaubermodifikationen verändern kann. So kann man zum Beispiel einen Energieblitz einmal als Energiezauber und einmal als Lichtzauber gestalten.
 
 \subsection{Zauberwerte}
 \index{Zauberwerte}
 
 Ein Zauber hat verschiedene Werte, welche im Spiel berücksichtigt werden.
 
-Das \textit{Zauberattribut} gibt vor, auf welches Attribut (zusammen mit dem Wert \textit{Zaubern}) zum Ausführen des Zaubers geworfen wird. Es ist beim Zauber angegeben.
+Das \textit{Zauberattribut} gibt vor, auf welches Attribut zusammen mit der Fertigkeit \textit{Zaubern} zum Ausführen des Zaubers geworfen wird. Es ergibt sich aus der Schule des Zaubers (siehe \cref{subsec:spell-schools}).
 
 Der Wert unter \textit{Arkana} beschreibt die Kosten des Zaubers beim Ausführen. Um einen Zauber mit einem \textit{Arkanawert} von 2 auszuführen, muss der Spieler auch zwei Arkana verfügbar haben und beim Ausführen abstreichen.
 
-Die \textit{Stärke} des Zaubers beschreibt, wie effektiv der Zauber wirkt. Bei neu erlernten Zaubern ist die Stärke in der Regel 1, kann aber durch Zauberschablonen gesteigert werden. Zudem wird die Stärke beim Ausführen durch die Erfolge des Zauberwurfs gesteigert.
+Die \textit{Stärke} des Zaubers beschreibt, wie effektiv der Zauber wirkt. Bei neu erlernten Zaubern ist die Stärke in der Regel 1, kann aber durch Zaubermodifikationen gesteigert werden. Zudem wird die Stärke beim Ausführen durch die Erfolge des Zauberwurfs gesteigert.
 
 Jeder Zaubert hat eine bestimmte \textit{Reichweite}. Hierbei handelt es sich um die maximale Entfernung vom Zaubernden, in der ein Zauber wirken kann. Dies ist nicht zu verwechseln mit einer möglichen Fläche, auf der der Zauber wirkt. Diese ist dann in der Zauberbeschreibung erwähnt. Ist die \textit{Reichweite} eines Zaubers 0, so wirkt der Zauber nur bei/an dem Zaubernden selbst. Entfernungen in Zauberbeschreibungen sind oft in Schritt angegeben, ein Schritt entspricht etwa einem Meter.
 
-Die \textit{Form} des Zaubers bestimmt den Wirkungsbereich. Es kann eine geometrische Form, etwa eine Linie oder eine Sphäre sein, oder auch keine bestimmte Form. Letzteres ist der Fall, wenn der Zauber Berührung erfordert oder direkt beim Zaubernden wirkt.
+Die \textit{Form} des Zaubers bestimmt den Wirkungsbereich. Es kann eine geometrische Form, etwa ein Strahl oder eine Sphäre sein, oder auch keine bestimmte Form. Letzteres ist der Fall, wenn der Zauber Berührung erfordert oder direkt beim Zaubernden wirkt.
 
 Die \textit{Aktionen} eines Zaubers geben an, wie viele Aktionen das Ausführen des Zaubers benötigt.
 
 Die \textit{Dauer} eines Zaubers gibt an, wie lange der Zauber wirkt. Einige Zauber haben eine sofortige Wirkung, andere wirken über eine bestimmte Zeit hinweg.
 
 Wenn ein Zauber \textit{Konzentration} erfordert, muss sich der Zaubernde auf den Zauber konzentrieren. Solange er dies tut, kann er keine anderen Zauber wirken. Ein Zauber, der Konzentration erfordert, endet, wenn der Zaubernde Schaden erleidet.
+
+\subsection{Schulen}
+\index{Schulen}\index{Zauberattribut}
+\label{subsec:spell-schools}
+
+Jeder Zauber gehört zu einer Schule, im Anhang steht sie beim Zauber unter \textit{Typ}. Die Schule legt das \textit{Zauberattribut} fest:
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Schule} & \textbf{Zauberattribut}\\
+\midrule
+Heilung & Gewissenhaftigkeit\\
+Schaden & Kraft\\
+Kontrolle & Willenskraft\\
+Transmutation & Geschick\\
+Illusion & Schnelligkeit\\
+Weissagung & Auffassungsgabe\\
+Widerrufung & Logik\\
+Beschwörung & Charme\\
+Verzauberung & Attraktivität\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Ändert eine Zaubermodifikation der Kategorie \textit{Schule} die Schule eines Zaubers, so ändert sich auch sein Zauberattribut. Ein \textit{Energieblitz} gehört zur Schule Schaden und wird mit \textit{Kraft} gewirkt. Macht man ihn mit der Modifikation \textit{Kontrolle} zu einem Zauber der Kontrolle, so wird er danach mit \textit{Willenskraft} gewirkt.
+
+Zauber, die andere Zauber brechen, etwa viele Zauber der Schule Widerrufung, fasst man unter dem Namen \textit{Gegenmagie} zusammen.
 
 \subsection{Ursprung}
 \index{Ursprung}
@@ -147,7 +175,8 @@ Die Quellen der Magie sind folgende:
     \item Geisterbeschwörungen
     \item Dämonologie
     \item Astrale Magie
-    \wbif{tirakan}{\item Echsenmagie}{}
+    \wbif{tirakan,phasesix}{\item Echsenmagie}{}
+    \wbif{tirakan}{\item Runenmagie}{}
     \item Chimärologie
     \item Verfluchungen
 \end{itemize}
@@ -157,10 +186,34 @@ Magieakademien widmen sich üblicherweise einer oder mehreren der Ursprünge und
 Echsenmagie wird ausschließlich vom Volk der Echsen praktiziert und überall sonst verachtet.
 }{}
 
-\section{Zauberschablonen}
-\index{Zauberschablonen}
+\wbif{sternlos}{
+\subsection{Magieschein}
+\index{Magieschein}
+\label{subsec:magic-licence}
 
-Zauberschablonen verändern die Werte eines Zaubers, können zudem Effekte hinzufügen oder das Verhalten des Zaubers komplett ändern. Zauberschablonen sind in vier Kategorien eingeteilt:
+Wer in der Union zaubern will, braucht einen \textit{Magieschein} vom MÜV. Den Schein gibt es wie einen Führerschein in Klassen:
+\begin{itemize}
+    \item Klasse H: Haushaltszauber
+    \item Klasse G: gewerbliche Magie
+    \item Klasse K: Kampf- und Sicherheitszauber, die fast nur Konzernmagier bekommen
+\end{itemize}
+
+Ein Schein der Klasse K erlaubt auch alle Zauber der Klassen G und H, ein Schein der Klasse G auch die der Klasse H.
+
+Zauber, die in den Kopf eines Menschen greifen, seine Erinnerung löschen, ihn zur Wahrheit zwingen oder seinen Willen lenken, sind nur mit einer \textit{Sondergenehmigung} des MÜV zusätzlich zum Magieschein erlaubt.
+
+Für einige Ursprünge der Magie gibt es in keiner Klasse einen Schein: Sanguine Magie (Blutmagie), Dämonologie, Nekrologie, Schwarze Magie, Chimärologie und Verfluchungen. Wer sie wirkt, macht sich strafbar, auch wenn er für andere Zauber einen gültigen Schein hat.
+
+Im Anhang steht bei vielen Zaubern, welche Klasse sie verlangen, ob sie eine Sondergenehmigung brauchen oder ob sie verboten sind. Ein Zauber ohne diese Angabe ist verboten, wenn sein Ursprung zu den verbotenen Ursprüngen gehört. Alle anderen verlangen die Klasse, die zu ihrer Wirkung passt, die Spielleiterin legt sie fest.
+
+Bei Kraftlinienwarnung Rot dürfen nur Magier mit Klasse K zaubern.
+}{}
+
+\section{Zaubermodifikationen}
+\index{Zaubermodifikationen}
+\label{sec:spell-modifications}
+
+Zaubermodifikationen verändern die Werte eines Zaubers, können zudem Effekte hinzufügen oder das Verhalten des Zaubers komplett ändern. Alle Zaubermodifikationen stehen im Anhang (siehe \cref{ch:appendix-spellmodifications}). Sie sind in vier Kategorien eingeteilt:
 \begin{itemize}
     \item Grundlegend: Grundlegende Anpassungen von Zaubern
     \begin{itemize}
@@ -171,16 +224,18 @@ Zauberschablonen verändern die Werte eines Zaubers, können zudem Effekte hinzu
         \item Schnelle Ausführung (3 Zauberpunkte): Der Zauber benötigt eine Aktion weniger, jedoch mindestens 1 Aktion.
         \item Wirkungsdauer (3 Zauberpunkte): Die Wirkungsdauer des Zaubers wird verdoppelt, dafür kostet er 1 Arkana mehr.
     \end{itemize}
-    \item Affinität (1 Zauberpunkt): Das Element des Zaubers wird geändert. Dies hat zunächst keine Auswirkung in der Spielmechanik, jedoch kann so z.B. ein Säurezauber zu einem Feuerzauber werden.
-    \item Form (3 Zauberpunkte): ändert die Form des Zaubers, zum Beispiel von einem Punkt auf eine Sphäre mit gewissem Durchmesser.
-    \item Schule (7 Zauberpunkte): ändert die Schule des Zaubers, zum Beispiel auf Schaden, Kontrolle, Transmutation oder Heilung. Im Anhang steht die Schule eines Zaubers unter \textit{Typ}.
+    \item Affinität (1 Zauberpunkt): Das Element des Zaubers wird geändert, so wird z.B. aus einem Eiszauber ein Feuerzauber. Die Affinität legt die Schadensart des Zaubers fest und zählt nur bei Widerständen und Schwächen (siehe \cref{subsec:foes-resistances}).
+    \item Form (3 Zauberpunkte): ändert die Form des Zaubers, zum Beispiel von einem Strahl auf eine Sphäre mit gewissem Durchmesser. Manche Formen kosten mehr Arkana, die Sphäre etwa 1 Arkana mehr.
+    \item Schule (7 Zauberpunkte): ändert die Schule des Zaubers und damit sein Zauberattribut, zum Beispiel auf Schaden, Kontrolle, Transmutation oder Heilung. Im Anhang steht die Schule eines Zaubers unter \textit{Typ}.
 \end{itemize}
 
-Zauberschablonen können zu jedem gelernten Zauber hinzugefügt werden. Hierzu wird auf dem Charakterbogen beim Zauber vermerkt, dass er die spezielle Schablone enthält, z.B. ``Einfache Heilung (Kraftvoller Zauber)''
+Zaubermodifikationen können zu jedem gelernten Zauber hinzugefügt werden. Hierzu wird auf dem Charakterbogen beim Zauber vermerkt, dass er die Modifikation enthält, z.B. ``Einfache Heilung (Kraftvoller Zauber)''.
 
-Die grundlegenden Zauberschablonen verändern nur Werte und können öfter als einmal zu einem Zauber hinzugefügt werden. Affinität, Form und Schule ersetzen dagegen eine Eigenschaft des Zaubers, deshalb hat ein Zauber von jeder dieser Kategorien höchstens eine Schablone. Kommt eine neue Schablone derselben Kategorie hinzu, so ersetzt sie die bisherige.
+Die grundlegenden Zaubermodifikationen verändern nur Werte und können öfter als einmal zu einem Zauber hinzugefügt werden. Affinität, Form und Schule ersetzen dagegen eine Eigenschaft des Zaubers, deshalb hat ein Zauber von jeder dieser Kategorien höchstens eine Modifikation. Kommt eine neue Modifikation derselben Kategorie hinzu, so ersetzt sie die bisherige.
 
-Mit allen Zauberschablonen zusammen benötigt ein Zauber immer mindestens 1 Aktion und mindestens 1 Arkana.
+Manche Zaubermodifikationen ändern die Arkanakosten des Zaubers. Diese Änderung steht im Anhang bei der Modifikation.
+
+Mit allen Zaubermodifikationen zusammen benötigt ein Zauber immer mindestens 1 Aktion und mindestens 1 Arkana.
 
 \section{Zauber vergessen}
 \index{Zauber vergessen}
@@ -192,25 +247,38 @@ Ebenso wie das Lernen von Zaubern ist es mit der notwendigen Ruhe möglich, Zaub
 
 Ein Zauber kann ausgeführt werden, wenn der Charakter noch mindestens die beim Zauber angegebenen Arkana verfügbar hat.
 
-Um einen Zauber zu wirken, wirft der Spieler auf den \textit{Zaubern} Wert, welcher beim Zauber angegeben ist. Dieser Wert setzt sich aus der \textit{Zaubern-Fertigkeit} des Charakters und dem beim Zauber angegebenen Attribut zusammen.
+Um einen Zauber zu wirken, würfelt der Spieler mit so vielen Würfeln, wie die Fertigkeit \textit{Zaubern} und das \textit{Zauberattribut} der Schule des Zaubers zusammen ergeben. Bonuswürfel kommen wie gewohnt hinzu.
+
+\wbif{phasesix,sternlos}{Die Hälfte der \textit{Biolast} des Charakters (aufgerundet) wird zum Mindestwurf jedes Zauberwurfs addiert (siehe \cref{ch:body_modifications}). Schwere Rüstungen erhöhen ihn zusätzlich (siehe \cref{sec:magic-armour}).}{}
 
 Erreicht der Wurf mindestens einen Erfolg, so ist der Zauber gelungen. Für jeden erzielten Erfolg wird nun die \textit{Stärke des Zaubers} um eins erhöht.
 
 Der Effekt des Zaubers tritt, wie in der Beschreibung angegeben, ein. Die angegebenen Arkana-Kosten werden beim Charakter abgestrichen, auch wenn der Zauber misslungen ist.
 
-\begin{quote}
-Luta möchte eine einfache Heilung wirken. Ihr \textit{Zaubern} Wert ist 2, in dem Attribut \textit{Gewissenhaftigkeit} (Welches das Attribut des Zaubers ist) hat sie 4. Sie hat somit für das Ausführen des Zaubers 6 Würfel zur Verfügung.
+\begin{pexample}[Beispiel]
+Luta möchte eine \textit{Einfache Heilung} wirken. Der Zauber gehört zur Schule Heilung, sein Zauberattribut ist also \textit{Gewissenhaftigkeit}. Ihr Wert in \textit{Zaubern} ist 2, in \textit{Gewissenhaftigkeit} hat sie 4. Sie hat somit für das Ausführen des Zaubers 6 Würfel zur Verfügung.
 
-Sie wirft ein Ergebnis von 3,4,5,5,3,1. Somit hat sie 2 Erfolge erreicht, welche zur \textit{Stärke} des Zaubers addiert werden. Sie heilt somit 3 plus Magieniveau Wunden.
-\end{quote}
+Sie wirft ein Ergebnis von 3,4,5,5,3,1. Somit hat sie 2 Erfolge erreicht, welche zur \textit{Stärke} des Zaubers von 1 addiert werden. Die Einfache Heilung heilt \textit{Stärke} plus \textit{Magieniveau} Wunden, Luta heilt also 3 plus Magieniveau Wunden.
+\end{pexample}
+
+\subsection{Rituale}
+\index{Rituale}
+\label{subsec:rituals}
+
+Ein Ritual ist ein langer Zauber, den man außerhalb des Kampfes wirkt. Im Anhang steht bei diesen Zaubern ``Ritual''. Ein Ritual dauert Minuten bis Stunden, jede Aktion des Zaubers entspricht dabei einer Minute. Ein Ritual mit 15 Aktionen dauert also 15 Minuten, eines mit 1000 Aktionen etwa 17 Stunden.
+
+Mehrere Zaubernde können ein Ritual gemeinsam wirken. Jeder von ihnen würfelt seinen eigenen Zauberwurf, und die Erfolge aller Würfe werden zusammengezählt. Nebeneffekte gelten wie gewohnt für jeden einzelnen Wurf. Alle Beteiligten müssen den Zauber kennen. Die Arkanakosten trägt der Leiter des Rituals, die anderen können ihm einen beliebigen Teil davon aus ihrem eigenen \textit{Arkana} abgeben.
+
+Dauert ein Ritual länger als eine Stunde, so erhält danach jeder Beteiligte \textit{Erschöpfung 1} (siehe \cref{subsec:condition-exhausted}).
 
 \section{Nebeneffekte}
 \index{Nebeneffekte}
+\label{sec:side-effects}
 
-Die Magie ist instabil, es können Nebeneffekte auftreten. Immer dann, wenn ein Zauberwurf genau \textbf{zwei Einsen} zeigt treten Nebeneffekte auf, egal ob der Zauber gelungen ist, oder nicht.
+Die Magie ist instabil, es können Nebeneffekte auftreten. Immer dann, wenn ein Zauberwurf mindestens \textbf{zwei Einsen} zeigt, treten Nebeneffekte auf, egal ob der Zauber gelungen ist oder nicht.
 \begin{itemize}
-    \item Die genauen Auswirkungen auf den Zauber liegen in der Hand des Spielleiters. Es kann kleine Abweichungen der Beschreibung geben, aber auch eine komplette Umkehr.
-    \item Nebeneffekte wirken auf Magiespeicher. Diese haben eine Chance zu explodieren, wenn es in ihrer Nähe zu Nebeneffekten kommt. Wenn in direkter Nähe eines Magiespeichers Nebeneffekte auftreten, wird für jedes im Magiespeicher gespeicherte Arkana ein W6 geworfen. Der Magiespeicher verliert für jede 1, welche geworfen wird, ein Arkana. Die Explosion verursacht an allen Charakteren im Umkreis von 3 Schritt für jedes Arkana \textbf{3 Treffer mit je 2 Wunden und Durchschlag 1}. Deckung und Rüstung gelten wie gewohnt.
+    \item Die genauen Auswirkungen auf den Zauber liegen in der Hand der Spielleiterin. Es kann kleine Abweichungen der Beschreibung geben, aber auch eine komplette Umkehr.
+    \item Nebeneffekte wirken auf Magiespeicher. Wenn in direkter Nähe eines Magiespeichers Nebeneffekte auftreten oder ein Zauber misslingt, wird für jedes im Magiespeicher gespeicherte Arkana ein W6 geworfen. Der Magiespeicher verliert für jede 1, welche geworfen wird, ein Arkana, und dieses Arkana explodiert. Die Explosion verursacht an allen Charakteren im Umkreis von 3 Schritt für jedes verlorene Arkana \textbf{3 Treffer mit je 2 Wunden}. Sie ist ein einzelner Angriff mit \textbf{Durchschlag 1}. Deckung und Rüstung gelten wie gewohnt.
 \end{itemize}
 
 \section{Magisches Duell}
@@ -222,20 +290,21 @@ Wenn das Duell von einem Magier initiiert wird, muss der aufgeforderte Magier de
 
 Um Zauber zu übernehmen, bedarf es keiner Zustimmung zu einem magischen Duell, es wird einfach die Probe geworfen.
 
-Um ein magisches Duell auszutragen, werfen beide Kontrahenten auf ihre \textbf{Zaubern-Fähigkeit}. Der Teilnehmer mit den meisten Erfolgen gewinnt das Duell. Der Unterlegene nimmt die Differenz der Erfolge direkte Wunden hin. Schutz und Deckung verhindert hierbei keine Wunden.
+Um ein magisches Duell auszutragen, werfen beide Kontrahenten auf ihre Fertigkeit \textit{Zaubern}. Geht es in dem Duell um einen Zauber, so kommt bei beiden das \textit{Zauberattribut} dieses Zaubers hinzu. Der Teilnehmer mit den meisten Erfolgen gewinnt das Duell. Der Unterlegene nimmt die Differenz der Erfolge direkte Wunden hin. Schutz und Deckung verhindern hierbei keine Wunden.
 
 \section{Übernehmen fremder Zauber}
 \index{Übernehmen fremder Zauber}
 
-Ist ein Zauber aktiv, so kann er von einem Magier übernommen werden. Hierzu wird ein \textbf{Magisches Duell} durchgeführt, wobei der Magier gegen den \textbf{Zaubern-Wert} des Magiers wirft, der den Zauber ausgeführt hat. Ist das Duell gelungen, so ist der Zauber nun unter Kontrolle des Übernehmenden, und kann z.B. \textbf{fallengelassen} werden.
+Ist ein Zauber aktiv, so kann er von einem anderen Magier übernommen werden. Hierzu wird ein \textbf{Magisches Duell} als vergleichender Wurf durchgeführt, bei dem der Übernehmende und der Magier, der den Zauber ausgeführt hat, beide auf \textit{Zaubern} plus das \textit{Zauberattribut} des Zaubers würfeln. Gewinnt der Übernehmende das Duell, so steht der Zauber nun unter seiner Kontrolle. Er kann ihn dann zum Beispiel fallen lassen, also sofort beenden.
 
 \section{Umlenken von Zaubern}
 \index{Umlenken von Zaubern}
 
-Eigene Zauber können umgelenkt werden, solange sie aktiv sind. Das Umlenken eines Zaubers benötigt eine Aktion, und einen Wurf auf die \textbf{Zaubern-Fähigkeit}. Es kostet 1 Arkana, einen Zauber auf ein anderes Ziel umzulenken. Das Ziel muss hierbei ein gültiges Ziel für den Zauber sein. So kann ein Zauber mit einer Reichweite von 0 (Berührung) nicht auf ein entferntes Ziel umgelenkt werden.
+Eigene Zauber können umgelenkt werden, solange sie aktiv sind. Das Umlenken eines Zaubers benötigt eine Aktion und einen Wurf auf \textit{Zaubern} plus das \textit{Zauberattribut} des Zaubers. Es kostet 1 Arkana, einen Zauber auf ein anderes Ziel umzulenken. Das Ziel muss hierbei ein gültiges Ziel für den Zauber sein. So kann ein Zauber mit einer Reichweite von 0 (Berührung) nicht auf ein entferntes Ziel umgelenkt werden.
 
 \section{Magie und Rüstungen}
 \index{Magie und Rüstungen}
+\label{sec:magic-armour}
 
 Das Tragen von Rüstungen behindert die Ausübung von Magie nicht direkt. Weder das Material der Rüstung, noch die Ausgestaltung der Rüstungsform haben einen Einfluss auf das Wirken von Zaubern. Bei Rüstungen, die die Bewegungsfreiheit sehr einschränken, kann es jedoch zu Schwierigkeiten bei notwendigen Gesten der Ausführung kommen.
 
@@ -298,9 +367,7 @@ Ein Fremder kann den magischen Speicher nur nutzen, wenn seine \textit{Magiekund
 \subsection{Gefahren der Speicher}
 \index{Gefahren der Speicher}
 
-Magische Speicher sind instabil, sie explodieren, wenn es in ihrer Nähe zu magischen Instabilitäten kommt. Misslingt in der Nähe eines Speichers ein Zauber, so wirft der Träger des Speichers auf seine \textit{Magiekunde}. Erreicht er hierbei mindestens so viele Erfolge wie der Speicher \textit{Arkana} hat, so ist eine Explosion verhindert. Andernfalls explodiert der Speicher.
-
-Wenn ein Speicher explodiert, verursacht er im Umkreis von 2W6 Metern doppelt so viele Treffer, wie \textit{Arkana} im Speicher gespeichert ist. Die Explosion verursacht eine Bonuswunde und sowohl \textit{Brennend 1} als auch \textit{Geschockt 1}.
+Magische Speicher sind instabil. Treten in ihrer Nähe Nebeneffekte auf oder misslingt in ihrer Nähe ein Zauber, so können sie explodieren. Wie viel Arkana dabei explodiert und welchen Schaden die Explosion anrichtet, steht bei den Nebeneffekten (siehe \cref{sec:side-effects}).
 
 \wbif{tirakan}{
 \section{Die Aspekte der Magie}\label{sec:die-aspekte-der-magie}

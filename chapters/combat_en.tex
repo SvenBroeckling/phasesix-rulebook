@@ -18,34 +18,34 @@ Each player rolls d6 according to the \textit{quickness} value. The exploding di
 A rogue with quickness 4 rolls on her speed and gets 4, 5, 1 and 17. Her result is 27.
 \end{pexample}
 
-If two combatants have the same result, the \textit{Quickness} value decides first, and if this is also the same, the \textit{Deftness} value.
+If two combatants have the same result, the \textit{Quickness} value decides first, and if this is also the same, the \textit{Deftness} value. If that is the same as well, chance decides.
 
 \subsection{Quick Reaction}
 \index{Quick Reaction}
 
-Before the combat begins, each participant performs a \textit{apprehension} check. This check symbolises the character's ability to react quickly to new threats. If successful, the competitor receives a ``Quick Reaction'', which allows them to react before their first round of combat begins. This Quick Reaction counts as a normal action (see below), but can only be used for reactions.
+Before the combat begins, each participant performs a \textit{apprehension} check. This check symbolises the character's ability to react quickly to new threats. If successful, the competitor receives a ``Quick Reaction'', which allows them to react before their first \textit{turn}. This Quick Reaction counts as a normal action (see below), but can only be used for reactions.
 
-If this check fails, the participant does not receive their actions until the start of the first round of combat, and cannot act before then.
+If this check fails, the participant does not receive their actions until the start of their first turn and cannot act before then.
 
-Once it is the player's turn, their actions are refreshed and the Quick Reaction expires.
+Once the participant starts their first turn, their actions are refreshed and the Quick Reaction expires.
 
 \section{Sequence of rounds}
-\index{Combat round!sequence}
+\index{Combat round!sequence}\index{Turn}
 
-The combat is divided into \textit{combat rounds}. These have the following order:
+The combat is divided into \textit{combat rounds}. In each combat round, every participant acts once. The part of the round in which a participant acts is their \textit{turn}. A combat round runs as follows:
 \begin{itemize}
     \item Start of round
-    \item The ``Player Combat Round'' is conducted for each participant in order of initiative.
+    \item Each participant takes their \textit{turn} in order of initiative
         \begin{itemize}
-            \item Start of the Player Combat Round
-            \item The player's actions are refreshed
-            \item The player performs their actions
-            \item End of player combat round
+            \item Start of the turn
+            \item The participant's actions are refreshed
+            \item The participant performs their actions
+            \item End of the turn
         \end{itemize}
     \item End of round
 \end{itemize}
 
-The participant may perform an action for each of his available actions (see \textit{Actors and Actions}) or save the action for a reaction in his opponent's turn (see \textit{Reactions}).
+The participant may perform an action for each of his available actions (see \textit{Actor and actions}) or save the action for a reaction during another participant's turn (see \textit{Reactions}).
 
 Once the last participant has acted, the next \textit{combat round} begins with the first participant.
 
@@ -56,24 +56,26 @@ Both ``Start of Round'' and ``End of Round'' are phases in which reactions can b
 
 When it is a participant's turn, they are the \textit{actor}. The \textit{actor} is the participant who is actively acting and can use or withhold their actions as they wish.
 
-At the start of the player combat round, the player's \textit{Actions} are refreshed. The number of actions a character has is determined by their character templates. The base value for every character is 2.
+At the start of their turn, the participant's \textit{actions} are refreshed. The number of actions a character has is determined by their character templates. The base value for every character is 2.
 
-``Refresh'' therefore means that all actions are available again. If the participant has already used up any actions, e.g. by actions taken in the previous round, the available actions will be reset to the maximum.
+``Refresh'' therefore means that all actions are available again. If the participant has already used up any actions, e.g. by reacting since their last turn, the available actions will be reset to the maximum.
 
 Once the actions are refreshed, the participant can act in combat. To do this, he performs actions one after another, each act taking a certain number of \textit{actions}. Actions can be, among others, the following:
 \begin{itemize}
     \item To \textbf{attack} with a weapon
+    \item \textbf{Grapple} or \textbf{knock down} an opponent (see \textit{Grapple} and \textit{Knock down})
     \item Parry \textbf{with a weapon or object}.
     \item \textbf{Reload} a weapon
     \item \textbf{Use} an object
     \item \textbf{Evade} a melee attack.
-    \item \textbf{Aim} with a melee weapon or when firing a single shot.
+    \item \textbf{Aim} before an attack to lower the critical hit threshold (see \textit{Aiming})
+    \item Prepare an \textbf{accurate attack} to lower the minimum roll (see \textit{Accurate attack})
     \item Perform any action (see below)
     \item \textbf{Hunker} or lay on the ground (The ``Hunkered'' status effect is active, see \cref{ch:wounds}).
     \item \textbf{Stand Up}
     \item \textbf{Walk} \textit{Quickness} + 1 meter (while performing another action without consuming an action, but the minimum roll is increased by 1).
     \item \textbf{Run} \textit{Quickness} + 5 meters
-    \item \textbf{Rob} \textit{Quickness} / 2 + 1 meters (rounded up), the character must be \textit{Hunkered}. (see \cref{ch:wounds}: Conditions of the character)
+    \item \textbf{Crawl} \textit{Quickness} / 2 + 1 meters (rounded up), the character must be \textit{Hunkered}. (see \cref{ch:wounds}: Conditions of the character)
 \end{itemize}
 
 Actions should not be performed together, but always one after the other, because of possible reactions.
@@ -101,8 +103,8 @@ If more than one player reacts to an action, the order of reaction is determined
 Each \textit{reaction} reduces the available \textit{actions} of the reacting participant by one.
 
 \begin{pexample}[Example]
-Hagen is involved in a fight with a robber. Hagen has attacked in his combat round, but has saved an action to be able to react.
-The robber's combat round begins. The robber attacks. The GM rolls four dice and scores three hits.
+Hagen is involved in a fight with a robber. Hagen has attacked in his turn, but has saved an action to be able to react.
+Then it is the robber's turn, and he attacks. The GM rolls four dice and scores three hits.
 Hagen's player decides that Hagen should react with a \textit{Shield Parry}. He announces his reaction to the robber's attack after the GM has made the attack. He can do this because he still has one action left and is directly aware of his opponent's attack.
 The reaction now takes place in the game before the robber's attack. The shield parry rule gives Hagen a cover roll of 5+ for his round shield. He rolls for each of the robber's three hits. He rolls a 5 twice, preventing two hits. The third hit hits him.
 \end{pexample}
@@ -114,7 +116,7 @@ Bonus and destiny dice can be used in combat to gain or steal actions.
 
 To gain an additional action, a \textit{bonus die} can be subtracted. The additional action is available immediately, even for a reaction.
 
-If a \textit{destiny die} is spent, an action can be stolen from an opponent. This is no longer available to the opponent in his current (or next, if it is not his turn) turn. The participant who spent the destiny die has the action immediately available, even as a reaction.
+If a \textit{destiny die} is spent, an action can be stolen from an opponent. If it is the opponent's turn, he loses the action in this turn. If it is not his turn, he loses an action he has saved for a reaction, and if he has none saved, he has one action less in his next turn. The participant who spent the destiny die has the action immediately available, even as a reaction.
 
 In each \textit{combat round}, a character can gain at most one additional action through a bonus die and steal at most one action with a destiny die.
 
@@ -138,16 +140,14 @@ An attack has the following phases:
 To carry out an attack, a roll is made with the appropriate skill (shooting, melee or throwing). The number of dice is increased by the weapon's damage potential. The \textit{minimum roll} for this roll corresponds to the character's \textit{minimum roll}.
 
 \wbif{tirakan}{}{
-Here, a possible \textit{recoil penalty} must be taken into account if the character has already fired in the same combat round.
+Here, a possible \textit{recoil penalty} must be taken into account if the character has already fired in the same turn.
 }
 
 The number of dice is initially equal to the character's respective skill value (shooting, hand to hand combat, throwing) plus the \textit{damage potential} of the weapon.
 
-\wbif{tirakan}{}{
-The hit roll can also be modified by other circumstances. Different attack modes and firing at the wrong distance may cause the available dice to change.
-}
+The hit roll can also be modified by other circumstances. The \textit{attack mode} can change the number of dice, and attacking at the \textit{wrong distance} raises the minimum roll.
 
-Each success causes a \textit{hit} to the target of the attack. How the target can prevent damage is described under \textit{Wounds and Pierce} and \textit{Cover}.
+Each success causes a \textit{hit} to the target of the attack. How the target can prevent damage is described under \textit{Cover} and \textit{Protection and Piercing}.
 
 \wbif{tirakan}{}{
 \subsubsection{Recoil}
@@ -155,13 +155,13 @@ Each success causes a \textit{hit} to the target of the attack. How the target c
 
 Automatic weapons usually cause \textit{recoil} when attacking, which makes it difficult to re-aim at a target in a directly following attack.
 
-If an attack with a firearm is followed \textit{directly} by another attack from the same character \textit{within a combat round}, the minimum roll and the critical hit threshold are increased by 2. This malus increases for each subsequent attack in the same combat round. Thus, a third attack has a +4 malus on the minimum roll and critical hit threshold.
+If an attack with a firearm is followed \textit{directly} by another attack from the same character \textit{within the same turn}, the minimum roll and the critical hit threshold are increased by 2. This malus increases for each subsequent attack in the same turn. Thus, a third attack has a +4 malus on the minimum roll and critical hit threshold.
 
-The recoil can be prevented if, for example, another action is inserted between two attacks in a combat round. For example, recoil does not apply with bows because a new arrow must be placed on the string between attacks.
+The recoil can be prevented if, for example, another action is inserted between two attacks in the turn. For example, recoil does not apply with bows because a new arrow must be placed on the string between attacks.
 
 Weapons can have a recoil compensation. This value lowers the malus per attack. Thus, the minimum roll for a subsequent attack with a weapon with recoil compensation 1 is only raised by 1. A recoil compensation of 2 ensures that recoil is no longer relevant for the weapon.
 
-Recoil is not accounted for across combat rounds, only within a combat round.
+Recoil does not carry over from one turn to the next. It only counts within a single turn.
 }
 
 \subsection{Critical hits}
@@ -175,12 +175,12 @@ Critical hits can only be caused by melee attacks, single shot attacks, and thro
 
 If critical hits are achieved when attacking, they are announced separately from normal hits. A single shot from a bow could thus result in ``2 crits, 3 normal hits''.
 
-Critical hits are treated as normal hits, but will always penetrate normal armour. Only armour of the type 'protection against critical hits' can protect against critical hits, all other types of armour protection cannot prevent critical hits.
+Critical hits are treated as normal hits, except when it comes to protection. Only \textit{critical protection} (C) can prevent a critical hit. All other types of protection, including \textit{innate protection}, only prevent normal hits.
 
 If a \textit{cover} roll occurs, critical hits must be treated separately from normal hits. So the attacked person rolls twice on his cover, once for the number of critical hits, and once for the number of normal hits.
 
 \begin{pexample}[Example]
-The mercenary Maragas rolls 4, 5, 5 and 14, giving him 2 normal hits and a critical hit. The critical hit penetrates the armour, the normal hits can be reduced by the protection of the person attacked.
+The mercenary Maragas rolls 4, 5, 5 and 14, giving him 2 normal hits and a critical hit. Only protection of type C can prevent the critical hit, while any type of protection can prevent the normal hits.
 \end{pexample}
 
 \subsubsection{Megacritical hits}
@@ -193,36 +193,39 @@ If a die reaches a 5 again after the second roll, it is a \textit{megacritical h
 For each roll of a 5+, the number of wounds is increased. So one megacritical hit can cause a lot of wounds. The rule of 5+ results in the following limits for wounds:
 \begin{itemize}
     \item \textbf{Roll 5+}: normal hit.
-    \item \textbf{Roll 11+}: critical hit - ignores armor
-    \item \textbf{Roll 17+}: megacritical hit - ignores armor, +1 wound
-    \item \textbf{Roll 23+}: megacritical hit - ignores armor, +2 wounds
-    \item \textbf{Roll 29+}: megacritic hit - ignores armor, +3 wounds
+    \item \textbf{Roll 11+}: critical hit, only C protection prevents it
+    \item \textbf{Roll 17+}: megacritical hit, only C protection prevents it, +1 wound
+    \item \textbf{Roll 23+}: megacritical hit, only C protection prevents it, +2 wounds
+    \item \textbf{Roll 29+}: megacritical hit, only C protection prevents it, +3 wounds
 \end{itemize}
 And so on.
 
 \subsubsection{Aiming}
 \index{Aiming}
+\label{subsec:aiming}
 
 \wbif{tirakan}{
-It is possible to aim with ranged weapons as well as with melee weapons.
+A character can aim with attacks in the hand-to-hand, single shot and throwing modes.
 }{
-With melee weapons and single shot, it is possible to aim the weapon. This is not possible in burst mode.
+A character can aim with attacks in the hand-to-hand, single shot and throwing modes, but not in burst mode.
 }
 
-The character can invest actions to aim at his target more precisely. For every 1 action, the critical hit limit is reduced by 2 for the next attack. This bonus to critical hits may not exceed the character's perception value.
+The character can invest actions to aim at his target more precisely. For every 1 action, the critical hit threshold is reduced by 2 for the next attack. This bonus to critical hits may not exceed the character's perception value.
 
 If the aiming character is hit while aiming, the accumulated aiming bonus is removed.
 
-\wbif{tirakan}{}{
+Aiming and the \textit{accurate attack} (see \cref{subsec:accurate-attack}) are two separate actions. A character can use only one of them for an attack, never both together.
+
 \subsection{Attack modes}
 \index{Attack modes}
+\label{subsec:attack-modes}
 
-The \textit{attack modes} with which the bearer of the weapon can use it are indicated with each weapon. The player chooses arbitrarily from the available modes for each attack. Switching the fire mode on modern weapons requires no action.
+The \textit{attack modes} with which the bearer of the weapon can use it are indicated with each weapon. The player chooses freely from the available modes for each attack. Switching between modes requires no action.
 
 \subsubsection{Hand-to-hand combat}
 \index{Hand-to-hand combat}
 
-All melee weapons have this attack mode exclusively. The character strikes with the weapon in hand-to-hand combat.
+The character strikes with the weapon in hand-to-hand combat. Most melee weapons have only this attack mode, but some can also be thrown (see \textit{Throwing}).
 \begin{itemize}
     \item The attack can be \textit{parried}.
     \item The attack can be \textit{dodged}.
@@ -242,6 +245,7 @@ One shot is fired per action. This applies to many modern weapons, but also to b
     \item The character can \textit{aim} for the attack beforehand.
 \end{itemize}
 
+\wbif{tirakan}{}{
 \subsubsection{Burst}
 \index{Burst}
 
@@ -256,14 +260,25 @@ The weapon is used in burst mode, a short burst of fire is delivered, which is s
 \end{itemize}
 }
 
+\subsubsection{Throwing}
+\index{Throwing!attack mode}\index{Throwing weapons}
+
+The character throws the weapon at the target, such as a javelin or a throwing axe. The roll uses the \textit{Throwing} skill. The attack works like a ranged attack with the weapon's range.
+\begin{itemize}
+    \item The attack \textbf{cannot} be \textit{parried}.
+    \item The attack \textbf{cannot} be \textit{dodged}.
+    \item The attack can cause \textit{critical hits}.
+    \item The character can \textit{aim} for the attack beforehand.
+\end{itemize}
+
+After the throw, a throwing weapon with \textit{capacity} 1 lies wherever it landed. To throw it again, the character first has to pick it up.
+
 \subsection{Incorrect distance}
 \index{Incorrect distance}
 
-Each weapon has a specified distance at which it is effective. If the target's distance differs from that specified with the weapon, there is a penalty to the hit rolls.
+Each weapon has a \textit{range} within which it is effective. A melee attack can only reach targets within the range of the weapon.
 
-If the real shooting distance is less than the specified distance of the weapon, the attack is performed normally. If the distance is increased up to the double of the weapon, the minimum roll of the hit roll is increased by 2.
-
-If the target's distance is more than twice the weapon's range away, it is not possible to shoot or attack at the target.
+Attacks with firearms, bows and throwing weapons can reach further. If the target is within range, the attack is made normally. If it is further away, but no more than twice the range, the minimum roll of the attack is increased by 2. A target more than twice the range away cannot be shot at or thrown at.
 
 \subsection{Cover}
 \index{Cover}
@@ -286,25 +301,30 @@ Shields can be used when the character wields a one-handed weapon.
 
 Shields can be used in two different ways.
 \begin{itemize}
-    \item For \textbf{Shield Block}, the shield is readied in its own turn with two actions. In subsequent combat rounds, the shield provides the cover listed below for all attacks against the character. While the shield block is active, the character's movement range is halved. The \textbf{Shield Block} is active until the character cancels it, that is, lowers the shield.
+    \item For \textbf{Shield Block}, the shield is readied in the character's own turn with two actions. From then on, the shield provides the cover listed below for all attacks against the character. While the shield block is active, the character's movement range is halved. The \textbf{Shield Block} is active until the character cancels it, that is, lowers the shield.
     \item The \textbf{Shield Parry} can be used spontaneously as a \textit{reaction}. It provides the below cover roll for a single attack and costs one action.
 \end{itemize}
 
 Unlike other armour, shields have a special value, the cover value. This is expressed in the form X+, meaning that shields provide this amount of cover. A round shield provides 5+ cover, so after an attack, the attacked can roll 5+ for each hit to avoid it \textit{before} the application of \textit{Protection} and \textit{Wounds}. This is possible with both \textit{Shield Parry} and \textit{Shield Block}.
 
 \subsection{Protection and Piercing}
-\index{Protection and Piercing}
+\index{Protection and Piercing}\index{Piercing}
+\label{subsec:protection-piercing}
 
 Any success of the \textit{hit roll} which was not prevented by \textit{cover} is a \textit{hit} on the target of the attack. Other circumstances can also cause \textit{hits}, for example an explosion can cause ``3 hits with 2 wounds each''. Here, hits can be prevented by cover.
 
 When a character takes a \textit{hit}, they can use \textit{protection} to avoid that hit. The character has a \textit{protection pool}, which is a combination of all their armour and other effects. For each unit of protection used, one hit is prevented, possibly with additional effects (see Protection Pool).
 
+If an attack has \textit{piercing}, part of the protection the target spends against it has no effect. With piercing X, the first X protection units the target spends against the attack are wasted. The target chooses which units these are, and they are still removed from the pool. Piercing applies once per attack, no matter how many hits the attack scores. So if an attack with piercing 1 scores three hits, the target has to spend four protection units to prevent all three.
+
 Any hit not prevented by \textit{protection} becomes as many wounds as the weapon or effect specifies. If nothing is specified, a hit causes one wound.
+
+Some foes have resistances or weaknesses against certain damage types, which change the number of hits or wounds (see \cref{subsec:foes-resistances}).
 
 \subsection{Protection Pool}
 \index{Protection Pool}
 
-Each character has a \textit{protection pool} made up of all their armour. Each piece of armour has a certain amount of protection, which is expressed in protection units. You can find more information about armour in the \cref{ch:equipment} chapter.
+Each character has a \textit{protection pool} made up of all their armour. Each piece of armour has a certain amount of protection, which is expressed in protection units. You can find more information about protection units in \cref{ch:equipment}.
 
 When a character is attacked or otherwise hit, they can use protection from their protection pool to prevent these hits. Using protection does not cost an action, and you can use as many as you like.
 
@@ -314,15 +334,25 @@ The protection pool is only available during combat. When a character takes dama
 
 \wbif{tirakan}{
 \begin{pexample}[Example]
-Hagen wears a linen tabard. It has a protection value of ``N N B'', meaning it provides twice the normal protection and protection against bleeding. His opponent strikes with a powerful war axe, dealing 6 normal hits and one critical hit.
+Hagen wears a canvas and leather brigandine. It has the protection value ``N N N B'', which means three units of normal protection and one of bleeding protection. His opponent strikes with a battle axe that has \textit{piercing} 1 and \textit{force} 1, scoring two normal hits and one critical hit.
 
-Hagen's player decides to use the ``N'' protection to remove two of the normal hits. He removes the ``N'' protection from his protection pool for this fight and takes four more hits. He cannot prevent the critical hits, as neither ``N'' (normal protection) nor ``B'' (protection against bleeding) can prevent them.
+Hagen cannot prevent the critical hit, as neither ``N'' (normal protection) nor ``B'' (bleeding protection) stops critical hits. Because of the piercing, the first protection unit he spends against this attack has no effect, so Hagen's player spends three units. The ``B'' protection is lost to the piercing, and the two ``N'' prevent the two normal hits.
+
+Since hits reach Hagen, the axe's force applies as well. Hagen removes one more unit, which leaves his protection pool empty for the rest of the fight. He takes one wound from the critical hit and is pushed back one metre.
 \end{pexample}
 }{
 \begin{pexample}[Example]
-John has just escaped from hospital. He is wearing a surgical gown with ``B'' protection, which protects against bleeding. He is attacked with a knife in the street. The attacker rolls ``1 critical hit, 1 wound''. John cannot prevent the critical hit, but he uses the ``B'' protection to avoid the normal hit. He removes the ``B'' protection from his protection pool for this fight and takes one wound from the critical hit.
+John has just escaped from hospital. He is wearing a surgical gown with ``B'' protection, which protects against bleeding. He is attacked with a knife in the street. The attacker rolls ``1 critical hit, 1 hit''. John cannot prevent the critical hit, but he uses the ``B'' protection to avoid the normal hit. He removes the ``B'' protection from his protection pool for this fight and takes one wound from the critical hit.
 \end{pexample}
 }
+
+\subsection{Innate protection}
+\index{Innate protection}\index{Protection!innate}
+\label{subsec:innate-protection}
+
+Some characters have protection that does not come from armour, for example from their lineage or from templates such as \textit{Iron Skin} or \textit{Battle-Hardened}. This \textit{innate protection} works like normal protection (N). Each unit prevents one normal hit, but it does not stop critical hits.
+
+Unlike armour protection, it does not stay spent for the rest of the fight. It refreshes at the start of the character's own turn.
 
 \subsection{Force}
 \index{Force}
@@ -334,7 +364,7 @@ A target with less protection in the pool removes what is left. If the target ru
 \textit{Piercing} makes it more expensive to fend off a single attack, while \textit{force} wears the armour down for the rest of the fight. A weapon with both follows both rules.
 
 \begin{pexample}[Example]
-Maragas wears armour with the protection value ``N N K''. An opponent strikes with a club with force 1 and scores two hits. Maragas prevents both with his ``N'' protection and takes no wound. Because of the force, he still has to remove another protection unit, which leaves him only the ``K'' protection. He is also pushed back one metre.
+Maragas wears armour with the protection value ``N N C''. An opponent strikes with a smith's hammer with force 1 and scores two hits. Maragas prevents both with his ``N'' protection and takes no wound. Because of the force, he still has to remove another protection unit, which leaves him only the ``C'' protection. He is also pushed back one metre.
 \end{pexample}
 
 \subsection{Wounds}
@@ -358,9 +388,9 @@ The range of an unarmed melee attack is 1 meter.
 
 The attacked character can dodge a melee attack as a reaction. This requires that the attacked character has an action available and can sense the attacker. Thus, an attack from behind cannot be dodged.
 
-The value is equal to the dodge value of the character templates plus the average of speed and dexterity (rounded up). The load of armor and weapons reduces this value.
+The \textit{Evasion} value is made up of the lineage's Evasion value, the modifiers from character templates and half the sum of \textit{Deftness} and \textit{Quickness} (rounded up). The \textit{encumbrance} of the armour the character is wearing is subtracted from this. Weapons have no encumbrance.
 
-To dodge an attack, the character rolls a die to his value in \textit{Dodge}. The minimum roll for this is increased by the number of hits the opponent scores. If the attacked person scores at least one success, he has completely dodged the attack.
+To dodge an attack, the character rolls on his \textit{Evasion} value. The minimum roll for this is increased by the number of hits the opponent scores. If the attacked person scores at least one success, he has completely dodged the attack.
 
 \section{Parry melee attacks}
 \index{Parry}\index{Melee!parry}
@@ -376,13 +406,16 @@ There are a number of special attacks that a character can use to refine or chan
 
 \subsection{Accurate Attack}
 \index{Accurate Attack}
+\label{subsec:accurate-attack}
 
-In the accurate attack, the character aims longer to land a better hit. The exchange ratio here is 1 action for reducing the minimum roll by 1. The exchange can also go over turns. The minimum roll can be reduced by a maximum of the character's Perception value, but cannot go below 2. No other action can be taken during this time. After that, a normal attack is made with the changed values.
+In an accurate attack, the character takes more time to make sure the attack lands. For each action invested, the minimum roll of the next attack drops by 1. This can be spread over several turns. The minimum roll can be reduced by at most the character's Perception value and never below 2. The character cannot take any other action during this time. After that, he makes a normal attack with the lowered minimum roll.
+
+An accurate attack cannot be combined with \textit{aiming} (see \cref{subsec:aiming}).
 
 \subsection{Knockout Attack}
 \index{Knockout Attack}
 
-The Knockout Attack has only the intention of knocking an opponent out, but without inflicting any damage. The attacker must wield a blunt weapon, or at least strike with a blunt object. If the attack is successful, the opponent roll a resistance check. If he does not achieve as many successes as there are hits, he is knocked out.
+The Knockout Attack has only the intention of knocking an opponent out, but without inflicting any damage. The attacker must wield a blunt weapon, or at least strike with a blunt object. If the attack is successful, the opponent rolls on his \textit{Resistance}. If he scores fewer successes than the hits that reach him, he gains the \textit{Unconscious} condition. Its level is the number of hits minus his successes.
 
 The attack does not inflict any wounds. Cover and armor are taken into account as usual.
 
@@ -400,12 +433,24 @@ If the attacked fails to do so, he has been disarmed.
 
 The disarming attack doesn't cause any wounds.
 
+\subsection{Grapple}
+\index{Grapple}
+\label{subsec:grapple}
+
+In a grapple, the character tries to hold on to the target. A grapple is an unarmed melee attack that follows the rules under \textit{Weaponless melee}. If the target does not prevent all hits, it gets the \textit{Grappled} condition instead of wounds (see \cref{subsec:condition-grappled}). A horde cannot be grappled (see \cref{subsec:foes-swarms}).
+
+\subsection{Knock down}
+\index{Knock down}
+\label{subsec:knock-down}
+
+When knocking someone down, the character tries to throw the target to the ground. Knocking down is also an unarmed melee attack that follows the rules under \textit{Weaponless melee}. If the target does not prevent all hits, it gets the \textit{Prone} condition instead of wounds (see \cref{subsec:condition-prone}). A horde cannot be knocked down (see \cref{subsec:foes-swarms}).
+
 \subsection{Two-handed fighting}
 \index{Two-handed fighting}
 
 If the character is particularly skilled in the use of a weapon, he can wield two weapons of the same type at the same time, i.e. ambidextrously. Two-handed fighting is only possible with one-handed weapons. Weapons that are wielded with both hands anyway (heavy axes, polearms, etc.) cannot be wielded in two-handed combat.
 
-If a character wields two weapons of the same type at the same time, the character gets one more action per combat round. The weapon he wields with his secondary hand attacks with a minimum roll increased by 1.
+If a character wields two weapons of the same type at the same time, the character gets one more action in each of his turns. The weapon he wields with his secondary hand attacks with a minimum roll increased by 1.
 
 \subsection{Support weapon}
 \index{Support weapon}
@@ -414,10 +459,11 @@ If this is possible with the weapon being used (usually firearms except bows), t
 
 \subsection{Coup de grâce}
 \index{Coup de grâce}
+\label{subsec:coup-de-grace}
 
-A character can kill an opponent directly if the opponent is \textit{unconscious}, \textit{sleeping}, or \textit{dying}. To do this, the player rolls a normal attack roll. If this roll succeeds with at least one success, the opponent receives the status \textit{dead} with the level corresponding to the successes of the attack. If the opponent is already \textit{dying}, the level of the state is increased by the number of wounds of the attack.
+A character can kill a defenceless opponent outright if the opponent has the \textit{Unconscious} or \textit{Dying} condition. To do this, the player makes a normal attack roll. If the attack scores at least one hit, the opponent dies.
 
-If the attack fails, a sleeping victim is likely to awaken.
+If the attack fails, the GM decides whether an unconscious opponent wakes up.
 
 \section{Throwing objects}
 \index{Throwing!objects}\index{Objects!throwing}
@@ -432,7 +478,7 @@ If the roll results in at least one success, the character has hit his target.
 
 If the roll on \textit{throwing} shows no success, then the roll has failed. In this case, a roll is made on the deviation.
 
-First, a 2D6 is thrown to determine the direction of the deviation. The result of the throw gives the direction in the way of the ``clock'', seen by the throwing character looking at the target. A 3 thus deviates to the right of the target, as seen by the throwing character.
+First, roll a d12 to determine the direction of the deviation. The result of the throw gives the direction in the way of the ``clock'', seen by the throwing character looking at the target. A 3 thus deviates to the right of the target, as seen by the throwing character.
 
 Then a D6 is thrown, which determines the distance of the deviation in meters.
 

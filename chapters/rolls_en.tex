@@ -21,9 +21,9 @@ The number of dice rolled for a check corresponds exactly to the Total Skill Val
 A character with a Total Value of 4 in 'Intimidate' (e.g., Apprehension 1 + Template 3) rolls 4 six-sided dice.
 \end{pexample}
 
-Knowledge skills have a value that determines the number of dice rolled. However, an associated skill is also given, and its value is added to the knowledge value. For example, a character with the skill 'Communication' 2 and the knowledge 'Etiquette (Communication)' 3 has 5 'Etiquette' dice.
+Knowledge skills have a value that determines the number of dice rolled. However, an associated skill is also given, and its value is added to the knowledge value. For example, a character with the skill 'Performance' 2 and the knowledge 'Etiquette (Performance)' 3 has 5 'Etiquette' dice.
 
-If the total value is 0 or negative, the character cannot make the check without further help, he is simply too bad at this skill. However, \textit{bonus dice} or \textit{destiny dice} can be used even if the value is negative.
+If the total value is 0 or negative, the character cannot make the check without further help, they are simply too bad at this skill. They can still use \textit{bonus dice} or \textit{destiny dice}, and then roll only those dice. A negative value is not subtracted from them, so a character with a value of -2 who spends one bonus die rolls one die.
 
 \section{The minimum roll}
 \index{Minimum roll}
@@ -68,22 +68,24 @@ Hagen rolls 3 dice on 4+ for the padlock and 3 dice on 11+ for the cylinder lock
 
 In \trans{book_title}, it is possible for the minimum rolls to be higher than 6+, sometimes significantly higher. The \textit{exploding dice} rule applies to any roll.
 
-Dice that result in a 6 after being rolled may be rolled again. The results are then added together. For example, a 9+ roll can be made by rolling a 6 and then at least a 3. A 14+ roll can only be made by rolling a 6, then another 6 and then at least a 2.
+Any die that shows a 6 is rolled again, and the results are added together. If the new roll is another 6, the die is rolled once more. For example, a 9+ roll can be made by rolling a 6 and then at least a 3. A 14+ roll can only be made by rolling a 6, then another 6 and then at least a 2.
 
-As no distinction is made between the individual dice in a roll of multiple dice, all sixes can be re-rolled at the same time if this is necessary to achieve a high minimum roll.
+In a roll with several dice, all sixes are rolled again at the same time.
 
 \begin{pexample}[Example]
 Hagen's GM requires him to roll a +9 Courage check, as he is fighting alone against the band of robbers. He must therefore roll a 14 on at least one of his Courage roll dice. Fortunately, he has a Courage rating of 5, so he has 5 dice to roll.
 
-On the first roll, he rolls 4,2,6,6,1, giving him two sixes, which he can keep rolling to try to get to 14. The second roll (with the two dice) shows a 6 and a 1.
+On the first roll, he rolls 4,2,6,6,1, giving him two sixes, which he keeps rolling to try to get to 14. The second roll (with the two dice) shows a 6 and a 1.
 
-Now he can only re-roll the remaining die, which shows a 6. Since the second roll shows a 1, even the strong courage does not help, and Hagen only gets a 13.
+Now he only rolls the die that shows a 6 again. Since this third roll shows a 1, even his strong courage does not help, and Hagen only gets a 13.
 \end{pexample}
 
 \section{Critical successes}
 \index{Critical successes}
 
-Similar to \textbf{critical hits} in combat, other rolls can result in critical successes. If a die shows a result of at least 11, this is a critical success. This is the equivalent of rolling another \textit{exploding die}, which will again give a result of 5+. Changes to the character's \textit{minimum roll} are not applied here.
+Similar to \textit{critical hits} in combat, other rolls can result in critical successes. A die that is a success and reaches at least 11 by rolling on is a critical success. This is the equivalent of an \textit{exploding die} that shows 5+ again after the 6.
+
+The threshold of 11 always applies, no matter how much lineage, templates, circumstances or the \textit{level of difficulty} change the \textit{minimum roll}. If the minimum roll is 11+ or higher, every success is therefore also a critical success. With the cylinder lock from the example above, every die that reaches 11 is one.
 
 Critical successes result in an additional success each time a 5+ is rolled. This results in the following limits for additional successes.
 
@@ -101,16 +103,16 @@ Critical successes result in an additional success each time a 5+ is rolled. Thi
 
 A character can have a certain number of bonus dice. These are determined by the templates (see \cref{ch:create}). Any number of bonus dice can be added to the dice of a roll. This can be done even if the actual roll has already failed. In this way, you can sacrifice one bonus die after another in order to achieve a success.
 
-In this way, a check can be made when the number of dice is 0 or less.
+In this way, a check can be made when the number of dice is 0 or less. Only the bonus dice spent are rolled, and the negative value is not subtracted from them.
 
 The bonus dice are refreshed to their maximum at each rest.
 
 \section{Rerolls}
 \index{Rerolls}
 
-The number of re-rolls a character has is a character trait that can be obtained through templates.
+The number of rerolls a character has is a character trait that can be obtained through templates.
 
-A complete roll can be re-rolled for each re-roll. It is not possible to pass a roll with a value of 0 or less.
+A complete roll can be rerolled for each reroll. It is not possible to pass a roll with a value of 0 or less.
 
 Rerolls also refresh to their maximum at each rest.
 
@@ -119,7 +121,7 @@ Rerolls also refresh to their maximum at each rest.
 
 Destiny dice are usually given to the character as part of their career, but the GM can also award individual destiny dice for special actions or on special occasions.
 
-Destiny dice can be used as bonus dice as well as for re-rolling. A result of 4+ on a destiny die is \textbf{always} a success, regardless of the difficulty of the check. If the destiny die is used as a reroll, this applies to all dice rolled in that check.
+Destiny dice can be used as bonus dice as well as for rerolling. A result of 4+ on a destiny die is \textbf{always} a success, regardless of the difficulty of the check. If the destiny die is used as a reroll, this applies to all dice rolled in that check.
 
 The Destiny dice must always be rolled separately from the normal dice to see if they have rolled a 4+.
 
@@ -132,15 +134,13 @@ Destiny dice refresh to their maximum at every rest.
 \section{Group rolls}
 \index{Group rolls}
 
-Whenever the group as a whole needs to pass a check, group rolls are used. For example, instead of asking each player to make an Apprehension check, the GM can ask the whole group to make an Appreprehension check. If the check is successful, the effect applies to all characters in the group.
+Whenever the group as a whole needs to pass a check, group rolls are used. For example, instead of asking each player to make a \textit{Perception} check, the GM can ask the whole group to make a Perception check. If the check is successful, the effect applies to all characters in the group.
 
 A successful group roll always requires a certain number of successes. The GM decides how many successes are required for a group roll to be successful. Each player then rolls for the required attribute or skill.
 
 All the successes of the characters are added up. If the required number of successes is reached, the check is successful.
 
-In the case of a party roll, each party can use bonus, destiny, and reroll dice as usual. It is also possible to modify the minimum roll based on the severity of the check.
-
-In a group roll, each participant can use Bonus and Destiny dice and Re-rolls as normal. It is also possible to change the minimum roll according to the difficulty of the check.
+In a group roll, each participant can use bonus dice, destiny dice and rerolls as normal. It is also possible to change the minimum roll according to the difficulty of the check.
 
 \section{Concealment}
 \index{Concealment}

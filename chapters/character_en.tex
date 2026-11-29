@@ -21,7 +21,7 @@ Education measures a character's acquired general knowledge and their ability to
 \subsection{Logic}
 \index{Attribute!Logic}\index{Logic}
 
-While \textit{Education} represents a character's stored knowledge, Logic is their ability to apply that knowledge and draw new conclusions. Logic is always crucial when it comes to creating a coherent picture from existing clues or analyzing complex problems. A character with high Logic is therefore superior in skills like \textit{Investigation}, to connect the crucial details at a crime scene, or in \textit{Mechanics}, to see through the design of a trap and disarm it.
+While \textit{Education} represents a character's stored knowledge, Logic is their ability to apply that knowledge and draw new conclusions. Logic is always crucial when it comes to creating a coherent picture from existing clues or analyzing complex problems. It is the base of the \textit{Mechanics} skill, which lets a character see through the design of a trap and disarm it. Together with \textit{Education}, it also decides how many languages a character speaks.
 
 \subsection{Conscientiousness}
 \index{Attribute!Conscientiousness}\index{Conscientiousness}
@@ -31,7 +31,7 @@ Conscientiousness describes a character's diligence, discipline, and reliability
 \subsection{Willpower}
 \index{Attribute!Willpower}\index{Willpower}
 
-Willpower is the mental fortitude and determination with which a character pursues their goals and resists adversity. It represents the inner toughness to not be swayed from one's path by external pressure or internal doubt. A high value is therefore the foundation for skills like \textit{Courage}, to remain steadfast even in hopeless situations, or \textit{Intimidation}, to project one's own will onto others.
+Willpower is the mental fortitude and determination with which a character pursues their goals and resists adversity. It represents the inner toughness to not be swayed from one's path by external pressure or internal doubt. A high value is therefore the foundation for skills like \textit{Courage}, to remain steadfast even in hopeless situations, or \textit{Persuasion}, to win others over to one's cause through persistence and argument.
 
 \subsection{Apprehension}
 \index{Attribute!Apprehension}\index{Apprehension}
@@ -66,7 +66,7 @@ Attractiveness measures the immediate impact of a character's physical appearanc
 \subsection{Endurance}
 \index{Attribute!Endurance}\index{Endurance}
 
-Endurance describes a character's purely physical resilience and toughness. It determines how long someone can engage in strenuous activities like a forced march, a long run, or a fight before exhaustion sets in.
+Endurance describes a character's purely physical resilience and toughness. It determines how long someone can engage in strenuous activities like a forced march, a long run, or a fight before exhaustion sets in. If a character fails the \textit{Endurance} roll on a forced march or a long run, they gain \textit{Exhausted 1} (see \cref{subsec:condition-exhausted}).
 
 \subsection{Resistance}
 \index{Attribute!Resistance}\index{Resistance}
@@ -81,17 +81,24 @@ Quickness measures both a character's pure movement velocity as well as their re
 \section{The minimum roll}
 \index{Minimum roll}
 
-The minimum roll is a central feature of the character. It specifies the result a die must have to represent a success. The minimum roll is defined by the lineage and is 5+ for most characters. The ``Masterly Presence'' template lowers the minimum roll by 1, otherwise it can only be changed by special events or rare items, and often only for a short time.
+The minimum roll is a central feature of the character. It specifies the result a die must have to represent a success. For most characters it is 5+. The lineage and character templates can change it.
+\wbif{phasesix,tirakan}{The templates ``Masterly Presence'' and ``Blessed'', for example, lower the minimum roll by 1.}{}
+\wbif{nexus,sternlos}{The ``Masterly Presence'' template, for example, lowers the minimum roll by 1.}{}
+Special events or rare items can also change the minimum roll, often only for a short time.
 
 \section{Evasion}
 \index{Evasion}
 
-\textit{Evasion} is used in combat and allows you to avoid a melee attack. It is equal to the Evasion value of the lineage plus the average of \textit{Quickness} and \textit{Deftness} (rounded up). Armour and weapons reduce this stat. Character templates can change this value.
+\textit{Evasion} is used in combat and allows you to avoid a melee attack. It is made up of the lineage's Evasion value, the modifiers from character templates and half the sum of \textit{Deftness} and \textit{Quickness} (rounded up). The encumbrance of the armour the character is wearing is subtracted from this.
 
 \section{Protection}
 \index{Protection}
 
-If a character has protection due to their lineage, this is called ``innate protection''. Unlike the other protection types, this protection does not deplete until the end of combat; it refreshes at the start of the player's combat round (see \cref{ch:combat}).
+Protection prevents hits in combat. The protection types of armour are described in \cref{ch:equipment}.
+
+\wbif{phasesix,tirakan}{Protection that comes from the lineage or from a character template such as ``Iron Skin'', ``Battle-Hardened'' or ``Barkskin'' is \textit{innate protection}.}{}
+\wbif{nexus,sternlos}{Protection that comes from the lineage or from a character template such as ``Iron Skin'' or ``Battle-Hardened'' is \textit{innate protection}.}{}
+It works like normal protection (N) and cannot prevent critical hits. Unlike armour protection, it does not stay spent for the rest of the fight. It refreshes at the start of the character's own turn (see \cref{ch:combat}).
 
 \section{Additional dice}
 \index{Additional dice}
@@ -103,7 +110,8 @@ The character can regain used dice during the rest (see \cref{ch:wounds}).
 \section{Skills}
 \index{Skills}
 
-More complex actions or knowledge are described by \textit{skills}. All characters have the same skills with different values, so the GM can be sure that a player can definitely roll a skill.
+More complex actions or knowledge are described by \textit{skills}. All characters have the same skills, only with different values, so the GM can ask any player to roll any skill.
+\wbif{phasesix}{The exceptions are \textit{Magic Knowledge} and \textit{Spell Casting}, which only exist in campaigns with magic.}{}
 
 Each skill has a base attribute and a skill value. For example, the base attribute for the skill \textit{Intimidation} is \textit{Apprehension}.
 
@@ -299,11 +307,15 @@ Attribute: \textit{Willpower}
 Knowledge works in a similar way to skills, but the list is not predefined. Characters can have different knowledge skills based on their background, which they can use freely. Knowledge is always associated with a skill. The effective die roll value is the sum of the knowledge value and the skill value.
 
 Knowledge is gained through character templates. The character templates indicate whether they bring this knowledge with them.
+\wbif{phasesix,nexus,sternlos}{The templates appendix prints each knowledge with its skill in brackets, for example ``Hacking (Mechanics)''.}{}
+\wbif{tirakan}{The templates appendix prints each knowledge with its skill in brackets.}{}
 
-\wbif{sternlos}{
+\wbif{phasesix,sternlos}{
 \subsection{Hacking}
 \index{Knowledge!Hacking}\index{Hacking}
 \label{subsec:hacking}
+
+\wbif{phasesix}{Hacking only exists in campaigns where devices are networked.}{}
 
 \textit{Hacking} is a knowledge. Hacking happens in the same scene as everything else, and the hacker stays on site with the group. Small things such as a door, a camera or a lift take a single roll on Hacking. In larger scenes, defence programs, ICE for short, appear as foes on the same map, and the hacker fights them with Hacking (see \cref{sec:foes-programs}).
 }{}
@@ -313,12 +325,12 @@ Knowledge is gained through character templates. The character templates indicat
 
 A character can have special traits that affect them outside of their physical or mental attributes. Each \textit{shadow} has its own description or rule. For example, a character may have a rival or be obedient to authority. Shadows do not have values, but can have their own rules.
 
-Shadows are indicated on character templates. If a character template contains a written rule, it is a shadow.
+Shadows are indicated on character templates. Every written rule of a character template is a shadow.
 
 \section{Languages}
 \index{Languages}
 
-The number of languages a character can learn is based on the sum of their \textit{Education} and \textit{Logic} attributes. These can be any languages from the character's world. If the sum of these attributes is 0 or less, the character has only a limited understanding of their native language.
+The number of languages a character can learn is the base value of their lineage plus the sum of their \textit{Education} and \textit{Logic} attributes. These can be any languages from the character's world. If the sum of these attributes is 0 or less, the character has only a limited understanding of their native language.
 
 The limit on the number of languages that can be learnt serves as a guideline for new characters. However, languages learned in the course of the game can exceed this limit.
 
@@ -337,7 +349,7 @@ Character templates, body modifications or magical items can increase the number
 
 Contacts are connections that a character has with other people or beings that they can rely on. These are typically people outside the party, such as a noble, a government contact, or a doctor.
 
-When creating a character, they can have a certain number of contacts, based on the sum of the \textit{Charm} and \textit{Attractiveness} attributes.
+When creating a character, they can have a certain number of contacts, based on the base value of their lineage and the sum of the \textit{Charm} and \textit{Attractiveness} attributes.
 
 This number can be exceeded if new contacts are made during the game.
 \end{multicols}

@@ -17,7 +17,7 @@ Magic has a \textbf{magic level} that affects the strength of spells. In additio
 \wbif{phasesix}{
 Your campaign should contain magic? So don't get me wrong, don't confuse magic with divine work or even body modifications. Magic is a strange power, which can be represented quite differently depending on the universe.
 
-In ancient or medieval times, adding magic may make the campaign feel more like a fantasy world. In the modern era, magic may add to a cthulhuid story, and in the future it may lead to a world like Sternlos, set in the Europe of 2070. Magic returned there about thirty years ago, and licensed corporate mages compete with unlicensed street shamans for this rare power.
+In ancient or medieval times, adding magic may make the campaign feel more like a fantasy world. In the modern era, magic may add to a cthulhuid story, and in the future it may stand beside spaceships and implants.
 
 The magic extension is independent of eras or other extensions. It can be added at any time to enable magic in the campaign.
 }{}
@@ -45,9 +45,9 @@ where the magic level differs from the usual.
 The magic level is a game value, in the world it has no number. Because magic is only just returning, it is usually low. The MÜV measures the strength of magic with stations on masts, church towers and forest edges and issues warnings in the Feed in three colours.
 \begin{itemize}
     \item Magic level 1: corporate towers and data centres full of sensors
-    \item Magic level 2: ordinary places in towns and in the countryside, warning level green
-    \item Magic level 3: ley lines, dead zones and the Teutoburg Forest, warning level yellow
-    \item Magic level 4: places of power such as the Externsteine, warning level red
+    \item Magic level 2: ordinary places in towns and in the countryside, ley line warning green
+    \item Magic level 3: ley lines, dead zones and the Teutoburg Forest, ley line warning yellow
+    \item Magic level 4: places of power such as the Externsteine, ley line warning red
     \item Magic level 5: places of power on special nights, such as the Externsteine at the solstice
 \end{itemize}
 }{}
@@ -67,9 +67,9 @@ The magic is based on two basic attributes, which characters have and which can 
 \subsection{Arcana}
 \index{Arcana}
 
-\textit{Arcana} reflects the amount of magic the character can combine and store. With \textit{Arcana}, the character casts spells and performs rituals. Templates such as ``Magically gifted'' increase the maximum arcana a character can have.
+\textit{Arcana} reflects the amount of magic the character can combine and store. With \textit{Arcana}, the character casts spells and performs rituals (see \cref{subsec:rituals}). Templates such as ``Magically gifted'' increase the maximum arcana a character can have.
 
-\textit{Arkana} regenerates through a rest.
+During a rest, the character also rolls for their \textit{Arcana} and regains one \textit{Arcana} for each success on that roll (see \cref{ch:wounds}).
 
 \subsection{Spell Points}
 \index{Spell Points}
@@ -90,42 +90,70 @@ With the magic extension, each character gains two new skills that they can use 
 \subsection{Spell Casting}
 \index{Skill!Spell Casting}\index{Spell Casting}
 
-The skill \textit{Spell Casting} is used to perform spells and rituals. It is composed of the attributes \textit{Willpower} and \textit{Charm} and can be increased by templates.
+The skill \textit{Spell Casting} is used to perform spells and rituals (see \cref{subsec:rituals}). Its attribute is \textit{Willpower}, and it can be increased by templates.
 
 \subsection{Magic Knowledge}
 \index{Skill!Magic Knowledge}\index{Magic Knowledge}
 
-\textit{Magic Knowledge} is used whenever knowledge of magical occurrences or artifacts is needed. Every character has this skill, which is composed of \textit{Education} and \textit{Conscientiousness}.
+\textit{Magic Knowledge} is used whenever knowledge of magical occurrences or artifacts is needed. Every character has this skill, and its attribute is \textit{Charm}.
 
 \section{Learning spells}
 \index{Learning spells}
 
-To learn a spell, a character needs two things: rest (a spell can only be learned between game sessions) and available spell points. In addition, he needs a thesis, a way to also get the knowledge about that spell. The latter is up to the campaign, or the game master.
+Characters learn spells between game sessions. All they need is enough available \textit{spell points}.
 
 \textit{Spell points} are available when the number of \textit{Spell points} spent is less than the \textit{Spell points} obtained through templates. Each spell has a certain point cost. To learn it, the spell is noted on the character sheet as learned.
 
-A spell can be learned multiple times. This is possible because spells can be modified by spell templates. For example, you can make an energy lightning spell once as an energy spell and once as a light spell.
+A spell can be learned multiple times. This is possible because spells can be changed with spell modifications. For example, you can make an \textit{Energy Bolt} once as an energy spell and once as a light spell.
 
 \subsection{Spell values}
 \index{Spell values}
 
 A spell has different values, which are taken into account in the game.
 
-The \textit{spell casting attribute} specifies which attribute (along with the \textit{spell} value) is rolled on to cast the spell. It is shown at the spell.
+The \textit{casting attribute} is the attribute that is rolled together with the \textit{Spell Casting} skill to cast the spell. It comes from the spell's school (see \cref{subsec:spell-schools}).
 
 The value under \textit{Arcana} describes the cost of the spell when cast. To cast a spell with an \textit{arcana} value of 2, the player must also have two arcana available and cross off when casting.
 
-The \textit{strength} of the spell describes how effective the spell is. For newly learned spells, the strength is usually 1, but can be increased by spell templates. In addition, the strength is increased by the successes of the spell casting when the spell is cast.
+The \textit{strength} of the spell describes how effective the spell is. For newly learned spells, the strength is usually 1, but can be increased by spell modifications. In addition, the strength is increased by the successes of the spell casting when the spell is cast.
 
 Each spell has a certain \textit{range}. This is the maximum distance from the caster at which a spell can be cast. This is not to be confused with a possible area where the spell will work. This is mentioned in the spell description. If the \textit{range} of a spell is 0, the spell only works at/on the caster himself. Distances in spell descriptions are often given in paces or steps, each of which corresponds to about one metre.
 
-The \textit{shape} of the spell determines the area of effect. It can be a geometric shape, such as a line or a sphere, or no specific shape. The latter is the case if the spell requires touch or works directly on the caster.
+The \textit{shape} of the spell determines the area of effect. It can be a geometric shape, such as a ray or a sphere, or no specific shape. The latter is the case if the spell requires touch or works directly on the caster.
 
 The \textit{Actions} of a spell indicate how many actions are required to cast the spell.
 
 The \textit{Duration} of a spell indicates how long the spell lasts. Some spells have an immediate effect, while others take effect over a period of time.
 
 If a spell requires \textit{concentration}, the caster must concentrate on the spell. While concentrating, the caster cannot cast any other spells. A spell that requires concentration ends when the caster takes damage.
+
+\subsection{Schools}
+\index{Schools}\index{Casting attribute}
+\label{subsec:spell-schools}
+
+Every spell belongs to a school, which the appendix lists under \textit{Type}. The school determines the \textit{casting attribute}:
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{School} & \textbf{Casting attribute}\\
+\midrule
+Healing & Conscientiousness\\
+Damage & Strength\\
+Control & Willpower\\
+Transmutation & Deftness\\
+Illusion & Quickness\\
+Divination & Apprehension\\
+Abjuration & Logic\\
+Conjuration & Charm\\
+Enchantment & Attractiveness\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+If a spell modification of the \textit{School} category changes a spell's school, its casting attribute changes with it. An \textit{Energy Bolt} belongs to the Damage school and is cast with \textit{Strength}. Turned into a Control spell with the \textit{Control} modification, it is cast with \textit{Willpower} from then on.
+
+Spells that break other spells, such as many Abjuration spells, are known collectively as \textit{counter-magic}.
 
 \subsection{Origin}
 \index{Origin}
@@ -145,10 +173,11 @@ The origins of magic are:
     \item Necrology
     \item Mysticism
     \item Hermeticism
-    \item Necromancy
+    \item Spirit Summoning
     \item Demonology
     \item Astral Magic
-    \wbif{tirakan}{\item Lizard Folk Magic}{}
+    \wbif{tirakan,phasesix}{\item Lizard Folk Magick}{}
+    \wbif{tirakan}{\item Rune Magic}{}
     \item Chimerology
     \item Curses
 \end{itemize}
@@ -158,30 +187,56 @@ Magic academies usually devote themselves to one or more of the origins and clea
 Lizard magic is practiced exclusively by the lizard people and despised everywhere else.
 }{}
 
-\section{Spell templates}
-\index{Spell templates}
+\wbif{sternlos}{
+\subsection{Magic licence}
+\index{Magic licence}
+\label{subsec:magic-licence}
 
-Spell templates change the values of a spell, and can also add effects or completely change the behavior of the spell. Spell templates are divided into four categories:
+Anyone who wants to cast spells in the Union needs a \textit{magic licence} from the MÜV. Like a driving licence, it comes in classes:
+\begin{itemize}
+    \item Class H: household spells
+    \item Class G: commercial magic
+    \item Class K: combat and security spells, almost only granted to corporate mages
+\end{itemize}
+
+A class K licence also covers all spells of classes G and H, and a class G licence also covers those of class H.
+
+Spells that reach into a person's mind, erase their memories, force them to tell the truth or steer their will are only allowed with a \textit{special permit} from the MÜV on top of the licence.
+
+Some origins of magic cannot be licensed in any class: Sanguine Magic (Blood Magic), Demonology, Necrology, Black Magic, Chimerology and Curses. Anyone casting them commits a crime, even with a valid licence for other spells.
+
+For many spells, the appendix lists the class they require, whether they need a special permit, or that they are forbidden. A spell without this entry is forbidden if its origin is one of the forbidden origins. Every other spell requires the class that fits its effect, as decided by the game master.
+
+At ley line warning red, only mages with a class K licence may cast spells.
+}{}
+
+\section{Spell modifications}
+\index{Spell modifications}
+\label{sec:spell-modifications}
+
+Spell modifications change the values of a spell, and can also add effects or completely change the behavior of the spell. All spell modifications are listed in the appendix (see \cref{ch:appendix-spellmodifications}). They are divided into four categories:
 \begin{itemize}
     \item Basic: basic adjustments to spells.
     \begin{itemize}
-        \item Powerful spell (3 spell points): The power of the spell is increased by one.
+        \item Powerful spell (3 spell points): The strength of the spell is increased by one.
         \item Easy to Perform (5 spell points): The spell requires 1 arcana less, but at least 1 arcana.
         \item Twin spell (5 spell points): The spell affects one additional target. The effect is applied to all targets, and the spell costs 1 more arcana.
         \item Long Range (2 spell points): The range of the spell is increased by 20 meters.
         \item Fast Execution (3 spell points): The spell requires one less action, but at least 1 action.
         \item Duration of effect (3 spell points): The duration of the spell is doubled, and the spell costs 1 more arcana.
     \end{itemize}
-    \item Affinity (1 spell point): The element of the spell is changed. This initially has no effect in the game mechanics, but it can turn an acid spell into a fire spell, for example.
-    \item Shape (3 spell points): changes the shape of the spell, for example from a point to a sphere of certain diameter.
-    \item School (7 spell points): changes the school of the spell, for example to damage, control, transmutation or healing. In the appendix, a spell's school is listed under \textit{Type}.
+    \item Affinity (1 spell point): The element of the spell is changed, turning an ice spell into a fire spell, for example. The affinity sets the spell's damage type and only matters for resistances and weaknesses (see \cref{subsec:foes-resistances}).
+    \item Shape (3 spell points): changes the shape of the spell, for example from a ray to a sphere of a certain diameter. Some shapes cost more arcana, the sphere for instance costs 1 arcana more.
+    \item School (7 spell points): changes the school of the spell and with it the casting attribute, for example to damage, control, transmutation or healing. In the appendix, a spell's school is listed under \textit{Type}.
 \end{itemize}
 
-Spell templates can be added to any learned spell. To do this, note on the character sheet at the spell that it contains the special template, e.g. ``Simple Healing (Powerful Spell)''.
+Spell modifications can be added to any learned spell. To do this, note the modification next to the spell on the character sheet, e.g. ``Simple Healing (Powerful Spell)''.
 
-The basic spell templates only change values and can be added to a spell more than once. Affinity, shape and school replace a property of the spell instead, so a spell has at most one template of each of these categories. If a new template of the same category is added, it replaces the previous one.
+The basic spell modifications only change values and can be added to a spell more than once. Affinity, shape and school replace a property of the spell instead, so a spell has at most one modification of each of these categories. If a new modification of the same category is added, it replaces the previous one.
 
-With all its templates applied, a spell always requires at least 1 action and at least 1 arcana.
+Some spell modifications change the spell's arcana cost. The change is listed with the modification in the appendix.
+
+With all its modifications applied, a spell always requires at least 1 action and at least 1 arcana.
 
 \section{Forgetting spells}
 \index{Forgetting spells}
@@ -193,25 +248,38 @@ Just like learning spells, it is possible to forget spells with the necessary pe
 
 A spell can be cast if the character still has at least the arcana specified with the spell available.
 
-To cast a spell, the player casts on the \textit{Spell Casting} value specified with the spell. This value is made up of the character's \textit{Spell Casting} skill and the attribute refered to by the spell.
+To cast a spell, the player rolls as many dice as the \textit{Spell Casting} skill and the \textit{casting attribute} of the spell's school add up to. Bonus dice are added as usual.
 
-If the roll achieves at least one success, the spell is successful. For each success achieved, the \textit{Power of the spell} is now increased by one.
+\wbif{phasesix,sternlos}{Half of the character's \textit{biostrain} (rounded up) is added to the minimum roll of every casting roll (see \cref{ch:body_modifications}). Heavy armour raises it further (see \cref{sec:magic-armour}).}{}
+
+If the roll achieves at least one success, the spell is successful. For each success achieved, the \textit{strength of the spell} is now increased by one.
 
 The effect of the spell occurs as indicated in the description. The specified arcana cost is deducted from the character, even if the spell failed.
 
-\begin{quote}
-Luta wants to cast a simple heal. Her \textit{Spell Casting} value is 2, in the attribute \textit{Conscientiousness} (which is the attribute of the spell) she has 4. She thus has 6 dice available for casting the spell.
+\begin{pexample}[Example]
+Luta wants to cast \textit{Simple Healing}. The spell belongs to the Healing school, so its casting attribute is \textit{Conscientiousness}. Her \textit{Spell Casting} is 2 and her \textit{Conscientiousness} is 4, which gives her 6 dice for the spell.
 
-She rolls a result of 3,4,5,5,3,1. Thus, she has achieved 2 successes, which are added to the \textit{Power} of the spell. She thus heals 3 plus magic level wounds.
-\end{quote}
+She rolls 3, 4, 5, 5, 3, 1. That is 2 successes, which are added to the spell's \textit{strength} of 1. Simple Healing heals \textit{strength} plus \textit{magic level} wounds, so Luta heals 3 plus magic level wounds.
+\end{pexample}
+
+\subsection{Rituals}
+\index{Rituals}
+\label{subsec:rituals}
+
+A ritual is a long spell cast outside of combat. The appendix marks these spells with ``Ritual''. A ritual takes minutes to hours, and each of the spell's actions stands for one minute. A ritual with 15 actions therefore takes 15 minutes, and one with 1000 actions about 17 hours.
+
+Several casters can perform a ritual together. Each of them makes their own casting roll, and the successes of all rolls are added up. Side effects apply as usual to each individual roll. Everyone taking part must know the spell. The leader of the ritual pays the arcana cost, and the others can give any part of it from their own \textit{arcana}.
+
+If a ritual lasts longer than one hour, everyone taking part gains \textit{Exhausted 1} afterwards (see \cref{subsec:condition-exhausted}).
 
 \section{Side effects}
 \index{Side effects}
+\label{sec:side-effects}
 
-Magic is unstable, and side effects can occur. Whenever a spell roll shows exactly \textbf{two ones}, side effects occur, regardless of whether the spell succeeds or fails.
+Magic is unstable, and side effects can occur. Whenever a spell roll shows at least \textbf{two ones}, side effects occur, regardless of whether the spell succeeds or fails.
 \begin{itemize}
     \item The exact effects on the spell are in the hands of the game master. There can be small deviations from the description, but also a complete reversal.
-    \item Side effects affect magic storages. These have a chance to explode if there are side effects near them. If side effects occur in the immediate vicinity of a magic storage, a d6 is rolled for each arcana stored in the magic storage. The magic store loses one arcana for every 1 that is rolled. The explosion causes \textbf{3 hits of 2 wounds each and pierce 1} to all characters within 3 steps for each arcana. Cover and armor apply as usual.
+    \item Side effects affect magic storages. If side effects occur in the immediate vicinity of a magic storage, or a spell fails there, a d6 is rolled for each arcana stored in it. The storage loses one arcana for every 1 rolled, and that arcana explodes. For each arcana lost, the explosion causes \textbf{3 hits of 2 wounds each} to all characters within 3 paces. It counts as a single attack with \textbf{piercing 1}. Cover and armor apply as usual.
 \end{itemize}
 
 \section{Magic Duel}
@@ -223,20 +291,21 @@ If the duel is initiated by a mage, the challenged mage must agree to the duel o
 
 To adopt spells, no consent to a magical duel is required, the test is simply rolled.
 
-To perform a magical duel, both opponents cast on their \textbf{spellcasting ability}. The contestant with the most successes wins the duel. The loser takes the difference in successes direct wounds. Protection and cover do not prevent wounds in this case.
+To perform a magical duel, both opponents roll their \textit{Spell Casting} skill. If the duel is about a spell, both add that spell's \textit{casting attribute}. The contestant with the most successes wins the duel. The loser takes the difference in successes direct wounds. Protection and cover do not prevent wounds in this case.
 
 \section{Taking over other people's spells}
 \index{Taking over other people's spells}
 
-If a spell is active, it can be taken over by a mage. To do this, a \textbf{magic duel} is performed, whereby the mage casts against the \textbf{spellcasting value} of the mage who performed the spell. If the duel is successful, the spell is now under control of the taker, and can be \textbf{dropped}, for example.
+If a spell is active, another mage can take it over. To do this, a \textbf{magic duel} is held as an opposed roll, in which the mage taking over and the mage who cast the spell both roll \textit{Spell Casting} plus the spell's \textit{casting attribute}. If the mage taking over wins the duel, the spell is now under their control. They can then drop it, for example, which ends it at once.
 
 \section{Redirecting spells}
 \index{Redirecting spells}
 
-Own spells can be redirected as long as they are active. Redirecting a spell requires an action, and a roll on the \textbf{casting skill}. It costs 1 arcana to redirect a spell to another target. The target here must be a valid target for the spell. Thus, a spell with a range of 0 (touch) cannot be redirected to a distant target.
+Own spells can be redirected as long as they are active. Redirecting a spell requires an action and a roll of \textit{Spell Casting} plus the spell's \textit{casting attribute}. It costs 1 arcana to redirect a spell to another target. The target here must be a valid target for the spell. Thus, a spell with a range of 0 (touch) cannot be redirected to a distant target.
 
 \section{Magic and armor}
 \index{Magic and armor}
+\label{sec:magic-armour}
 
 Wearing armor does not directly hinder the casting of magic. Neither the material of the armor, nor the design of the armor type have any influence on the casting of spells. However, armor that greatly restricts the freedom of movement may cause difficulties in necessary gestures of execution.
 
@@ -285,7 +354,7 @@ Magic is an element that is not easy to comprehend. But if a being is granted th
 \subsection{Create a magic storage}
 \index{Create a magic storage}
 
-To create a magic storage, it is enough to touch the item in which \textit{Arcana} is to be stored and simply let the power flow into the item. The procedure takes as many hours as the character wants \textit{Arkana} to flow into the memory and is completely harmless. The \textit{arcana} is then subtracted from the character's \textit{arcana} and noted with the storage.
+To create a magic storage, it is enough to touch the item in which \textit{Arcana} is to be stored and simply let the power flow into the item. The procedure takes as many hours as the character wants \textit{arcana} to flow into the storage and is completely harmless. The \textit{arcana} is then subtracted from the character's \textit{arcana} and noted with the storage.
 
 Magic storages, like artifacts, are assigned an artifact level equal to the \textit{magic knowledge} of the creator.
 
@@ -299,13 +368,11 @@ A stranger can only use the magic storage if his \textit{magic knowledge} is equ
 \subsection{Dangers of the storages}
 \index{Dangers of the storages}
 
-Magic storages are unstable, they explode if there is magic instability near them. If a spell fails near a storage, the wearer of the storage casts on his \textit{magic knowledge}. If he achieves at least as many successes as the memory has \textit{Arcana}, an explosion is prevented. Otherwise, the storage explodes.
-
-When a storage explodes, it causes twice as many hits within 2D6 meters as \textit{Arcana} is stored in the storage. The explosion causes a bonus wound and both \textit{Burning 1} and \textit{Shocked 1}.
+Magic storages are unstable. If side effects occur near them, or a spell fails nearby, they can explode. How much arcana explodes and what damage the explosion does is described under side effects (see \cref{sec:side-effects}).
 \wbif{tirakan}{
 \section{The Aspects of Magic}\label{sec:die-aspekte-der-magie}
 
-Ever since magic has existed on Tirakan, aspects of magic have been used by the Gifted. Some of these aspects arose in the early ages and are still practiced in the centuries of play. Elemental Magic and Necromancy are among the oldest aspects. Demonology arose in the Third Age, followed later by Hermeticism and wizardry.
+Ever since magic has existed on Tirakan, aspects of magic have been used by the Gifted. Some of these aspects arose in the early ages and are still practiced in the centuries of play. Elemental Magic and Spirit Summoning are among the oldest aspects. Demonology arose in the Third Age, followed later by Hermeticism and wizardry.
 
 \subsection{Astral Magic}\label{subsec:astrale-magie}
 
@@ -333,9 +400,10 @@ Many lizard spells resemble rituals, although some are used spontaneously in bat
 
 The sources of Elemental Magic are Tirakan's elements and plants themselves. Spells of Elemental Magic are often possible only when the elementalist carries or has nearby a small amount of the relevant element. Elemental Magic is used, among others, by druids, elementalists, and rangers. It is practiced by mages close to nature, but is also popular among more academically trained mages.
 
-\subsection{Necromancy}\label{subsec:geisterbeschworungen}
+\subsection{Spirit Summoning}\label{subsec:geisterbeschworungen}
+\index{Spirit Summoning}
 
-Unlike Necrology, Necromancy is a form of magic that is not esteemed, but at least respected. Necromancers can communicate with the spirits of various beings of Tirakan and call them into the world. The spells are usually performed as longer rituals.
+Unlike Necrology, Spirit Summoning is a form of magic that is not esteemed, but at least respected. Necromancers can communicate with the spirits of various beings of Tirakan and call them into the world. The spells are usually performed as longer rituals.
 
 \subsection{Hermeticism}\label{subsec:hermetik}
 
@@ -356,7 +424,7 @@ One of the darkest forms of magic is Necrology, the animation and alteration of 
 
 \subsection{Rune Magic}\label{subsec:runenmagie}
 
-Another form of magic is the laying of magical runes. Spells are cast through certain rune formations. These spells usually fall within Necromancy, Elemental Magic, or Shamanism. Rune casters and rangers often master this kind of magic.
+Another form of magic is the laying of magical runes. Spells are cast through certain rune formations. These spells usually fall within Spirit Summoning, Elemental Magic, or Shamanism. Rune casters and rangers often master this kind of magic.
 
 \subsection{Sanguine Magic}\label{subsec:sanguine-magie}
 

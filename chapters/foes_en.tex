@@ -2,7 +2,7 @@
 \index{Foes}\index{Encounters}
 \label{ch:foes}
 
-% world-specific wording, set beforehand because \wbif adds spaces in running text
+% world-specific wording, set beforehand
 \wbif{tirakan}{\gdef\foesoloexamples{a dragon or a giant}}{}
 \wbif{nexus}{\gdef\foesoloexamples{a shoggoth or a battle tank}}{}
 \wbif{phasesix}{\gdef\foesoloexamples{a dragon, a battle tank or a beast from the deep}}{}
@@ -28,19 +28,31 @@ Every foe in the appendix has a block with its values. At the top are its name a
 
 \textit{Movement} is the distance in metres the foe covers with one action.
 
-\textit{Strength}, \textit{Dexterity} and \textit{Mind} are the dice for all rolls none of its actions cover: Strength for feats of strength and breaking free, Dexterity for initiative, dodging and climbing, Mind for perception and for resisting\wbif{nexus}{ alien powers}{ spells} and persuasion.
+\textit{Strength}, \textit{Dexterity} and \textit{Mind} are the dice for all rolls none of its actions cover: Strength for feats of strength and breaking free, Dexterity for initiative, quick reaction, dodging, parrying and climbing, Mind for perception and for resisting\wbif{nexus}{ alien powers}{ spells} and persuasion.
 
 A foe has 2 \textit{actions} per combat round, like a character, unless its block gives a different number. Actions, reactions and stealing actions with destiny dice follow the rules in \cref{ch:combat}.
 
 \wbif{phasesix,nexus}{
-\textit{Stress} shows, in the form ``1/2'', how much stress meeting the foe causes on a passed and on a failed stress test (see \cref{ch:horror}).\wbif{phasesix}{ When playing without the Horror extension, a foe's stress values and all of its effects that cause stress are ignored.}{}
+\textit{Stress} shows, in the form ``1/2'', how much stress meeting the foe causes on a passed and on a failed stress test (see \cref{ch:horror}). A ``--'' for stress means that meeting the foe causes no stress and calls for no stress test.\wbif{phasesix}{ When playing without the Horror extension, a foe's stress values and all of its effects that cause stress are ignored.}{}
 }{}
 
 \subsection{Opposed rolls}
 \index{Foes!opposed rolls}\index{Opposed roll}
 \label{subsec:foes-opposed}
 
-If an action calls for a roll on \textit{Strength}, \textit{Dexterity} or \textit{Mind}, these are the foe's own values, and it comes to an opposed roll. The foe rolls as many dice as its value, and the character rolls on the matching attribute: \textit{Strength} against Strength, \textit{Deftness} or \textit{Dodge} against Dexterity, and \textit{Willpower} against Mind. Whoever has more successes prevails, and on a tie the defender wins. The same applies when a character tries something against a foe that the foe resists with one of its values, such as holding it down or knocking it over.
+If an action calls for a roll on \textit{Strength}, \textit{Dexterity} or \textit{Mind}, these are the foe's own values, and this is an opposed roll. The foe rolls as many dice as its value, and the character rolls on the matching attribute: \textit{Strength} against Strength, \textit{Deftness} or \textit{Dodge} against Dexterity, and \textit{Willpower} against Mind. Whoever has more successes prevails, and on a tie the defender wins. The same applies when a character tries something against a foe that the foe resists with one of its values, such as breaking free from its grip (see the \textit{Grappled} condition in \cref{ch:wounds}). Grappling and knocking down, on the other hand, are attacks that the foe defends against like any melee attack (see \cref{subsec:grapple} and \cref{subsec:knock-down}).
+
+\subsection{Defence}
+\index{Foes!defence}\index{Foes!dodge}\index{Foes!parry}
+\label{subsec:foes-defence}
+
+A foe defends itself with its \textit{Dexterity}. It dodges, parries and gets a quick reaction by the same rules as a character (see \cref{ch:combat}), but always rolls on Dexterity. Dodging and parrying are reactions, and each costs the foe one saved action.
+\begin{denseitemize}
+    \item \textit{Dodge}: The foe can dodge a melee attack it is aware of. The minimum roll is increased by the attacker's number of hits. With at least one success, it dodges the whole attack.
+    \item \textit{Parry}: The foe can only parry a melee attack if it has a melee action of its own, such as a sword stroke or a swipe of its claws. Each success removes one hit, and it can only remove critical hits with critical successes.
+    \item \textit{Quick reaction}: At the start of a fight, the foe rolls on Dexterity instead of Apprehension. On a success, it gets a quick reaction.
+\end{denseitemize}
+Hordes can neither dodge nor parry (see \textit{\nameref{subsec:foes-swarms}}).
 
 \subsection{Protection}
 \index{Foes!protection}\index{Protection!foes}
@@ -53,9 +65,39 @@ A foe without protection has no protection pool. Its armour, carapace or tough h
 Only a few large foes have protection, such as a leader in heavy armour or an armoured solo. Minions, hordes and most standard foes have none. For every hit the GM decides which unit of protection to cross off, and with ten foes this noticeably slows the fight. Protection also costs points in the budget (see \textit{\nameref{subsec:foes-adjustments}}), and for an ordinary foe more wounds achieve the same with less bookkeeping. The table under \textit{\nameref{sec:foes-tiers}} shows how much protection a foe has at most.
 
 \subsection{Resistances and weaknesses}
-\index{Foes!resistances}\index{Foes!weaknesses}
+\index{Foes!resistances}\index{Foes!weaknesses}\index{Damage types}
+\label{subsec:foes-resistances}
 
-Resistances and weaknesses name a type of damage or an effect, such as ``Fire'', ``Cold'' or ``Steal actions''. Against a resistance, each hit of that type causes one wound less, and the foe gets no condition from that attack. For an effect such as ``Steal actions'', the effect does not work at all. Against a weakness, each hit of that type causes one wound more. A weakness like ``Cold'' can also mean that the foe slows down in the cold. If its description says so, the description applies.
+Resistances and weaknesses name a type of damage or an effect, such as ``Fire'', ``Cold'' or ``Steal actions''.
+
+Against a resistance, only half the hits of that type count. Critical and normal hits are halved separately, each rounded down. One hit becomes none, four hits become two, and three normal hits plus one critical hit leave one normal hit. Halve the hits after cover, dodging and parrying have prevented theirs, and before \textit{protection}. If no hit is left after halving, \textit{Force} has no effect either. The foe also gets no conditions of that type. Against a weakness, each hit of that type causes one wound more. A weakness like ``Cold'' can also mean that the foe slows down in the cold. If its description says so, the description applies.
+
+Weapons cause \textit{Physical Damage} unless a keyword or an effect of the weapon names another type. Conditions such as \textit{Burning} cause damage of their own type. The damage types are:
+\begin{denseitemize}
+    \item \textit{Physical Damage}: blows, cuts, shots, bites, falls and the blast wave of explosions. The \textit{Bleeding} condition belongs to it.
+    \item \textit{Fire}: flames, embers and great heat. The \textit{Burning} condition belongs to it.
+    \item \textit{Cold}: frost, ice and freezing wind.
+    \item \textit{Light}: sunlight, glaring light and attacks that work through light.
+    \item \textit{Water}: splashes, jets of water, waves and being held under.
+\wbif{nexus}{    \item \textit{Magic}: supernatural powers, such as those of artefacts or paranormal beings.}{    \item \textit{Magic}: spells whose affinity belongs to none of the other damage types (see below), and other magical effects.}
+    \item \textit{Shock}: electricity and lightning. The \textit{Shocked} condition belongs to it.
+    \item \textit{Poison}: poisons and toxic gases. The \textit{Poisoned} condition belongs to it.
+\end{denseitemize}
+
+\wbif{nexus}{}{
+A spell's damage type follows from its affinity:
+\begin{denseitemize}
+    \item Fire: \textit{Fire}
+    \item Ice: \textit{Cold}
+    \item Water: \textit{Water}
+    \item Light: \textit{Light}
+    \item Energy: \textit{Shock}
+    \item any other affinity: \textit{Magic}
+\end{denseitemize}
+If a spell modification changes the affinity, the damage type changes with it.
+}
+
+``Steal actions'' is an effect and belongs to no damage type. If a foe resists it, destiny dice cannot steal its actions. If it is weak against it, it loses two actions for every destiny die that steals one of its actions. The character still gains only one.
 
 \subsection{Actions}
 \index{Foes!actions}
@@ -65,13 +107,30 @@ Every action in the block has a number in a coloured box. It is the number of di
 If an action names the \textit{burst} attack mode, the two extra dice are already included in the number in the box.
 }
 \wbif{nexus}{}{
-Foes have no spell lists. A spellcasting foe has an action ``Cast spell: \textit{spell name}'' instead, with a number in the box like any other action. The successes of that roll are the spell's \textit{power}, the value the formulas in the spell description work with (see \cref{ch:magic}). A foe needs no arcana for it, and casting costs one action like any other action. If the foe may only cast a limited number of times, for example once per round, the action's text says so.
+Foes have no spell lists. A spellcasting foe has an action ``Cast spell: \textit{spell name}'' instead, with a number in the box like any other action. As when a character casts, each success of that roll increases the spell's \textit{strength} by one, starting from the strength given in the spell description. The spell's formulas work with this strength (see \cref{ch:magic}). It has nothing to do with the foe's \textit{Strength} value. A foe needs no arcana for it, and casting costs one action like any other action. If the foe may only cast a limited number of times, for example once per round, the action's text says so.
 }
 
 \subsection{Role and tier}
 \index{Foes!role}\index{Foes!tier}
 
-The \textit{role} says which job the foe has in an encounter (see \textit{\nameref{sec:foes-roles}}). The \textit{tier} says which group it is made for (see \textit{\nameref{sec:foes-tiers}}). For minions and hordes, the \textit{group} gives the number of creatures one entry describes.
+The \textit{role} says which job the foe has in an encounter (see \textit{\nameref{sec:foes-roles}}). The \textit{tier} says which group it is made for (see \textit{\nameref{sec:foes-tiers}}). For minions and hordes, the \textit{group} gives the number of creatures one entry describes. In the budget, each minion counts on its own, and a horde counts as one foe (see \textit{\nameref{subsec:foes-costs}}).
+
+\subsection{Type}
+\index{Foes!type}\index{Foe types}
+\label{subsec:foes-types}
+
+Every foe belongs to a type, and the appendix sorts the foes by it. Abilities, equipment and features can refer to a type, such as an ability that only works on animals. The types are:
+\begin{denseitemize}
+\wbif{phasesix,nexus}{    \item \textit{Alien}: creatures from other worlds, such as the Mi-Go.}{}
+\wbif{phasesix,tirakan,sternlos}{    \item \textit{Magical}: creatures born of magic or brought to life by it, such as elementals and golems.}{}
+\wbif{phasesix,nexus,sternlos}{    \item \textit{Mechanical}: machines such as drones, robots, guns and vehicles.}{}
+    \item \textit{Human}: people, from the henchman to the captain.
+\wbif{phasesix,nexus,tirakan}{    \item \textit{Paranormal}: ghosts, shadows and other apparitions.}{}
+\wbif{phasesix,sternlos}{    \item \textit{Program}: defence programs in networks (see \textit{\nameref{sec:foes-programs}}).}{}
+    \item \textit{Animal}: animals, from the eagle to the elephant.
+\wbif{phasesix,nexus,tirakan}{    \item \textit{Undead}: the dead who have risen again, such as skeletons, zombies and vampires.}{}
+\wbif{phasesix,tirakan}{    \item \textit{People}: members of peoples other than humans, such as lizards and minotaurs.}{}
+\end{denseitemize}
 
 \subsection{Motives and tactics}
 \index{Foes!motives and tactics}
@@ -84,7 +143,7 @@ One sentence says what the foe wants and how it fights, for example ``protects t
 Features are abilities without a roll of their own, their text says what happens. There are three kinds:
 \begin{denseitemize}
     \item \textit{Passive}: always applies and costs no action, such as ``Pack tactics'' or ``Crumbles in light''.
-    \item \textit{Action}: costs one action in the foe's own combat round, such as ``Calls for reinforcements''.
+    \item \textit{Action}: costs one action in the foe's own turn, such as ``Calls for reinforcements''.
     \item \textit{Reaction}: costs a saved action and follows the rules for reactions, such as ``Counterattack''.
 \end{denseitemize}
 
@@ -137,7 +196,7 @@ Leaders direct the other foes, give them actions or call for reinforcements. Whe
 \subsection{Solo}
 \index{Roles!solo}
 
-A solo is a foe for the whole group, such as \foesoloexamples. It has many wounds and more actions than other foes. Because destiny dice would otherwise take its round away too easily, it needs at least three actions or a resistance to ``Steal actions''. Many solos have a feature that takes effect once they have lost half their wounds, such as a frenzy or a call for reinforcements.
+A solo is a foe for the whole group, such as \foesoloexamples. It has many wounds and more actions than other foes. Because destiny dice would otherwise take away its whole turn too easily, it needs at least three actions or a resistance to ``Steal actions''. Many solos have a feature that takes effect once they have lost half their wounds, such as a frenzy or a call for reinforcements.
 
 \subsection{Social}
 \index{Roles!social}
@@ -164,7 +223,7 @@ A foe's tier shows which group it is a fair opponent for. The group's tier follo
 \end{tabular}
 \end{center}
 
-Wounds and dice are guidelines for a standard foe and its main attack. Protection is the upper limit for the few foes that have any. New characters start with 20 reputation and gain 5 to 10 per session, so a group reaches tier 2 after about five to eight sessions. With each tier, wounds rise by half and the main attack gains two dice. The other roles differ from these values, as the table under \textit{\nameref{subsec:foes-costs}} shows.
+Wounds and dice are guidelines for a standard foe and its main attack. Protection is the upper limit for the few foes that have any. New characters start with 20 reputation and gain 5 to 10 per session, so a group reaches tier 2 after about four to seven sessions. With each tier, wounds rise by half and the main attack gains two dice. The other roles differ from these values, as the table under \textit{\nameref{subsec:foes-costs}} shows.
 
 Most foes in the appendix are at tier 1 or 2.\wbif{nexus}{ A wolf with 7 dice for its bite is a tier 1 standard foe.}{}\wbif{sternlos}{ A security robot with 8 wounds and 7 dice for its stun gun is a tier 1 standard foe.}{}\wbif{phasesix,tirakan}{ A lizard warrior with 8 wounds and 6 dice for its spear is a tier 1 standard foe, and so is a wolf.}{}
 
@@ -197,10 +256,10 @@ Five minions stand close together. A character strikes with an axe and scores th
 
 \begin{denseitemize}
     \item A horde is a single foe with one wounds value, one initiative and one figure on the map. It takes up as much space as fits the creatures, usually two to four metres across.
-    \item When it refreshes its actions at the start of its combat round, check its wounds. If it has lost half of its wounds or more, it only has half the actions from its block (rounded up).
+    \item When it refreshes its actions at the start of its turn, check its wounds. If it has lost half of its wounds or more, it only has half the actions from its block (rounded up).
     \item Each attack of a horde hits one target within its space or right next to it.
     \item Explosions and other attacks that hit an area cause one wound more per hit against a horde.
-    \item Knockout attack, disarming attack and coup de grâce do not work on a horde, nor do the conditions \textit{Unconscious}, \textit{Bleeding}, \textit{Shocked} and \textit{Dying}. \textit{Burning} and \textit{Poisoned} work as usual.
+    \item Knockout attack, disarming attack, grapple, knock down and coup de grâce do not work on a horde, nor do the conditions \textit{Prone}, \textit{Unconscious}, \textit{Bleeding}, \textit{Grappled}, \textit{Shocked} and \textit{Dying}. \textit{Burning} and \textit{Poisoned} work as usual.
     \item A horde cannot parry or dodge.
 \end{denseitemize}
 
@@ -253,7 +312,7 @@ The table gives the cost of each role and guideline values for a tier 1 foe. Who
 \end{tabular}
 \end{center}
 
-Two minions together cost one point.
+Minions are bought one by one, even if their entry gives a group. Two minions together cost one point. Add up the points for all minions in an encounter and round up, so five minions cost three points. A horde costs its points only once, however many creatures it has.
 
 \subsection{Tier and adjustments}
 \index{Encounters!adjustments}
@@ -310,15 +369,15 @@ Motives and tactics: the incident commander is to hold the warehouse until reinf
 \end{pexample}
 }{}
 
-\wbif{tirakan}{}{
+\wbif{phasesix,sternlos}{
 \section{Programs and ICE}
 \index{Foes!programs}\index{ICE}\index{Programs}
 \label{sec:foes-programs}
 
 Networks, buildings and devices are protected by defence programs, \textit{ICE} for short. They belong to the foe type \textit{program} and appear in the same scene as the other foes. In augmented reality they look like glowing figures among the guards.
 
-The normal combat rules apply to ICE with two exceptions. Weapons do not hit ICE, and only someone connected to the network through a datajack or a similar device can attack it.\wbif{sternlos}{ The roll uses the knowledge \textit{Hacking} (see \cref{subsec:hacking}).}{} In return, ICE does not attack bodies but drones, networked body modifications and the nerves of those connected to it. If it hits someone with networked body modifications, it can switch off one of them until the next \textit{rest} instead of inflicting a wound (see \cref{subsec:networked-modifications}).
-}
+The normal combat rules apply to ICE with two exceptions. Weapons do not hit ICE, and only someone connected to the network through a datajack or a similar device can attack it. The roll uses the knowledge \textit{Hacking} (see \cref{subsec:hacking}). In return, ICE does not attack bodies but drones, networked body modifications and the nerves of those connected to it. If it hits someone with networked body modifications, it can switch off one of them until the next \textit{rest} instead of inflicting a wound (see \cref{subsec:networked-modifications}).
+}{}
 
 \section{Foes instead of non-player characters}
 \index{Foes!and non-player characters}\index{Non-player characters}

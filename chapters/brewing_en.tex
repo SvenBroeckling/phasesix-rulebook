@@ -2,83 +2,132 @@
 \index{Synthesis}\index{Brewing}
 \label{ch:brewing}
 
+% world-specific wording, set beforehand
+\wbif{tirakan}{\gdef\brewknowledge{Potions, salves and elixirs are brewed with the knowledge \textit{Alchemy}.}}{\gdef\brewknowledge{Potions and elixirs are brewed with the knowledge \textit{Alchemy}, while drugs, serums and other chemical substances are made with the knowledge \textit{Chemistry}.}}
+\wbif{tirakan}{\gdef\brewinstructions{a recipe, a copy from a guild book, or comparable notes}}{\gdef\brewinstructions{a recipe, a chemical formula, a blueprint, or comparable notes}}
+\wbif{tirakan}{\gdef\brewbadconditions{on a rocking cart}}{\gdef\brewbadconditions{in a moving getaway car}}
+\wbif{tirakan}{\gdef\brewchaos{The thick of battle}}{\gdef\brewchaos{Active gunfire}}
+\wbif{tirakan}{\gdef\brewbond{alchemical}}{\gdef\brewbond{chemical or mystical}}
+\wbif{tirakan}{\gdef\brewinversion{A healing potion causes wounds, or a fire potion freezes everything around it.}}{\gdef\brewinversion{A healing serum causes wounds, or an explosive freezes the area.}}
+
 \begin{multicols}{2}
 
+\wbif{tirakan}{
+Mixing herbs, boiling tinctures, and distilling essences is precise and often dangerous work. To represent this process dynamically at the table, use a structured procedure in which circumstances, equipment, and missing ingredients directly affect the crafting roll.
+}{
 Mixing chemicals, boiling tinctures, and creating experimental serums is precise and often dangerous work. To represent this process dynamically at the table, use a structured procedure in which circumstances, equipment, and missing components directly affect the crafting roll.
+}
 
 The procedure is resolved in the following steps:
 \begin{itemize}
-    \item \textbf{Determine bonuses and penalties}: Determine the skill, the formula's difficulty, and any modifiers from the environment, equipment, and substituted components.
+    \item \textbf{Determine bonuses and penalties}: Determine the knowledge and skill, the formula's difficulty, and any modifiers from the environment, equipment, and substituted components.
     \item \textbf{Crafting roll}: Roll the calculated dice pool against the resulting minimum roll.
     \item \textbf{Evaluate successes}: Check whether the required number of successes has been reached.
     \item \textbf{Quality or mishap}: Optionally resolve high quality, failures, and dangerous side effects.
 \end{itemize}
 
-\section{The Skill}
-\index{Skill!brewing}
+\section{The Crafting Roll}
+\index{Crafting roll}\index{Brewing!crafting roll}
+\label{sec:brewing-roll}
 
-Creating substances is based on the skill that best fits the setting and the specific substance. Usually this is \textit{Chemistry} or \textit{Alchemy}.
+To make a substance, the character rolls a \textit{knowledge} together with the skill that knowledge belongs to (see \cref{ch:character}). The number of dice is the knowledge value plus the skill value. \brewknowledge
 
-In fantasy settings, a formula can often be created with \textit{Alchemy} or \textit{Nature}. In modern or futuristic settings, \textit{Chemistry}, \textit{Nature}, or \textit{Medicine} are usually appropriate.
+If a character lacks the required knowledge, they may use a related knowledge if the game master allows it. The game master decides whether another knowledge is logically applicable.
 
-If a character lacks the primarily required expertise, they may use a related skill if the game master allows it. The character then suffers a penalty of \textbf{-2 dice}. The game master decides whether an alternative skill is logically applicable.
-
+\wbif{tirakan}{
 \begin{pexample}[Example]
-The street doc Patch has no skill in \textit{Chemistry} or \textit{Nature}, but has a value of 5 in \textit{Medicine}. He tries to build a makeshift smoke bomb from household materials to escape a corporate squad.
+The herbalist Ilsa has neither \textit{Alchemy} nor any other brewing knowledge, but she does have the knowledge \textit{Medicine}, which gives her 5 dice together with its skill. She tries to mix a smoke pot from lamp oil and dried herbs to escape the city watch.
 
-The game master allows \textit{Medicine}, because Patch has a rudimentary understanding of chemical reactions. Since he is improvising outside his field, he suffers a penalty of \textbf{-2 dice}. Instead of rolling 5 dice, Patch rolls only 3 dice for this crafting roll.
+The game master allows \textit{Medicine}, because Ilsa knows which herbs give off thick smoke when burned. So Ilsa rolls her 5 dice from \textit{Medicine} and its skill for this crafting roll.
 \end{pexample}
+}{
+\begin{pexample}[Example]
+The street doc Patch has neither \textit{Chemistry} nor \textit{Alchemy}, but he does have the knowledge \textit{Medicine}, which gives him 5 dice together with its skill. He tries to build a makeshift smoke bomb from household materials to escape a corporate squad.
+
+The game master allows \textit{Medicine}, because Patch has a rudimentary understanding of chemical reactions. So Patch rolls his 5 dice from \textit{Medicine} and its skill for this crafting roll.
+\end{pexample}
+}
 
 \section{Formulas and Recipes}
 \index{Formulas}\index{Recipes}
 
-Every project requires instructions: a recipe, a chemical formula, a blueprint, or comparable notes. If the requirements are not followed, failure is possible. All formulas are divided into difficulty levels that determine the minimum roll and the required successes.
+Every project requires instructions: \brewinstructions. If the requirements are not followed, failure is possible.
 
-Since the usual minimum roll in \trans{book_title} is 5+, higher levels often require exploding dice and critical successes.
+The recipes are listed in the appendix (see \cref{ch:appendix-recipes}). Each recipe gives its difficulty, its ingredients and its \textit{yield}. The yield is the number of doses a successful crafting roll produces.
+
+\wbif{tirakan}{
+\subsection{Weights and Measures}
+\index{Weights and measures}\index{Oth}\index{Stone (weight)}
+
+Tirakan's recipes measure every ingredient by weight, liquids included. The smallest unit is the \textit{Oth}, which weighs about one gram. Ten Oth make a \textit{Gran}, a hundred Gran make a \textit{stone}, and a stone weighs about one kilogram. For water and similarly thin liquids, one Oth is about one millilitre.
+}{}
+
+\subsection{Difficulty}
+\index{Difficulty!recipes}
+
+All formulas are divided into difficulty levels. The level raises the character's own minimum roll and sets how many successes the crafting roll needs. Critical successes count from an 11 on a die, as usual (see \cref{ch:rolls}).
 
 \begin{center}
 \begin{tabular}{@{}lll@{}}
 \toprule
-\textbf{Level} & \textbf{MR} & \textbf{Successes}\\
+\textbf{Level} & \textbf{Minimum roll} & \textbf{Successes}\\
 \midrule
-Easy & 5+ & 1\\
-Medium & 8+ & 2\\
-Hard & 11+ & 4\\
+Simple & +0 & 1\\
+Medium & +1 & 2\\
+Difficult & +2 & 3\\
 \bottomrule
 \end{tabular}
 \end{center}
 
+\wbif{tirakan}{
 \begin{pexample}[Example]
-The agent Bettina attempts to synthesize a difficult truth serum. The table sets a minimum roll of 11+ and requires 4 successes.
+The guild alchemist Jorinde brews a difficult potion of truth. Her minimum roll is 5+, the Difficult level raises it by 2 to 7+, and she needs 3 successes.
 
-Bettina rolls 5 dice. With normal rolls she can achieve no more than a 6. She therefore depends on several of her dice exploding to reach results of 11 or higher and collect the required successes.
+Jorinde rolls 5 dice. She can only reach a 7 with an exploding 6, so every 6 she rolls again counts as a success. If the second roll shows a 5 or more, the die totals at least 11 and is a critical success worth two successes.
 \end{pexample}
+}{
+\begin{pexample}[Example]
+The agent Bettina attempts to synthesize a difficult truth serum. Her minimum roll is 5+, the Difficult level raises it by 2 to 7+, and she needs 3 successes.
+
+Bettina rolls 5 dice. She can only reach a 7 with an exploding 6, so every 6 she rolls again counts as a success. If the second roll shows a 5 or more, the die totals at least 11 and is a critical success worth two successes.
+\end{pexample}
+}
 
 \section{Equipment and Environment}
 \index{Equipment and Environment}
 
 An expert is also defined by their surroundings and their tools. Equipment changes the minimum roll and sometimes the dice pool.
 
+\wbif{tirakan}{
 \begin{itemize}
-    \item \textbf{High-end laboratory (-3 MR)}: State-of-the-art analysis, perfect tools, or a magical nexus. This is where the impossible becomes possible.
+    \item \textbf{Master laboratory (-3 MR)}: The laboratory of an alchemists' guild with an athanor, alembics of the finest glass and a collection of rare reagents, or a place with a high magic level. Here even recipes that are hardly feasible otherwise succeed.
+    \item \textbf{Alchemist's workshop (-2 MR)}: Solid, permanent equipment, such as crucibles, an alembic, a distilling furnace and scales.
+    \item \textbf{Travel case (-1 MR)}: A leather case with vials, a small alembic and a mortar for herbalists, field surgeons and adventurers.
+    \item \textbf{Basic equipment (+/-0 MR)}: Mortar and pestle, a cauldron over the fire and a few vials.
+    \item \textbf{Improvised (+1 MR, -2 dice)}: A cooking pot, clay shards, bare hands.
+\end{itemize}
+}{
+\begin{itemize}
+    \item \textbf{High-end laboratory (-3 MR)}: State-of-the-art analysis, perfect tools, or a magical nexus. Here even recipes that are hardly feasible otherwise succeed.
     \item \textbf{Standard laboratory (-2 MR)}: Solid stationary equipment, such as crucibles, centrifuges, or fume hoods.
     \item \textbf{Mobile field kit (-1 MR)}: A compact case for agents, field researchers, or adventurers.
-    \item \textbf{Basic equipment (+/-0 MR)}: Mortar, small burner, or simple test tubes. The absolute minimum.
-    \item \textbf{Improvised (+1 MR, -2 dice)}: Makeshift jars, hollow tubes, bare hands. A sure recipe for disaster.
+    \item \textbf{Basic equipment (+/-0 MR)}: Mortar, small burner, or simple test tubes.
+    \item \textbf{Improvised (+1 MR, -2 dice)}: Makeshift jars, hollow tubes, bare hands.
 \end{itemize}
+}
 
 The environment changes the dice pool:
 \begin{itemize}
     \item \textbf{Laboratory calm (+1 die)}: Absolute quiet, no time pressure.
     \item \textbf{Normal conditions (+/-0 dice)}: Clean workplace, stable table.
-    \item \textbf{Adverse conditions (-1 die)}: Knee-deep in mud, in a moving getaway car, or in a hurry.
-    \item \textbf{Chaos (-2 dice)}: Active gunfire, collapsing ruins, or extreme time pressure.
+    \item \textbf{Adverse conditions (-1 die)}: Knee-deep in mud, \brewbadconditions{}, or in a hurry.
+    \item \textbf{Chaos (-2 dice)}: \brewchaos, collapsing ruins, or extreme time pressure.
 \end{itemize}
 
 \begin{pexample}[Example]
-Toria hastily tries to mix an experimental antidote while enemies are already breaking down the barricaded door. She uses a mobile field kit and lowers the minimum roll by 1.
+\wbif{tirakan}{Toria hastily tries to mix an antidote while enemies are already breaking down the barricaded door. She uses a travel case and lowers the minimum roll by 1.}{Toria hastily tries to mix an experimental antidote while enemies are already breaking down the barricaded door. She uses a mobile field kit and lowers the minimum roll by 1.}
 
-The game master treats the situation as \textit{chaos}, however, and subtracts 2 dice from Toria's dice pool. A medium recipe (MR 8+, 2 successes) is therefore rolled at MR 7+ with a dice pool reduced by 2 dice.
+The game master treats the situation as \textit{chaos}, however, and subtracts 2 dice from Toria's dice pool. Toria's minimum roll is 5+. A medium recipe raises it to 6+, and her equipment brings it back down to 5+. Toria therefore needs 2 successes on 5+ and rolls with a dice pool reduced by 2 dice.
 \end{pexample}
 
 \section{Substitution}
@@ -118,7 +167,7 @@ If the roll achieves at least twice as many successes as the difficulty level re
     \item \textbf{1-2, Intensification}: The effect lasts twice as long or is 50\% more effective.
     \item \textbf{3-4, Purity}: The substance has no side effects and does not strain the organism.
     \item \textbf{5, Efficiency}: The effect occurs immediately and without delay.
-    \item \textbf{6, Masterpiece}: Maximum effect. The consumer also gains a permanent bonus of \textbf{+1 die} on their next relevant roll.
+    \item \textbf{6, Masterpiece}: Maximum effect. The consumer also gains a \textbf{bonus die} on their next roll that fits the substance's effect.
 \end{itemize}
 
 \subsection{Failure and Catastrophe}
@@ -127,16 +176,16 @@ If the roll achieves at least twice as many successes as the difficulty level re
 If the roll shows more ones than actual successes, the check is a mishap, even if the required successes were technically reached. The game master rolls 1d6 to determine the extent of the failure:
 
 \begin{itemize}
-    \item \textbf{1-2, Instability}: The chemical or mystical bond dissolves. The substance loses its effect after 24 hours at the latest and becomes toxic or useless.
+    \item \textbf{1-2, Instability}: The \brewbond{} bond dissolves. The substance loses its effect after 24 hours at the latest and becomes toxic or useless.
     \item \textbf{3-4, Side effect}: Sloppy work. Emerging nausea causes a penalty of \textbf{-1 die} on all of the consumer's rolls for one hour.
-    \item \textbf{5, Inversion}: The substance has exactly the opposite effect. A healing serum causes wounds, or an explosive freezes the area.
-    \item \textbf{6, Catastrophe}: Explosive expansion. The container explodes immediately when filled or moved and causes damage in the immediate area, for example 1d6 damage.
+    \item \textbf{5, Inversion}: The substance has exactly the opposite effect. \brewinversion
+    \item \textbf{6, Catastrophe}: Explosive expansion. The container explodes immediately when filled or moved and causes, for example, \textbf{1d6 hits} in the immediate area.
 \end{itemize}
 
 \begin{pexample}[Example]
-The survivalist Garik mixes a simple elixir (MR 5+, 1 success) and rolls 4 dice. The result shows a 5 and therefore one success. The remaining three dice, however, come up 1, 1, and 1.
+The survivalist Garik mixes a simple elixir. His minimum roll is 5+, the Simple level leaves it unchanged, and he needs one success. Garik rolls 4 dice. The result shows a 5 and therefore one success. The remaining three dice, however, come up 1, 1, and 1.
 
-Since Garik rolled three ones but only one success, the roll is a mishap. The game master rolls 1d6 on the mishap table and gets a 3. The potion is finished and works, but when opened it releases a caustic gas cloud that gives Garik a penalty of \textbf{-1 die} on all rolls for one hour.
+Since Garik rolled three ones but only one success, the roll is a mishap. The game master rolls 1d6 on the mishap table and gets a 3. The elixir is finished and works, but it was brewed carelessly. When Garik's companion drinks it the next morning, she feels sick and suffers a penalty of \textbf{-1 die} on all rolls for one hour.
 \end{pexample}
 
 \section{The Golden Rule}

@@ -2,36 +2,67 @@
 \index{Vehicles}\index{Drones}
 \label{ch:vehicles}
 
-% world-specific wording, set beforehand because \wbif adds spaces in running text
+% world-specific wording, set beforehand
 \wbif{phasesix}{\gdef\vehintrostart{The ``Vehicles and Drones'' extension brings}}{\gdef\vehintrostart{This chapter brings}}
 \wbif{sternlos}{
     \gdef\vehintrolist{cars, motorcycles, boats, aircraft and drones}
     \gdef\vehtypes{ground, air, water or drone}
-    \gdef\vehdrives{combustion, electricity or hydrogen}
-    \gdef\vehtempoone{bicycle, rowing boat}
-    \gdef\vehtempotwo{cargo drone}
-    \gdef\vehtemposix{jet aircraft}
-    \gdef\vehknowledge{Aircraft also require the knowledge \textit{Aeronautics} and ships \textit{Seafaring}.}
+    \gdef\vehdrives{muscle power, combustion, electricity or hydrogen}
+    \gdef\vehtemporows{%
+        1 & bicycle, rowing boat \\
+        2 & cargo drone \\
+        3 & city car, van, motorboat, delivery drone \\
+        4 & motorcycle, sports car, helicopter, camera drone \\
+        5 & racing bike, speedboat, combat drone, maglev train \\
+        6 & jet aircraft \\}
+    \gdef\vehknowledge{Every aircraft, helicopters included, also requires the knowledge \textit{Aeronautics}, and every watercraft down to a rowing boat or raft requires \textit{Seafaring}.}
     \gdef\vehfuel{electricity, diesel or hydrogen}
+    \gdef\vehnofuel{Rowing boats, canoes and rafts have no gauge, as they run on muscle power.}
     \gdef\vehlargetitle{Large vehicles}
     \gdef\vehengineering{Every success holds off one effect from the damage table for one round.}
+    \gdef\vehdronerow{Delivery drone & drone & $+1$ & 3 & 3 & none & 2 & 3 & 0 \\}
     \gdef\vehextrarows{}
-}{
+}{}
+\wbif{nexus}{
+    \gdef\vehintrolist{cars, motorbikes, helicopters, boats and drones}
+    \gdef\vehtypes{ground, air, water or drone}
+    \gdef\vehdrives{muscle power, combustion or electricity}
+    \gdef\vehtemporows{%
+        1 & rowing boat, raft \\
+        2 & truck, outrigger canoe \\
+        3 & small car, off-road vehicle, van \\
+        4 & saloon, motorbike, helicopter \\
+        5 & speedboat, combat drone \\}
+    \gdef\vehknowledge{Every aircraft, helicopters included, also requires the knowledge \textit{Aeronautics}, and every watercraft down to a rowing boat or raft requires \textit{Seafaring}.}
+    \gdef\vehfuel{petrol, diesel or electricity}
+    \gdef\vehnofuel{Rowing boats, canoes and rafts have no gauge, as they run on muscle power.}
+    \gdef\vehlargetitle{Large vehicles}
+    \gdef\vehengineering{Every success holds off one effect from the damage table for one round.}
+    \gdef\vehdronerow{}
+    \gdef\vehextrarows{}
+}{}
+\wbif{phasesix}{
     \gdef\vehintrolist{cars, carriages, ships, drones and spaceships}
     \gdef\vehtypes{ground, air, water, space or drone}
     \gdef\vehdrives{muscle power and draught animals, wind, combustion, electricity, hydrogen or reactor}
-    \gdef\vehtempoone{bicycle, ox cart, rowing boat}
-    \gdef\vehtempotwo{carriage, riding horse, sailing ship, cargo drone}
-    \gdef\vehtemposix{jet aircraft, space fighter}
-    \gdef\vehknowledge{Aircraft also require the knowledge \textit{Aeronautics}, ships \textit{Seafaring} and spaceships \textit{Astronomy}.}
+    \gdef\vehtemporows{%
+        1 & bicycle, ox cart, rowing boat \\
+        2 & carriage, riding horse, sailing ship, cargo drone \\
+        3 & city car, van, motorboat, delivery drone \\
+        4 & motorcycle, sports car, helicopter, camera drone \\
+        5 & racing bike, speedboat, combat drone, maglev train \\
+        6 & jet aircraft, space fighter \\}
+    \gdef\vehknowledge{Every aircraft, helicopters included, also requires the knowledge \textit{Aeronautics}, every watercraft down to a rowing boat or raft requires \textit{Seafaring}, and spaceships require \textit{Astronomy}.}
     \gdef\vehfuel{electricity, diesel, hydrogen or fuel for the reactor}
+    \gdef\vehnofuel{Carriages, carts, rowing boats and sailing ships have no gauge. Draught animals need fodder, and sails need wind (see \textit{\nameref{sec:vehicles-animals}}).}
     \gdef\vehlargetitle{Large vehicles and spaceships}
     \gdef\vehengineering{Every success restores one unit of shield or holds off one effect from the damage table for one round.}
+    \gdef\vehdronerow{Delivery drone & drone & $+1$ & 3 & 3 & none & 2 & 3 & 0 \\}
     \gdef\vehextrarows{%
-        Carriage with two horses & ground & $-1$ & 2 & 10 & N1 & 0 & 1 & 4 \\
-        Sailing ship & water & $-2$ & 2 & 60 & N4 & 1 & 0 & 40 \\
-        Space fighter & space & $+2$ & 6 & 20 & N3 C2, shields 4 & 4 & 2 & 1 \\}
-}
+        Carriage with two horses & ground & $-1$ & 2 & 10 & N & 0 & 1 & 4 \\
+        Sailing ship & water & $-2$ & 2 & 60 & N N N N & 1 & 0 & 40 \\
+        Space fighter & space & $+2$ & 6 & 20 & N N N C C, shields 4 & 4 & 2 & 1 \\}
+}{}
 
 \begin{multicols}{2}
 
@@ -47,26 +78,26 @@ Much like a character, a vehicle has a set of values. In play, handling, speed, 
 \begin{itemize}
     \item \textbf{Type}: where the vehicle moves (\vehtypes).
     \item \textbf{Handling}: how well the vehicle steers, from $-3$ to $+3$. This many dice are added to or removed from every roll on \textit{Driving}. A nimble motorcycle has $+2$, a sluggish van $-1$.
-    \item \textbf{Speed}: how fast the vehicle is, as a level from 1 to 6 (see below).
+    \item \textbf{Speed}: the \textit{top speed}, that is, how fast the vehicle can go at most, as a level from 1 to 6 (see below).
     \item \textbf{Structure}: how much the vehicle can take before it becomes a wreck. Structure is the vehicle's equivalent of a character's wounds.
-    \item \textbf{Protection}: armour plating and bodywork stop hits like armour does. Protection is a \textit{protection pool} with the same protection types as armour (N, C, F, S and so on).
+    \item \textbf{Protection}: armour plating and bodywork stop hits like armour does. Protection is a \textit{protection pool} with the same protection types as armour (N, C, F, S and so on) and is written the same way, such as ``N N C''.
     \item \textbf{Sensors}: the dice the vehicle itself perceives with, for example through cameras or radar.
     \item \textbf{Autopilot}: the dice the vehicle acts with when nobody is driving. With an autopilot of 0, someone always has to be at the wheel.
     \item \textbf{Seats and cargo}: how many people and how many kilos the vehicle carries.
     \item \textbf{Drive}: what powers the vehicle (\vehdrives). The drive decides what has to be refuelled.
-    \item \textbf{Mounts}: fittings for weapons or equipment, such as a gun on the roof.
+    \item \textbf{Mounts}: places for machinery such as weapons, equipment or armour, for example for a gun on the roof (see \textit{\nameref{subsec:vehicles-mounts}}).
     \item \textbf{Size}: 1 to 5 (motorcycle 1, car 2, van 3, lorry 4, tank or ship 5). Size counts for ramming and for cover.
     \item \textbf{Concealment, price and rarity}: as for weapons (see \cref{ch:equipment}).
 \end{itemize}
 
-\wbif{sternlos}{
-Large vehicles also have stations where several characters work at the same time (see \textit{\nameref{sec:vehicles-large}}).
-}{
+\wbif{phasesix}{
 Large vehicles and spaceships also have stations where several characters work at the same time, and some have shields (see \textit{\nameref{sec:vehicles-large}}).
+}{
+Large vehicles also have stations where several characters work at the same time (see \textit{\nameref{sec:vehicles-large}}).
 }
 
 \subsection{Speed}
-\index{Vehicles!speed}\index{Speed}
+\index{Vehicles!speed}\index{Speed}\index{Top speed}\index{Speed!current}
 
 Speed is deliberately not a velocity in kilometres per hour. It only shows which vehicle is faster and by how much, and that is exactly what matters in a chase. The following table gives a rough guide:
 
@@ -76,15 +107,22 @@ Speed is deliberately not a velocity in kilometres per hour. It only shows which
     \toprule
     Speed & Examples \\
     \midrule
-    1 & \vehtempoone \\
-    2 & \vehtempotwo \\
-    3 & city car, van, motorboat, delivery drone \\
-    4 & motorcycle, sports car, helicopter, camera drone \\
-    5 & racing bike, speedboat, combat drone, maglev train \\
-    6 & \vehtemposix \\
+    \vehtemporows
     \bottomrule
 \end{tabular}
 \end{center}
+
+A vehicle's speed value is its \textit{top speed}. While it is moving, it also has a \textit{current speed} from 0 up to that top speed, and a vehicle standing still has a current speed of 0. The driver changes the current speed by 1, up or down, for each action they spend on it. If a vehicle is already moving when a fight or a chase begins, the GM sets its current speed. If the top speed drops, for example through damage, the current speed drops with it if it was higher.
+
+\subsection{Mounts and machinery}
+\index{Vehicles!mounts}\index{Mounts}\index{Machinery}
+\label{subsec:vehicles-mounts}
+
+\textit{Machinery} is a weapon, a device or a piece of armour built permanently into a vehicle. It sits in a \textit{mount}. Every mount has a location, a kind and a size, so ``roof (Weapon, Large)'' is a large weapon mount on the roof. If a name follows the mount, machinery is already installed there.
+
+The kinds are Weapon, Equipment and Armour, and the sizes are Small, Medium and Large. Machinery fits a mount of the same kind that is at least as large as the machinery, and each mount holds no more than one piece of machinery. A winch (Equipment, Medium) therefore fits a medium or large equipment mount, but neither a small one nor a weapon mount.
+
+Whatever machinery changes about the vehicle's values, such as handling $-1$ or sensors $+2$, only applies while it works. If it fails, those changes are lost as well until it has been repaired.
 
 \section{Driving}
 \index{Vehicles!driving}\index{Driving}
@@ -98,10 +136,10 @@ An ordinary drive needs no roll. The driver only rolls when things get difficult
 \index{Vehicles!in combat}
 \label{sec:vehicles-combat}
 
-A vehicle has no \textit{initiative} of its own. Driver and passengers act as usual in their own \textit{player combat round} with their own actions, and the vehicle moves in its driver's round. The following applies:
+A vehicle has no \textit{initiative} of its own and, as long as someone is at the wheel, no actions of its own. Driver and passengers act as usual on their own \textit{turn} with their own actions, and the vehicle moves on its driver's turn. The following applies:
 \begin{itemize}
-    \item Steering costs the driver one action per round. If nobody drives, the vehicle keeps rolling straight ahead and loses one speed level every round, unless the autopilot takes over.
-    \item Shooting from a moving vehicle is hard. Passengers shoot with the minimum roll increased by 1, from speed 4 upwards by 2.
+    \item Steering costs the driver one action per turn. If nobody drives, the vehicle keeps rolling straight ahead and its current speed drops by 1 every round, unless the autopilot takes over.
+    \item Shooting from a moving vehicle is hard. Passengers shoot with the minimum roll increased by 1, from a current speed of 4 upwards by 2.
     \item If the driver shoots, the minimum roll for the shot and for their next roll on \textit{Driving} is increased by 2.
     \item The bodywork gives the passengers \textit{cover}, a normal car 6+, an armoured one 5+ and a tank 4+.
 \end{itemize}
@@ -126,9 +164,11 @@ A chase lives on the distance changing all the time. Instead of counting metres,
 \end{tabular}
 \end{center}
 
-At the start of every round, all drivers roll on \textit{Driving}, each with their vehicle's \textit{handling}. The faster vehicle gets one extra die for every speed level it has over the other. This roll costs the driver their first action, the rest remain for other things.
+Every round, each driver rolls on \textit{Driving} on their own turn, with their vehicle's \textit{handling}. The vehicle with the higher current speed gets as many extra dice as the difference. This roll is the action that steering costs on that turn (see \textit{\nameref{sec:vehicles-combat}}), and the driver keeps the remaining actions for other things. A wire pilot can pay for the roll with their extra vehicle action.
 
-If the pursuer has more successes, they catch up and the distance shrinks by one level. If the pursued has more, the distance grows by one level. On a tie, it stays as it is.
+Once pursuer and pursued have both rolled this round, compare their successes. If the pursuer has more successes, they catch up and the distance shrinks by one level. If the pursued has more, the distance grows by one level. On a tie, it stays as it is.
+
+After a chase, every driver who took part gains \textit{Exhausted 1} (see \cref{subsec:condition-exhausted}). The same applies to the driver after a long drive.
 
 \subsection{Manoeuvres}
 \index{Chases!manoeuvres}\index{Manoeuvres}
@@ -136,13 +176,13 @@ If the pursuer has more successes, they catch up and the distance shrinks by one
 Anyone who wants more than just driving faster can attempt a manoeuvre instead of the normal roll. Manoeuvres are riskier, but they pay off more.
 \begin{itemize}
     \item \textbf{Shortcut}: the driver takes a side street, a car park or an embankment. They roll on \textit{Driving} with minimum roll +2. On a success, the distance changes by two levels in their favour. On a failure, they lose time, and the distance changes by one level to their disadvantage.
-    \item \textbf{Run off the road} (Close only): the drivers make an opposed roll on \textit{Driving}. The loser must pass another roll on \textit{Driving} with minimum roll +1 or crash.
+    \item \textbf{Run off the road} (Close only): the drivers make an opposed roll on \textit{Driving}. The loser must pass another roll on \textit{Driving} with minimum roll +1 or crash (see \textit{\nameref{subsec:vehicles-crash}}).
     \item \textbf{Obstacle}: the pursued throws something into the way or drives through a narrow gap. All pursuers roll with minimum roll +1.
-    \item \textbf{Hide} (Far only): the pursued turns off and disappears, for example into heavy traffic. They roll on \textit{Stealth} with the vehicle's \textit{concealment}. On a success, the pursuers have lost them.
+    \item \textbf{Hide} (Far only): the pursued turns off and goes to ground. This is an opposed roll. The pursued rolls on \textit{Driving} with their vehicle's \textit{handling} if they vanish into heavy traffic, or on \textit{Stealth} if they stop and hide the vehicle, for example in a driveway. Each pursuer rolls on \textit{Perception}, with the \textit{concealment} of the vehicle they are looking for added as dice (see \cref{ch:rolls}). If the pursued scores more successes than a pursuer, that pursuer has lost them. On a tie, the pursuer still has them in sight.
 \end{itemize}
 
 \begin{pexample}[Example]
-John flees in a city car (handling 0, speed 3) from a motorcycle (handling +2, speed 4). The chase starts at Near. John has 5 in \textit{Driving} and rolls 5 dice. The rider also has 5, plus 2 dice for handling and 1 die because the motorcycle is one speed level faster, so she rolls 8 dice. John scores 2 successes, the rider 3, and the distance drops to Close.
+John flees in a city car (handling 0, top speed 3) from a motorcycle (handling +2, top speed 4). Both are going at top speed, and the chase starts at Near. John has 5 in \textit{Driving} and rolls 5 dice. The rider also has 5, plus 2 dice for handling and 1 die because the motorcycle's current speed is 1 higher, so she rolls 8 dice. John scores 2 successes, the rider 3, and the distance drops to Close.
 
 In the next round, John attempts a shortcut through an underground car park and rolls against a minimum roll of 7+. He does not roll a single six, and without exploding dice a 7 cannot be reached. The shortcut fails. The rider cannot get any closer than Close, so the distance stays, and she pulls up next to the driver's door.
 \end{pexample}
@@ -151,16 +191,16 @@ In the next round, John attempts a shortcut through an underground car park and 
 \index{Ramming}\index{Vehicles!ramming}
 \label{sec:vehicles-ramming}
 
-Sometimes your own vehicle is the best weapon. Ramming is an attack with \textit{Driving} against a vehicle or a person at Close distance. As with every roll on Driving, the vehicle's \textit{handling} counts, and its speed is the \textit{damage potential}, so a fast vehicle hits harder. The ramming vehicle also takes half of the hits itself, rounded up.
+Sometimes your own vehicle is the best weapon. Ramming is an attack with \textit{Driving} against a vehicle or a person at Close distance. As with every roll on Driving, the vehicle's \textit{handling} counts, and its current speed is the \textit{damage potential}, so a fast vehicle hits harder. The ramming vehicle also takes half of the hits itself, rounded up.
 
 How hard the impact is depends on size. The \textit{force} is the difference in size, and a person counts as size 0. If a bigger vehicle rams a smaller one, the force hits the target. If a smaller vehicle rams a bigger one, the target gets force 0, and the ramming vehicle suffers the difference as force itself. Anyone who rams a lorry with a motorcycle soon regrets it.
 
 \begin{pexample}[Example]
-The rider has drawn level with John, and John wrenches the wheel round. He rams the motorcycle with his city car (speed 3, size 2). He rolls 5 dice for \textit{Driving} and 3 dice of damage potential, 8 dice in all, and scores 4 hits. The difference in size is 1, and so is the force.
+The rider has drawn level with John, and John wrenches the wheel round. He rams the motorcycle with his city car (current speed 3, size 2). He rolls 5 dice for \textit{Driving} and 3 dice of damage potential, 8 dice in all, and scores 4 hits. The difference in size is 1, and so is the force.
 
 The motorcycle has no protection and loses 4 of its 6 structure, and the force pushes it one metre aside. Its structure is now below half, and the GM rolls a 3 on the damage table. The steering is bent, and handling drops to $+1$.
 
-John's car takes half of the hits itself, which is 2. Its protection (N2) stops both, and the structure stays untouched.
+John's car takes half of the hits itself, which is 2. Its protection (N N) stops both, and the structure stays untouched.
 \end{pexample}
 
 \section{Damage}
@@ -177,22 +217,34 @@ When the structure drops to half or below, the vehicle starts to show it, and th
     \toprule
     d6 & Effect \\
     \midrule
-    1--2 & Drive: speed $-1$ \\
+    1--2 & Drive: top speed $-1$ \\
     3--4 & Steering: handling $-1$ \\
-    5 & One mount fails. \\
+    5 & One piece of machinery fails. \\
     6 & Fire: the vehicle burns and loses 1 structure every round until someone puts it out. \\
     \bottomrule
 \end{tabular}
 \end{center}
 
+The effects add up. If the table shows the steering twice, handling drops by 2.
+
 Vehicles do not get conditions such as Bleeding or Shocked. What happens to them is covered by this table alone.
 
-At structure 0, the vehicle is a wreck. If it is moving at that moment, it crashes, and all passengers take as many hits as the speed was. Their protection counts, and anyone who passes a roll on \textit{Acrobatics} halves the hits.
+At structure 0, the vehicle is a wreck. If it is moving at that moment, it crashes.
 
-\subsection{Targeted hits}
-\index{Vehicles!targeted hits}
+\subsection{Crashes}
+\index{Vehicles!crashes}\index{Crashes}
+\label{subsec:vehicles-crash}
 
-Not every shot has to hit the whole vehicle. With an \textit{accurate attack} (see \cref{ch:combat}) you can aim at the passengers, who have the vehicle's cover, or at tyres, rotors or a mount. Every hit that gets through there works like a result from the damage table.
+A vehicle crashes if it is still moving at structure 0 or if a rule says so, for example when it is run off the road. All passengers then take as many hits as the current speed was. Their protection counts, and anyone who passes a roll on \textit{Acrobatics} halves the hits. If the vehicle is not yet a wreck, it takes the same number of hits itself, which go against its protection pool and structure as usual, and its current speed drops to 0.
+
+\subsection{Targeted attack}
+\index{Vehicles!targeted attack}\index{Targeted attack}
+
+Not every shot has to hit the whole vehicle. The \textit{targeted attack} is a manoeuvre against vehicles. Before rolling, the attacker announces what they are aiming at, such as the tyres, the rotors, a piece of machinery or the passengers, and rolls with the minimum roll increased by 2. A targeted attack can be combined with \textit{aiming} and likewise with an \textit{accurate attack} (see \cref{subsec:aiming} and \cref{subsec:accurate-attack}). As usual, aiming and an accurate attack cannot be used together.
+
+If they aim at part of the vehicle, the hits go against its protection pool and structure as usual. Every hit that protection does not stop therefore costs structure and also causes an effect from the damage table. That effect is not rolled. The attacker picks the one that fits the target: tyres and steering cause handling $-1$, rotors and drive cause top speed $-1$, and machinery that is hit fails.
+
+Anyone aiming at the passengers attacks them directly. They have the vehicle's cover, and the hits go against their own protection, not against the structure.
 
 \section{Repairs}
 \index{Vehicles!repairs}\index{Repairs}
@@ -204,27 +256,24 @@ Anyone handy with tools can get a vehicle going again on the road. A roll on \te
 
 Nobody at the table wants to count litres and kilometres. The fuel of a vehicle with an engine is therefore only tracked roughly with a gauge of four levels: full, half, reserve and empty. After a long drive or a chase, the gauge drops by one level. On reserve, the driver drives sparingly, and the minimum roll for manoeuvres is increased by 1. When the tank is empty, the vehicle stops at the end of the scene.
 
-Refuelling is a question of place and money. Depending on the drive, the vehicle needs \vehfuel.
-\wbif{sternlos}{}{
-Carriages, carts, rowing boats and sailing ships have no gauge. Draught animals need fodder, and sails need wind (see \textit{\nameref{sec:vehicles-animals}}).
-}
+Refuelling is a question of place and money. Depending on the drive, the vehicle needs \vehfuel. \vehnofuel
 
 \section{Drones, autopilot and wire pilots}
 \index{Drones}\index{Autopilot}\index{Wire pilots}
 \label{sec:vehicles-drones}
 
-Not every vehicle needs a driver. If nobody is at the wheel, it acts with its \textit{autopilot} dice instead of \textit{Driving} and has one action per round. An autopilot only follows simple orders, such as ``drive there'', ``follow that car'' or ``shoot at anything chasing us''. A drone without a driver acts in the round of whoever steers it or gave it the order.
+Not every vehicle needs a driver. If nobody is at the wheel, it acts with its \textit{autopilot} dice instead of \textit{Driving} and has one action per round. An autopilot only follows simple orders, such as ``drive there'', ``follow that car'' or ``shoot at anything chasing us''. The vehicle uses that action on the turn of whoever last gave it an order.
 
-Whoever controls a vehicle remotely over the network rolls on \textit{Driving} with minimum roll +1, because the images arrive with a delay. The same applies to the drone's sensors and mounts.
+Whoever controls a vehicle remotely by radio or over the network rolls on \textit{Driving} with minimum roll +1, because the images arrive with a delay. The same applies to the drone's sensors and machinery.
 
-\textit{Wire pilots} jack directly into the vehicle through a datajack. The datajack is a body modification (see \cref{ch:appendix-bodymodifications}), and jacking in costs one action, just like jacking out. While jacked in, a wire pilot steers without the remote-control penalty, gets one extra die on \textit{Driving} and likewise on rolls with the sensors and the weapons on the mounts, and the vehicle gets an additional action. A wire pilot can only be jacked into one vehicle at a time. Jacking into a second one jacks them out of the first.
+\textit{Wire pilots} jack directly into the vehicle through a datajack. The datajack is a body modification (see \cref{ch:appendix-bodymodifications}), and jacking in costs one action, just like jacking out. While jacked in, a wire pilot steers without the remote-control penalty and gets one extra die on \textit{Driving} and likewise on rolls with the sensors and the weapons on the mounts. They also get one extra action on each of their turns, which they may only use for the vehicle, that is, for steering, its weapons or its sensors. The vehicle itself gets no action from this. A wire pilot can only be jacked into one vehicle at a time. Jacking into a second one jacks them out of the first.
 
-The close connection has a price. If the vehicle crashes, the wire pilot gains \textit{Shocked 2}. If the datajack fails, for example because of ICE or an energy deficit, the wire pilot is jacked out at once (see \cref{subsec:networked-modifications}).
+The close connection has a price. If the vehicle crashes while the wire pilot is jacked in, they gain \textit{Shocked 2} and also \textit{Exhausted 1} (see \cref{subsec:condition-exhausted}). If the datajack fails, for example because of \wbif{nexus}{a jammer}{ICE} or an energy deficit, the wire pilot is jacked out at once (see \cref{subsec:networked-modifications}).
 
-Remote-controlled vehicles are networked and therefore vulnerable. ICE can attack and take them over (see \cref{sec:foes-programs}), and a jammer or an EMP grenade disables them. Drones in the air then land wherever they are.
+Remote-controlled vehicles are networked and therefore vulnerable. \wbif{nexus}{A jammer or an EMP grenade disables them.}{ICE can attack and take them over (see \cref{sec:foes-programs}), and a jammer or an EMP grenade disables them.} Drones in the air then land wherever they are.
 
 \section{\vehlargetitle}
-\index{Vehicles!large}\index{Stations}\wbif{sternlos}{}{\index{Spaceships}}
+\index{Vehicles!large}\index{Stations}\wbif{phasesix}{\index{Spaceships}}{}
 \label{sec:vehicles-large}
 
 In a large vehicle, one person cannot do everything at once. Large vehicles therefore have stations: helm, gunnery, engineering and sensors. At each station, one character acts for the vehicle with their own actions, so everyone in the group has something to do.
@@ -235,16 +284,16 @@ In a large vehicle, one person cannot do everything at once. Large vehicles ther
     \item \textbf{Sensors}: perception with the sensor dice. On a success, the guns get one extra die this round.
 \end{itemize}
 
-\wbif{sternlos}{}{
-\textit{Shields} are a second protection pool in front of the vehicle's protection. It recovers one unit at the start of every round as long as the engine is running. In space, the same distance levels apply as on the road. A jump drive is a mount, and using it takes the ship straight to Lost.
+\wbif{phasesix}{
+\textit{Shields} are a second protection pool in front of the vehicle's protection. It recovers one unit at the start of every round as long as the engine is running. In space, the same distance levels apply as on the road. A jump drive is a piece of machinery, and using it takes the ship straight to Lost.
 
 \section{Draught animals and sails}
 \index{Draught animals}\index{Sailing ships}
 \label{sec:vehicles-animals}
 
-Carriages and carts are pulled by draught animals. The animals set the speed and need fodder instead of fuel. They scare easily. When a shot is fired nearby, or there is an explosion or a fire, the coachman rolls on \textit{Driving}. On a failure, the animals bolt, speed rises by 1 and handling drops by 2, until someone calms them with another roll.
+Carriages and carts are pulled by draught animals. The animals set the top speed and need fodder instead of fuel. They scare easily. When a shot is fired nearby, or there is an explosion or a fire, the coachman rolls on \textit{Driving}. On a failure, the animals bolt. The current speed then rises by 1, even beyond the top speed, and handling drops by 2, until someone calms the animals with another roll.
 
-Sailing ships depend on the wind. The GM sets their speed to 1 to 3 depending on the weather.
+Sailing ships depend on the wind. The GM sets their top speed to 1 to 3 depending on the weather.
 }
 
 \section{Vehicles as foes}
@@ -264,14 +313,14 @@ The following values serve as a guide for your own vehicles. Above all, they sho
 \small
 \begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}lcccccccc@{}}
     \toprule
-    Vehicle & Type & Handling & Speed & Structure & Protection & Sensors & Autopilot & Seats \\
+    Vehicle & Type & Handling & Top speed & Structure & Protection & Sensors & Autopilot & Seats \\
     \midrule
-    City car & ground & 0 & 3 & 12 & N2 & 1 & 2 & 4 \\
+    City car & ground & 0 & 3 & 12 & N N & 1 & 2 & 4 \\
     Motorcycle & ground & $+2$ & 4 & 6 & none & 0 & 0 & 2 \\
-    Van & ground & $-1$ & 3 & 16 & N3 & 1 & 2 & 3 \\
-    Armoured limousine & ground & 0 & 4 & 20 & N4 C2 & 2 & 3 & 5 \\
-    Delivery drone & drone & $+1$ & 3 & 3 & none & 2 & 3 & 0 \\
-    Combat drone & drone & $+1$ & 5 & 10 & N3 C1 & 4 & 4 & 0 \\
+    Van & ground & $-1$ & 3 & 16 & N N N & 1 & 2 & 3 \\
+    Armoured limousine & ground & 0 & 4 & 20 & N N N N C C & 2 & 3 & 5 \\
+    \vehdronerow
+    Combat drone & drone & $+1$ & 5 & 10 & N N N C & 4 & 4 & 0 \\
     \vehextrarows
     \bottomrule
 \end{tabular*}

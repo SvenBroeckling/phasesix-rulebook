@@ -21,7 +21,7 @@ Die Körpermodifikationen entsprechen der Epoche, in der gespielt wird. So wird 
 \section{Charakterwerte}
 \index{Charakterwerte}
 
-Körpermodifikationen basieren auf zwei Charakterwerten.
+Für Körpermodifikationen zählen drei Werte des Charakters: die \textit{Biolast}, die \textit{Energie} und die \textit{Einbauplätze}.
 
 \subsection{Biolast}
 \index{Biolast}
@@ -35,75 +35,61 @@ Die \textit{Biolast} startet bei 0, jeder Charakter ist zunächst nicht durch Ei
 
 Biolast hat verschiedene Auswirkungen auf den Charakter.
 
-Bei jeder Heilung, egal ob\wbif{nexus}{}{ Zauber,} Erste Hilfe oder Heilung durch einen Arzt, wird die Hälfte der Biolast (aufgerundet) zum Mindestwurf der jeweiligen Probe addiert.
+Die Hälfte der Biolast (aufgerundet) wird zum Mindestwurf jedes Wurfs addiert, mit dem der Charakter geheilt wird, egal ob durch Erste Hilfe, durch einen Arzt\wbif{phasesix,sternlos}{ oder durch einen Zauber}{}. Dasselbe gilt für jeden \textit{Rastwurf} des Charakters\wbif{phasesix,sternlos}{ und für jeden Zauber und jede andere magische Fähigkeit, die er selbst wirkt}{}.
 
-\wbif{nexus}{}{
-Der Mindestwurf für Zauber und andere magische Fähigkeiten wird um die Hälfte der Biolast (aufgerundet) erhöht.
-}
-
-Ist die Biolast größer als 5, gelten folgende Effekte:
-\begin{itemize}
-    \item Die \textit{Ausdauer} des Charakters sinkt um 1 Punkt.
-    \item Die Anzahl der \textit{Rast} Würfel für jeden Rastwurf sinkt um 1.
-\end{itemize}
-
-Ist die Biolast größer als 10, gelten folgende Effekte:
-\begin{itemize}
-    \item Die \textit{Ausdauer} des Charakters sinkt um 2 Punkte.
-    \item Die Anzahl der \textit{Rast} Würfel für jeden Rastwurf sinkt um 2.
-\end{itemize}
-
-Ist die Biolast größer als 15, gelten folgende Effekte:
-\begin{itemize}
-    \item Die \textit{Ausdauer} des Charakters sinkt um 3 Punkte.
-    \item Die Anzahl der \textit{Rast} Würfel für jeden Rastwurf sinkt um 3.
-\end{itemize}
+Ist die Biolast größer als 5, so sinkt die \textit{Ausdauer} des Charakters um 1 Punkt. Ist sie größer als 10, sinkt die Ausdauer um 2 Punkte, und ist sie größer als 15, um 3 Punkte. Weil der Rastwurf für Wunden die Ausdauer enthält, würfelt der Charakter dort entsprechend weniger Würfel.
 
 \subsection{Energie}
-\index{Energie}
+\index{Energie}\index{Energiebedarf}
 
-Körpermodifikationen benötigen Energie, um zu funktionieren. Es gibt Körpermodifikationen, die Energie in das lokale Netz einspeisen. Funktionelle Körpermodifikationen benötigen jedoch in der Regel Energie, um zu funktionieren.
+Körpermodifikationen benötigen Energie, um zu funktionieren. Die meisten verbrauchen Energie, manche erzeugen sie und speisen sie in das lokale Netz des Körpers ein. Auch die Abstammung kann Energie liefern.
 
-Damit die Körpermodifikationen des Charakters richtig funktionieren, muss ein Energiegleichgewicht hergestellt werden. Die Summe der Energiepunkte aller eingebauten Körpermodifikationen muss 0 oder größer sein, damit alles richtig funktioniert. Ist der Wert kleiner als 0, gilt die Regel \textit{Energiedefizit}.
+Energie wird in Milliampere (mA) gemessen. Jede Modifikation hat einen \textit{Energiebedarf}. Bei Verbrauchern ist er positiv, bei Erzeugern negativ, ein Kinetischer Generator mit einem Energiebedarf von $-8$ mA liefert also 8 mA. Die Energie, die die Abstammung liefert, zählt wie ein Erzeuger.
+
+Damit alle Modifikationen funktionieren, muss die Erzeugung den Verbrauch decken. Zählt man den Energiebedarf aller Modifikationen zusammen, die gerade Energie brauchen, und zieht die Energie der Abstammung ab, so muss die Summe 0 oder kleiner sein. Ist sie größer als 0, gilt die Regel \textit{Energiedefizit}. Liegt sie unter 0, so besteht ein \textit{Energieüberschuss}.
 
 Aktivierbare Körpermodifikationen benötigen nur dann Energie, wenn sie aktiviert sind. Passive Körpermodifikationen benötigen immer Energie, um zu funktionieren.
-
-Energie wird in Milliampere (mA) gemessen.
 
 \subsubsection{Energieüberschuss}
 \index{Energieüberschuss}
 
-Wird mehr Energie in das lokale Netz eingespeist als benötigt, entsteht ein Energieüberschuss. Normalerweise ist dies kein Problem, aber wenn der Energieüberschuss 10 mA überschreitet, kann es zu elektrischen Entladungen kommen.
+Liefern Abstammung und Erzeuger mehr Energie, als verbraucht wird, so entsteht ein Energieüberschuss. Er beträgt so viele mA, wie die Summe unter 0 liegt, bei einer Summe von $-12$ also 12 mA. Ein kleiner Überschuss ist kein Problem, ab 10 mA kann es aber zu elektrischen Entladungen kommen.
 
-Immer wenn eine aktivierbare Körpermodifikation aktiviert wird und der Energieüberschuss 10 mA oder mehr beträgt, wird auf \textit{Resistenz} gewürfelt. Der Mindestwurf wird um den Energieüberschuss erhöht.
+Beträgt der Energieüberschuss 10 mA oder mehr, so würfelt der Charakter jedes Mal auf \textit{Resistenz}, wenn er eine aktivierbare Körpermodifikation aktiviert. Der Mindestwurf steigt dabei um den Überschuss minus 9, bei 10 mA also um 1 und bei 12 mA um 3.
 
 Misslingt der Wurf, erhält der Charakter eine Wunde und \textit{Geschockt 1}.
 
 \subsubsection{Energiedefizit}
 \index{Energiedefizit}
 
-Wird weniger Energie in das lokale Netz eingespeist als benötigt, entsteht ein Energiedefizit. Solange es besteht, fallen Modifikationen aus, die Energie verbrauchen, bis der Bedarf der übrigen wieder gedeckt ist. Das gilt für passive ebenso wie für aktivierte Modifikationen, gewürfelt wird dabei nicht. Modifikationen, die Energie einspeisen, fallen nie aus.
+Liefern Abstammung und Erzeuger weniger Energie, als verbraucht wird, so entsteht ein Energiedefizit. Solange es besteht, werden die Modifikationen, die Energie verbrauchen, der Reihe nach versorgt. Die Reihenfolge ergibt sich aus der Priorität, die die Spielerin ihren Modifikationen gibt. Bei gleicher Priorität kommt die zuerst eingebaute Modifikation zuerst an die Reihe.
 
-Die Spielerin legt eine Reihenfolge fest, in der ihre Modifikationen versorgt werden. Hat sie keine festgelegt, fällt die zuletzt eingebaute Modifikation zuerst aus.
+Jede Modifikation bleibt in Betrieb, wenn die noch verbleibende Energie ihren Energiebedarf deckt, und verbraucht dann ihren Teil davon. Reicht der Rest nicht, so fällt sie aus, und die nächste ist an der Reihe. Eine spätere Modifikation mit kleinerem Energiebedarf kann also noch laufen, obwohl eine frühere ausgefallen ist. Das gilt für passive ebenso wie für aktivierte Modifikationen, gewürfelt wird dabei nicht. Modifikationen, die Energie einspeisen, fallen nie aus.
+
+\begin{pexample}[Beispiel]
+Ein Charakter hat eine Versorgung von 5 mA und drei Verbraucher in dieser Reihenfolge: A mit 3 mA, B mit 3 mA und C mit 2 mA. A läuft, und es bleiben 2 mA übrig. B braucht 3 mA und fällt aus. C braucht 2 mA und läuft.
+\end{pexample}
 
 Eine ausgefallene Modifikation verbraucht keine Energie, und ihre Effekte gelten nicht. Ihre \textit{Biolast} zählt weiterhin. Sie funktioniert wieder, sobald genug Energie eingespeist wird, etwa nachdem ein Generator eingebaut oder eine aktivierbare Modifikation deaktiviert wurde.
 
-\subsection{Befestigungspunkte}
-\index{Befestigungspunkte}
+\subsection{Einbauplätze}
+\index{Einbauplätze}
 
-Jeder Körper hat eine bestimmte Anzahl von Befestigungspunkten. Diese Befestigungspunkte können nicht verändert werden, es sei denn, man investiert in spezielle Körpermodifikationen, die zusätzliche Befestigungspunkte für bestimmte Gliedmaßen ermöglichen.
+Der Körper hat sechs Stellen für Körpermodifikationen: Kopf, Torso, linker Arm, rechter Arm, linkes Bein und rechtes Bein. Jede Stelle hat eine eigene Zahl an \textit{Einbauplätzen}, die die Abstammung festlegt.
 
-Für jede Körpermodifikation wird angegeben, wie viele Befestigungspunkte sie in einer bestimmten Körperregion erfordert.
-
-Für Menschen ist die Anzahl der Befestigungspunkte wie folgt:
+Ein Mensch hat folgende Einbauplätze:
 \begin{itemize}
     \item \textbf{Kopf}: 3
     \item \textbf{Torso}: 5
-    \item \textbf{Arme}: 3
-    \item \textbf{Beine}: 3
+    \item \textbf{Linker Arm}: 3
+    \item \textbf{Rechter Arm}: 3
+    \item \textbf{Linkes Bein}: 3
+    \item \textbf{Rechtes Bein}: 3
 \end{itemize}
 
-Wenn eine Körperregion mit zu vielen Modifikationen belastet ist, wird die Biolast \textit{aller} Modifikationen doppelt gezählt.
+Bei jeder Körpermodifikation steht, an welcher Stelle sie eingebaut wird und wie viele Einbauplätze sie dort belegt. Stehen mehrere Stellen da, etwa ``Linker Arm (1) / Rechter Arm (1)'', so sind das Möglichkeiten. Beim Einbau wählt man eine davon, und die Zahl in Klammern gibt an, wie viele Einbauplätze die Modifikation dort belegt.
+
+Belegen die Modifikationen an einer Stelle mehr Einbauplätze, als die Stelle hat, so ist sie überladen. Die Biolast der Modifikationen an dieser Stelle zählt dann doppelt.
 
 \section{Körpermodifikationen}
 \index{Körpermodifikationen}
@@ -114,45 +100,40 @@ Wenn eine Körperregion mit zu vielen Modifikationen belastet ist, wird die Biol
     \wbif{phasesix}{\item \textbf{Erweiterung}: Generell sind Körpermodifikationen verfügbar, wenn mit dieser Erweiterung gespielt wird. Einige Körpermodifikationen sind jedoch nur in bestimmten Epochen verfügbar.}{}
     \item \textbf{Regeln}: Jede Körpermodifikation kann eigene Regeln haben, die hier beschrieben werden.
     \item \textbf{Biolast}: Die Biolast beschreibt die biologische Belastung, die die Modifikation auf den Körper ausübt. Diese wird auf den Wert des Charakters addiert.
-    \item \textbf{Energiebedarf}: Jede Modifikation hat einen Energiebedarf. Ist dieser negativ, so produziert die Modifikation Energie. Der Energiebedarf des Charakters muss ausgeglichen sein, es darf nicht mehr Energie verwendet werden, als produziert wird. Die Energie wird in mA angegeben.
-    \item \textbf{Ladungen}: Einige Modifikationen haben Ladungen, die verbraucht werden.
-    \item \textbf{Aktivierung}: Einige Modifikationen müssen aktiviert werden, andere sind immer aktiv. Aktivierbare Modifikationen verbrauchen nur Energie, wenn sie aktiviert sind.
+    \item \textbf{Energiebedarf}: wie viel Energie die Modifikation in mA verbraucht. Ist der Wert negativ, so erzeugt die Modifikation Energie. Die Erzeugung muss den Verbrauch decken. Die Summe aller Werte abzüglich der Energie, die die Abstammung liefert, darf also nicht über 0 liegen (siehe \textit{Energie}).
+    \item \textbf{Ladungen}: Einige Modifikationen haben Ladungen, die verbraucht werden. Die Ladungen füllen sich bei jeder \textit{Rast} vollständig wieder auf, sofern die Modifikation nichts anderes angibt, etwa dass sie beim Händler oder mit Ersatzteilen aufgefüllt werden muss.
+    \item \textbf{Aktivierung}: Einige Modifikationen müssen aktiviert werden, andere sind immer aktiv. Aktivierbare Modifikationen verbrauchen nur Energie, solange sie aktiviert sind.
 \end{itemize}
 
 \subsection{Aktivierbare und passive Modifikationen}
-\index{Aktivierbare und passive Modifikationen}
+\index{Aktivierbare und passive Modifikationen}\index{Modifikationen deaktivieren}
 
-Wenn eine Modifikation aktiviert werden muss, ist dies in der Beschreibung angegeben. Diese Modifikation verbraucht nur dann Energie, wenn sie aktiviert ist. Die Aktivierung einer Modifikation kostet eine Aktion.
+Wenn eine Modifikation aktiviert werden muss, ist dies in der Beschreibung angegeben. Das Aktivieren ist kein einmaliger Einsatz, es schaltet die Modifikation ein. Sie bleibt aktiviert, bis der Charakter sie wieder deaktiviert, und verbraucht so lange Energie. Ihre Effekte gelten nur, solange sie aktiviert ist. Aktivieren und Deaktivieren kosten jeweils eine Aktion, sofern die Modifikation nichts anderes angibt. Nach dem Einbau ist eine aktivierbare Modifikation zunächst deaktiviert.
 
-Passive Modifikationen sind immer aktiv und verbrauchen Energie.
-
-Nach dem Einbau ist eine aktivierbare Modifikation zunächst deaktiviert.
-
-\subsection{Modifikationen deaktivieren}
-\index{Modifikationen deaktivieren}
-
-Aktivierbare Modifikationen können mit einer Aktion deaktiviert werden. Die Modifikation verbraucht dann keine Energie mehr und ihre Effekte sind nicht mehr aktiv. Passive Modifikationen können nicht deaktiviert werden.
-
-Das Ausschalten einer Modifikation kostet eine Aktion.
+Passive Modifikationen sind immer aktiv und verbrauchen immer Energie. Sie können nicht deaktiviert werden.
 
 \subsection{Vernetzte Modifikationen}
-\index{Vernetzte Modifikationen}\index{ICE}
+\index{Vernetzte Modifikationen}\wbif{nexus}{}{\index{ICE}}
 \label{subsec:networked-modifications}
 
 Manche Modifikationen sind mit einem Netz oder mit anderen Geräten verbunden, etwa eine Datenbuchse, Cyberaugen mit erweiterter Realität oder ein Smartlink. Ob eine Modifikation vernetzt ist, ergibt sich aus ihrer Beschreibung, im Zweifel entscheidet die Spielleiterin.
 
-Vernetzte Modifikationen sind angreifbar. Trifft ein Abwehrprogramm, kurz \textit{ICE}, den Träger, so kann es statt einer Wunde eine vernetzte Modifikation bis zur nächsten \textit{Rast} abschalten (siehe \cref{sec:foes-programs}). Nennt die Aktion des ICE eine bestimmte Modifikation, so fällt diese aus, sonst wählt die Spielleiterin.
+Vernetzte Modifikationen sind angreifbar. \wbif{nexus}{Ein Störsender oder eine EMP-Granate kann eine vernetzte Modifikation bis zur nächsten \textit{Rast} abschalten, welche, entscheidet die Spielleiterin.}{Trifft ein Abwehrprogramm, kurz \textit{ICE}, den Träger, so kann es statt einer Wunde eine vernetzte Modifikation bis zur nächsten \textit{Rast} abschalten (siehe \cref{sec:foes-programs}). Nennt die Aktion des ICE eine bestimmte Modifikation, so fällt diese aus, sonst wählt die Spielleiterin.}
 
 \subsection{Modifikationen integrieren}
 \index{Modifikationen integrieren}
 
 Die Integration der Modifikationen in den Körper erfordert einen chirurgischen Eingriff. Je nach Komplexität der Modifikation kann diese Operation kompliziert oder nicht ohne Risiko durchführbar sein.
 
-Der Chirurg, der die Operation durchführt, muss einen Wurf auf \textbf{Medizin} bestehen, um die Modifikation erfolgreich durchführen zu können. Der Mindestwurf für diese Probe wird um die Biolast der Modifikation erhöht.
+Der Chirurg würfelt auf das Wissen \textit{Medizin}, also auf den Wert in Medizin plus den Wert der Fertigkeit \textit{Erste Hilfe} (siehe \cref{ch:rolls}). Der Mindestwurf für diese Probe wird um die Biolast der Modifikation erhöht, und ein Erfolg genügt. Die Operation dauert eine Stunde je Einbauplatz, den die Modifikation belegt.
+
+Misslingt der Wurf, so ist die Modifikation nicht eingebaut, und der Patient erhält so viele Wunden, wie die Biolast der Modifikation beträgt. Die Modifikation bleibt dabei heil, und nach der nächsten \textit{Rast} des Patienten kann der Chirurg es erneut versuchen.
 
 \subsection{Modifikationen ausbauen}
 \index{Modifikationen ausbauen}
 
-Möchte man eine Körpermodifikation wieder entfernen, so ist dies nur durch einem chirurgischen Eingriff möglich. Der Chirurg, der die Operation durchführt, muss einen Wurf auf \textbf{Medizin} schaffen, um die Modifikation erfolgreich entfernen zu können. Der Mindestwurf für diese Probe wird um die Biolast der Modifikation erhöht.
+Möchte man eine Körpermodifikation wieder entfernen, so ist dies nur durch einen chirurgischen Eingriff möglich. Es gelten dieselben Regeln wie beim Einbau: ein Wurf auf \textit{Medizin} mit einem um die Biolast erhöhten Mindestwurf, ein Erfolg genügt, und die Operation dauert eine Stunde je Einbauplatz.
+
+Misslingt der Wurf, so bleibt die Modifikation eingebaut und funktioniert weiter, und der Patient erhält so viele Wunden, wie ihre Biolast beträgt.
 
 \end{multicols}

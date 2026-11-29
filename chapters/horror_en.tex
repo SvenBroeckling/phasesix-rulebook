@@ -5,9 +5,9 @@
 \begin{multicols}{2}
 
 \wbif{nexus}{
-Die Welt, in der die Agenten des NEXUS leben, birgt nicht nur Gefahren für den Leib, sondern auch für die Seele. Viele der grausamen Wesenheiten, denen die Agenten begegnen, verursachen allein bei der Begegnung mit ihnen Narben auf der Seele.
+The world the agents of the NEXUS live in holds dangers not only for the body but also for the soul. Many of the horrific entities the agents encounter leave scars on the soul by their mere presence.
 
-Charaktere haben einen Stresslevel. Wenn die nichtweltlichen Begegnungen zu intensiv sind, besteht die Gefahr, dass der Charakter die Kontrolle verliert oder gar eine permanente Eigenart erlangt.
+Characters have a stress level. If their encounters with the otherworldly are too intense, there is a risk that a character loses control or even acquires a permanent quirk.
 }{
 The Phase Six Horror Expansion adds classic horror elements to the game. Characters can load silver ammunition into their weapons and encounter creatures from the darkest imaginations, as well as obscure items.
 
@@ -18,13 +18,13 @@ In addition, characters now have a potential stress level. If they encounter the
 \section{Stress}
 \index{Stress}
 
-The character has a stress level that starts at 0 and a maximum level that they can withstand. This value is set to 10 by default, but can be adjusted using templates or similar methods.
+Every character has a stress level, which starts at their \textit{base stress}, usually 0. They also have a maximum stress level they can withstand. The lineage sets this value, and templates or similar effects can change it.
 
 Characters can gain stress when they encounter otherworldly entities or experience other abnormal events. Each creature is listed alongside the amount of stress that encountering it causes. This information consists of two values separated by a slash.
 
-\begin{quote}
-Example: A Spectre causes 1/2 stress when encountered.
-\end{quote}
+\begin{pexample}[Example]
+A \textit{Spectre} causes 1/2 stress when encountered.
+\end{pexample}
 
 When a character encounters a creature that causes stress, they must perform a stress test. If they succeed, they receive as much stress as indicated before the slash. If the roll fails, the value after the slash applies.
 
@@ -36,14 +36,14 @@ When playing without the Horror extension, there is no stress. The stress values
 \subsection{Base Stress}
 \index{Base Stress}
 
-A newly created character starts with a base stress level of 0, which indicates the amount of stress accumulated during adventures and the extent to which the character's mind has been affected. Base stress has no significance in the game; it simply represents the minimum value below which stress cannot fall.
+A newly created character starts with the base stress given by their lineage, usually 0. It indicates the amount of stress accumulated during adventures and the extent to which the character's mind has been affected. Base stress has no significance in the game; it simply represents the minimum value below which stress cannot fall.
 
 Base stress can only be reduced in exceptional cases and through therapy. It can increase if a dread is resolved during a rest (see Dread).
 
-If the base stress exceeds the maximum stress level, the character is permanently \textit{overcome by dread}. This means that the \textit{Resolve Dread} rule must be taken into account at each rest, and the character will continue to be affected by \textit{Dread} afterwards.
+If the base stress reaches the maximum stress level, the character is permanently \textit{overcome by dread}. This means that the \textit{Resolve Dread} rule must be taken into account at each rest, and the character will continue to be affected by \textit{Dread} afterwards.
 
-\subsection{Stress Test}
-\index{Stress Test}
+\subsection{Stress test}
+\index{Stress test}
 
 A stress test is performed whenever it is necessary to assess whether a character can withstand a stressful situation. This involves adding together the character's \textit{Logic} and \textit{Willpower} values, after which the corresponding number of dice are rolled. If the roll shows at least one success, the test is passed. The minimum roll corresponds to the character's minimum roll and is usually not altered.
 
@@ -70,16 +70,18 @@ During rest (see \cref{ch:wounds}), stress is reduced to the minimum possible (b
 
 When a character's stress level is at its maximum, they are overcome by dread. This is a fixed state, with no different levels. Once a character is overcome by dread, their stress level remains at its maximum.
 
-There is always a spontaneous effect when a character is overcome by dread. This effect lasts for a minimum of one hour and up to D6-Resistance hours. To determine the effect, 3d6 is rolled. The result is listed below:
+There is always a spontaneous effect when a character is overcome by dread. To determine the effect, roll 3d6 on the following table:
 \begin{itemize}
-    \item 3–4: nausea and dizziness
-    \item 5–8: anxiety
-    \item 9–10: shock
-    \item 11–12: panic
-    \item 13–14: confusion
-    \item 15–16: hallucinations
-    \item 17–18: blindness
+    \item \textbf{3--4, nausea and dizziness}: the character is \textit{Disoriented 1}.
+    \item \textbf{5--8, fear}: the character will not approach the source of the dread of their own free will, and all their rolls against it have the minimum roll increased by 1.
+    \item \textbf{9--10, shock}: the character is \textit{Shocked 2}.
+    \item \textbf{11--12, panic}: the character flees from the source of the dread with all their actions until they can no longer see it, and is \textit{Shocked 1}.
+    \item \textbf{13--14, confusion}: the character is \textit{Disoriented 2}.
+    \item \textbf{15--16, hallucination}: the GM mixes false images into the descriptions, and the character only recognises one as false after passing a stress test.
+    \item \textbf{17--18, blindness}: the character is \textit{Blind 1}.
 \end{itemize}
+
+The effect lasts d6 hours. The character immediately rolls on \textit{Resistance}, and every success shortens the duration by one hour, but at least one hour always remains. A condition from this table lasts as long as the effect and ends with it. The saving throws that would otherwise reduce the condition do not apply during that time.
 
 In addition to causing stress, creatures may have an ability that directly causes dread.
 

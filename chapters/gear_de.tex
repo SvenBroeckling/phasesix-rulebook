@@ -9,23 +9,32 @@ Einen wesentlichen Teil des Abenteurerlebens macht die Ausrüstung aus. Bei eine
 \section{Gegenstände}
 \index{Gegenstände}
 
-Die einfachste Form der Ausrüstung sind Gegenstände. Hierbei kann es sich um alles handeln, was der Charakter in seinem Leben ansammelt. Zelte, Fackeln und Bandagen sind Ausrüstungsgegenstände. Auch Tiere und Fuhrwerke fallen unter die Ausrüstung. Erwirbt oder erlangt der Charakter einen Gegenstand, so wird dieser einfach auf dem Charakterbogen vermerkt.
+Die einfachste Form der Ausrüstung sind Gegenstände. Hierbei kann es sich um alles handeln, was der Charakter in seinem Leben ansammelt. Zelte, Fackeln und Bandagen sind Ausrüstungsgegenstände. Erwirbt oder erlangt der Charakter einen Gegenstand, so wird dieser einfach auf dem Charakterbogen vermerkt.
+
+\wbif{tirakan}{
+Auch Tiere, Fuhrwerke und Boote fallen unter die Ausrüstung.
+}{}
+\wbif{phasesix,nexus,sternlos}{
+Auch Tiere fallen unter die Ausrüstung, ebenso einfache Wagen und Boote. Wie Fahrzeuge gefahren und im Kampf eingesetzt werden, beschreibt \cref{ch:vehicles}.
+}{}
 
 Gegenstände werden in die folgenden Kategorien einsortiert:
 \begin{itemize}
     \item Erste Hilfe
     \item Fahrzeuge
     \item Gefäße
+    \item Kommunikation
     \item Kuriositäten
     \item Lichter
     \item Musikinstrumente
+    \item Nahrung / Proviant
     \item Tierbedarf
+    \item Tränke und Gifte
     \item Trekking Ausrüstung
-    \item Tränke
+    \item Überwachung
     \item Werfbares
     \item Werkzeuge
     \item Zutaten
-    \item Überwachung
 \end{itemize}
 
 \subsection{Eigenschaften}
@@ -33,8 +42,9 @@ Gegenstände werden in die folgenden Kategorien einsortiert:
 
 Gegenstände können verschiedene spielrelevante Eigenschaften haben. Alle Gegenstände haben die folgenden Eigenschaften:
 \begin{itemize}
-    \item \textbf{Preis}: dies ist der durchschnittliche Kaufpreis des Gegenstands, wenn er erworben wird. Dieser Preis ist in \wbif{tirakan}{Gulden}{\wbif{sternlos}{Euro}{der Haupteinheit der verwendeten Währung}} angegeben.
-    \item \textbf{Gewicht}: das Gewicht des Gegenstands. Dies dient zur Beurteilung der Traglast des Charakters, auch wenn es hier keine Regel für Überlastung gibt.
+    \item \textbf{Preis}: dies ist der durchschnittliche Kaufpreis des Gegenstands, wenn er erworben wird. Dieser Preis ist in \wbif{tirakan}{Gulden}{\wbif{sternlos}{Euro}{der Haupteinheit der verwendeten Währung}} angegeben. Ein Preis von 0 bedeutet, dass der Gegenstand nichts kostet oder keinen Marktwert hat.
+    \item \textbf{Seltenheit}: Die Seltenheit beschreibt, wie verfügbar der Gegenstand ist. Diese kann \textit{Gewöhnlich}, \textit{Außergewöhnlich}, \textit{Selten}, \textit{Legendär} oder \textit{Einmalig} sein.
+    \item \textbf{Gewicht}: das Gewicht des Gegenstands in Kilogramm\wbif{tirakan}{ (in Tirakan rechnet man in \textit{Stein}, ein Stein entspricht etwa einem Kilogramm)}{}. Dies dient zur Beurteilung der Traglast des Charakters, auch wenn es hier keine Regel für Überlastung gibt.
     \item \textbf{Verborgenheit}: die Verborgenheit gibt an, wie einfach ein Gegenstand zu finden ist, falls ein Beobachter gezielt danach sucht. Ein höherer Wert steht hier für einen einfacher zu findenden Gegenstand.
 \end{itemize}
 
@@ -99,38 +109,37 @@ Waffen haben die folgenden Eigenschaften:
 \begin{itemize}
     \item \textbf{Preis}: Wie bei Gegenständen ist dies der Preis, für den die Waffe im Durchschnitt erstanden werden kann
     \item \textbf{Seltenheit}: Die Seltenheit beschreibt, wie verfügbar die Waffe ist. Diese kann \textit{Gewöhnlich}, \textit{Außergewöhnlich}, \textit{Selten}, \textit{Legendär} oder \textit{Einmalig} sein.
-    \item \textbf{Gewicht}: Das Gewicht der Waffe dient wie bei den Gegenständen dazu, einen groben Überblick über die Traglast des Charakters zu erhalten
+    \item \textbf{Gewicht}: Das Gewicht der Waffe in Kilogramm dient wie bei den Gegenständen dazu, einen groben Überblick über die Traglast des Charakters zu erhalten
     \item \textbf{Verborgenheit}: Die Verborgenheit der Waffe gibt an, wie leicht sie zu erkennen ist, wenn nach ihr gesucht wird. Ein höherer Wert bedeutet ein leichteres Erkennen der Waffe
     \item \textbf{Typ}: Der Typ der Waffe gibt an, zu welcher Waffengattung die Waffe gehört.
     \item \textbf{Schadenspotential}: Dieser Wert ist mit einer Anzahl an Würfeln angegeben. Die Würfel stellen das Potenzial der Waffe dar, mehr Schaden zu verursachen, und werden bei Angriffswürfen zum Fertigkeitswert hinzugenommen.
-    \item \textbf{Durchschlag}: Verringert den Schutz des Angegriffenen um die angegebene Anzahl Schutzeinheiten. Damit der Schutz noch wirksam ist, muss der Angegriffene mehr Einheiten einsetzen, als der Durchschlag der Waffe beträgt.
+    \item \textbf{Durchschlag}: Bei Durchschlag X bleiben die ersten X Schutzeinheiten, die der Angegriffene gegen einen Angriff einsetzt, ohne Wirkung. Damit sein Schutz wirkt, muss er also mehr Einheiten einsetzen, als der Durchschlag der Waffe beträgt. Der Durchschlag gilt einmal je Angriff, unabhängig davon, wie viele Treffer der Angriff hat (siehe \cref{ch:combat}).
     \item \textbf{Wucht}: Kommt mindestens ein Treffer beim Angegriffenen an, streicht er so viele Schutzeinheiten seiner Wahl aus seinem Schutzpool, wie die Wucht beträgt, und wird ebenso viele Meter vom Angreifer weggestoßen. Das gilt auch, wenn er alle Treffer mit Schutz verhindert (siehe \cref{ch:combat}).
     \item \textbf{Aktionen zum Bereitmachen}: Waffen können eine unterschiedlich lange Zeit benötigen, um sie bereitzumachen. In der Regel dauert es eine Aktion, eine Waffe zu wechseln oder zur Hand zu nehmen. Es gibt jedoch auch sehr schnelle Waffen, auf die ohne Verzögerung gewechselt werden kann, und auch sehr aufwändige Waffen.
-    \item \textbf{Reichweite (Meter)}: Die Reichweite ist bei allen Waffengattungen angegeben. Bei Fernkampf- und Wurfwaffen gibt sie die maximale Reichweite an, auf der ein Ziel sinnvoll getroffen werden kann. Nahkampfwaffen mit einer Reichweite über einem Meter können auf die angegebene Reichweite benutzt werden, wie etwa Stangenwaffen.
+    \item \textbf{Reichweite (Meter)}: Die Reichweite ist die wirksame Reichweite der Waffe. Mit Fernkampf- und Wurfwaffen kann man auch weiter entfernte Ziele angreifen, bis zur doppelten Reichweite mit erhöhtem Mindestwurf (siehe \textit{Falsche Distanz} in \cref{ch:combat}). Nahkampfwaffen erreichen nur Ziele innerhalb ihrer Reichweite. Ist bei einer Nahkampfwaffe keine Reichweite angegeben, so beträgt sie einen Meter. Lange Waffen wie Stangenwaffen reichen weiter. Kann eine Waffe auch geworfen werden, so gilt die angegebene Reichweite für den Wurf.
 \end{itemize}
 
 Fernkampfwaffen haben zusätzlich folgende Eigenschaften:
 \begin{itemize}
     \item \textbf{Kapazität} beschreibt, wie viel Munition die Waffe gleichzeitig halten kann, also z.B. die Magazingröße bei modernen Waffen.
     \item \textbf{Nachladeaktionen} gibt an, wie viele Kampfaktionen der Charakter investieren muss, um die Waffe vollständig neu zu laden.
-    \wbif{tirakan}{}{\item \textbf{Rückstoßkompensation}: bei einem direkt auf einen Schuss folgenden weiteren Schuss in \textit{derselben} Kampfrunde kommt ein Rückstoßmalus zum Tragen. Die Rückstoßkompensation wird von diesem Malus abgezogen, eine Waffe mit hoher Rückstoßkompensation macht direkt aufeinander folgende Schüsse also einfacher.}
+    \wbif{tirakan}{}{\item \textbf{Rückstoßkompensation}: bei einem direkt auf einen Schuss folgenden weiteren Schuss im \textit{selben} Zug kommt ein Rückstoßmalus zum Tragen. Die Rückstoßkompensation wird von diesem Malus abgezogen, eine Waffe mit hoher Rückstoßkompensation macht direkt aufeinander folgende Schüsse also einfacher.}
 \end{itemize}
 
-\wbif{tirakan}{}{
 \subsubsection{Angriffsmodi}
 \index{Angriffsmodi}
 
-Waffen haben immer mindestens einen Angriffsmodus. Diese sind in der Waffentabelle bei den Waffen angegeben. Gibt es mehr als einen Angriffsmodus, so kann der Charakter diesen bei jeder Verwendung der Waffe wählen, ohne eine Aktion für das Umschalten zu verwenden. Die Angriffsmodi sind (siehe \cref{ch:combat}):
+Waffen haben immer mindestens einen Angriffsmodus. Diese sind in der Waffentabelle bei den Waffen angegeben. Gibt es mehr als einen Angriffsmodus, so kann der Charakter diesen bei jeder Verwendung der Waffe wählen, ohne eine Aktion für das Umschalten zu verwenden. Die Angriffsmodi sind (siehe \cref{subsec:attack-modes}):
 \begin{itemize}
     \item \textbf{Einzelschuss}: kann kritische Treffer verursachen.
-    \item \textbf{Feuerstoß}: gibt zwei Würfel zusätzlich zum Trefferwurf, kann keine kritischen Treffer verursachen.
+    \wbif{tirakan}{}{\item \textbf{Feuerstoß}: gibt zwei Würfel zusätzlich zum Trefferwurf, kann keine kritischen Treffer verursachen.}
     \item \textbf{Nahkampf}: die Waffe wird im Nahkampf verwendet, kann kritische Treffer verursachen.
+    \item \textbf{Werfen}: die Waffe wird mit der Fertigkeit \textit{Werfen} auf das Ziel geworfen, kann kritische Treffer verursachen. Eine Wurfwaffe mit Kapazität 1 muss nach dem Wurf erst wieder aufgehoben werden.
 \end{itemize}
 
 \wbif{phasesix}{
 In zusätzlichen Erweiterungen oder Welten kann es auch weitere Angriffsmodi mit besonderen Regeln geben.
 }{}
-}
 
 \subsection{Regeln}
 \index{Regeln}
@@ -207,7 +216,7 @@ Rüstungsgegenstände haben die folgende spielrelevanten Werte:
 \begin{itemize}
     \item \textbf{Typ}: die Rüstungsart, also z.B. ``Leichte Rüstung''
     \item \textbf{Preis}: der durchschnittliche Kaufpreis der Rüstung
-    \item \textbf{Gewicht}: das Gewicht der Rüstung
+    \item \textbf{Gewicht}: das Gewicht der Rüstung in Kilogramm
     \item \textbf{Verborgenheit}: wie schwer ist die Rüstung auszumachen, wenn ein Beobachter gezielt danach sucht?
     \item \textbf{Belastung}: Schwere Rüstung behindert den Charakter bei körperlichen Handlungen. Die Belastung wird vom Ausweichen-Wert des Charakters abgezogen.
 \end{itemize}
@@ -220,13 +229,15 @@ Jedes Rüstungsteil hat eine bestimmte Anzahl von Schutzeinheiten. Diese werden 
     \item \textbf{Normaler Schutz (N)}: Dieser Schutz kann verwendet werden, um einen normalen Treffer zu verhindern.
     \item \textbf{Schutz vor kritischen Treffern (K)}: Dieser Schutz kann einen kritischen Treffer oder einen normalen Treffer verhindern.
     \item \textbf{Haftender Schutz (H)}: Verhindert einen normalen Treffer. Die Waffe bleibt in der Rüstung stecken und muss für eine Aktion gelöst werden.
-    \item \textbf{Blutungsschutz (B)}: Verhindert einen Treffer, und dass ein Angriff den Blutend Status verursacht.
-    \item \textbf{Giftschutz (G)}: Verhindert einen Treffer und dass ein Angriff den Status Vergiftet verursacht.
-    \item \textbf{Feuerschutz (F)}: Verhindert einen Treffer und dass ein Angriff den Status Brennend verursacht.
+    \item \textbf{Blutungsschutz (B)}: Verhindert einen normalen Treffer und verhindert, dass der Angriff den Zustand \textit{Blutend} verursacht.
+    \item \textbf{Giftschutz (G)}: Verhindert einen normalen Treffer und verhindert, dass der Angriff den Zustand \textit{Vergiftet} verursacht.
+    \item \textbf{Feuerschutz (F)}: Verhindert einen normalen Treffer und verhindert, dass der Angriff den Zustand \textit{Brennend} verursacht.
     \item \textbf{Reflektionsschutz (R)}: Verhindert einen normalen Treffer und verursacht einen Treffer beim Angreifer.
-    \item \textbf{Schutz vor Schock (S)}: Verhindert einen Treffer, und dass der Angriff den Zustand Geschockt verursacht.
-    \item \textbf{Schutz vor dämonischem Wirken (D)}: Verhindert einen Treffer, oder drei Treffer dämonischen Ursprungs.
+    \item \textbf{Schutz vor Schock (S)}: Verhindert einen normalen Treffer und verhindert, dass der Angriff den Zustand \textit{Geschockt} verursacht.
+    \item \textbf{Schutz vor dämonischem Wirken (D)}: Verhindert einen normalen Treffer oder drei normale Treffer dämonischen Ursprungs. Dämonischen Ursprungs sind Treffer von Dämonen und von allen Wesen, die ein Dämon erschaffen oder beschworen hat.
 \end{itemize}
+
+Kritische Treffer kann nur der Schutz vom Typ K verhindern. Alle anderen Schutzarten verhindern nur normale Treffer.
 
 Der Schutz aller Rüstungsteile wird zu einem Schutzpool zusammengefasst, der im Kampf eingesetzt werden kann. Näheres siehe \cref{ch:combat}.
 
@@ -250,6 +261,6 @@ In unterschiedlichen Szenarien und Welten kann es unterschiedliche Währungen ge
     \item Gulden\wbif{phasesix}{ (Tirakans Reiche)}{}
     \item Yuan
 \end{itemize}
-Ob im Spiel Währung eine Rolle spielt, liegt allein in der Hand der Gruppe und des Spielleiters, sie ist optional.
+Ob im Spiel Währung eine Rolle spielt, liegt allein in der Hand der Gruppe und der Spielleiterin, sie ist optional.
 }{}
 \end{multicols}

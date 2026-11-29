@@ -9,23 +9,32 @@ An essential part of the adventurer's life is the equipment. For a new character
 \section{Items}
 \index{Items}
 
-The simplest form of equipment are items. These can be anything that the character accumulates in their life. Tents, torches and bandages are equipment items. Animals and carts also fall under equipment. If the character acquires or obtains an item, it is simply noted on the character sheet.
+The simplest form of equipment are items. These can be anything that the character accumulates in their life. Tents, torches and bandages are equipment items. If the character acquires or obtains an item, it is simply noted on the character sheet.
+
+\wbif{tirakan}{
+Animals, carts and boats also count as equipment.
+}{}
+\wbif{phasesix,nexus,sternlos}{
+Animals also count as equipment, and so do simple carts and boats. How vehicles are driven and used in combat is described in \cref{ch:vehicles}.
+}{}
 
 Items are sorted into the following categories:
 \begin{itemize}
-    \item First aid
-    \item Vehicles
+    \item Animal supplies
+    \item Communication
+    \item Components
     \item Containers
-    \item Curiosities
+    \item First aid
+    \item Food / Provisions
     \item Lights
     \item Musical instruments
-    \item Pet supplies
-    \item Trekking equipment
-    \item Potions
+    \item Oddities
+    \item Potions and poisons
+    \item Surveillance
     \item Throwables
     \item Tools
-    \item Ingredients
-    \item Surveillance
+    \item Trekking gear
+    \item Vehicles
 \end{itemize}
 
 \subsection{Properties}
@@ -33,9 +42,9 @@ Items are sorted into the following categories:
 
 Items can have various properties relevant to the game. All items have the following properties:
 \begin{itemize}
-    \item \textbf{Price}: this is the average purchase price of the item when it is acquired. This price is expressed in \wbif{tirakan}{Gulden}{\wbif{sternlos}{euros}{the main unit of the currency used}}.
+    \item \textbf{Price}: this is the average purchase price of the item when it is acquired. This price is expressed in \wbif{tirakan}{Gulden}{\wbif{sternlos}{euros}{the main unit of the currency used}}. A price of 0 means that the item is free or has no market value.
     \item \textbf{Rarity}: Rarity describes how available the item is. It can be \textit{common}, \textit{uncommon}, \textit{rare}, \textit{legendary} or \textit{unique}.
-    \item \textbf{Weight}: the weight of the item. This is used to judge the carrying capacity of the character, although there is no rule for overloading here.
+    \item \textbf{Weight}: the weight of the item in kilograms\wbif{tirakan}{ (in Tirakan, weight is counted in \textit{stone}, and one stone is about one kilogram)}{}. This is used to judge the carrying capacity of the character, although there is no rule for overloading here.
     \item \textbf{Concealment}: the concealment indicates how easy an item is to find if an observer is specifically looking for it. A higher value here represents an item that is easier to find.
 \end{itemize}
 
@@ -100,38 +109,37 @@ Weapons have the following properties:
 \begin{itemize}
     \item \textbf{Price}: As with items, this is the price for which the weapon can be purchased on average.
     \item \textbf{Rarity}: Rarity describes how available the weapon is. It can be \textit{common}, \textit{uncommon}, \textit{rare}, \textit{legendary} or \textit{unique}.
-    \item \textbf{Weight}: as with items, the weight of the weapon is used to give a rough idea of how much the character can carry.
+    \item \textbf{Weight}: as with items, the weight of the weapon in kilograms is used to give a rough idea of how much the character can carry.
     \item \textbf{Concealment}: The concealment of the weapon indicates how easy it is to detect when searching for it. A higher value means easier recognition of the weapon.
     \item \textbf{Type}: The type of the weapon indicates to which weapon class the weapon belongs.
     \item \textbf{Damage potential}: This value is indicated by a number of dice. The dice represent the potential of the weapon to do more damage and are added to the skill value on attack rolls.
-    \item \textbf{Piercing}: Reduces the target's protection by the number of protection units specified. For the protection to have effect, the target must expend more protection units than the piercing of the weapon.
+    \item \textbf{Piercing}: With piercing X, the first X protection units the target spends against an attack have no effect. For the protection to work, the target must therefore spend more units than the weapon's piercing. Piercing applies once per attack, no matter how many hits the attack scores (see \cref{ch:combat}).
     \item \textbf{Force}: If at least one hit reaches the target, the target removes as many protection units of their choice from their protection pool as the force value and is pushed back the same number of metres from the attacker. This applies even if the target prevents all hits with protection (see \cref{ch:combat}).
     \item \textbf{Actions to ready}: Weapons can take a different amount of time to ready. It usually takes one action to change or pick up a weapon. However, there are also very fast weapons that can be switched to without delay, and also very complex weapons.
-    \item \textbf{Range (metres)}: The range is given for all weapon types. For ranged and thrown weapons, it indicates the maximum range at which a target can be reasonably hit. Melee weapons with a range of more than one metre can be used at the indicated range, such as pole weapons.
+    \item \textbf{Range (metres)}: The range is the weapon's effective range. Ranged and throwing weapons can also attack targets further away, up to twice the range with a higher minimum roll (see \textit{Incorrect distance} in \cref{ch:combat}). Melee weapons only reach targets within their range. If no range is given for a melee weapon, it is one metre. Long weapons such as polearms reach further. If a weapon can also be thrown, the range given applies to the throw.
 \end{itemize}
 
 Ranged weapons have the following additional properties:
 \begin{itemize}
     \item \textbf{Capacity} describes how much ammunition the weapon can hold at the same time, e.g. the magazine size in modern weapons.
     \item \textbf{Reload actions} indicates how many combat actions the character must invest to completely reload the weapon.
-    \wbif{tirakan}{}{\item \textbf{Recoil compensation}: a recoil penalty is applied to a shot that is immediately followed by another shot in \textit{the same} combat round. The recoil compensation is subtracted from this malus, so a weapon with high recoil compensation makes directly consecutive shots easier.}
+    \wbif{tirakan}{}{\item \textbf{Recoil compensation}: a recoil penalty is applied to a shot that is immediately followed by another shot in \textit{the same} turn. The recoil compensation is subtracted from this malus, so a weapon with high recoil compensation makes directly consecutive shots easier.}
 \end{itemize}
 
-\wbif{tirakan}{}{
 \subsubsection{Attack modes}
 \index{Attack modes}
 
-Weapons always have at least one attack mode. These are indicated in the weapon table with the weapons. If there is more than one attack mode, the character can select it each time the weapon is used without using an action to switch. The attack modes are (see \cref{ch:combat}):
+Weapons always have at least one attack mode. These are indicated in the weapon table with the weapons. If there is more than one attack mode, the character can select it each time the weapon is used without using an action to switch. The attack modes are (see \cref{subsec:attack-modes}):
 \begin{itemize}
     \item \textbf{Single shot}: can cause critical hits.
-    \item \textbf{Burst mode}: gives two dice in addition to the hit roll, cannot cause critical hits.
+    \wbif{tirakan}{}{\item \textbf{Burst mode}: gives two dice in addition to the hit roll, cannot cause critical hits.}
     \item \textbf{Hand to Hand}: the weapon is used in close combat, can cause critical hits.
+    \item \textbf{Throwing}: the weapon is thrown at the target using the \textit{Throwing} skill, can cause critical hits. A throwing weapon with capacity 1 has to be picked up again after the throw.
 \end{itemize}
 
 \wbif{phasesix}{
 In additional extensions or worlds, there may also be other attack modes with special rules.
 }{}
-}
 
 \subsection{Rules}
 \index{Rules}
@@ -208,7 +216,7 @@ Armour items have the following game-relevant values:
 \begin{itemize}
     \item \textbf{Type}: the armour type, e.g. ``Light Armour''.
     \item \textbf{Price}: the average purchase price of the armour
-    \item \textbf{Weight}: the weight of the armour
+    \item \textbf{Weight}: the weight of the armour in kilograms
     \item \textbf{Concealment}: how hard is the armour to spot if an observer specifically looks for it?
     \item \textbf{Encumbrance}: Heavy armour hinders the character in physical actions. Encumbrance is subtracted from the character's evasion value.
 \end{itemize}
@@ -221,13 +229,15 @@ Each piece of armour has a certain amount of protection units. These are shown a
     \item \textbf{Normal protection (N)}: This protection can be used to prevent a normal hit.
     \item \textbf{Critical protection (C)}: This protection can prevent a critical hit or a normal hit.
     \item \textbf{Sticky Protection (H)}: Prevents a normal hit. The weapon gets stuck in the armour and must be released to perform an action.
-    \item \textbf{Bleeding Protection (B)}: Prevents a hit and an attack from causing the Bleeding condition.
-    \item \textbf{Poison Protection (P)}: Prevents you from being hit and an attack from causing Poisoned condition.
-    \item \textbf{Fire Protection (F)}: Prevents being hit and prevents an attack from causing the Burning condition.
+    \item \textbf{Bleeding Protection (B)}: Prevents a normal hit and stops the attack from causing the \textit{Bleeding} condition.
+    \item \textbf{Poison Protection (P)}: Prevents a normal hit and stops the attack from causing the \textit{Poisoned} condition.
+    \item \textbf{Fire Protection (F)}: Prevents a normal hit and stops the attack from causing the \textit{Burning} condition.
     \item \textbf{Reflecting Protection (R)}: Prevents a normal hit and causes the attacker to be hit.
-    \item \textbf{Shock Protection (S)}: Prevents being hit and prevents the attack from causing Shocked condition.
-    \item \textbf{Protection against demonic influence (D)}: Prevents one hit, or three hits of demonic origin.
+    \item \textbf{Shock Protection (S)}: Prevents a normal hit and stops the attack from causing the \textit{Shocked} condition.
+    \item \textbf{Protection against demonic influence (D)}: Prevents one normal hit, or three normal hits of demonic origin. Hits of demonic origin are hits from demons and from every creature a demon has created or summoned.
 \end{itemize}
+
+Only protection of type C can prevent critical hits. All other types of protection only prevent normal hits.
 
 The protection of all armour pieces is combined into a protection pool that can be used in combat. For more details, see \cref{ch:combat}.
 

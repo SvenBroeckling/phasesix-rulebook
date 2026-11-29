@@ -5,7 +5,7 @@
 \begin{multicols}{2}
 
 \wbif{tirakan}{
-The deity world of Tirakan is diverse and difficult for amateurs to keep track of. All cultures of the world have their own deities, which are more or less present. In general, gods on Tirakan are very approachable, many can be invoked directly. The peoples of Tirakan pray for certain weather, for personal luck, for success in battle, or for fellow humans.
+The deity world of Tirakan is diverse and difficult for amateurs to keep track of. All cultures of the world have their own deities, which are more or less present. In the faith of the peoples, the gods are approachable, and many are held to be directly invocable. The peoples of Tirakan pray for certain weather, for personal luck, for success in battle, or for fellow humans.
 
 These rules reflect the closeness of the peoples to the world of the gods.
 }{
@@ -44,6 +44,14 @@ As a value, grace represents the relationship between services of the priest and
 
 The cost of the favors is subtracted from the grace. Grace points can be gained by the priest through godly actions in the game. It depends very much on the type of deity, with which the priest can rise in the deity's favor.
 
+\section{Attitude}
+\index{Attitude}
+\label{sec:alignment}
+
+\textit{Attitude} shows whether a character tends to act good or evil. It is a value from 0 to 100, where 0 is wholly evil and 100 wholly good. Every character starts with an attitude of 50. When a character acts clearly good or evil, the game master changes their attitude in steps of 5, but never below 0 or above 100.
+
+Every deity has an alignment: good, neutral or evil. A priest's attitude is opposed to their deity if it is above 66 and they serve an evil deity, or below 33 and they serve a good deity. Neutral deities have no opposed attitude.
+
 \section{Relics}
 \index{Relics}
 
@@ -56,14 +64,18 @@ Relics always have a level, which can range from 1 to 6. A level 1 relic can be 
 \section{The forms of invocation}
 \index{forms of invocation}
 
-There are four forms of invocation to a god. Each of them is performed differently. Each has a different effort and requests a different favor from the deity.
+There are five forms of invocation to a god: Shock Prayer, Blessing, Lesser Request, Invocation and Consecration. The highest of these forms has the same name as the general term and is also called Invocation. Each form is performed differently, takes a different effort and requests a different favor from the deity. The forms of invocation are also called \textit{priest actions}.
+
+Only a character whose templates allow it may perform invocations. These are the templates with the shadow \textit{Religious} that say ``You may perform invocations of all kinds'', such as Priest, Monk and Paladin. In the following, such a character is a \textit{priest}. Silent prayer and the ceremonial service are not forms of invocation.
+
+Each roll during an invocation needs one success unless stated otherwise.
 
 Common to all forms of invocation is the influence of the environment, the priest's condition, as well as faith level of the world. Thus, the following modifications are added to the \textbf{minimum roll} of each invocation (there are invocations that require multiple rolls).
 \begin{itemize}
     \item Grace of the priest: \textbf{-(grace/2)}
     \item The intention of the character does not correspond to the virtues of the deity: \textbf{+10}
     \item Ceremonial design (candles, clean cloths, etc.) not present: \textbf{+5}
-    \item The attitude of the priest is contrary to the deity: \textbf{+15}
+    \item The attitude of the priest is opposed to the deity (see \cref{sec:alignment}): \textbf{+15}
     \item The request is not the first request of the day: \textbf{+2}
     \item Sacrifice is offered: \textbf{-3}
     \item The priest uses incense: \textbf{-2}
@@ -73,6 +85,8 @@ Common to all forms of invocation is the influence of the environment, the pries
     \item Additional priests at the invocation: \textbf{-Number}
     \item Relic present: \textbf{-Level}
 \end{itemize}
+
+Half the grace is rounded down. If grace is negative, the minimum roll rises by half of its amount, also rounded down. A grace of -7 therefore raises it by 3.
 
 \subsection{Shock prayer}
 \index{Shock prayer}
@@ -95,7 +109,7 @@ The blessing costs the priest 5 grace points.
 \subsection{Lesser request}
 \index{Lesser request}
 
-The Lesser Request invokes direct divine action. In it, the abilities of the character's deity and all of its servants that are classified as ``minor'' can be requested. The prayer for the low petition takes about 15 minutes. It can also be done as part of a ceremonial service.
+The Lesser Request invokes direct divine action. With it, the priest asks for a lesser work of their deity or of one of its servants (see \cref{subsec:divine-works}). The prayer for the lesser request takes about 15 minutes. It can also be done as part of a ceremonial service.
 
 A charm roll is required for the lesser request.
 
@@ -104,14 +118,51 @@ The grace cost of the favor depends on the request and ranges from 2 to 12 point
 \subsection{Invocation}
 \index{Invocation}
 
-The invocation requests a deity's work that is classified as ``higher''. Again, both the deity of the character and its servants may be invoked. The invocation requires a larger ceremony and lasts at least 30 minutes. It can also be done as part of a ceremonial service.
+The invocation requests a higher work of a deity (see \cref{subsec:divine-works}). Again, both the deity of the character and its servants may be invoked. The invocation requires a larger ceremony and lasts at least 30 minutes. It can also be done as part of a ceremonial service.
 
 The invocation requires 2 charm rolls and a willpower roll.
 
 The grace cost of the invocation depends on the request and ranges from 10 to 25 points.
 
+\subsection{Lesser and higher works}
+\index{Lesser and higher works}\index{Divine work}\index{Divine work!lesser}\index{Divine work!higher}
+\label{subsec:divine-works}
+
+A lesser request asks for a \textit{lesser work}, an invocation for a \textit{higher work}. Every work must lie within the deity's domain. A goddess of fire warms and burns, but she does not cure a disease. The game master decides what fits the deity's domain and the request, and also sets the grace cost within the range of the form used.
+
+Lesser works are small and brief. They usually affect one person, object or place and last no longer than a scene.
+
+\begin{center}
+\begin{tabular}{@{}p{0.22\linewidth}p{0.72\linewidth}@{}}
+\toprule
+\textbf{Work} & \textbf{Example}\\
+\midrule
+Sign & The deity answers a question with a sign or shows the way.\\
+Light & A holy light illuminates a room or a camp.\\
+Minor healing & A character heals one wound.\\
+Protection & Until the end of the scene, a character is protected from a single danger, such as cold, fire or a poison.\\
+Aid & A character gains a bonus die on a roll that fits the deity's domain.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Higher works change a whole scene. They affect several people, a large place or a powerful creature.
+
+\begin{center}
+\begin{tabular}{@{}p{0.22\linewidth}p{0.72\linewidth}@{}}
+\toprule
+\textbf{Work} & \textbf{Example}\\
+\midrule
+Healing & A character heals several wounds, or everyone taking part in a ceremony heals one wound.\\
+Banishment & A creature that goes against the deity's domain, such as an undead or a demon, is driven away.\\
+Warding & A place is protected from one kind of being for a night.\\
+Miracle & A storm calms, a fire dies down or a river recedes, depending on the deity's domain.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
 \begin{quote}
-A word about the gods' work. The work of the gods is sometimes described with concrete rules. However, most descriptions remain rather vague. This is to reflect the fact that the nature and workds of the gods are their own business. GMs and players should be open to spontaneous developments when a god or demon intervenes in world events.
+A word about the gods' work. The work of the gods is sometimes described with concrete rules. However, most descriptions remain rather vague. This is to reflect the fact that the nature and works of the gods are their own business. GMs and players should be open to spontaneous developments when a god or demon intervenes in world events.
 \end{quote}
 
 \subsection{Consecration}
@@ -195,7 +246,7 @@ Her arts of seduction are unsurpassed, and she also grants her followers a speci
 
 \subsection{Dhas'Garyll - The Fugitive}\label{subsec:dhasgaryll-der-geflohene}
 
-Dhas'Garyll's whereabouts are an unsolved mystery that occupies scholars to this day. The dark god, once at the center of demonic influence, withdrew from the known planes before the demons' final banishment. His current location or condition is unknown, but he is believed to continue to exist in the world. The form he inhabits appears to be a mortal body, allowing him to act unnoticed among mortals.
+Dhas'Garyll's whereabouts are an unsolved mystery that occupies scholars to this day. The dark god, once at the center of demonic influence, withdrew as soon as he had cast the demons into the abyss and sealed it. His current location or condition is unknown, but he is believed to continue to exist in the world. The form he inhabits appears to be a mortal body, allowing him to act unnoticed among mortals.
 
 \section{The Titans}\label{sec:die-titanen}
 
@@ -273,7 +324,7 @@ Whoever encounters Cthupheen will never forget it for the rest of their life. Th
 
 \subsection{Brahas - Father of Addiction - V}\label{subsec:brahas-vater-der-sucht}
 
-Brahas rules the fifth domain; he stoned the dying god Herbarin. He is called the father of addiction and the defiler of pleasures. Brahas's servants are Yoghas and Bhulu, two petrifying beings in the shape of trolls with dead, black eyes. In his vicinity, all living beings grow sluggish, lazy, and sleepy. Hardly any being, save priests and consecrated or holy animals, can escape it. Brahas's breath settles around those near him like the smoke of intoxicating poppies.
+Brahas rules the fifth domain; he struck the god Herbarin a fatal blow with a rock. He is called the father of addiction and the defiler of pleasures. Brahas's servants are Yoghas and Bhulu, two petrifying beings in the shape of trolls with dead, black eyes. In his vicinity, all living beings grow sluggish, lazy, and sleepy. Hardly any being, save priests and consecrated or holy animals, can escape it. Brahas's breath settles around those near him like the smoke of intoxicating poppies.
 
 Despite their stony form and apparent lack of life, Yoghas and Bhulu are very powerful entities. They can place anyone they touch into an eternal, almost sleep-like intoxication, in which the victim is tormented by nightmares until death comes after several aeons. Yet no human has been able to document this, so the torment may last forever.
 
@@ -361,7 +412,7 @@ Saranor the Swift withdrew from Tirakan's surface following a dispute with the W
 
 \subsection{Tedasiél}\label{subsec:tedasiel}
 
-Tesasiél quarreled with Irminar during the Age of the Servant Creatures and was killed by him. Legends tell that his death was connected to the dragons' rebellion against the Wayfarers.
+Tedasiél quarreled with Irminar during the Age of the Servant Creatures and was killed by him. Legends tell that his death was connected to the dragons' rebellion against the Wayfarers.
 
 \subsection{Samusa - The Mother}\label{subsec:samusa-die-mutter}
 

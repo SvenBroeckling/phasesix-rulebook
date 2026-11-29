@@ -4,16 +4,19 @@
 
 \begin{multicols}{2}
 
-The physical integrity of the character is represented in the form of possible wounds. A character can withstand a certain number of wounds without passing out.
+The physical integrity of the character is represented in the form of possible wounds. A character can withstand a certain number of wounds before collapsing.
 
 \section{Wounds and Boosts}
 \index{Wounds}\index{Boost}
 
-If you look at the character sheet of an intact character, you will see a bar of filled hearts:
+If you look at the character sheet of an intact character, you will see a bar of filled hearts. A character who can take 10 wounds has this bar:
 
 \textcolor{red}{\large\faIcon{heart}~\faIcon{heart}~\faIcon{heart}~\faIcon{heart}~\faIcon{heart}~\faIcon{heart}~\faIcon{heart}~\faIcon{heart}~\faIcon{heart}~\faIcon{heart}}
 
-These 10 hearts represent the wounds a character can take without passing out. Each source of damage causes a certain number of wounds. This can be a fixed number of wounds, as with most weapons. However, a dice formula can also be used.
+Each heart stands for one wound the character can take. How many hearts a character has is given by their \textit{maximum wounds}. They come from the character's lineage and from every template that changes the value \textit{max health}.
+\index{Maximum wounds}\index{Max health}
+
+Each source of damage causes a certain number of wounds. This can be a fixed number of wounds, as with most weapons. However, a dice formula can also be used.
 
 Hearts are crossed out or emptied as soon as the character takes wounds. Thus, after a hit with a weapon, the life meter may evolve as follows:
 
@@ -35,32 +38,32 @@ If the character takes damage, it is always crossed out from the right. First th
 \section{Fainting and Death}
 \index{Fainting}\index{Death}
 
-A character that has neither full hearts nor boosts faints and is considered \textit{dying}. The condition below describes exactly how to proceed here.
+When a character's hearts drop to 0 and they have no boosts left, they get the \textit{Dying} condition. A dying character is unconscious and cannot act. The condition below describes what happens next.
 
 \section{Healing}
 \index{Healing}
 
-Real healing of wounds is only possible over time and with medicine. First aid and the use of bandages and other aids only generate boosts.
-
-Using the first aid skill without aids generates a boost. With aids the number varies, this is described in the items.
+There are different ways to heal. Characters can regain lost wounds through \textit{first aid}\wbif{nexus}{}{, a spell} or special items. \textit{First aid} performed with suitable supplies such as bandages heals half the successes of the roll (rounded up).
 
 \section{The rest}
 \index{Rest}
 
 If the characters come to rest for at least 6 hours, this is considered a \textit{rest}.
 
+A character who misses their 6-hour rest or stays awake through a night, for example on a night watch without sleep, gains \textit{Exhausted 1} (see \cref{subsec:condition-exhausted}).
+
 During a rest, the character has the opportunity to heal wounds. For this purpose, the values \textit{Resistance}, \textit{Endurance} and \textit{Willpower} are added together. Dice are rolled according to the sum, for each success the character heals one wound.
-
-All \textit{bonus dice}, \textit{destiny dice} and \textit{rerolls} refresh, so are set to the character's maximum.
-
-Boost expires at rest, all existing boosts are removed upon rest.
 
 \wbif{tirakan,sternlos}{
 The character also rolls on the sum of the \textit{Charm}, \textit{Conscientiousness}, and \textit{Willpower} stats. For each success, one \textit{arcana} is restored.
 }{}
 \wbif{phasesix}{
-If the magic extension is used, the character rolls on the sum of the \textit{Charm}, \textit{Conscientiousness}, and \textit{Willpower} stats. For each success, one \textit{arcana} is restored.
+If the magic extension is used, the character also rolls on the sum of the \textit{Charm}, \textit{Conscientiousness}, and \textit{Willpower} stats. For each success, one \textit{arcana} is restored.
 }{}
+
+All \textit{bonus dice}, \textit{destiny dice} and \textit{rerolls} refresh, so are set to the character's maximum.
+
+Boost expires at rest, all existing boosts are removed upon rest.
 
 \wbif{phasesix,nexus}{
 \wbif{phasesix}{
@@ -71,86 +74,134 @@ It is also possible to reduce stress and resolve dread.
 
 The character's stress level is set to the minimum: either 0, or the base stress level if it is higher.
 
-If a character is \textit{Consumed by dread}, this condition is resolved. This is determined by rolling a stress test. If the roll is successful, the condition is removed. If the roll fails, the character's base stress level increases by one and they receive a quirk. In either case, the current stress level is reduced.
+If a character is \textit{Consumed by dread}, the condition is always removed at a rest. Before that, the character rolls a stress test. If the roll fails, the character's base stress level increases by one and they receive a quirk.
+}{}
+
+\subsection{Rest rolls}
+\index{Rest roll}\index{Rest!rest minimum roll}\index{Rest minimum roll}
+
+\wbif{nexus}{The roll to heal wounds during a rest is called a \textit{rest roll}.}{The rolls for wounds and arcana during a rest are called \textit{rest rolls}.} Rest rolls use the character's minimum roll. Templates with the value \textit{rest minimum roll} change it for rest rolls only. \textit{Accomplished Sleeper}, for example, lowers it by 1. As in any check, a critical success counts as two successes (see \cref{ch:rolls}).
+
+\wbif{phasesix,nexus,sternlos}{
+If the character has body modifications, their \textit{biostrain} can lower Endurance and so reduce the dice of the rest roll for wounds. It also raises the minimum roll for healing and for every rest roll (see \cref{ch:body_modifications}).
 }{}
 
 \section{Conditions}
 \index{Conditions}
 
-A character can have different conditions. These have different effects on the character's actions, but also effects over time. The conditions are noted on the character sheet with a counter.
+A character can have different conditions. These have different effects on the character's actions, but also effects over time. Most conditions have a value, also called their level, which is tracked on the character sheet with a counter.
 
-Some conditions have saving throws that can be used to remove them. These throws are indicated in the description of the condition. All restrictions and difficulties caused by conditions do not apply to these saving throws.
+When a condition takes effect at the start of the turn, this means the turn of the affected character, so it happens once in every \textit{combat round} (see \cref{ch:combat}). Outside of combat, the GM decides how often these rolls are made.
+
+Some conditions have saving throws that can be used to remove them. These throws are indicated in the description of the condition. Restrictions and penalties caused by conditions do not apply to these saving throws.
+
+If the cause of a condition names a duration of its own, such as ``Shocked 1 for 2d6+6 rounds'' or ``for 30 minutes'', the condition lasts that long, and its usual saving throw does not apply.
 
 \subsection{Dying}
 \index{Condition!Dying}\index{Dying}
 
-This condition is caused when the character's wounds exceed the maximum wounds, so the hearts decrease to 0. At that moment, the value of this condition is set to 1.
+This condition is caused when the character's wounds reach their maximum wounds, so the hearts drop to 0. At that moment, the value of this condition is set to 1, and all other conditions are removed.
 
-If a character gets the \textit{Dying} condition, all other conditions are removed.
+A dying character is unconscious. They have no actions and cannot react.
 
-If the value of the condition is one or higher, the character rolls for his \textit{Resistance} at the beginning of each round. If this roll succeeds, nothing happens. If this roll fails, the value of the condition is raised by one.
+At the start of their turn, the character rolls on their \textit{Resistance}. If this roll succeeds, nothing happens. If it fails, the value of the condition is raised by one. If the value reaches 6, the character dies.
 
-If the value of the condition reaches 6, the character dies.
+Stabilizing requires successes equal to the character's \textit{Dying} value. This can be a roll on first aid, medicine, or something similarly helpful. If enough successes are achieved, the \textit{Dying} condition is removed. The character stays unconscious, though. They get the \textit{Unconscious} condition with the last value \textit{Dying} had, and wake up as described under \textit{Unconscious}.
 
-Stabilizing requires successes equal to the character's ``Dying'' value. This can be a roll on first aid, medicine, or something similarly helpful. If enough successes are achieved, the dying condition is removed.
-
-When a character is attacked with the \textit{Dying} condition, the \textit{Dying} value is increased by the number of wounds inflicted (see \cref{ch:combat}).
+An attack on a dying character is a \textit{coup de grâce} (see \cref{subsec:coup-de-grace}). If a stabilized character takes another wound before regaining any hearts, they are dying again.
 
 \subsection{Unconscious}
 \index{Condition!Unconscious}\index{Unconscious}
 
-The character is incapable of any action (his \textit{actions} per turn are zero). The value of this condition indicates the depth of unconsciousness.
+The character is incapable of any action. They have no actions and cannot react. The value of this condition indicates the depth of unconsciousness.
 
-At the beginning of each round, the character can roll on his \textit{willpower}. If the roll shows successes according to the value of this condition, the value is set to 0 and the character wakes up.
+At the start of their turn, the character can roll on their \textit{Willpower}. If the roll shows at least as many successes as the value of this condition, the condition is removed and the character wakes up.
 
 \subsection{Shocked}
 \index{Condition!Shocked}\index{Shocked}
 
-For each roll, the character has as many dice less than the value of this condition.
+The character rolls one die fewer on every roll for each level of this condition.
 
-At the beginning of each round, the character can roll on his \textit{Endurance}. He can reduce the value of the condition by the number of successes. If the condition reaches a value of 0 in the process, it is removed.
+At the start of their turn, the character can roll on their \textit{Endurance}. They can reduce the value of the condition by the number of successes. If the condition reaches a value of 0 in the process, it is removed.
 
 \subsection{Burning}
 \index{Condition!Burning}\index{Burning}
 
-The character's minimum roll is increased by the value of this condition for all rolls on \textit{perception} and for all attacks.
+The character is on fire. At the start of their turn, they take as many fire hits as the value of this condition. \textit{Protection} works against these hits like against any other hit. After that, the value drops by 1. When it reaches 0, the fire has gone out and the condition is removed.
 
-This condition ends when the character is extinguished.
+The character can put out the fire with one action, for example by rolling on the ground, pouring water over themselves or smothering the flames with a blanket. Another character nearby can do the same for them with one action. The condition is then removed at once.
 
 \subsection{Bleeding}
 \index{Condition!Bleeding}\index{Bleeding}
 
-At the beginning of each round, the character rolls for \textit{Endurance}. If the roll fails, the character takes one wound for each level of this condition.
+At the start of their turn, the character rolls on their \textit{Endurance}. If the roll fails, the character takes one wound for each level of this condition.
 
-This condition ends when the character is bandaged (e.g. by \textit{first aid}).
+This condition ends when the character is bandaged, for example with \textit{first aid}.
 
 \subsection{Poisoned}
 \index{Condition!Poisoned}\index{Poisoned}
 
 The character's minimum roll is increased by the value of this condition for all rolls.
 
-At the beginning of each round, the character can roll for his \textit{Resistance}. He can reduce the value of this condition by the number of successes. If the condition reaches a value of 0 in the process, it is removed.
+At the start of their turn, the character can roll on their \textit{Resistance}. They can reduce the value of this condition by the number of successes. If the condition reaches a value of 0 in the process, it is removed.
 
 \subsection{Disoriented}
 \index{Condition!Disoriented}\index{Disoriented}
 
-The character's minimum roll is increased by the value of this condition for all rolls on \textit{Perception} and \textit{Orientation} and for all attacks with ranged and thrown weapons.
+The character is confused and can hardly find their bearings. Their minimum roll is increased by the value of this condition for all rolls on \textit{Perception} and \textit{Orientation} and for all attacks with ranged and thrown weapons.
 
-At the beginning of each round, the character can roll for their \textit{Willpower}. They can reduce the value of this condition by the number of successes. If the condition reaches a value of 0 in the process, it is removed.
+At the start of their turn, the character can roll on their \textit{Willpower}. They can reduce the value of this condition by the number of successes. If the condition reaches a value of 0 in the process, it is removed.
 
 \subsection{Paralysed}
 \index{Condition!Paralysed}\index{Paralysed}
 
-At the beginning of each round, the character can roll for their \textit{Resistance}. They can reduce the value of this condition by the number of successes. If the condition reaches a value of 0 in the process, it is removed.
+The character can barely move, or not at all. Every turn, they lose as many \textit{actions} as the value of this condition.
 
-After that, the character loses as many \textit{actions} this round as the value of the condition still is.
+At the start of their turn, the character can first roll on their \textit{Resistance}. They can reduce the value of this condition by the number of successes. If the condition reaches a value of 0 in the process, it is removed. After that, the character loses as many actions this turn as the condition's remaining value.
+
+\subsection{Exhausted}
+\index{Condition!Exhausted}\index{Exhausted}
+\label{subsec:condition-exhausted}
+
+The character is at the end of their strength. For each level of this condition, they roll one die fewer on rolls on Physis attributes, attacks and physical skills.
+
+There is no saving throw against this condition. Every \textit{rest} lowers its value by 1. A full night's sleep of 8 hours removes the condition completely.
 
 \subsection{Hunkered}
 \index{Condition!Hunkered}\index{Hunkered}
 
-The character has a 6+ cover (see \cref{ch:combat}).
+The character crouches behind cover or lies flat on the ground to make a smaller target. They have 6+ cover (see \cref{ch:combat}). This condition has no value.
 
-All actions involving manual work (physis attributes, attacks and skills) have a +1 minimum roll.
+Rolls on Physis attributes, attacks and physical skills have their minimum roll increased by 1.
 
-It takes an action to hunker down or stand up.
+It takes one action to hunker down, lie down or stand up. Standing up removes the condition.
+
+\subsection{Prone}
+\index{Condition!Prone}\index{Prone}
+\label{subsec:condition-prone}
+
+The character has been knocked down or has fallen and lies on the ground. This condition has no value.
+
+Melee attacks against them get one extra die, attacks with ranged and thrown weapons against them one die fewer. Their own melee attacks have their minimum roll increased by 1.
+
+They have to stand up before they can walk or run. Standing up takes one action and removes the condition.
+
+\subsection{Grappled}
+\index{Condition!Grappled}\index{Grappled}
+\label{subsec:condition-grappled}
+
+Someone is holding the character. This condition has no value.
+
+The character cannot move from the spot. They can only attack unarmed or with very short weapons such as a knife or a dagger.
+
+Breaking free takes one action and is an opposed roll. The character rolls on \textit{Strength} or \textit{Acrobatics}, whoever holds them rolls on \textit{Strength}. A foe uses its \textit{Strength} when it holds someone, and its \textit{Strength} or \textit{Dexterity} when it breaks free (see \cref{subsec:foes-opposed}). If the grappled character has more successes, they are free and the condition is removed. On a tie, they stay grappled.
+
+The condition also ends when the grappler lets go or can no longer act.
+
+\subsection{Blind}
+\index{Condition!Blind}\index{Blind}
+
+The character cannot see, or only poorly. Their minimum roll is increased by the value of this condition for all rolls that need sight. These include attacks, dodging, parrying, reading and \textit{Perception} with the eyes.
+
+At the start of their turn, the character can roll on their \textit{Resistance}. They can reduce the value of this condition by the number of successes. If the condition reaches a value of 0 in the process, it is removed.
 \end{multicols}

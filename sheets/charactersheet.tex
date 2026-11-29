@@ -88,7 +88,7 @@
             \tr{Spell}{Zauber},
             \tr{Type / Variant}{Typ / Variante},
             \tr{Arcana}{Arkana},
-            \tr{Power}{Stärke},
+            \tr{Strength}{Stärke},
             \trans{range_label},
             \trans{actions_label},
             \trans{duration_label},
@@ -101,7 +101,7 @@
     \begin{sheetpanel}[height fill]{pray}{\tr{Belief}{Glaube}}
         \LabelLine<deity>{0.55\linewidth}{\tr{Deity}{Gottheit}}\hfill
         \BigValue<faith-level>{\tr{Level of faith}{Glaubensniveau}}\hspace{3mm}%
-        \BigValue<attitude>{\tr{Attitude (1--100)}{Gesinnung (1--100)}}\hspace{3mm}%
+        \BigValue<attitude>{\tr{Attitude (0--100)}{Gesinnung (0--100)}}\hspace{3mm}%
         \BigValue<grace>{\tr{Grace}{Gunst}}
         \par\medskip
         \SheetTable<invocations>{9}{0.3,0.1,0.6}{%
@@ -122,7 +122,7 @@
         opacityback=0.6, left=1.5mm, right=1.5mm, top=1mm, bottom=0.5mm,
     ]
         {\color{sheetaccent!85!black}\faIcon{#1}\hspace{0.4em}\titlefont\small #2}%
-        \hfill{\tiny\titlefont\color{sheetmuted}\tr{Slots}{Punkte}}\ \ValueBox<#3-slots>[6mm]
+        \hfill{\tiny\titlefont\color{sheetmuted}\tr{Sockets}{Einbauplätze}}\ \ValueBox<#3-slots>[6mm]
         \WriteLines<#3>{4}
     \end{tcolorbox}%
 }
@@ -137,8 +137,8 @@
                 \BigValue<energy-consumed>[15mm]{\tr{Energy --}{Energie --}}
                 \par\vspace{4mm}
                 \scriptsize\color{sheetmuted}
-                \tr{Energy in mA. An overloaded body region doubles the biostrain of \emph{all} modifications.}%
-                   {Energie in mA. Eine überlastete Körperregion verdoppelt die Biolast \emph{aller} Modifikationen.}
+                \tr{Energy in mA. If a body location is overloaded, the biostrain of the modifications \emph{at that location} counts double.}%
+                   {Energie in mA. Ist eine Körperstelle überladen, so zählt die Biolast der Modifikationen \emph{an dieser Stelle} doppelt.}
             \end{minipage}}\hspace*{\fill}%
             \BodySlot{brain}{\tr{Head}{Kopf}}{bodymod-head}\hspace*{\fill}\null\par\vspace{\sheetgap}
             \BodySlot{hand-paper}{\tr{Left arm}{Linker Arm}}{bodymod-left-arm}\hfill
@@ -159,7 +159,7 @@
         \BigValue<base-stress>{\tr{Base stress}{Basisstress}}\hspace{3mm}%
         \BigValue<max-stress>{\tr{Max. stress}{Max. Stress}}
         \par\medskip
-        \CheckItem<consumed-by-dread>{\tr{Consumed by dread}{Vom Grauen erfasst}}
+        \CheckItem<consumed-by-dread>{\tr{Consumed by dread}{Von Grauen erfasst}}
         \par\medskip
         {\scriptsize\titlefont\color{sheetmuted}\trans{quirks_title}}
         \WriteLines<quirks>{14}
@@ -175,7 +175,8 @@
         \LabelLine<#1-drive>{0.23\linewidth}{\tr{Drive}{Antrieb}}
         \par\vspace{3mm}
         \BigValue<#1-handling>[12mm]{\tr{Handling}{Handling}}\hfill
-        \BigValue<#1-speed>[12mm]{\tr{Speed}{Tempo}}\hfill
+        \BigValue<#1-speed>[12mm]{\tr{Top speed}{Höchsttempo}}\hfill
+        \BigValue<#1-current-speed>[12mm]{\tr{Current speed}{Aktuelles Tempo}}\hfill
         \BigValue<#1-size>[12mm]{\tr{Size}{Größe}}\hfill
         \BigValue<#1-sensors>[12mm]{\tr{Sensors}{Sensoren}}\hfill
         \BigValue<#1-autopilot>[12mm]{\tr{Autopilot}{Autopilot}}\hfill
@@ -184,8 +185,9 @@
         \BigValue<#1-structure>[12mm]{\tr{Structure}{Struktur}}\hfill
         \BigValue<#1-structure-max>[12mm]{\tr{Max. structure}{Max. Struktur}}
         \par\vspace{3mm}
-        {\scriptsize\titlefont\color{sheetmuted}\trans{protection_label}}\ \ShieldTrack<#1-protection>{12}\hfill
-        \BigValue<#1-shields>[12mm]{\tr{Shields}{Schilde}}
+        {\scriptsize\titlefont\color{sheetmuted}\trans{protection_label}}\ \ShieldTrack<#1-protection>{12}%
+        % Only phasesix has vehicles with shields.
+        \wbif{phasesix}{\hfill\BigValue<#1-shields>[12mm]{\tr{Shields}{Schilde}}}{}
         \par\vspace{2mm}
         {\scriptsize\titlefont\color{sheetmuted}\tr{Fuel}{Treibstoff}}\hspace{2mm}%
         \CheckItem<#1-fuel-full>{\tr{full}{voll}}\hspace{2mm}%
@@ -203,12 +205,50 @@
     \end{sheetpanel}
 }
 
+% Like \SheetTable, but every column names the number its fields use, as
+% width/number pairs. A column can then be added anywhere without renaming
+% the fields of the columns after it.
+% \SheetTableIds<field>{rows}{width/number,...}{headers}
+\makeatletter
+\NewDocumentCommand{\SheetTableIds}{D<>{} m m m}{%
+    \par\noindent
+    \begin{tikzpicture}[x=\linewidth]
+        \def\sheet@rowh{6.8mm}
+        \def\sheet@head{4.5mm}
+        \useasboundingbox (0,0.2mm) rectangle (1,-\sheet@head-#2*\sheet@rowh);
+        \foreach \w/\id [count=\c, remember=\sheet@x as \lastx (initially 0)] in {#3} {
+            \pgfmathsetmacro{\sheet@x}{\lastx+\w}
+            \node[anchor=base west, inner sep=0pt, xshift=0.8mm,
+                  font=\scriptsize\titlefont, text=sheetaccent!85!black]
+                at (\lastx,-\sheet@head+1.3mm) {\sheet@nth{\c}{#4}};
+            \ifnum\c>1
+                \draw[sheetline, line width=0.3pt]
+                    (\lastx,-\sheet@head) -- (\lastx,-\sheet@head-#2*\sheet@rowh);
+            \fi
+            \ifstrempty{#1}{}{
+                \pgfmathsetlength{\sheet@cellwd}{\w*\linewidth-1.6mm}
+                \foreach \r in {1,...,#2} {
+                    \SheetFieldNode{#1-\r-\id}{\sheet@cellwd}{5.2mm}
+                        {[xshift=0.8mm]\lastx,-\sheet@head-\r*\sheet@rowh+0.8mm}
+                }
+            }
+        }
+        \draw[sheetaccent!85!black, line width=0.7pt] (0,-\sheet@head) -- (1,-\sheet@head);
+        \foreach \r in {1,...,#2}
+            \draw[sheetline, line width=0.4pt]
+                (0,-\sheet@head-\r*\sheet@rowh) -- (1,-\sheet@head-\r*\sheet@rowh);
+    \end{tikzpicture}\par
+}
+\makeatother
+
+% The current speed column came later and uses field number 10.
 \newcommand{\DronesPanel}{%
     \begin{sheetpanel}[height fill]{helicopter}{\tr{Drones}{Drohnen}}
-        \SheetTable<drones>{9}{0.22,0.09,0.09,0.09,0.1,0.13,0.09,0.09,0.1}{%
+        \SheetTableIds<drones>{9}{0.17/1,0.07/2,0.11/3,0.10/10,0.07/4,0.08/5,0.12/6,0.07/7,0.07/8,0.14/9}{%
             \tr{Drone}{Drohne},
             \tr{Handl.}{Handl.},
-            \tr{Speed}{Tempo},
+            \tr{Top speed}{Höchsttempo},
+            \tr{Cur. speed}{Akt. Tempo},
             \tr{Size}{Größe},
             \tr{Struct.}{Strukt.},
             \trans{protection_label},
@@ -218,8 +258,10 @@
     \end{sheetpanel}
 }
 
-% The Sternlos frame leaves less room, so the stat rows are a little tighter.
-\wbif{sternlos}{\setlength{\statrowht}{5.2mm}}{}
+% Two rows of conditions take some height, so the stat rows are a little
+% tighter than the default. The Sternlos frame leaves even less room.
+\setlength{\statrowht}{5.5mm}
+\wbif{sternlos}{\setlength{\statrowht}{5.1mm}}{}
 
 \begin{document}
     \pagestyle{empty}
@@ -233,12 +275,12 @@
     \begin{tcbraster}[sheetrow, raster columns=4]
         \begin{sheetpanel}{image}{\tr{Portrait}{Porträt}}\end{sheetpanel}
         \begin{sheetpanel}[raster multicolumn=3]{user}{\tr{Character}{Charakter}}
-            \vspace{5mm}
-            \LabelLine<name>{\linewidth}{\tr{Name}{Name}}\par\vspace{5.5mm}
+            \vspace{4.5mm}
+            \LabelLine<name>{\linewidth}{\tr{Name}{Name}}\par\vspace{4.5mm}
             \LabelLine<lineage>{0.485\linewidth}{\tr{Lineage}{Abstammung}}\hfill
-            \LabelLine<profession>{0.485\linewidth}{\tr{Profession}{Beruf}}\par\vspace{5.5mm}
+            \LabelLine<profession>{0.485\linewidth}{\tr{Profession}{Beruf}}\par\vspace{4.5mm}
             \LabelLine<player>{0.485\linewidth}{\tr{Player}{Spieler}}\hfill
-            \LabelLine<campaign>{0.485\linewidth}{\tr{Campaign}{Kampagne}}\par\vspace{5.5mm}
+            \LabelLine<campaign>{0.485\linewidth}{\tr{Campaign}{Kampagne}}\par\vspace{4.5mm}
             \LabelLine<era>{0.485\linewidth}{\tr{Era}{Epoche}}\hfill
             \LabelLine<reputation>{0.235\linewidth}{\tr{Reputation}{Reputation}}\hfill
             \LabelLine<free-reputation>{0.235\linewidth}{\tr{Free reputation}{Freie Reputation}}
@@ -247,14 +289,17 @@
 
     \begin{tcbraster}[sheetrow, raster columns=7]
         \begin{sheetpanel}[raster multicolumn=3]{heart}{\trans{wounds_label}}
-            {\large\IconTrack{10}{regular}{heart}{woundred}}\par\vspace{1.5mm}
+            % Maximum wounds depend on the lineage, so there are more hearts
+            % than most characters need.
+            {\normalsize\IconTrack{14}{regular}{heart}{woundred}}\par\vspace{1.5mm}
             {\normalsize\IconTrack{5}{regular}{heart}{boostcyan}}%
-            {\scriptsize\titlefont\color{sheetmuted}\ \tr{Boost}{Boost}}
+            {\scriptsize\titlefont\color{sheetmuted}\ \tr{Boost}{Boost}}\hfill
+            {\tiny\color{sheetmuted}\tr{Cross out hearts above max. wounds}{Herzen über max. Wunden streichen}}
         \end{sheetpanel}
         \begin{sheetpanel}[raster multicolumn=2]{shield-alt}{\trans{protection_label}}
             \ShieldTrack<protection>{6}\par\vspace{1.5mm}
-            {\tiny\color{sheetmuted}\tr{N normal · C critical · H sticky · B bleeding · P poison · F fire · R reflection}%
-                {N normal · K kritisch · H haftend · B Blutung · G Gift · F Feuer · R Reflektion}}
+            {\tiny\color{sheetmuted}\tr{N normal · C critical · H sticky · B bleeding · P poison · F fire · R reflection · S shock · D demonic}%
+                {N normal · K kritisch · H haftend · B Blutung · G Gift · F Feuer · R Reflektion · S Schock · D dämonisch}}
         \end{sheetpanel}
         \begin{sheetpanel}[raster multicolumn=2]{fist-raised}{\tr{Combat}{Kampf}}
             \centering
@@ -265,13 +310,23 @@
     \end{tcbraster}
 
     \begin{sheetpanel}{exclamation-triangle}{\tr{Conditions}{Zustände}}
-        \CheckItem<condition-dying>{\tr{Dying}{Sterbend}}\hfill
-        \CheckItem<condition-unconscious>{\tr{Unconscious}{Bewusstlos}}\hfill
-        \CheckItem<condition-shocked>{\tr{Shocked}{Geschockt}}\hfill
-        \CheckItem<condition-burning>{\tr{Burning}{Brennend}}\hfill
-        \CheckItem<condition-bleeding>{\tr{Bleeding}{Blutend}}\hfill
-        \CheckItem<condition-poisoned>{\tr{Poisoned}{Vergiftet}}\hfill
-        \CheckItem<condition-hunkered>{\tr{Hunkered}{In der Hocke}}
+        % Two rows of seven columns, so the columns line up.
+        \renewcommand{\arraystretch}{0.9}%
+        \begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}llllll@{}}
+            \CheckItem<condition-dying>{\tr{Dying}{Sterbend}} &
+            \CheckItem<condition-unconscious>{\tr{Unconscious}{Bewusstlos}} &
+            \CheckItem<condition-shocked>{\tr{Shocked}{Geschockt}} &
+            \CheckItem<condition-burning>{\tr{Burning}{Brennend}} &
+            \CheckItem<condition-bleeding>{\tr{Bleeding}{Blutend}} &
+            \CheckItem<condition-poisoned>{\tr{Poisoned}{Vergiftet}} &
+            \CheckItem<condition-disoriented>{\tr{Disoriented}{Desorientiert}}\\
+            \CheckItem<condition-paralysed>{\tr{Paralysed}{Gelähmt}} &
+            \CheckItem<condition-exhausted>{\tr{Exhausted}{Erschöpfung}} &
+            \CheckItem<condition-hunkered>{\tr{Hunkered}{In der Hocke}} &
+            \CheckItem<condition-prone>{\tr{Prone}{Am Boden}} &
+            \CheckItem<condition-grappled>{\tr{Grappled}{Gepackt}} &
+            \CheckItem<condition-blind>{\tr{Blind}{Blind}}
+        \end{tabular*}
     \end{sheetpanel}
 
     \begin{tcbraster}[sheetrow, raster columns=2]
@@ -281,16 +336,16 @@
             \StatRow<attribute-logic>{\tr{Logic}{Logik}}{}
             \StatRow<attribute-conscientiousness>{\tr{Conscientiousness}{Gewissenhaftigkeit}}{}
             \StatRow<attribute-willpower>{\tr{Willpower}{Willenskraft}}{}
-            \StatRow<attribute-apprehension>{\tr{Apprehension}{Wachsamkeit}}{}
+            \StatRow<attribute-apprehension>{\tr{Apprehension}{Auffassungsgabe}}{}
             \StatRow<attribute-charm>{\tr{Charm}{Charme}}{}
         \end{sheetpanel}
         \begin{sheetpanel}{running}{\tr{Physis}{Physis}}
             \offinterlineskip
             \StatRow<attribute-deftness>{\tr{Deftness}{Geschick}}{}
-            \StatRow<attribute-strength>{\tr{Strength}{Stärke}}{}
+            \StatRow<attribute-strength>{\tr{Strength}{Kraft}}{}
             \StatRow<attribute-attractiveness>{\tr{Attractiveness}{Attraktivität}}{}
             \StatRow<attribute-endurance>{\tr{Endurance}{Ausdauer}}{}
-            \StatRow<attribute-resistance>{\tr{Resistance}{Widerstand}}{}
+            \StatRow<attribute-resistance>{\tr{Resistance}{Resistenz}}{}
             \StatRow<attribute-quickness>{\tr{Quickness}{Schnelligkeit}}{}
         \end{sheetpanel}
     \end{tcbraster}
@@ -300,31 +355,31 @@
         \ifcharactersheetde
             \begin{minipage}[t]{0.48\linewidth}
                 \StatRow<skill-acrobatics>{Akrobatik}{Geschick}
-                \StatRow<skill-performance>{Auftreten}{Charme}
-                \StatRow<skill-intimidation>{Einschüchtern}{Wachsamkeit}
+                \StatRow<skill-performance>{Darbietung}{Charme}
+                \StatRow<skill-intimidation>{Einschüchtern}{Auffassungsgabe}
                 \StatRow<skill-empathy>{Empathie}{Charme}
                 \StatRow<skill-first-aid>{Erste Hilfe}{Gewissenhaftigkeit}
                 \StatRow<skill-driving>{Fahren}{Geschick}
-                \StatRow<skill-history>{Geschichte}{Bildung}
                 \StatRow<skill-stealth>{Heimlichkeit}{Gewissenhaftigkeit}
+                \StatRow<skill-history>{Historie}{Bildung}
                 \StatRow<skill-communication>{Kommunikation}{Bildung}
                 \wbif{nexus}{}{\StatRow<skill-magic-knowledge>{Magiekunde}{Charme}}
                 \StatRow<skill-mechanics>{Mechanik}{Logik}
-                \StatRow<skill-courage>{Mut}{Willenskraft}
+                \StatRow<skill-hand-to-hand-combat>{Nahkampf}{Kraft}
             \end{minipage}\hfill
             \begin{minipage}[t]{0.48\linewidth}
-                \StatRow<skill-investigation>{Nachforschung}{Wachsamkeit}
-                \StatRow<skill-hand-to-hand-combat>{Nahkampf}{Stärke}
                 \StatRow<skill-nature>{Naturkunde}{Bildung}
-                \StatRow<skill-orientation>{Orientierung}{Wachsamkeit}
+                \StatRow<skill-orientation>{Orientierung}{Auffassungsgabe}
                 \StatRow<skill-politics>{Politik}{Charme}
                 \StatRow<skill-religion>{Religion}{Gewissenhaftigkeit}
-                \StatRow<skill-shooting>{Schusswaffen}{Geschick}
-                \StatRow<skill-deception>{Täuschung}{Charme}
-                \StatRow<skill-persuasion>{Überzeugung}{Willenskraft}
-                \StatRow<skill-perception>{Wahrnehmung}{Wachsamkeit}
-                \StatRow<skill-throwing>{Werfen}{Stärke}
-                \wbif{nexus}{}{\StatRow<skill-spell-casting>{Zauberwirken}{Willenskraft}}
+                \StatRow<skill-shooting>{Schießen}{Geschick}
+                \StatRow<skill-courage>{Tapferkeit}{Willenskraft}
+                \StatRow<skill-deception>{Täuschen und Betrügen}{Charme}
+                \StatRow<skill-persuasion>{Überzeugen}{Willenskraft}
+                \StatRow<skill-investigation>{Untersuchen}{Auffassungsgabe}
+                \StatRow<skill-perception>{Wahrnehmung}{Auffassungsgabe}
+                \StatRow<skill-throwing>{Werfen}{Kraft}
+                \wbif{nexus}{}{\StatRow<skill-spell-casting>{Zaubern}{Willenskraft}}
             \end{minipage}
         \else
             \begin{minipage}[t]{0.48\linewidth}
@@ -359,6 +414,9 @@
     \end{sheetpanel}
 
     \begin{sheetpanel}[height fill]{user-secret}{\tr{Shadows \& Knowledge}{Schatten \& Wissen}}
+        % Slightly tighter lines, so the panel keeps three lines next to the
+        % two rows of conditions.
+        \setlength{\sheetlinesep}{5.5mm}%
         \begin{minipage}[t]{0.48\linewidth}
             {\scriptsize\titlefont\color{sheetmuted}\tr{Shadows}{Schatten}}
             \WriteLines<shadows>{3}

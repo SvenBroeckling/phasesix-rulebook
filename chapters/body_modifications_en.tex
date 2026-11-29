@@ -21,89 +21,75 @@ The body modifications correspond to the time period in which the game is set. F
 \section{Character stats}
 \index{Character stats}
 
-Body modifications are based on two character values.
+Three of the character's values matter for body modifications: \textit{biostrain}, \textit{energy} and \textit{sockets}.
 
 \subsection{Biostrain}
 \index{Biostrain}
 
 Each body modification affects the character's biological load. As a character integrates body modifications, their biostrain increases.
 
-Biostrain starts at 0; each character is initially unburdened by body modifications. Each body modification has a biostrain value. This is added to the character's value.
+Biostrain starts at 0, as no character is burdened by implants at first. Each body modification has a biostrain value, which is added to the character's value.
 
 \subsubsection{Effects of Biostrain}
 \index{Effects of Biostrain}
 
 Biostrain has various effects on the character.
 
-With every healing, whether\wbif{nexus}{}{ spell,} first aid or healing by a doctor, half of the biostrain (rounded up) is added to the minimum roll of the respective test.
+Half of the biostrain (rounded up) is added to the minimum roll of every roll that heals the character, whether by first aid, by a doctor\wbif{phasesix,sternlos}{ or by a spell}{}. The same applies to every \textit{rest roll} the character makes\wbif{phasesix,sternlos}{, and to every spell and other magical ability they cast themselves}{}.
 
-\wbif{nexus}{}{
-The minimum roll for casting spells and other magical abilities is increased by half the Biostrain (rounded up).
-}
-
-If the biostrain is greater than 5, the following effects apply:
-\begin{itemize}
-    \item The character's \textit{Endurance} drops by 1 point.
-    \item The number of \textit{Rest} dice for each Rest check drops by 1.
-\end{itemize}
-
-If the Biostrain is greater than 10, the following effects apply:
-\begin{itemize}
-    \item The character's \textit{Endurance} drops by 2 points.
-    \item The number of \textit{Rest} dice for each Rest check drops by 2.
-\end{itemize}
-
-If the Biostrain is greater than 15, the following effects apply:
-\begin{itemize}
-    \item The character's \textit{Endurance} drops by 3 points.
-    \item The number of \textit{Rest} dice for each Resting roll drops by 3.
-\end{itemize}
+If the biostrain is greater than 5, the character's \textit{Endurance} drops by 1 point. If it is greater than 10, Endurance drops by 2 points, and if it is greater than 15, by 3 points. Since the rest roll for wounds includes Endurance, the character rolls correspondingly fewer dice there.
 
 \subsection{Energy}
-\index{Energy}
+\index{Energy}\index{Energy demand}
 
-Body modifications require energy to function. Some body modifications feed energy into the local power grid. However, functional body modifications usually require energy to function.
+Body modifications need energy to work. Most of them consume energy, and some produce it and feed it into the body's local grid. The lineage can supply energy as well.
 
-In order for a character's body modifications to function properly, an energy balance must be created. The sum of the energy points of all built-in body modifications must be 0 or greater for everything to work properly. If the total is less than 0, the \textit{Energy Deficiency} rule applies.
+Energy is measured in milliamperes (mA). Every modification has an \textit{energy demand}. It is positive for consumers and negative for producers, so a kinetic generator with an energy demand of $-8$ mA supplies 8 mA. Energy supplied by the lineage counts like a producer.
 
-Activatable body modifications only use energy when activated. Passive body modifications always require energy to function.
+For all modifications to work, production has to cover consumption. Add up the energy demands of all modifications that currently need energy and subtract the lineage's energy. The total must be 0 or less. If it is greater than 0, the \textit{energy deficit} rule applies. If it is below 0, there is an \textit{energy surplus}.
 
-Energy is measured in milliamperes (mA).
+Activatable body modifications only need energy while they are activated. Passive body modifications always need energy to work.
 
 \subsubsection{Energy surplus}
 \index{Energy surplus}
 
-If more energy is fed into the local grid than is needed, an energy surplus occurs. Normally this is not a problem, but if the energy surplus exceeds 10mA, electrical discharges can occur.
+If the lineage and the producers supply more energy than is consumed, there is an energy surplus. It is as many mA as the total lies below 0, so a total of $-12$ is a surplus of 12 mA. A small surplus does no harm, but from 10 mA upwards electrical discharges can occur.
 
-Whenever an activatable body modification is activated and the energy surplus is 10 mA or more, a \textit{Resistance} roll is made. The minimum roll is increased by the amount of excess energy.
+While the surplus is 10 mA or more, the character rolls on \textit{Resistance} every time they activate an activatable body modification. The minimum roll is increased by the surplus minus 9, so by 1 at 10 mA and by 3 at 12 mA.
 
-If the roll fails, the character receives a wound and a \textit{shocked 1}.
+If the roll fails, the character takes one wound and gains \textit{Shocked 1}.
 
 \subsubsection{Energy deficit}
 \index{Energy deficit}
 
-An energy deficit occurs when less energy is fed into the local grid than is needed. While it lasts, modifications that consume energy go offline until the demand of the remaining ones is covered again. This applies to passive and activated modifications alike, and no dice are rolled. Modifications that feed energy into the grid never go offline.
+If the lineage and the producers supply less energy than is consumed, there is an energy deficit. While it lasts, the modifications that consume energy are supplied one after another. The order follows the priority the player gives their modifications. Among modifications with the same priority, the one installed first goes first.
 
-The player sets an order in which their modifications are supplied. If they have not set one, the most recently installed modification goes offline first.
+Each modification stays powered if the energy that is left still covers its demand, and then uses up its share. If what is left is not enough, it goes offline, and the next one takes its turn. A later modification with a smaller demand can therefore still run although an earlier one has gone offline. This applies to passive and activated modifications alike, and no dice are rolled. Modifications that feed energy into the grid never go offline.
+
+\begin{pexample}[Example]
+A character has a supply of 5 mA and three consumers in this order: A with 3 mA, B with 3 mA and C with 2 mA. A runs, which leaves 2 mA. B needs 3 mA and goes offline. C needs 2 mA and runs.
+\end{pexample}
 
 An offline modification consumes no energy, and its effects do not apply. Its \textit{biostrain} still counts. It works again as soon as enough energy is fed in, for example after a generator has been installed or an activatable modification has been deactivated.
 
-\subsection{Slots}
-\index{Slots}
+\subsection{Sockets}
+\index{Sockets}
 
-Each body has a set number of slots. These slots cannot be changed unless you invest in special body modifications that allow additional slots for specific limbs.
+The body has six locations for body modifications: head, torso, left arm, right arm, left leg and right leg. Each location has its own number of \textit{sockets}, set by the lineage.
 
-Each body modification specifies how many slots it requires in a particular body region.
-
-For humans, the number of attachment points is as follows
+A human has the following sockets:
 \begin{itemize}
     \item \textbf{Head}: 3
     \item \textbf{Torso}: 5
-    \item \textbf{Arms}: 3
-    \item \textbf{Legs}: 3
+    \item \textbf{Left arm}: 3
+    \item \textbf{Right arm}: 3
+    \item \textbf{Left leg}: 3
+    \item \textbf{Right leg}: 3
 \end{itemize}
 
-If a body region is loaded with too many modifications, the biostrain \textit{of all} modifications is counted twice.
+Each body modification states where it is installed and how many sockets it takes up there. If it lists several locations, such as ``Left arm (1) / Right arm (1)'', these are alternatives. You choose one of them at installation, and the number in brackets is how many sockets the modification takes up at that location.
+
+If the modifications at one location take up more sockets than it has, that location is overloaded. The biostrain of the modifications at that location then counts double.
 
 \section{Body modifications}
 \index{Body modifications}
@@ -113,43 +99,40 @@ If a body region is loaded with too many modifications, the biostrain \textit{of
     \item \textbf{Type}: Body modifications have a type, common types are \textit{Generator}, \textit{Sensor}, \textit{Weapon}, \textit{Prosthetic}, \textit{Protection} or \textit{Enhancement}.
     \wbif{phasesix}{\item \textbf{Extension}: In general, body modifications are available when playing with this extension. However, some body modifications are only available in certain eras.}{}
     \item \textbf{Rules}: Each body modification can have its own rules, which are described here.
-    \item \textbf{Biostrain}: The biostrain describes the biological strain the modification places on the body. This is added to the character's stats.
-    \item \textbf{Energy Requirement}: Each modification has an energy requirement. If this is negative, the modification produces energy. The character's energy balance must be in balance; no more energy may be consumed than is produced. Energy is measured in mA.
-    \item \textbf{Charges}: Some modifications have charges that are consumed.
-    \item \textbf{Activation}: Some modifications require activation, others are always active. Activatable modifications only consume power when activated.
+    \item \textbf{Biostrain}: The biostrain describes the biological strain the modification places on the body. This is added to the character's value.
+    \item \textbf{Energy demand}: how much energy the modification consumes, in mA. A negative value means the modification produces energy. Production has to cover consumption, so the sum of all values minus the energy the lineage supplies must not be above 0 (see \textit{Energy}).
+    \item \textbf{Charges}: Some modifications have charges that are consumed. The charges refill completely at every \textit{rest}, unless the modification says otherwise, for example that it has to be refilled at a dealer or with spare parts.
+    \item \textbf{Activation}: Some modifications require activation, others are always active. Activatable modifications only consume energy while they are activated.
 \end{itemize}
 
 \subsection{Activatable and passive modifications}
-\index{Activatable and passive modifications}
+\index{Activatable and passive modifications}\index{Deactivating modifications}
 
-If a modification requires activation, this will be indicated in the description. This modification only consumes energy when it is activated. Activating a modification costs an action.
+If a modification requires activation, this is stated in its description. Activating it is not a one-off use but switches it on. It stays activated until the character deactivates it, and it consumes energy for as long as it is on. Its effects only apply while it is activated. Activating and deactivating each cost one action, unless the modification says otherwise. After installation, an activatable modification starts deactivated.
 
-Passive modifications are always active and consume energy.
-
-After installation, an activatable modification starts deactivated.
-
-\subsection{Deactivating modifications}
-\index{Deactivating modifications}
-
-Activatable modifications can be deactivated with an action. The modification then no longer consumes energy and its effects are no longer active. Passive modifications cannot be deactivated.
+Passive modifications are always active and always consume energy. They cannot be deactivated.
 
 \subsection{Networked modifications}
-\index{Networked modifications}\index{ICE}
+\index{Networked modifications}\wbif{nexus}{}{\index{ICE}}
 \label{subsec:networked-modifications}
 
 Some modifications are connected to a network or to other devices, for example a datajack, cybereyes with augmented reality or a smartlink. Whether a modification is networked follows from its description. If in doubt, the GM decides.
 
-Networked modifications are vulnerable. If a defence program, \textit{ICE} for short, hits the wearer, it can switch off one networked modification until the next \textit{rest} instead of inflicting a wound (see \cref{sec:foes-programs}). If the ICE's action names a specific modification, that one fails, otherwise the GM chooses.
+Networked modifications are vulnerable. \wbif{nexus}{A jammer or an EMP grenade can switch off a networked modification until the next \textit{rest}. The GM decides which one.}{If a defence program, \textit{ICE} for short, hits the wearer, it can switch off one networked modification until the next \textit{rest} instead of inflicting a wound (see \cref{sec:foes-programs}). If the ICE's action names a specific modification, that one fails, otherwise the GM chooses.}
 
 \subsection{Integrating modifications}
 \index{Integrating modifications}
 
 Integrating modifications into the body requires surgery. Depending on the complexity of the modification, this operation may be complicated or impossible to perform without risk.
 
-The surgeon performing the surgery must make a \textbf{Medicine} roll to successfully perform the modification. The minimum roll for this check is increased by the biostrain of the modification.
+The surgeon rolls on the knowledge \textit{Medicine}, that is, their value in Medicine plus the value of the skill \textit{First Aid} (see \cref{ch:rolls}). The minimum roll is increased by the biostrain of the modification, and one success is enough. The operation takes one hour per socket the modification takes up.
+
+If the roll fails, the modification is not installed, and the patient takes as many wounds as the modification's biostrain. The modification itself is not damaged, and the surgeon can try again after the patient's next \textit{rest}.
 
 \subsection{Removing modifications}
 \index{Removing modifications}
 
-If you wish to remove a body modification, this can only be done by surgery. The surgeon performing the surgery must make a die roll on \textbf{Medicine} to successfully remove the modification. The minimum roll for this check is increased by the biostrain of the modification.
+A body modification can only be removed by surgery. The same rules apply as for installing it: a roll on \textit{Medicine} with the minimum roll increased by the biostrain, one success is enough, and the operation takes one hour per socket.
+
+If the roll fails, the modification stays in place and keeps working, and the patient takes as many wounds as its biostrain.
 \end{multicols}

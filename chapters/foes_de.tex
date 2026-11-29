@@ -2,7 +2,7 @@
 \index{Gegner}\index{Begegnungen}
 \label{ch:foes}
 
-% world-specific wording, set beforehand because \wbif adds spaces in running text
+% world-specific wording, set beforehand
 \wbif{tirakan}{\gdef\foesoloexamples{ein Drache oder ein Riese}}{}
 \wbif{nexus}{\gdef\foesoloexamples{ein Shoggoth oder ein Kampfpanzer}}{}
 \wbif{phasesix}{\gdef\foesoloexamples{ein Drache, ein Kampfpanzer oder eine Bestie aus der Tiefe}}{}
@@ -28,19 +28,31 @@ Jeder Gegner im Anhang hat einen Block mit seinen Werten. Oben stehen der Name u
 
 \textit{Bewegung} ist die Strecke in Metern, die der Gegner mit einer Aktion zurücklegt.
 
-\textit{Stärke}, \textit{Gewandtheit} und \textit{Geist} sind die Würfel für alle Proben, die keine seiner Aktionen abdeckt: Stärke für Kraftakte und um sich loszureißen, Gewandtheit für die Initiative, zum Ausweichen und Klettern, Geist für Wahrnehmung und um\wbif{nexus}{ fremden Kräften}{ Zaubern} und Einflüsterungen zu widerstehen.
+\textit{Stärke}, \textit{Gewandtheit} und \textit{Geist} sind die Würfel für alle Proben, die keine seiner Aktionen abdeckt: Stärke für Kraftakte und um sich loszureißen, Gewandtheit für die Initiative, die Blitzreaktion, zum Ausweichen, Parieren und Klettern, Geist für Wahrnehmung und um\wbif{nexus}{ fremden Kräften}{ Zaubern} und Einflüsterungen zu widerstehen.
 
 Ein Gegner hat 2 \textit{Aktionen} je Kampfrunde wie ein Charakter, wenn sein Block keine andere Zahl nennt. Für Aktionen, Reaktionen und das Stehlen von Aktionen mit Schicksalswürfeln gelten die Regeln aus \cref{ch:combat}.
 
 \wbif{phasesix,nexus}{
-\textit{Stress} gibt in der Form ``1/2'' an, wie viel Stress die Begegnung mit dem Gegner bei gelungenem und bei misslungenem Stresstest verursacht (siehe \cref{ch:horror}).\wbif{phasesix}{ Wird ohne die Erweiterung Horror gespielt, so entfallen die Stresswerte und alle Effekte eines Gegners, die Stress verursachen.}{}
+\textit{Stress} gibt in der Form ``1/2'' an, wie viel Stress die Begegnung mit dem Gegner bei gelungenem und bei misslungenem Stresstest verursacht (siehe \cref{ch:horror}). Steht beim Stress ``--'', so verursacht die Begegnung mit dem Gegner keinen Stress, und es gibt keinen Stresstest.\wbif{phasesix}{ Wird ohne die Erweiterung Horror gespielt, so entfallen die Stresswerte und alle Effekte eines Gegners, die Stress verursachen.}{}
 }{}
 
 \subsection{Vergleichende Würfe}
 \index{Gegner!vergleichende Würfe}\index{Vergleichender Wurf}
 \label{subsec:foes-opposed}
 
-Verlangt eine Aktion einen Wurf auf \textit{Stärke}, \textit{Gewandtheit} oder \textit{Geist}, so sind das die Werte des Gegners, und es kommt zu einem vergleichenden Wurf. Der Gegner würfelt so viele Würfel, wie sein Wert angibt, der Charakter würfelt auf das passende Attribut: \textit{Kraft} gegen Stärke, \textit{Geschick} oder \textit{Ausweichen} gegen Gewandtheit und \textit{Willenskraft} gegen Geist. Wer mehr Erfolge hat, setzt sich durch, bei Gleichstand gewinnt der Verteidiger. Dasselbe gilt, wenn ein Charakter etwas gegen einen Gegner versucht, das dieser mit einem seiner Werte abwehrt, etwa ihn festhalten oder umstoßen.
+Verlangt eine Aktion einen Wurf auf \textit{Stärke}, \textit{Gewandtheit} oder \textit{Geist}, so sind das die Werte des Gegners, und es kommt zu einem vergleichenden Wurf. Der Gegner würfelt so viele Würfel, wie sein Wert angibt, der Charakter würfelt auf das passende Attribut: \textit{Kraft} gegen Stärke, \textit{Geschick} oder \textit{Ausweichen} gegen Gewandtheit und \textit{Willenskraft} gegen Geist. Wer mehr Erfolge hat, setzt sich durch, bei Gleichstand gewinnt der Verteidiger. Dasselbe gilt, wenn ein Charakter etwas gegen einen Gegner versucht, das dieser mit einem seiner Werte abwehrt, etwa wenn er sich aus dem Griff des Gegners losreißen will (siehe den Zustand \textit{Gepackt} in \cref{ch:wounds}). Packen und Umstoßen sind dagegen Angriffe, die der Gegner wie jeden Nahkampfangriff abwehrt (siehe \cref{subsec:grapple} und \cref{subsec:knock-down}).
+
+\subsection{Abwehr}
+\index{Gegner!Abwehr}\index{Gegner!Ausweichen}\index{Gegner!Parade}
+\label{subsec:foes-defence}
+
+Ein Gegner verteidigt sich mit seiner \textit{Gewandtheit}. Er weicht aus, pariert und erhält eine Blitzreaktion nach denselben Regeln wie ein Charakter (siehe \cref{ch:combat}), würfelt dabei aber immer auf Gewandtheit. Ausweichen und Parade sind Reaktionen und kosten ihn je eine aufgehobene Aktion.
+\begin{denseitemize}
+    \item \textit{Ausweichen}: Der Gegner kann einem Nahkampfangriff ausweichen, den er wahrnimmt. Der Mindestwurf ist um die Zahl der Treffer des Angreifers erhöht. Mit mindestens einem Erfolg weicht er dem ganzen Angriff aus.
+    \item \textit{Parade}: Einen Nahkampfangriff kann der Gegner nur parieren, wenn er selbst eine Nahkampfaktion hat, etwa einen Schwerthieb oder einen Prankenhieb. Jeder Erfolg entfernt einen Treffer, kritische Treffer entfernt er nur mit kritischen Erfolgen.
+    \item \textit{Blitzreaktion}: Zu Beginn des Kampfes würfelt der Gegner auf Gewandtheit statt auf Auffassungsgabe. Bei Erfolg erhält er eine Blitzreaktion.
+\end{denseitemize}
+Schwärme können weder ausweichen noch parieren (siehe \textit{\nameref{subsec:foes-swarms}}).
 
 \subsection{Schutz}
 \index{Gegner!Schutz}\index{Schutz!Gegner}
@@ -53,9 +65,39 @@ Ein Gegner ohne Schutz hat keinen Schutzpool. Seine Rüstung, sein Panzer oder s
 Schutz haben nur wenige große Gegner, etwa ein Anführer in schwerer Rüstung oder ein gepanzerter Solo. Schergen, Schwärme und die meisten Standardgegner haben keinen. Bei jedem Treffer entscheidet die Spielleiterin, welche Schutzeinheit sie streicht, und bei zehn Gegnern hält das den Kampf spürbar auf. Außerdem kostet Schutz im Budget Punkte (siehe \textit{\nameref{subsec:foes-adjustments}}), und mehr Wunden erreichen bei einem gewöhnlichen Gegner dasselbe mit weniger Buchführung. Wie viel Schutz ein Gegner höchstens hat, steht in der Tabelle unter \textit{\nameref{sec:foes-tiers}}.
 
 \subsection{Widerstände und Schwächen}
-\index{Gegner!Widerstände}\index{Gegner!Schwächen}
+\index{Gegner!Widerstände}\index{Gegner!Schwächen}\index{Schadensarten}
+\label{subsec:foes-resistances}
 
-Widerstände und Schwächen nennen eine Schadensart oder einen Effekt, etwa ``Feuer'', ``Kälte'' oder ``Aktionen stehlen''. Gegen einen Widerstand verursacht jeder Treffer dieser Art eine Wunde weniger, und der Gegner erhält keinen Zustand aus diesem Angriff. Bei einem Effekt wie ``Aktionen stehlen'' wirkt der Effekt gar nicht. Gegen eine Schwäche verursacht jeder Treffer dieser Art eine Wunde mehr. Eine Schwäche wie ``Kälte'' kann auch heißen, dass der Gegner in der Kälte langsamer wird. Steht das in seiner Beschreibung, gilt die Beschreibung.
+Widerstände und Schwächen nennen eine Schadensart oder einen Effekt, etwa ``Feuer'', ``Kälte'' oder ``Aktionen stehlen''.
+
+Gegen einen Widerstand zählt nur die Hälfte der Treffer dieser Art. Kritische und normale Treffer werden dabei getrennt halbiert und jeweils abgerundet. Aus einem Treffer wird also keiner, aus vier Treffern werden zwei, und von drei normalen und einem kritischen Treffer bleibt ein normaler Treffer. Halbiert wird, nachdem Deckung, Ausweichen und Parade ihre Treffer verhindert haben, und vor dem \textit{Schutz}. Bleibt nach dem Halbieren kein Treffer übrig, so hat auch die \textit{Wucht} keine Wirkung. Zustände dieser Art erhält der Gegner nicht. Gegen eine Schwäche verursacht jeder Treffer dieser Art eine Wunde mehr. Eine Schwäche wie ``Kälte'' kann auch heißen, dass der Gegner in der Kälte langsamer wird. Steht das in seiner Beschreibung, so gilt die Beschreibung.
+
+Waffen verursachen \textit{Physikalischen Schaden}, wenn kein Schlüsselwort und kein Effekt der Waffe eine andere Art nennt. Zustände wie \textit{Brennend} verursachen Schaden ihrer eigenen Art. Die Schadensarten sind:
+\begin{denseitemize}
+    \item \textit{Physikalischer Schaden}: Schläge, Stiche, Schüsse, Bisse, Stürze und die Druckwelle von Explosionen. Dazu gehört der Zustand \textit{Blutend}.
+    \item \textit{Feuer}: Flammen, Glut und große Hitze. Dazu gehört der Zustand \textit{Brennend}.
+    \item \textit{Kälte}: Frost, Eis und eisiger Wind.
+    \item \textit{Licht}: Sonnenlicht, grelles Licht und Angriffe, die mit Licht wirken.
+    \item \textit{Wasser}: Güsse, Wasserstrahlen, Wellen und Untertauchen.
+\wbif{nexus}{    \item \textit{Magie}: übernatürliche Kräfte, etwa von Artefakten oder paranormalen Wesen.}{    \item \textit{Magie}: Zauber, deren Affinität zu keiner anderen Schadensart gehört (siehe unten), und andere magische Wirkungen.}
+    \item \textit{Schock}: Strom und Blitze. Dazu gehört der Zustand \textit{Geschockt}.
+    \item \textit{Gift}: Gifte und giftige Gase. Dazu gehört der Zustand \textit{Vergiftet}.
+\end{denseitemize}
+
+\wbif{nexus}{}{
+Die Schadensart eines Zaubers ergibt sich aus seiner Affinität:
+\begin{denseitemize}
+    \item Feuer: \textit{Feuer}
+    \item Eis: \textit{Kälte}
+    \item Wasser: \textit{Wasser}
+    \item Licht: \textit{Licht}
+    \item Energie: \textit{Schock}
+    \item jede andere Affinität: \textit{Magie}
+\end{denseitemize}
+Ändert eine Zaubermodifikation die Affinität, so ändert sich damit auch die Schadensart.
+}
+
+``Aktionen stehlen'' ist ein Effekt und gehört zu keiner Schadensart. Hat ein Gegner einen Widerstand dagegen, so können Schicksalswürfel ihm keine Aktionen stehlen. Hat er eine Schwäche dagegen, so verliert er für jeden Schicksalswürfel, der ihm eine Aktion stiehlt, zwei Aktionen. Der Charakter erhält wie gewohnt nur eine.
 
 \subsection{Aktionen}
 \index{Gegner!Aktionen}
@@ -65,13 +107,30 @@ Jede Aktion im Block hat eine Zahl im farbigen Kästchen. Sie ist die Zahl der W
 Nennt eine Aktion den Angriffsmodus \textit{Feuerstoß}, so sind die zwei zusätzlichen Würfel schon in der Zahl im Kästchen enthalten.
 }
 \wbif{nexus}{}{
-Gegner haben keine Zauberlisten. Ein zaubernder Gegner hat stattdessen eine Aktion ``Zauber wirken: \textit{Zaubername}'' mit einer Zahl im Kästchen wie jede andere Aktion. Die Erfolge dieses Wurfs sind die \textit{Stärke} des Zaubers, also der Wert, mit dem die Formeln in der Zauberbeschreibung rechnen (siehe \cref{ch:magic}). Arkana braucht ein Gegner dafür nicht, der Zauber kostet ihn eine Aktion wie jede andere Aktion. Darf er nur begrenzt zaubern, etwa einmal pro Runde, so steht das im Text der Aktion.
+Gegner haben keine Zauberlisten. Ein zaubernder Gegner hat stattdessen eine Aktion ``Zauber wirken: \textit{Zaubername}'' mit einer Zahl im Kästchen wie jede andere Aktion. Wie beim Zaubern eines Charakters erhöht jeder Erfolg dieses Wurfs die \textit{Stärke des Zaubers} um eins, ausgehend von der Stärke in der Zauberbeschreibung. Mit dieser Stärke rechnen die Formeln des Zaubers (siehe \cref{ch:magic}). Mit dem Wert \textit{Stärke} des Gegners hat sie nichts zu tun. Arkana braucht ein Gegner dafür nicht, der Zauber kostet ihn eine Aktion wie jede andere Aktion. Darf er nur begrenzt zaubern, etwa einmal pro Runde, so steht das im Text der Aktion.
 }
 
 \subsection{Rolle und Stufe}
 \index{Gegner!Rolle}\index{Gegner!Stufe}
 
-Die \textit{Rolle} sagt, welche Aufgabe der Gegner in einer Begegnung hat (siehe \textit{\nameref{sec:foes-roles}}). Die \textit{Stufe} sagt, für welche Gruppe er gemacht ist (siehe \textit{\nameref{sec:foes-tiers}}). Bei Schergen und Schwärmen gibt die \textit{Gruppe} an, wie viele Wesen ein Eintrag beschreibt.
+Die \textit{Rolle} sagt, welche Aufgabe der Gegner in einer Begegnung hat (siehe \textit{\nameref{sec:foes-roles}}). Die \textit{Stufe} sagt, für welche Gruppe er gemacht ist (siehe \textit{\nameref{sec:foes-tiers}}). Bei Schergen und Schwärmen gibt die \textit{Gruppe} an, wie viele Wesen ein Eintrag beschreibt. Im Budget zählt bei Schergen jedes Wesen einzeln, ein Schwarm zählt als ein Gegner (siehe \textit{\nameref{subsec:foes-costs}}).
+
+\subsection{Art}
+\index{Gegner!Art}\index{Gegnerarten}
+\label{subsec:foes-types}
+
+Jeder Gegner gehört zu einer Art, und im Anhang sind die Gegner danach geordnet. Fähigkeiten, Ausrüstung und Merkmale können sich auf eine Art beziehen, etwa eine Fähigkeit, die nur auf Tiere wirkt. Die Arten sind:
+\begin{denseitemize}
+\wbif{phasesix,nexus}{    \item \textit{Außerirdisch}: Wesen von anderen Welten, etwa die Mi-Go.}{}
+\wbif{phasesix,tirakan,sternlos}{    \item \textit{Magisch}: Wesen, die aus Magie entstanden sind oder von ihr belebt werden, etwa Elementare und Golems.}{}
+\wbif{phasesix,nexus,sternlos}{    \item \textit{Mechanisch}: Maschinen wie Drohnen, Roboter, Geschütze und Fahrzeuge.}{}
+    \item \textit{Mensch}: Menschen, vom Handlanger bis zum Hauptmann.
+\wbif{phasesix,nexus,tirakan}{    \item \textit{Paranormal}: Geister, Schatten und andere Erscheinungen.}{}
+\wbif{phasesix,sternlos}{    \item \textit{Programm}: Abwehrprogramme in Netzen (siehe \textit{\nameref{sec:foes-programs}}).}{}
+    \item \textit{Tier}: Tiere, vom Adler bis zum Elefanten.
+\wbif{phasesix,nexus,tirakan}{    \item \textit{Untoter}: Tote, die sich wieder erhoben haben, etwa Skelette, Zombies und Vampire.}{}
+\wbif{phasesix,tirakan}{    \item \textit{Volk}: Angehörige anderer Völker als der Menschen, etwa Echsen und Minotauren.}{}
+\end{denseitemize}
 
 \subsection{Motive und Taktik}
 \index{Gegner!Motive und Taktik}
@@ -84,7 +143,7 @@ Ein Satz sagt, was der Gegner will und wie er kämpft, etwa ``schützt das Nest,
 Merkmale sind Fähigkeiten ohne eigenen Wurf, ihr Text sagt, was passiert. Es gibt drei Arten:
 \begin{denseitemize}
     \item \textit{Passiv}: gilt immer und kostet keine Aktion, etwa ``Rudeltaktik'' oder ``Zerfällt im Licht''.
-    \item \textit{Aktion}: kostet eine Aktion in der eigenen Kampfrunde, etwa ``Ruft Verstärkung''.
+    \item \textit{Aktion}: kostet eine Aktion im eigenen Zug, etwa ``Ruft Verstärkung''.
     \item \textit{Reaktion}: kostet eine aufgehobene Aktion und folgt den Regeln für Reaktionen, etwa ``Gegenangriff''.
 \end{denseitemize}
 
@@ -137,7 +196,7 @@ Anführer lenken die anderen Gegner, geben ihnen Aktionen oder rufen Verstärkun
 \subsection{Solo}
 \index{Rollen!Solo}
 
-Ein Solo ist ein Gegner für die ganze Gruppe, etwa \foesoloexamples. Er hat viele Wunden und mehr Aktionen als andere Gegner. Da Schicksalswürfel ihm sonst zu leicht die Runde nehmen, braucht er mindestens drei Aktionen oder einen Widerstand gegen ``Aktionen stehlen''. Viele Solos haben ein Merkmal, das ab der Hälfte ihrer Wunden greift, etwa eine Raserei oder einen Ruf nach Verstärkung.
+Ein Solo ist ein Gegner für die ganze Gruppe, etwa \foesoloexamples. Er hat viele Wunden und mehr Aktionen als andere Gegner. Da Schicksalswürfel ihm sonst zu leicht den ganzen Zug nehmen, braucht er mindestens drei Aktionen oder einen Widerstand gegen ``Aktionen stehlen''. Viele Solos haben ein Merkmal, das ab der Hälfte ihrer Wunden greift, etwa eine Raserei oder einen Ruf nach Verstärkung.
 
 \subsection{Sozial}
 \index{Rollen!Sozial}
@@ -164,7 +223,7 @@ Die Stufe eines Gegners zeigt, gegen welche Gruppe er ein angemessener Gegner is
 \end{tabular}
 \end{center}
 
-Wunden und Würfel sind Richtwerte für einen Standardgegner und seinen Hauptangriff. Der Schutz ist die Obergrenze für die wenigen Gegner, die überhaupt welchen haben. Neue Charaktere beginnen mit 20 Reputation und erhalten 5 bis 10 je Sitzung, eine Gruppe erreicht Stufe 2 also nach etwa fünf bis acht Sitzungen. Je Stufe steigen die Wunden auf das Anderthalbfache, und der Hauptangriff erhält zwei Würfel mehr. Die anderen Rollen weichen davon ab, wie die Tabelle unter \textit{\nameref{subsec:foes-costs}} zeigt.
+Wunden und Würfel sind Richtwerte für einen Standardgegner und seinen Hauptangriff. Der Schutz ist die Obergrenze für die wenigen Gegner, die überhaupt welchen haben. Neue Charaktere beginnen mit 20 Reputation und erhalten 5 bis 10 je Sitzung, eine Gruppe erreicht Stufe 2 also nach etwa vier bis sieben Sitzungen. Je Stufe steigen die Wunden auf das Anderthalbfache, und der Hauptangriff erhält zwei Würfel mehr. Die anderen Rollen weichen davon ab, wie die Tabelle unter \textit{\nameref{subsec:foes-costs}} zeigt.
 
 Die meisten Gegner im Anhang liegen auf Stufe 1 oder 2.\wbif{nexus}{ Ein Wolf mit 7 Würfeln für den Biss ist ein Standardgegner der Stufe 1.}{}\wbif{sternlos}{ Ein Wachroboter mit 8 Wunden und 7 Würfeln für den Elektroschocker ist ein Standardgegner der Stufe 1.}{}\wbif{phasesix,tirakan}{ Ein Echsenkrieger mit 8 Wunden und 6 Würfeln für den Speer ist ein Standardgegner der Stufe 1, ein Wolf ebenso.}{}
 
@@ -197,10 +256,10 @@ Fünf Schergen stehen dicht beisammen. Ein Charakter schlägt mit einer Axt zu u
 
 \begin{denseitemize}
     \item Ein Schwarm ist ein einziger Gegner mit einem Wert für Wunden, einer Initiative und einer Figur auf dem Spielplan. Er nimmt so viel Platz ein, wie es zu den Wesen passt, meist zwei bis vier Meter im Durchmesser.
-    \item Beim Auffrischen seiner Aktionen zu Beginn seiner Kampfrunde prüft man seine Wunden. Hat er die Hälfte seiner Wunden oder mehr verloren, so hat er nur noch halb so viele Aktionen wie im Block (aufgerundet).
+    \item Beim Auffrischen seiner Aktionen zu Beginn seines Zuges prüft man seine Wunden. Hat er die Hälfte seiner Wunden oder mehr verloren, so hat er nur noch halb so viele Aktionen wie im Block (aufgerundet).
     \item Jeder Angriff eines Schwarms trifft ein Ziel in seinem Raum oder direkt daneben.
     \item Explosionen und andere Angriffe, die eine Fläche treffen, verursachen gegen einen Schwarm eine Wunde mehr je Treffer.
-    \item K.O.-Angriff, entwaffnender Angriff und Coup de grâce wirken nicht auf einen Schwarm, ebenso wenig die Zustände \textit{Bewusstlos}, \textit{Blutend}, \textit{Geschockt} und \textit{Sterbend}. \textit{Brennend} und \textit{Vergiftet} wirken wie gewohnt.
+    \item K.O.-Angriff, entwaffnender Angriff, Packen, Umstoßen und Coup de grâce wirken nicht auf einen Schwarm, ebenso wenig die Zustände \textit{Am Boden}, \textit{Bewusstlos}, \textit{Blutend}, \textit{Gepackt}, \textit{Geschockt} und \textit{Sterbend}. \textit{Brennend} und \textit{Vergiftet} wirken wie gewohnt.
     \item Ein Schwarm kann nicht parieren und nicht ausweichen.
 \end{denseitemize}
 
@@ -253,7 +312,7 @@ Die Tabelle nennt für jede Rolle die Kosten und Richtwerte für einen Gegner de
 \end{tabular}
 \end{center}
 
-Zwei Schergen kosten also zusammen einen Punkt.
+Schergen kauft man einzeln, auch wenn ihr Eintrag eine Gruppe nennt. Zwei Schergen kosten zusammen einen Punkt. Die Punkte aller Schergen einer Begegnung zählt man zusammen und rundet auf, fünf Schergen kosten also drei Punkte. Ein Schwarm kostet seine Punkte nur einmal, gleich wie viele Wesen er umfasst.
 
 \subsection{Stufe und Anpassungen}
 \index{Begegnungen!Anpassungen}
@@ -310,15 +369,15 @@ Motive und Taktik: Der Einsatzleiter soll das Lager halten, bis Verstärkung kom
 \end{pexample}
 }{}
 
-\wbif{tirakan}{}{
+\wbif{phasesix,sternlos}{
 \section{Programme und ICE}
 \index{Gegner!Programme}\index{ICE}\index{Programme}
 \label{sec:foes-programs}
 
 Netze, Gebäude und Geräte werden von Abwehrprogrammen geschützt, kurz \textit{ICE}. Sie gehören zur Gegnerart \textit{Programm} und erscheinen in derselben Szene wie die übrigen Gegner. In der erweiterten Realität sieht man sie als leuchtende Gestalten zwischen den Wachen.
 
-Für ICE gelten die normalen Kampfregeln mit zwei Ausnahmen. Waffen treffen ein ICE nicht, angreifen kann es nur, wer über eine Datenbuchse oder ein vergleichbares Gerät mit dem Netz verbunden ist.\wbif{sternlos}{ Gewürfelt wird dabei auf das Wissen \textit{Hacken} (siehe \cref{subsec:hacking}).}{} Ein ICE greift dafür keine Körper an, sondern Drohnen, vernetzte Körpermodifikationen und die Nerven derer, die mit ihm verbunden sind. Trifft es jemanden mit vernetzten Körpermodifikationen, so kann es statt einer Wunde eine davon bis zur nächsten \textit{Rast} abschalten (siehe \cref{subsec:networked-modifications}).
-}
+Für ICE gelten die normalen Kampfregeln mit zwei Ausnahmen. Waffen treffen ein ICE nicht, angreifen kann es nur, wer über eine Datenbuchse oder ein vergleichbares Gerät mit dem Netz verbunden ist. Gewürfelt wird dabei auf das Wissen \textit{Hacken} (siehe \cref{subsec:hacking}). Ein ICE greift dafür keine Körper an, sondern Drohnen, vernetzte Körpermodifikationen und die Nerven derer, die mit ihm verbunden sind. Trifft es jemanden mit vernetzten Körpermodifikationen, so kann es statt einer Wunde eine davon bis zur nächsten \textit{Rast} abschalten (siehe \cref{subsec:networked-modifications}).
+}{}
 
 \section{Gegner statt Nichtspielercharakter}
 \index{Gegner!und Nichtspielercharaktere}\index{Nichtspielercharaktere}
