@@ -1655,6 +1655,20 @@ In alchemy, various parts of the swamp lizard are highly valued. Its scales can 
 \foeaction{Pistol}{6}{Piercing 1. One shot, reloading takes a full round.}
 \end{foe}
 
+\begin{foe}{Boatswain}
+\foebadges{\foebadge{Support}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape The boatswain is the petty officer of the crew, in charge of rigging, anchors, boats and the work on deck. He wears a silver whistle on a chain around his neck and carries a rope's end, a short knotted length of rope he uses to drive on the slow. His calls carry over storm and cannon fire, and the seamen know what to do at every signal. In a fight he stands among them on deck.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants to keep the ship under way and the crew at their posts, drives the hesitant forward with the rope's end and only lays down his weapon when the captain strikes the colours.}
+\foerule
+\foestats{8}{4}{}{0\,/\,1}{3}{3}{3}
+\foerule
+\foefeature{Discipline aboard}{\trans{foe_feature_passive}}{As long as the boatswain stands, allied seamen and able seamen do not flee. They only give up when he or the captain orders it.}
+\foefeature{Bosun's call}{\trans{foe_feature_action}}{Until the boatswain's next turn, all allied seamen, able seamen and pirates who can hear the whistle gain 2 metres of movement and one die on their next melee attack.}
+\foerule
+\foeaction{Belaying pin}{7}{Force 1}
+\foeaction{Rope's end}{6}{Bleeding 1. With the knotted rope the boatswain can also hit an opponent standing 2 metres away.}
+\end{foe}
+
 \begin{foe}{Bodyguard}
 \foebadges{\foebadge{Bruiser}\enspace\foebadge{\trans{tier_label} 1}\enspace}
 {\small\itshape A big, broad-shouldered man in a dark suit and sunglasses who walks one step behind the person he protects. He carries a pistol under his jacket but rarely needs it, because hardly anyone gets past him.\par}
@@ -2802,6 +2816,20 @@ What they guard is all the same to them as long as the pay is right. They fight 
 \foeaction{Inspector's rod}{7}{Shocked 1. Shocked 3 against targets with arcana.}
 \end{foe}
 
+\begin{foe}{Naval Officer}
+\foebadges{\foebadge{Leader}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape Lieutenants and captains of a warship in a blue coat with brass buttons and a bicorne, with a small sword at the side and a pistol in the belt. Most went to sea at twelve or thirteen and worked their way up from midshipman. Their promotion depends on victories, prizes and the favour of the Admiralty. Aboard they decide on punishments and rewards, and they take captured pirates to the next port to be hanged.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants to do his duty, take prizes for the next promotion and see pirates on the gallows, has the marines fire in volleys and does not treat pirates who surrender as prisoners of war.}
+\foerule
+\foestats{15}{4}{}{0\,/\,1}{2}{3}{3}
+\foerule
+\foefeature{Command aboard}{\trans{foe_feature_passive}}{If the officer falls, his marines and able seamen have one die less on all attacks until the end of the next round. After that the next officer or the boatswain takes command.}
+\foefeature{Volley!}{\trans{foe_feature_action}}{All allied marines with a loaded musket who can hear the officer immediately fire together at a target he chooses and roll one extra die doing so. This costs them no action.}
+\foerule
+\foeaction{Small sword}{9}{Piercing 1}
+\foeaction{Pistol}{8}{Piercing 1. One shot, reloading takes a full round.}
+\end{foe}
+
 \begin{foe}{Newspaper Reporter}
 \foebadges{\foebadge{Social}\enspace\foebadge{\trans{tier_label} 1}\enspace}
 {\small\itshape Reporters with a notepad and a pencil behind the ear who hunt for a story for the morning edition of a daily paper. They turn up at crime scenes, in courtrooms and outside factory gates, bribe cabmen and servants and keep asking until someone talks. What they learn is in the paper the next morning, sometimes with names.\par}
@@ -3036,6 +3064,20 @@ What they guard is all the same to them as long as the pay is right. They fight 
 \foerule
 \foeaction{Walking stick}{4}{Force 1}
 \foeaction{Pocket revolver}{4}{Piercing 1}
+\end{foe}
+
+\begin{foe}{Privateer Captain}
+\foebadges{\foebadge{Leader}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape Privateer captains command an armed private ship with a letter of marque, in which a crown permits them to seize the ships of its enemies. On paper they are not pirates, and they share the plunder with the crown and the merchants who fitted out the ship. They wear a good coat and a tricorne, with a sabre and two pistols in the belt. Their crew is often made up of the same men who sail under the black flag in other years, and how closely they look at a ship's colours depends on the value of its cargo.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants rich prizes without losing the letter of marque, would rather bargain with a crew that surrenders than cut it down, and leads the boarding himself if the other side fights back.}
+\foerule
+\foestats{15}{4}{}{0\,/\,1}{3}{3}{3}
+\foerule
+\foefeature{Letter of marque}{\trans{foe_feature_action}}{The captain holds up the letter of marque with the seal of his crown and demands surrender. Soldiers, marines and officials of that crown and its allies do not attack him or his men until someone exposes the letter as a forgery or they are attacked themselves. Anyone who surrenders now is promised life and personal belongings.}
+\foefeature{Prepare to board!}{\trans{foe_feature_action}}{Up to two allied seamen, able seamen, pirates or boarders within earshot immediately move up to their full movement, also across the rail onto another deck, and then make one melee attack. This costs them no action.}
+\foerule
+\foeaction{Sabre}{9}{Bleeding 1}
+\foeaction{Brace of pistols}{8}{Piercing 1. Two shots, after that reloading takes a full round.}
 \end{foe}
 
 \begin{foe}{Public Order Patrol}

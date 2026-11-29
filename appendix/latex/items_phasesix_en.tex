@@ -181,6 +181,55 @@ A deep green, viscous substance in which fine, silvery streaks seem to float. Th
 \faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
 
 
+    \subsection*{Laughter Potion}
+
+    The player must laugh out loud at every incident, no matter how minor, at the next opportunity (Duration: 2D6 minutes).
+
+Grants a bonus die (+1 die to the pool) on all Performance or Communication checks, but increases the minimum roll for all Stealth checks by +3.
+
+Once the effect wears off, exhaustion sets in: -1 point on all dice checks for 30 minutes.
+
+A slightly viscous, golden-yellow tincture that smells sweet, like honey, with a faint nutty aroma. When shaken, tiny air bubbles form that seem to pop softly. Popular with charlatans looking to cheer up sad nobles, or with jugglers who want to give their audience a little boost.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.05 \\
+        \textbf{\trans{price_label}:} & 35 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+        \textbf{\trans{charges_label}:} & 1\\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
+
+
+    \subsection*{Elixer of Revenge}
+
+    A thick, dark-red brew crafted under the harsh conditions of the far north, far from the ritual clan fires. Rebellious young warriors of the Asch-Ta-Khi secretly brew it from the stolen bones of fallen minotaurs.
+
+In doing so, they deliberately flout the ancient customs of the elders and the sacred harmony with Hirrukh’s Wheel of Creation. A sacrilege for which the potion punishes them with creeping madness.
+
+Effect:
+For 2D6 minutes, the character doubles the number of their Strength and Resistance dice and ignores all penalties from exhaustion or wounds.
+
+As soon as the effect ends, the elixir takes its toll: The character immediately suffers 2D6+6 rounds of exhaustion as well as the “Dazed” condition (+2 to all minimum rolls) for the same duration.
+
+In addition, each consumption carries the risk of creeping madness: If the character falls into the “Shocked” condition during or after the effect, or sustains a wound, they must make a Resistance check against DC 8; if they fail, they descend into a frenzied, uncontrollable madness for 1d6 hours, during which they can no longer reliably distinguish between friends and foes and can only be subdued by force or sedation.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.15 \\
+        \textbf{\trans{price_label}:} & 450 \\
+        \textbf{\trans{rarity_label}:} & Rare \\
+        \textbf{\trans{concealment_label}:} & 1 \\
+        \textbf{\trans{charges_label}:} & 1\\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
+
+
     \subsection*{Oak Bark Tincture}
 
     The drinker’s skin instantly hardens into a bark-like texture. For the duration of
@@ -623,26 +672,6 @@ This murky, nutty-smelling brew shimmers with an unhealthy brown hue and reeks o
 \faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
 
 
-    \subsection*{Snake Oil}
-
-    This tincture is often mistakenly sold as a healing potion.
-When ingested, it immediately heals 1 wound. The patient feels briefly revitalized but suffers from a terrible aftertaste.
-
-A cloudy, slightly greenish emulsion that smells suspiciously of rancid fat and pungent mint. When swallowed, it burns terribly in the throat and leaves a devastating aftertaste, but briefly distracts the body from its agony due to the shock.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.50 \\
-        \textbf{\trans{price_label}:} & 100 \\
-        \textbf{\trans{rarity_label}:} & Common \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-        \textbf{\trans{charges_label}:} & 5\\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{umbrella}\hspace{0.5em}\faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}\faIcon{magic}\hspace{0.5em}    }{}
-
-
     \subsection*{Potion of Might}
 
     After ingesting the potion, the character feels their muscles harden and their senses sharpen. The number of dice rolled by the player is doubled. The potion lasts for 2D6 minutes. The user also ignores all penalties due to exhaustion or wounds and receives temporary armor protection of 2 against normal damage (2xR) physical damage (this is added to existing armor).
@@ -803,6 +832,26 @@ A clear, slightly oily elixir that shimmers pearly in the vial, which comes from
 \faIcon{satellite-dish}\hspace{0.5em}    }{}
 
 
+    \subsection*{Snake Oil}
+
+    This tincture is often mistakenly sold as a healing potion.
+When ingested, it immediately heals 1 wound. The patient feels briefly revitalized but suffers from a terrible aftertaste.
+
+A cloudy, slightly greenish emulsion that smells suspiciously of rancid fat and pungent mint. When swallowed, it burns terribly in the throat and leaves a devastating aftertaste, but briefly distracts the body from its agony due to the shock.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.50 \\
+        \textbf{\trans{price_label}:} & 100 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+        \textbf{\trans{charges_label}:} & 5\\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{umbrella}\hspace{0.5em}\faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
+
+
     \subsection*{Elixir of sweet slumber}
 
     A sleeping potion that lulls the user into a peaceful, gentle sleep. 
@@ -821,31 +870,6 @@ After consumption, the character falls into a deep sleep within ten minutes, whi
 \faIcon{flask}\hspace{0.5em}    }{}
 
 
-    \subsection*{Elixir of Chronos}
-
-    A cloudy grey draught in a small vial, brewed from guild herb, valerian and obsidian dust.
-
-Whoever drinks it turns entirely to their thoughts for 6 hours. They gain +2 dice on Logic, Diligence, Perception and Knowledge and are immune to drowsiness, mental manipulation and sleep spells.
-
-Afterwards the nervous system collapses, and the character falls into a deep sleep for 1D6+2 hours from which nobody can wake them. They wake confused and remember nothing of the time the elixir worked. During the sleep they roll for rest as usual.
-
-If obsidian dust is still in the draught because it was filtered badly, the character is also exhausted for 1D6 hours (all tests +1 harder).
-
-Contains 1 use.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.20 \\
-        \textbf{\trans{price_label}:} & 150 \\
-        \textbf{\trans{rarity_label}:} & Rare \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-        \textbf{\trans{charges_label}:} & 1\\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
-
-
     \subsection*{Lesser Potion of Healing}
 
     Heals 1d3 wounds when applied. Contains 3 applications.
@@ -861,30 +885,6 @@ Contains 1 use.
     \wbif{phasesix}{
         \vspace{3mm}
 \faIcon{magic}\hspace{0.5em}    }{}
-
-
-    \subsection*{White Essence}
-
-    The consumer gains a Mental Shield for the next 4 hours.
-All Willpower checks and saving throws to resist mental influence, control, illusions, or fear effects receive a +2 bonus die.
-
-Against direct magical attacks and spell effects (such as energy bolts, curses, or necromantic shocks), the essence acts as a barrier: For each magical hit, the user may ignore 2 successes of the spell’s effect or suffer 2 fewer wounds from the spell.
-The Shocked condition is immediately and completely removed upon ingestion, and the user becomes immune to the Shocked condition for the duration of the effect.
-
-
-The White Essence glows with a soft, silvery-red-golden shimmer and feels cool to the touch. When the glass vial is swirled gently, fine, glittering particles rise to the surface and never quite settle at the bottom. The potion tastes crisp, refreshing, and has a slight hint of mint and mountain spring water. When drunk, it induces a palpable sense of calm in the mind, which acts like an arcane shield against external magic.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.10 \\
-        \textbf{\trans{price_label}:} & 750 \\
-        \textbf{\trans{rarity_label}:} & Unique \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-        \textbf{\trans{charges_label}:} & 2\\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
 
 
     \subsection*{Guild Elixir}
@@ -942,27 +942,51 @@ This thick, muddy, earthy potion exudes an aroma of soot, wild garlic, and bitte
 \faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
 
 
-    \subsection*{Laughter Potion}
+    \subsection*{Elixir of Chronos}
 
-    The player must laugh out loud at every incident, no matter how minor, at the next opportunity (Duration: 2D6 minutes).
+    A cloudy grey draught in a small vial, brewed from guild herb, valerian and obsidian dust.
 
-Grants a bonus die (+1 die to the pool) on all Performance or Communication checks, but increases the minimum roll for all Stealth checks by +3.
+Whoever drinks it turns entirely to their thoughts for 6 hours. They gain +2 dice on Logic, Diligence, Perception and Knowledge and are immune to drowsiness, mental manipulation and sleep spells.
 
-Once the effect wears off, exhaustion sets in: -1 point on all dice checks for 30 minutes.
+Afterwards the nervous system collapses, and the character falls into a deep sleep for 1D6+2 hours from which nobody can wake them. They wake confused and remember nothing of the time the elixir worked. During the sleep they roll for rest as usual.
 
-A slightly viscous, golden-yellow tincture that smells sweet, like honey, with a faint nutty aroma. When shaken, tiny air bubbles form that seem to pop softly. Popular with charlatans looking to cheer up sad nobles, or with jugglers who want to give their audience a little boost.
+If obsidian dust is still in the draught because it was filtered badly, the character is also exhausted for 1D6 hours (all tests +1 harder).
 
     \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.05 \\
-        \textbf{\trans{price_label}:} & 35 \\
-        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{weight_label}:} & 0.20 \\
+        \textbf{\trans{price_label}:} & 150 \\
+        \textbf{\trans{rarity_label}:} & Rare \\
         \textbf{\trans{concealment_label}:} & 0 \\
         \textbf{\trans{charges_label}:} & 1\\
     \end{tabular}
 
     \wbif{phasesix}{
         \vspace{3mm}
-\faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}\faIcon{magic}\hspace{0.5em}    }{}
+\faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
+
+
+    \subsection*{White Essence}
+
+    The consumer gains a Mental Shield for the next 4 hours.
+All Willpower checks and saving throws to resist mental influence, control, illusions, or fear effects receive a +2 bonus die.
+
+Against direct magical attacks and spell effects (such as energy bolts, curses, or necromantic shocks), the essence acts as a barrier: For each magical hit, the user may ignore 2 successes of the spell’s effect or suffer 2 fewer wounds from the spell.
+The Shocked condition is immediately and completely removed upon ingestion, and the user becomes immune to the Shocked condition for the duration of the effect.
+
+
+The White Essence glows with a soft, silvery-red-golden shimmer and feels cool to the touch. When the glass vial is swirled gently, fine, glittering particles rise to the surface and never quite settle at the bottom. The potion tastes crisp, refreshing, and has a slight hint of mint and mountain spring water. When drunk, it induces a palpable sense of calm in the mind, which acts like an arcane shield against external magic.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.10 \\
+        \textbf{\trans{price_label}:} & 750 \\
+        \textbf{\trans{rarity_label}:} & Unique \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+        \textbf{\trans{charges_label}:} & 2\\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
 
 
     \subsection*{Sud of shallow empowerment}
@@ -1131,7 +1155,7 @@ They are usually found in small leather pouches of 3d4. Anyone who does not know
 
     \wbif{phasesix}{
         \vspace{3mm}
-\faIcon{dragon}\hspace{0.5em}\faIcon{ankh}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}\faIcon{magic}\hspace{0.5em}    }{}
+\faIcon{dragon}\hspace{0.5em}    }{}
 
 
     \subsection*{EMP Grenade}
@@ -1150,6 +1174,22 @@ They are usually found in small leather pouches of 3d4. Anyone who does not know
     \wbif{phasesix}{
         \vspace{3mm}
 \faIcon{satellite-dish}\hspace{0.5em}    }{}
+
+
+    \subsection*{Powder keg}
+
+    A small keg of black powder for the guns. If fire or a spark reaches it, it explodes with damage potential 8 and area damage 2. Some roll it onto an enemy deck with a burning fuse, everyone else stores it very far from the galley.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 30.00 \\
+        \textbf{\trans{price_label}:} & 60 \\
+        \textbf{\trans{rarity_label}:} & Uncommon \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}    }{}
 
 
     \section{Containers}
@@ -1377,6 +1417,23 @@ They are usually found in small leather pouches of 3d4. Anyone who does not know
 \faIcon{cube}\hspace{0.5em}    }{}
 
 
+    \subsection*{Powder horn}
+
+    A cow horn with a wooden base and a brass stopper, filled with black powder. It holds enough for twenty shots from a pistol or musket and must stay dry, wet powder is useless.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.40 \\
+        \textbf{\trans{price_label}:} & 15 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 3 \\
+        \textbf{\trans{charges_label}:} & 20\\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{umbrella}\hspace{0.5em}    }{}
+
+
     \section{Tools}
 
 
@@ -1395,22 +1452,6 @@ They are usually found in small leather pouches of 3d4. Anyone who does not know
     \wbif{phasesix}{
         \vspace{3mm}
 \faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{plane}\hspace{0.5em}\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}    }{}
-
-
-    \subsection*{Crowbar}
-
-    Gordon Freeman knows how to use it
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 1.00 \\
-        \textbf{\trans{price_label}:} & 29 \\
-        \textbf{\trans{rarity_label}:} & Common \\
-        \textbf{\trans{concealment_label}:} & 1 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{cube}\hspace{0.5em}    }{}
 
 
     \subsection*{Temporal Communicator}
@@ -1461,6 +1502,22 @@ They are usually found in small leather pouches of 3d4. Anyone who does not know
 \faIcon{space-shuttle}\hspace{0.5em}\faIcon{fire}\hspace{0.5em}    }{}
 
 
+    \subsection*{Log line with sandglass}
+
+    A board on a long line knotted at equal intervals and a small sandglass. The board is thrown overboard, and the knots that run through the hand before the sand runs out tell how fast the ship is going.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 1.50 \\
+        \textbf{\trans{price_label}:} & 15 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 3 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}    }{}
+
+
     \subsection*{Maglock Breaker}
 
     The lockpick for card readers and keypads. Press it against the lock and let it work. It gives one bonus die on Lockpicking against electronic locks. Against an old lock with a key it is useless.
@@ -1477,25 +1534,6 @@ They are usually found in small leather pouches of 3d4. Anyone who does not know
 \faIcon{satellite-dish}\hspace{0.5em}    }{}
 
 
-    \subsection*{Galvanomat}
-
-    A heavy box of brass and bronze with a crank on its side. Four long rods hang from copper cords, each as long as an arm. Invented by Henry Pascal, who does not know that he is producing electricity and calls it the galvanic fluid. The Galvanomat is so heavy that it is pulled on a handcart.
-
-In play: two rounds of cranking charge the Galvanomat with three charges. The rods are used for melee attacks. A hit uses one charge and deals Shock 3 against beings from beyond that are vulnerable to shock, such as shoggoths and the shadows of the Man in Black. Against humans the blow deals Shock 1 and Disoriented 1. Whoever cranks can do nothing else that round.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 40.00 \\
-        \textbf{\trans{price_label}:} & 2000 \\
-        \textbf{\trans{rarity_label}:} & Unique \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-        \textbf{\trans{charges_label}:} & 3\\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{industry}\hspace{0.5em}\faIcon{ankh}\hspace{0.5em}\faIcon{syringe}\hspace{0.5em}\faIcon{spider}\hspace{0.5em}    }{}
-
-
     \subsection*{Amentum}
 
     An artfully crafted Leatherstrap that allows you to hurl a Throwing Spear (Pilum) twice as far,
@@ -1510,6 +1548,22 @@ In play: two rounds of cranking charge the Galvanomat with three charges. The ro
     \wbif{phasesix}{
         \vspace{3mm}
 \faIcon{eye}\hspace{0.5em}    }{}
+
+
+    \subsection*{Lockpicks}
+
+    If a lockpick is used with the knowledge lock picking, an easy roll is made instead of a normal roll.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.20 \\
+        \textbf{\trans{price_label}:} & 30 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{cube}\hspace{0.5em}    }{}
 
 
     \subsection*{Plumb line}
@@ -1672,6 +1726,25 @@ Must be set up in a stationary position.
 \faIcon{eye}\hspace{0.5em}\faIcon{chess-rook}\hspace{0.5em}    }{}
 
 
+    \subsection*{Galvanomat}
+
+    A heavy box of brass and bronze with a crank on its side. Four long rods hang from copper cords, each as long as an arm. Invented by Henry Pascal, who does not know that he is producing electricity and calls it the galvanic fluid. The Galvanomat is so heavy that it is pulled on a handcart.
+
+In play: two rounds of cranking charge the Galvanomat with three charges. The rods are used for melee attacks. A hit uses one charge and deals Shock 3 against beings from beyond that are vulnerable to shock, such as shoggoths and the shadows of the Man in Black. Against humans the blow deals Shock 1 and Disoriented 1. Whoever cranks can do nothing else that round.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 40.00 \\
+        \textbf{\trans{price_label}:} & 2000 \\
+        \textbf{\trans{rarity_label}:} & Unique \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+        \textbf{\trans{charges_label}:} & 3\\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{industry}\hspace{0.5em}    }{}
+
+
     \subsection*{Fusion Cell}
 
     Powers futuristiv devices
@@ -1687,6 +1760,22 @@ Must be set up in a stationary position.
     \wbif{phasesix}{
         \vspace{3mm}
 \faIcon{space-shuttle}\hspace{0.5em}\faIcon{fire}\hspace{0.5em}    }{}
+
+
+    \subsection*{Nails}
+
+    Assortment of simple Nails
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.05 \\
+        \textbf{\trans{price_label}:} & 0 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{cube}\hspace{0.5em}    }{}
 
 
     \subsection*{Small Pan}
@@ -1732,6 +1821,22 @@ Must be set up in a stationary position.
     \wbif{phasesix}{
         \vspace{3mm}
 \faIcon{eye}\hspace{0.5em}\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
+
+
+    \subsection*{Sextant}
+
+    A brass instrument with mirrors, a small telescope and a graduated arc, used to measure the height of the sun or a star above the horizon. With a clock and tables it fixes the ship's position: Orientation rolls at sea have minimum roll -1 under a clear sky.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 1.00 \\
+        \textbf{\trans{price_label}:} & 150 \\
+        \textbf{\trans{rarity_label}:} & Uncommon \\
+        \textbf{\trans{concealment_label}:} & 2 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{plane}\hspace{0.5em}    }{}
 
 
     \subsection*{Knife}
@@ -1864,6 +1969,22 @@ The personal shield can only be charged in the N.E.X.U.S. HQ.
 \faIcon{eye}\hspace{0.5em}\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}    }{}
 
 
+    \subsection*{Crowbar}
+
+    A bar of forged steel, flat like a chisel at one end and bent into a claw at the other. It pries open doors, windows, crates and grates and pulls nails. Whoever breaks something open with the crowbar makes an easy roll instead of a normal one, though it is never quiet. A theoretical physicist is said to have cleared an entire research facility with one.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 1.00 \\
+        \textbf{\trans{price_label}:} & 29 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 1 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{cube}\hspace{0.5em}    }{}
+
+
     \subsection*{Compass (drawing tool)}
 
     A compasss can be used for navigation or geometric tasks.
@@ -1929,21 +2050,6 @@ Must be set up in a stationary position.
 \faIcon{eye}\hspace{0.5em}\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}    }{}
 
 
-    \subsection*{Lighter}
-
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.10 \\
-        \textbf{\trans{price_label}:} & 1 \\
-        \textbf{\trans{rarity_label}:} & Common \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{flag}\hspace{0.5em}\faIcon{plane}\hspace{0.5em}\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}    }{}
-
-
     \subsection*{Tether rope}
 
     This tether rope is suitable for tying tight knots.
@@ -2007,20 +2113,36 @@ Must be set up in a stationary position.
 \faIcon{eye}\hspace{0.5em}\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}    }{}
 
 
-    \subsection*{Lockpicks}
+    \subsection*{Sea chart}
 
-    If a lockpick is used with the knowledge lock picking, an easy roll is made instead of a normal roll.
+    A chart of the coasts, reefs, shoals and harbours of a stretch of sea, with soundings and compass roses. In the waters it shows, Seafaring rolls are easier. Good charts are an admiralty secret, and stolen charts are worth a fortune.
 
     \begin{tabular}{@{}ll@{}}
         \textbf{\trans{weight_label}:} & 0.20 \\
-        \textbf{\trans{price_label}:} & 30 \\
+        \textbf{\trans{price_label}:} & 40 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 1 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}    }{}
+
+
+    \subsection*{Lighter}
+
+    A small lighter with a flip-top lid, filled with petrol or gas. It lights candles, fuses, cigarettes and campfires and keeps burning in the wind as long as it isn't empty. In the dark its flame gives just enough light to make out a keyhole or a note.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.10 \\
+        \textbf{\trans{price_label}:} & 1 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 0 \\
     \end{tabular}
 
     \wbif{phasesix}{
         \vspace{3mm}
-\faIcon{cube}\hspace{0.5em}    }{}
+\faIcon{flag}\hspace{0.5em}\faIcon{plane}\hspace{0.5em}\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}    }{}
 
 
     \subsection*{Hammer}
@@ -2088,20 +2210,21 @@ Every Kellerkind is one of a kind, and each one crashes in its own way.
 \faIcon{flag}\hspace{0.5em}\faIcon{plane}\hspace{0.5em}\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}\faIcon{fire}\hspace{0.5em}    }{}
 
 
-    \subsection*{Nails}
+    \subsection*{Tar and oakum}
 
-    Assortment of simple Nails
+    A pot of tar and a bundle of oakum picked from old rope, with a mallet and caulking iron. It seals leaks and seams in a wooden ship. Whoever uses it may repair more than half of the missing structure on the way with Mechanics rolls. Enough for three repairs.
 
     \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.05 \\
-        \textbf{\trans{price_label}:} & 0 \\
+        \textbf{\trans{weight_label}:} & 5.00 \\
+        \textbf{\trans{price_label}:} & 25 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 0 \\
+        \textbf{\trans{charges_label}:} & 3\\
     \end{tabular}
 
     \wbif{phasesix}{
         \vspace{3mm}
-\faIcon{cube}\hspace{0.5em}    }{}
+\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}    }{}
 
 
     \subsection*{Traveling Laboratory}
@@ -2621,6 +2744,22 @@ Ad blockers are illegal. If the public order service checks the glasses, the chi
     \wbif{phasesix}{
         \vspace{3mm}
 \faIcon{satellite-dish}\hspace{0.5em}    }{}
+
+
+    \subsection*{Bosun's whistle}
+
+    A small silver whistle on a chain whose shrill note carries across the whole deck, even in a storm or under cannon fire. Every order has its own call, and a crew that knows them obeys without a word.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.05 \\
+        \textbf{\trans{price_label}:} & 10 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 1 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}    }{}
 
 
     \section{Trekking gear}
@@ -3290,6 +3429,55 @@ It grows on every honest farm in Toran and Hadewald and can be bought from any s
 \faIcon{satellite-dish}\hspace{0.5em}    }{}
 
 
+    \subsection*{Rum}
+
+    A bottle of dark rum distilled from sugar cane. At sea it is served as grog, mixed with water and lime juice, ashore it is drunk as it is.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 1.00 \\
+        \textbf{\trans{price_label}:} & 5 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 2 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{plane}\hspace{0.5em}\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}    }{}
+
+
+    \subsection*{Ship's biscuit}
+
+    Hard, twice-baked biscuit of flour, water and salt in a linen bag, a week's ration for one person. It keeps for a year if the weevils don't find it first, and you knock it on the table before eating.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 2.00 \\
+        \textbf{\trans{price_label}:} & 3 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 2 \\
+        \textbf{\trans{charges_label}:} & 7\\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}    }{}
+
+
+    \subsection*{Limes}
+
+    A net with a dozen limes. On long voyages their juice protects against scurvy, the disease that makes gums bleed and old wounds open again.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 1.00 \\
+        \textbf{\trans{price_label}:} & 2 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 2 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{cube}\hspace{0.5em}    }{}
+
+
     \section{Vehicles}
 
 
@@ -3788,22 +3976,6 @@ It grows on every honest farm in Toran and Hadewald and can be bought from any s
 \faIcon{dragon}\hspace{0.5em}    }{}
 
 
-    \subsection*{Book of an Academy Student}
-
-    A book of a student from the academy. There are awkwardly drawn recurring alchemical symbols for blood.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 1.00 \\
-        \textbf{\trans{price_label}:} & 10 \\
-        \textbf{\trans{rarity_label}:} & Unique \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{dragon}\hspace{0.5em}\faIcon{magic}\hspace{0.5em}    }{}
-
-
     \subsection*{cap of logical thinking}
 
     +1 Logic
@@ -3818,6 +3990,22 @@ It grows on every honest farm in Toran and Hadewald and can be bought from any s
     \wbif{phasesix}{
         \vspace{3mm}
 \faIcon{dragon}\hspace{0.5em}    }{}
+
+
+    \subsection*{Letter of marque}
+
+    A sealed document in which a crown permits the captain to take the ships of its enemies and keep the prize, against a share for the crown. Whoever holds one is a privateer, not a pirate, and does not hang in port as long as the war lasts and the letter is valid. It cannot be bought, it is granted for services.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.05 \\
+        \textbf{\trans{price_label}:} & 0 \\
+        \textbf{\trans{rarity_label}:} & Rare \\
+        \textbf{\trans{concealment_label}:} & 1 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}    }{}
 
 
     \subsection*{Face Veil}
@@ -4124,6 +4312,22 @@ Sunlight. As an action, you can expend 5 charges while presenting the holy symbo
     \wbif{phasesix}{
         \vspace{3mm}
 \faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{plane}\hspace{0.5em}\faIcon{microchip}\hspace{0.5em}    }{}
+
+
+    \subsection*{Book of an Academy Student}
+
+    A book of a student from the academy. There are awkwardly drawn recurring alchemical symbols for blood.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 1.00 \\
+        \textbf{\trans{price_label}:} & 10 \\
+        \textbf{\trans{rarity_label}:} & Unique \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{dragon}\hspace{0.5em}    }{}
 
 
     \subsection*{Bottle of Holy Water}
@@ -4522,6 +4726,741 @@ Tanium acts as a perfect storage medium for arcane energy. But beware: it has no
 \faIcon{eye}\hspace{0.5em}\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
 
 
+    \subsection*{Ruby Powder (Pulvis rubinus)}
+
+    Finely ground fragments of the finest blood rubies, usually stored in polished wooden or horn containers. In the alchemical academies of Meridian and in the polished laboratories of the Duigoshz, this bright red powder is prized as a powerful arcane binder. The dust carries the unbridled heat of the earth and is used to weave defensive barriers against hostile magic, to bind thermal energy in fire oils, or to impart a fiery impulse to life essences.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.10 \\
+        \textbf{\trans{price_label}:} & 100 \\
+        \textbf{\trans{rarity_label}:} & Rare \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
+
+
+    \subsection*{Lavender (Lavandula officinalis)}
+
+    In the eleventh century, lavender was settled by monks in central europe. In medicine, lavender was said to be effective for insect bites and burns. A lavender tea helps with colds and headaches.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.10 \\
+        \textbf{\trans{price_label}:} & 4 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{eye}\hspace{0.5em}\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
+
+
+    \subsection*{Moonthorn Berry}
+
+    The moonthorn berry is a gift from the deepest night. It grows as a ground-covering shrub whose delicate tendrils and deep green leaves are protected by striking, short thorns.
+
+It is found exclusively in places that rarely see the light of the sun, usually deep in ancient forests or near damp grotto and cave entrances. It only reveals its true splendor under the light of the full moon, when its small, berry-like fruits glow in a mysterious, dull blue, almost as if they had swallowed the light of the celestial sphere itself.
+
+The berry is notorious for its strong sedative effect. In small doses, it has a calming effect, but when concentrated in a potion, its essence can numb the mind and put the body into a state of deep, dreamless stillness. Gathering them is risky, as their thorns can cause temporary itching when touched.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.10 \\
+        \textbf{\trans{price_label}:} & 20 \\
+        \textbf{\trans{rarity_label}:} & Uncommon \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{flask}\hspace{0.5em}    }{}
+
+
+    \subsection*{Beeswax (Cera apis)}
+
+    Extracted from the honeycombs of the Feldmärk honeybees or the aggressive giant marsh bees of O'Grut. The golden-yellow, firmly pressed wax exudes a warm, honey-sweet scent.
+
+In Tirakan alchemy, it is rarely used as an active ingredient but serves primarily as an indispensable binding agent: it captures volatile, vaporizing, or flammable essences, holds them in the mixture, and seals vials and jars.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.10 \\
+        \textbf{\trans{price_label}:} & 3 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
+
+
+    \subsection*{Thymus (Thymus vulgaris)}
+
+    Thyme has been used for over 4000 years against whooping cough, cough and bronchitis. Its expectorant effect is particularly appreciated.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.10 \\
+        \textbf{\trans{price_label}:} & 5 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{eye}\hspace{0.5em}\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
+
+
+    \subsection*{Lemon balm (Melissa officinalis)}
+
+    Lemon balm has always been used as a medicinal herb in medicine. It is effective against headaches, nervousness, insomnia and gastrointestinal complaints. In addition, an infusion with lemon balm brings relaxation.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.10 \\
+        \textbf{\trans{price_label}:} & 2 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{eye}\hspace{0.5em}\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
+
+
+    \subsection*{Ammonia}
+
+    Ammonia (NH\_3) acts as an essential base chemical in the chemical industry.
+
+Its main area of application is in the production of nitrogenous fertilizers (e.g., urea or ammonium nitrate), which account for the majority of global consumption. In addition, ammonia serves as a precursor for organic syntheses, particularly in the production of polymers and synthetic fibers.
+
+The substance is classified as toxic. In high concentrations, ammonia vapors have a strong irritant effect on the mucous membranes of the eyes and the respiratory system, which can lead to severe lung damage and even death. However, such extreme events are rare in everyday use.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 1.00 \\
+        \textbf{\trans{price_label}:} & 50 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{plane}\hspace{0.5em}\faIcon{microchip}\hspace{0.5em}\faIcon{space-shuttle}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}\faIcon{spider}\hspace{0.5em}    }{}
+
+
+    \subsection*{Kinstarchel Bone}
+
+    Bones of a deceased Kinstarchel. An explosive secretion can be extracted from the marrow of the bones.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 1.00 \\
+        \textbf{\trans{price_label}:} & 25 \\
+        \textbf{\trans{rarity_label}:} & Uncommon \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{flask}\hspace{0.5em}    }{}
+
+
+    \subsection*{Water}
+
+    Cold, clear water.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 1.00 \\
+        \textbf{\trans{price_label}:} & 0 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{flask}\hspace{0.5em}    }{}
+
+
+    \subsection*{Greater celandine (Chelidonium majus)}
+
+    In the Middle Ages, celandine was used for skin rashes, impaired vision or jaundice. The alkaloids of the plant have an antispasmodic effect. They help with digestive problems and stimulate the flow of bile.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.10 \\
+        \textbf{\trans{price_label}:} & 5 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{eye}\hspace{0.5em}\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
+
+
+    \subsection*{Oil (Base)}
+
+    In Tirakan, oil serves as the fundamental binder, solvent, and fuel for alchemical potions, ointments, and incendiary agents.
+
+Made from plants: Pressed from seeds, nuts, or bark. Thin in consistency and quickly absorbed; ideal as a base for healing elixirs, medicine, and fine mechanical lubricants.
+
+From animal sources: Extracted from boiled wild animals or fish. Thick, has a rancid odor, and is highly adhesive; perfect for long-lasting weapon poisons and incendiary weapons that are difficult to extinguish.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.50 \\
+        \textbf{\trans{price_label}:} & 1 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
+
+
+    \subsection*{Angelica (Angelica archangelica)}
+
+    The plant is used for indigestion, loss of appetite and digestive weakness, and is said to protect against the plague.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.10 \\
+        \textbf{\trans{price_label}:} & 3 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{eye}\hspace{0.5em}\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
+
+
+    \subsection*{Silberorchidee}
+
+    The silver orchid is considered the undisputed and deceptive “queen of southern flora.” It is a botanical marvel that is as beautiful as it is deadly to those who are fooled by its splendor.
+
+Its leaves are not green, but have a dark gray, almost metallic color that shines like polished silver in the moonlight. The veins pulsate faintly in a pale violet when magic is nearby. The flower itself is large and cup-shaped, with snow-white petals that are razor-sharp at the edges. But the most disturbing thing about it is not its beauty, but its mobility: the plant stretches upward on exposed, muscular roots, which enable it to crawl slowly across the ground.
+
+The silver orchid is found almost exclusively in the deep south of Tirakan, beyond the Iron Mountains. It can be found in the vast green steppes and along riverbanks, often camouflaged in the shade of the local flora. It often grows in disturbing proximity to the giant stone creatures that dwell in the passes.
+
+When you approach the plant, it emits a glittering cloud of fine, silver dust. This is not harmless pollen, but a deadly attack. Anyone who inhales the dust is seized by severe coughing and shortness of breath. Within moments, black pockmarks form on the skin, and the victim falls into a deep, death-like unconsciousness. Once the victim is defenseless, the plant secretes a corrosive substance from its roots to slowly decompose and absorb its prey.
+
+Despite these dangers, it is hunted because it is a powerful potentiator. In alchemy, the extracted nectar is used to increase the effects of other potions to the extreme. But processing it is risky: a mistake in distillation causes the magical energy to overload the body (similar to “silver death”), which is often fatal.
+
+Ancient legends say that silver orchids came into being when the blood of a fallen star god dripped onto the earth in the First Age. The elves, on the other hand, call the flower “traitor's jewelry” and believe that it grows where reality has cracked and chaos seeps into the world.
+
+“It looks like jewelry, crawls like a spider, and is worth more than my house. But be careful, boy: when you see the glitter, hold your breath and run. Before you realize you're getting sick, you'll already be its fertilizer.” – Marginal note in the records of the herb collector 'Three-Finger Hannes'
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.10 \\
+        \textbf{\trans{price_label}:} & 550 \\
+        \textbf{\trans{rarity_label}:} & Rare \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{flask}\hspace{0.5em}    }{}
+
+
+    \subsection*{Wine (alchemical base)}
+
+    A fermented grape juice. Available in red or white. Due to its alcohol and acid content, it is often used as a reliable carrier liquid for alchemical raw materials.
+
+It serves as a mild solvent. The alcohol extracts the active ingredients from dried herbs, berries, or roots, while the acid stabilizes the brew in the cauldron.
+
+It is available by the barrel or in jugs at every tavern, winery, or general store throughout Tirakan.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 1.00 \\
+        \textbf{\trans{price_label}:} & 8 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
+
+
+    \subsection*{Oak bark}
+
+    Oak bark is a time-tested ingredient that is particularly valued for its firming and protective properties.
+
+The bitter-smelling bark of old oak trees is easy to store and unfolds its effects in a crucible, especially when heated to high temperatures.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 1.00 \\
+        \textbf{\trans{price_label}:} & 0 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
+
+
+    \subsection*{Worse than life}
+
+    THE drug of the future. The crystal meth of the future. White, strong and irresistible.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.10 \\
+        \textbf{\trans{price_label}:} & 5 \\
+        \textbf{\trans{rarity_label}:} & Uncommon \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{space-shuttle}\hspace{0.5em}\faIcon{fire}\hspace{0.5em}    }{}
+
+
+    \subsection*{Vial of flying lizard blood}
+
+    Mostly extracted from the veins of flying lizards domesticated by the O'Gru. It is no different from the blood of specimens living in the wild.
+
+One vial contains 50 units of flying lizard blood.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.10 \\
+        \textbf{\trans{price_label}:} & 30 \\
+        \textbf{\trans{rarity_label}:} & Uncommon \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{flask}\hspace{0.5em}    }{}
+
+
+    \subsection*{Wachkraut (Meridian Sharp-Leaf)}
+
+    The Meridian Sharpleaf (often called “Wachkraut” for short) grows in the parched rock crevices of southern regions.
+
+Its lance-shaped, red-veined leaves give off a sharp scent of resin and pepper. When eaten raw, it tastes sharply bitter and leaves a fiery tingling sensation on the tongue.
+
+In alchemy, the plant is valued above all for its fiery, stimulating nature.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.50 \\
+        \textbf{\trans{price_label}:} & 10 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
+
+
+    \subsection*{Butterfly dragon secretion}
+
+    If one is careful, butterfly dragons can be milked. They secrete a very strange secretion, which immediately makes the person who consumes it fall into a sleep with fascinating dreams.
+
+If the potion is administered or taken, the person consuming it will sleep soundly for at least eight hours. Double rest is applied for this time. The sleeper is at most to be awakened by real pain.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.10 \\
+        \textbf{\trans{price_label}:} & 200 \\
+        \textbf{\trans{rarity_label}:} & Rare \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
+
+
+    \subsection*{Comfrey (Symphytum officinale)}
+
+    Comfrey stimulates blood circulation, bruises, hematomas and sprains disappear faster. Comfrey accelerates the regeneration of cells.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.10 \\
+        \textbf{\trans{price_label}:} & 5 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{eye}\hspace{0.5em}\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
+
+
+    \subsection*{Mint}
+
+    Mint is widespread in Tirakan, but among those who study herbal medicine, it is considered an indispensable staple for the mind and body.
+
+Occurrence \& growth:
+Mint is usually found in damp, semi-shaded locations. It grows rampantly on the banks of streams, in enchanted forest clearings, or in the herb gardens of wise healers. 
+
+It is considered to be soothing for the stomach, has a cooling effect, and relieves sore throats. It is used in ointments, tinctures, and teas. It is also often used to soften the strong taste of game meat or to give cheap thin beer a fresh note.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.10 \\
+        \textbf{\trans{price_label}:} & 1 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{flask}\hspace{0.5em}    }{}
+
+
+    \subsection*{Silver Thistle (Carlina acaulis)}
+
+    A hardy plant that grows close to the ground, with a silvery, shiny, spiky flower head that did not wither even in freezing temperatures.
+
+In alchemy, it is considered a purifying catalyst whose essence binds toxins in the blood, inhibits inflammation, and strengthens the body’s natural defenses.
+
+It thrives primarily in the barren, sun-drenched mountain meadows and rocky slopes of the Toran Highlands. However, it can also be found in more temperate regions throughout Tirakan.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.05 \\
+        \textbf{\trans{price_label}:} & 3 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
+
+
+    \subsection*{Mugwort (Artemisia vulgaris)}
+
+    A mugwort plant. The tops of the sprout are used to revive the digestion.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.10 \\
+        \textbf{\trans{price_label}:} & 5 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{eye}\hspace{0.5em}\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
+
+
+    \subsection*{Alcohol}
+
+    In the laboratories of alchemists and the huts of herbalists, alcohol is rarely stored for pleasure. It is considered a solvent capable of unleashing the essence of plants and minerals.
+
+It is obtained from fermented grain or fruit through multiple distillations. It is a distillate with a pungent, sharp smell that is so strong that it tickles the nose when inhaled and evaporates immediately on the skin, leaving a cooling sensation.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.50 \\
+        \textbf{\trans{price_label}:} & 1 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{flask}\hspace{0.5em}    }{}
+
+
+    \subsection*{Cowslip (Primula veris)}
+
+    Cowslip was known in the as a fertility and protective medicine. Today, the root tea helps against colds. Sage and fennel enhance the effect.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.10 \\
+        \textbf{\trans{price_label}:} & 5 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{eye}\hspace{0.5em}\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
+
+
+    \subsection*{Rock troll claws (Lithocrinus tirakanis)}
+
+    The claws of a rock troll are not claws in the biological sense, but mineralized growths made of hardened keratin and concentrated ores.
+
+They reflect the unbridled physical regenerative power of the trolls, whose skin has entered into a symbiosis with the rock of the Shadow Rocks.
+
+A single, intact claw is about the size of a short sword.
+Their color ranges from deep gray to obsidian black, often with layers reminiscent of slate.
+
+They are so hard that they spark when they hit metal. Ordinary blades usually dull immediately when used on them.
+
+In alchemy, the entire claw is almost never used, but rather a processed form. The claw must be laboriously worked with diamond files or hardened steel chisels. 
+
+Finely grated shavings or dust are used as ingredients. This dust is heavy, ash-colored, and glitters when exposed to light.
+The dust must be extremely fine. Chips that are too coarse will not dissolve in the potion and can seriously injure the user's esophagus when consumed. Alternatively, it is advisable to strain the liquid through a sieve after brewing.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 1.00 \\
+        \textbf{\trans{price_label}:} & 125 \\
+        \textbf{\trans{rarity_label}:} & Rare \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{flask}\hspace{0.5em}    }{}
+
+
+    \subsection*{Copper shavings}
+
+    In copper smithies, these shavings are a common byproduct. In alchemy, copper serves as a direct conductor of elemental forces. It channels heat and kinetic energy into the brew, so that when consumed, the effects are transferred to the drinker’s body without delay.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 1.00 \\
+        \textbf{\trans{price_label}:} & 5 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
+
+
+    \subsection*{Marshmallow (Althaea officinalis)}
+
+    The root of this medicinal plant is used. This is prepared cold and must infuse for about two hours. Only after infusion, the liquid is strained and then heated. The substances provide protection for the mucous membranes and have an anti-irritant effect. A helpful medicinal plant for gastrointestinal problems and a cough.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.10 \\
+        \textbf{\trans{price_label}:} & 3 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{eye}\hspace{0.5em}\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
+
+
+    \subsection*{Troll blood vial}
+
+    A vial filled with blood of a troll.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.10 \\
+        \textbf{\trans{price_label}:} & 30 \\
+        \textbf{\trans{rarity_label}:} & Rare \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{flask}\hspace{0.5em}\faIcon{magic}\hspace{0.5em}    }{}
+
+
+    \subsection*{Amber}
+
+    A smooth, oval-shaped amber with a warm golden hue. Its polished surface is slightly transparent and reflects light in a fascinating way. The hand-sized stone looks like a natural talisman due to its curved shape.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.10 \\
+        \textbf{\trans{price_label}:} & 50 \\
+        \textbf{\trans{rarity_label}:} & Uncommon \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{cube}\hspace{0.5em}    }{}
+
+
+    \subsection*{Calcium Chloride}
+
+    Calcium chloride is a compound of calcium and chlorine with the formula CaCl\_2.
+
+Chemically speaking, the calcium in it has an oxidation state of +2 and the chlorine has an oxidation state of -1. This substance is found in nature mainly dissolved in salt brines. When calcium chloride binds with water and solidifies, it forms very rare minerals: the dihydrate is called sinjarite, while the hexahydrate is known as antarcticite. However, it can also be easily ordered online.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 1.00 \\
+        \textbf{\trans{price_label}:} & 50 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{plane}\hspace{0.5em}\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}\faIcon{spider}\hspace{0.5em}    }{}
+
+
+    \subsection*{Death Poppy}
+
+    The poppy of the dead is cultivated exclusively on the asgoran island of Linya, the plant can be cultivated nowhere else. The plant is a poppy-like flower about twenty fingers high, which is partially colored black. 
+
+The poppy of the dead is used for all kinds of rituals and potions, which makes the plant a real export of Asgoran.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.10 \\
+        \textbf{\trans{price_label}:} & 20 \\
+        \textbf{\trans{rarity_label}:} & Uncommon \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
+
+
+    \subsection*{Poison of a Scorpion}
+
+    The venom of the scorpion, native to the arid regions of Tirakan, is an amber-colored to pale green secretion obtained by milking the venom gland.
+
+In nature, it serves as a weapon for these animals to paralyze their prey. Alchemists and assassins value this highly potent neurotoxin for its insidious, muscle-paralyzing effect.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 1.00 \\
+        \textbf{\trans{price_label}:} & 2300 \\
+        \textbf{\trans{rarity_label}:} & Rare \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
+
+
+    \subsection*{Platinum shavings}
+
+    Platinum can only be worked at extreme temperatures, which is why these shavings are a sought-after commodity in master workshops. The metal does not react with the potion itself, but acts purely as a catalyst. It forces sluggish magical essences to react immediately and enhances the final effect.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 1.00 \\
+        \textbf{\trans{price_label}:} & 250 \\
+        \textbf{\trans{rarity_label}:} & Rare \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
+
+
+    \subsection*{Mountain Wyvern Bile}
+
+    Bile is a highly viscous, bright golden yellow to poison green liquid stored in the gallbladder of mountain wyverns.
+
+It has a pungent, sulfurous odor with a hint of burnt copper. Even inhaling the pure vapors can burn the nasal mucous membranes.
+
+In Tiraka, it is believed that bile contains the “essence of unquenched hunger.” In alchemy, it is used as a catalyst to forcibly fuse other ingredients that would normally repel each other.
+
+Extracting bile is a difficult undertaking for an alchemist, as it requires the utmost precision under adverse conditions.
+
+The bile must be extracted within 1D6 hours after the creature's death. After that, the gallbladder begins to decompose and the liquid loses its alchemical potency.
+
+Surgical instruments made of hardened steel or special ceramic knives are required. Simple iron would be corroded by the acid within seconds.
+
+The procedure is as follows: The carcass must be secured on its back.
+A deep cut below the sternum exposes the liver.
+The gallbladder is a bulging, pulsating sac. It must be clamped at the top before being carefully cut out. A successful Dexterity (or Medicine) roll against DC 8 is required.
+
+If the sac bursts, the harvester immediately suffers 1D6 damage from chemical burns, and the ingredient is irretrievably lost. 
+
+Wyvern bile cannot be stored in normal glass vials, as it will eventually “blind” the glass and cause it to become brittle. Experienced adventurers use lead-lined clay jugs or pure quartz vessels to safely transport the substance home.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 2.50 \\
+        \textbf{\trans{price_label}:} & 500 \\
+        \textbf{\trans{rarity_label}:} & Rare \\
+        \textbf{\trans{concealment_label}:} & 1 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{flask}\hspace{0.5em}    }{}
+
+
+    \subsection*{Dried Fireflies}
+
+    Fireflies can be found almost everywhere in Tirakan’s temperate latitudes on balmy summer evenings.
+
+They are most commonly found at the edges of dense forests or in blooming gardens, provided the climate remains mild. At twilight, the insects can be brushed off the leaves with a fine-mesh net.
+
+In the art of brewing, the dried light-emitting organ on the beetle’s abdomen is primarily used. It is ground in a mortar and dissolved by gently adding alcohol or spring water.
+
+They add cold energy and bioluminescence to brews.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.05 \\
+        \textbf{\trans{price_label}:} & 1 \\
+        \textbf{\trans{rarity_label}:} & Uncommon \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
+
+
+    \subsection*{Eyebright}
+
+    Eyebright is a delicate but highly prized herb that grows primarily in sunny clearings and along dusty roadsides.
+
+In alchemy, the plant is primarily used fresh, as its delicate flowers quickly lose their potency when exposed to adverse conditions.
+
+The herb is considered an excellent potence enhancer for elixirs that promote sharpness, perception, and mental clarity, which is why it is often used to make eye ointments to combat glare or potions to sharpen the senses.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.50 \\
+        \textbf{\trans{price_label}:} & 0 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
+
+
+    \subsection*{Seaweed from Lachsund  (Alga asgorania)}
+
+    Eine zähe, dunkelgrüne bis bräunliche Meeresalge mit breiten, ledrigen Blättern, die an den Küsten von Lachsund im kalten Meerwasser gedeiht.
+
+Sie schmeckt extrem salzig und verströmt einen intensiven Duft nach frischer Gischt und Jod.
+
+In der alchemistischen Naturkunde dient er als Stabilisator für den Magen. Seine Inhaltsstoffe beruhigen den Gleichgewichtssinn und binden Giftstoffe im Verdauungstrakt. Für den alltäglichen Verzehr ist er nicht geeignet
+
+Das Gewächs wird in großen Mengen an den felsigen Küsten von Asgoran angespült oder gezielt von den maritimen Sammlern der Siederei Falke aus dem Meer gefischt, getrocknet und verarbeitet. Auf den Fischmärkten von Lachsund ist er körbeweise erhältlich.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.01 \\
+        \textbf{\trans{price_label}:} & 2 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
+
+
+    \subsection*{Panthomic pine cones}
+
+    Panthomean pine cones are the woody, resin-rich fruit clusters of the rare Panthomean mountain pine.
+
+These cones are covered by a hard, almost metallic-looking layer of scales that encloses a deep-purple, highly sticky balsam inside. They possess no inherent magical energy, but are known in alchemy for their powerful preservative, structure-strengthening, and heat-generating properties.
+
+These cones grow exclusively in the icy, storm-lashed heights of the Panthomean peaks, far above the tree line in the rugged highlands.
+
+Harvesting them is arduous, as the cones can only be harvested by hunters or the Hil-JabalJarh.
+
+Occasionally, dwarven mountain caravans bring isolated specimens to markets throughout Tirakan.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.15 \\
+        \textbf{\trans{price_label}:} & 35 \\
+        \textbf{\trans{rarity_label}:} & Rare \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
+
+
     \subsection*{Ribwort plantain (Plantago lanceolata)}
 
     The pointed, narrow leaves of ribwort plantain are used as a syrup or also as a tea for colds. Ribwort can also be crushed and ground and applied to wounds or insect bites, where it has a cooling effect. The plant is also used for diarrhea.
@@ -4574,22 +5513,6 @@ It is found exclusively in deep, abandoned mines or underground crypts, where th
 \faIcon{flask}\hspace{0.5em}    }{}
 
 
-    \subsection*{Ruby Powder (Pulvis rubinus)}
-
-    Finely ground fragments of the finest blood rubies, usually stored in polished wooden or horn containers. In the alchemical academies of Meridian and in the polished laboratories of the Duigoshz, this bright red powder is prized as a powerful arcane binder. The dust carries the unbridled heat of the earth and is used to weave defensive barriers against hostile magic, to bind thermal energy in fire oils, or to impart a fiery impulse to life essences.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.10 \\
-        \textbf{\trans{price_label}:} & 100 \\
-        \textbf{\trans{rarity_label}:} & Rare \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
-
-
     \subsection*{Frost Lichen}
 
     A tough plant that thrives exclusively in the northern steppes and the coldest regions of the Tirakan Mountains.
@@ -4614,6 +5537,22 @@ It is often traded in the southern kingdoms of men, as it does not grow there bu
     \wbif{phasesix}{
         \vspace{3mm}
 \faIcon{flask}\hspace{0.5em}    }{}
+
+
+    \subsection*{Bull Bones}
+
+    “Bull bones” refers to bone marrow, bone fragments, and other materials from bull-people from which the meat has been removed. In alchemy, they are considered carriers of physical strength, endurance, and raw vitality.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 1.00 \\
+        \textbf{\trans{price_label}:} & 500 \\
+        \textbf{\trans{rarity_label}:} & Rare \\
+        \textbf{\trans{concealment_label}:} & 5 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
 
 
     \subsection*{Lemon Balm Oil}
@@ -4664,20 +5603,26 @@ It is often traded in the southern kingdoms of men, as it does not grow there bu
 \faIcon{eye}\hspace{0.5em}\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
 
 
-    \subsection*{Lavender (Lavandula officinalis)}
+    \subsection*{Moonlight Lily (Lilium lunaris)}
 
-    In the eleventh century, lavender was settled by monks in central europe. In medicine, lavender was said to be effective for insect bites and burns. A lavender tea helps with colds and headaches.
+    The moonlight lily is a rare, night-blooming plant of wondrous beauty. Its flawless, narrow petals have a silvery-white hue and seem to emit a soft, cool glow even in the deepest darkness.
+
+While it remains tightly closed during the day and looks like an inconspicuous, withered bud, it only fully opens its flower after dusk. A fine, silvery pollen gathers around the central stigma, leaving glittering trails in the air at the slightest touch. The plant exudes a slightly sweet, cool fragrance reminiscent of fresh evening dew and delicate mint.
+
+It thrives exclusively in shady, damp places. It is found primarily on the mossy shores of abandoned forest lakes, near the mist from mountain waterfalls, or in clearings deep within the thickets of the gorge mountains. The Moonlight Lily never grows in large clusters, but always as a rare solitary bloom sheltered by old tree roots.
+
+Translated with DeepL.com (free version)
 
     \begin{tabular}{@{}ll@{}}
         \textbf{\trans{weight_label}:} & 0.10 \\
-        \textbf{\trans{price_label}:} & 4 \\
-        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{price_label}:} & 20 \\
+        \textbf{\trans{rarity_label}:} & Uncommon \\
         \textbf{\trans{concealment_label}:} & 0 \\
     \end{tabular}
 
     \wbif{phasesix}{
         \vspace{3mm}
-\faIcon{eye}\hspace{0.5em}\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
+\faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
 
 
     \subsection*{Rock Moss}
@@ -4703,26 +5648,6 @@ The elders claim that the moss absorbs the whispers of the mountains. If you pre
     \wbif{phasesix}{
         \vspace{3mm}
 \faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
-
-
-    \subsection*{Moonthorn Berry}
-
-    The moonthorn berry is a gift from the deepest night. It grows as a ground-covering shrub whose delicate tendrils and deep green leaves are protected by striking, short thorns.
-
-It is found exclusively in places that rarely see the light of the sun, usually deep in ancient forests or near damp grotto and cave entrances. It only reveals its true splendor under the light of the full moon, when its small, berry-like fruits glow in a mysterious, dull blue, almost as if they had swallowed the light of the celestial sphere itself.
-
-The berry is notorious for its strong sedative effect. In small doses, it has a calming effect, but when concentrated in a potion, its essence can numb the mind and put the body into a state of deep, dreamless stillness. Gathering them is risky, as their thorns can cause temporary itching when touched.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.10 \\
-        \textbf{\trans{price_label}:} & 20 \\
-        \textbf{\trans{rarity_label}:} & Uncommon \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{flask}\hspace{0.5em}    }{}
 
 
     \subsection*{Tin shavings}
@@ -4810,24 +5735,6 @@ Das dort ansässige Syndikat exportiert den Staub über ihre gut bewachten Hande
 \faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
 
 
-    \subsection*{Beeswax (Cera apis)}
-
-    Extracted from the honeycombs of the Feldmärk honeybees or the aggressive giant marsh bees of O'Grut. The golden-yellow, firmly pressed wax exudes a warm, honey-sweet scent.
-
-In Tirakan alchemy, it is rarely used as an active ingredient but serves primarily as an indispensable binding agent: it captures volatile, vaporizing, or flammable essences, holds them in the mixture, and seals vials and jars.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.10 \\
-        \textbf{\trans{price_label}:} & 3 \\
-        \textbf{\trans{rarity_label}:} & Common \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
-
-
     \subsection*{Rock Salt}
 
     Coarse pinkish-grey lumps from a salt mine, ground to powder in a mortar. Rock salt binds moisture, makes potions keep longer and sharpens the effect of some herbs.
@@ -4835,22 +5742,6 @@ In Tirakan alchemy, it is rarely used as an active ingredient but serves primari
     \begin{tabular}{@{}ll@{}}
         \textbf{\trans{weight_label}:} & 0.20 \\
         \textbf{\trans{price_label}:} & 2 \\
-        \textbf{\trans{rarity_label}:} & Common \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{eye}\hspace{0.5em}\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
-
-
-    \subsection*{Thymus (Thymus vulgaris)}
-
-    Thyme has been used for over 4000 years against whooping cough, cough and bronchitis. Its expectorant effect is particularly appreciated.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.10 \\
-        \textbf{\trans{price_label}:} & 5 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 0 \\
     \end{tabular}
@@ -4870,126 +5761,6 @@ Since the swamp lizard lives hidden in the warm, humid swamp areas and on the bo
         \textbf{\trans{weight_label}:} & 0.10 \\
         \textbf{\trans{price_label}:} & 10 \\
         \textbf{\trans{rarity_label}:} & Uncommon \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
-
-
-    \subsection*{Lemon balm (Melissa officinalis)}
-
-    Lemon balm has always been used as a medicinal herb in medicine. It is effective against headaches, nervousness, insomnia and gastrointestinal complaints. In addition, an infusion with lemon balm brings relaxation.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.10 \\
-        \textbf{\trans{price_label}:} & 2 \\
-        \textbf{\trans{rarity_label}:} & Common \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{eye}\hspace{0.5em}\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
-
-
-    \subsection*{Ammonia}
-
-    Ammonia (NH\_3) acts as an essential base chemical in the chemical industry.
-
-Its main area of application is in the production of nitrogenous fertilizers (e.g., urea or ammonium nitrate), which account for the majority of global consumption. In addition, ammonia serves as a precursor for organic syntheses, particularly in the production of polymers and synthetic fibers.
-
-The substance is classified as toxic. In high concentrations, ammonia vapors have a strong irritant effect on the mucous membranes of the eyes and the respiratory system, which can lead to severe lung damage and even death. However, such extreme events are rare in everyday use.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 1.00 \\
-        \textbf{\trans{price_label}:} & 50 \\
-        \textbf{\trans{rarity_label}:} & Common \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{plane}\hspace{0.5em}\faIcon{microchip}\hspace{0.5em}\faIcon{space-shuttle}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}\faIcon{spider}\hspace{0.5em}    }{}
-
-
-    \subsection*{Kinstarchel Bone}
-
-    Bones of a deceased Kinstarchel. An explosive secretion can be extracted from the marrow of the bones.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 1.00 \\
-        \textbf{\trans{price_label}:} & 25 \\
-        \textbf{\trans{rarity_label}:} & Uncommon \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{flask}\hspace{0.5em}    }{}
-
-
-    \subsection*{Water}
-
-    Cold, clear water.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 1.00 \\
-        \textbf{\trans{price_label}:} & 0 \\
-        \textbf{\trans{rarity_label}:} & Common \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{flask}\hspace{0.5em}    }{}
-
-
-    \subsection*{Spruce Resin}
-
-    Sticky amber drops scraped from the bark of young spruces. The resin smells of forest and smoke and gives salves and tinctures their body.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.10 \\
-        \textbf{\trans{price_label}:} & 3 \\
-        \textbf{\trans{rarity_label}:} & Common \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{eye}\hspace{0.5em}\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
-
-
-    \subsection*{Greater celandine (Chelidonium majus)}
-
-    In the Middle Ages, celandine was used for skin rashes, impaired vision or jaundice. The alkaloids of the plant have an antispasmodic effect. They help with digestive problems and stimulate the flow of bile.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.10 \\
-        \textbf{\trans{price_label}:} & 5 \\
-        \textbf{\trans{rarity_label}:} & Common \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{eye}\hspace{0.5em}\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
-
-
-    \subsection*{Oil (Base)}
-
-    In Tirakan, oil serves as the fundamental binder, solvent, and fuel for alchemical potions, ointments, and incendiary agents.
-
-Made from plants: Pressed from seeds, nuts, or bark. Thin in consistency and quickly absorbed; ideal as a base for healing elixirs, medicine, and fine mechanical lubricants.
-
-From animal sources: Extracted from boiled wild animals or fish. Thick, has a rancid odor, and is highly adhesive; perfect for long-lasting weapon poisons and incendiary weapons that are difficult to extinguish.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.50 \\
-        \textbf{\trans{price_label}:} & 1 \\
-        \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 0 \\
     \end{tabular}
 
@@ -5043,22 +5814,6 @@ What is special about the opium poppy is that almost all parts of the plant cont
 \faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{plane}\hspace{0.5em}\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}\faIcon{spider}\hspace{0.5em}    }{}
 
 
-    \subsection*{Angelica (Angelica archangelica)}
-
-    The plant is used for indigestion, loss of appetite and digestive weakness, and is said to protect against the plague.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.10 \\
-        \textbf{\trans{price_label}:} & 3 \\
-        \textbf{\trans{rarity_label}:} & Common \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{eye}\hspace{0.5em}\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
-
-
     \subsection*{Gold shavings}
 
     A valuable byproduct of the art of goldsmithing. In Tirakan, gold is known for its corrosion-resistant and preservative properties. Alchemists use the shavings to filter out harmful side effects from unstable ingredients and significantly extend the shelf life and duration of potions.
@@ -5091,88 +5846,6 @@ What is special about the opium poppy is that almost all parts of the plant cont
 \faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
 
 
-    \subsection*{Silberorchidee}
-
-    The silver orchid is considered the undisputed and deceptive “queen of southern flora.” It is a botanical marvel that is as beautiful as it is deadly to those who are fooled by its splendor.
-
-Its leaves are not green, but have a dark gray, almost metallic color that shines like polished silver in the moonlight. The veins pulsate faintly in a pale violet when magic is nearby. The flower itself is large and cup-shaped, with snow-white petals that are razor-sharp at the edges. But the most disturbing thing about it is not its beauty, but its mobility: the plant stretches upward on exposed, muscular roots, which enable it to crawl slowly across the ground.
-
-The silver orchid is found almost exclusively in the deep south of Tirakan, beyond the Iron Mountains. It can be found in the vast green steppes and along riverbanks, often camouflaged in the shade of the local flora. It often grows in disturbing proximity to the giant stone creatures that dwell in the passes.
-
-When you approach the plant, it emits a glittering cloud of fine, silver dust. This is not harmless pollen, but a deadly attack. Anyone who inhales the dust is seized by severe coughing and shortness of breath. Within moments, black pockmarks form on the skin, and the victim falls into a deep, death-like unconsciousness. Once the victim is defenseless, the plant secretes a corrosive substance from its roots to slowly decompose and absorb its prey.
-
-Despite these dangers, it is hunted because it is a powerful potentiator. In alchemy, the extracted nectar is used to increase the effects of other potions to the extreme. But processing it is risky: a mistake in distillation causes the magical energy to overload the body (similar to “silver death”), which is often fatal.
-
-Ancient legends say that silver orchids came into being when the blood of a fallen star god dripped onto the earth in the First Age. The elves, on the other hand, call the flower “traitor's jewelry” and believe that it grows where reality has cracked and chaos seeps into the world.
-
-“It looks like jewelry, crawls like a spider, and is worth more than my house. But be careful, boy: when you see the glitter, hold your breath and run. Before you realize you're getting sick, you'll already be its fertilizer.” – Marginal note in the records of the herb collector 'Three-Finger Hannes'
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.10 \\
-        \textbf{\trans{price_label}:} & 550 \\
-        \textbf{\trans{rarity_label}:} & Rare \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{flask}\hspace{0.5em}    }{}
-
-
-    \subsection*{Wine (alchemical base)}
-
-    A fermented grape juice. Available in red or white. Due to its alcohol and acid content, it is often used as a reliable carrier liquid for alchemical raw materials.
-
-It serves as a mild solvent. The alcohol extracts the active ingredients from dried herbs, berries, or roots, while the acid stabilizes the brew in the cauldron.
-
-It is available by the barrel or in jugs at every tavern, winery, or general store throughout Tirakan.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 1.00 \\
-        \textbf{\trans{price_label}:} & 8 \\
-        \textbf{\trans{rarity_label}:} & Common \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
-
-
-    \subsection*{Oak bark}
-
-    Oak bark is a time-tested ingredient that is particularly valued for its firming and protective properties.
-
-The bitter-smelling bark of old oak trees is easy to store and unfolds its effects in a crucible, especially when heated to high temperatures.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 1.00 \\
-        \textbf{\trans{price_label}:} & 0 \\
-        \textbf{\trans{rarity_label}:} & Common \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
-
-
-    \subsection*{Worse than life}
-
-    THE drug of the future. The crystal meth of the future. White, strong and irresistible.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.10 \\
-        \textbf{\trans{price_label}:} & 5 \\
-        \textbf{\trans{rarity_label}:} & Uncommon \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{space-shuttle}\hspace{0.5em}\faIcon{fire}\hspace{0.5em}    }{}
-
-
     \subsection*{Brass shavings}
 
     As an alloy of copper and zinc, brass in Tirakan possesses its own unique, resonant frequency. The fine shavings are added to potions to maintain the vibration of magical formulas within the brew. This makes it the perfect ingredient for recipes that require a delicate balance or sustained equilibrium.
@@ -5189,63 +5862,9 @@ The bitter-smelling bark of old oak trees is easy to store and unfolds its effec
 \faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
 
 
-    \subsection*{Vial of flying lizard blood}
-
-    Mostly extracted from the veins of flying lizards domesticated by the O'Gru. It is no different from the blood of specimens living in the wild.
-
-One vial contains 50 units of flying lizard blood.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.10 \\
-        \textbf{\trans{price_label}:} & 30 \\
-        \textbf{\trans{rarity_label}:} & Uncommon \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{flask}\hspace{0.5em}    }{}
-
-
     \subsection*{Wolf's bane (Arnica montana)}
 
     Arnica is used for inflammation, wounds, to stimulate circulation and as an abortifacient. The flowers are used as an ointment, as a tea or as a tincture.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.10 \\
-        \textbf{\trans{price_label}:} & 5 \\
-        \textbf{\trans{rarity_label}:} & Common \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{eye}\hspace{0.5em}\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
-
-
-    \subsection*{Wachkraut (Meridian Sharp-Leaf)}
-
-    The Meridian Sharpleaf (often called “Wachkraut” for short) grows in the parched rock crevices of southern regions.
-
-Its lance-shaped, red-veined leaves give off a sharp scent of resin and pepper. When eaten raw, it tastes sharply bitter and leaves a fiery tingling sensation on the tongue.
-
-In alchemy, the plant is valued above all for its fiery, stimulating nature.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.50 \\
-        \textbf{\trans{price_label}:} & 10 \\
-        \textbf{\trans{rarity_label}:} & Common \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
-
-
-    \subsection*{Comfrey (Symphytum officinale)}
-
-    Comfrey stimulates blood circulation, bruises, hematomas and sprains disappear faster. Comfrey accelerates the regeneration of cells.
 
     \begin{tabular}{@{}ll@{}}
         \textbf{\trans{weight_label}:} & 0.10 \\
@@ -5277,27 +5896,6 @@ It is widely available throughout Tirakan from charcoal burners, blacksmiths, an
     \wbif{phasesix}{
         \vspace{3mm}
 \faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
-
-
-    \subsection*{Mint}
-
-    Mint is widespread in Tirakan, but among those who study herbal medicine, it is considered an indispensable staple for the mind and body.
-
-Occurrence \& growth:
-Mint is usually found in damp, semi-shaded locations. It grows rampantly on the banks of streams, in enchanted forest clearings, or in the herb gardens of wise healers. 
-
-It is considered to be soothing for the stomach, has a cooling effect, and relieves sore throats. It is used in ointments, tinctures, and teas. It is also often used to soften the strong taste of game meat or to give cheap thin beer a fresh note.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.10 \\
-        \textbf{\trans{price_label}:} & 1 \\
-        \textbf{\trans{rarity_label}:} & Common \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{flask}\hspace{0.5em}    }{}
 
 
     \subsection*{Nettle (Urtica dioica)}
@@ -5334,76 +5932,6 @@ When eaten, it releases a long-lasting heat that is highly prized in alchemy.
 \faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
 
 
-    \subsection*{Silver Thistle (Carlina acaulis)}
-
-    A hardy plant that grows close to the ground, with a silvery, shiny, spiky flower head that did not wither even in freezing temperatures.
-
-In alchemy, it is considered a purifying catalyst whose essence binds toxins in the blood, inhibits inflammation, and strengthens the body’s natural defenses.
-
-It thrives primarily in the barren, sun-drenched mountain meadows and rocky slopes of the Toran Highlands. However, it can also be found in more temperate regions throughout Tirakan.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.05 \\
-        \textbf{\trans{price_label}:} & 3 \\
-        \textbf{\trans{rarity_label}:} & Common \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
-
-
-    \subsection*{Mugwort (Artemisia vulgaris)}
-
-    A mugwort plant. The tops of the sprout are used to revive the digestion.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.10 \\
-        \textbf{\trans{price_label}:} & 5 \\
-        \textbf{\trans{rarity_label}:} & Common \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{eye}\hspace{0.5em}\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
-
-
-    \subsection*{Alcohol}
-
-    In the laboratories of alchemists and the huts of herbalists, alcohol is rarely stored for pleasure. It is considered a solvent capable of unleashing the essence of plants and minerals.
-
-It is obtained from fermented grain or fruit through multiple distillations. It is a distillate with a pungent, sharp smell that is so strong that it tickles the nose when inhaled and evaporates immediately on the skin, leaving a cooling sensation.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.50 \\
-        \textbf{\trans{price_label}:} & 1 \\
-        \textbf{\trans{rarity_label}:} & Common \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{flask}\hspace{0.5em}    }{}
-
-
-    \subsection*{Cowslip (Primula veris)}
-
-    Cowslip was known in the as a fertility and protective medicine. Today, the root tea helps against colds. Sage and fennel enhance the effect.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.10 \\
-        \textbf{\trans{price_label}:} & 5 \\
-        \textbf{\trans{rarity_label}:} & Common \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{eye}\hspace{0.5em}\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
-
-
     \subsection*{Vinegar (base)}
 
     A sour liquid produced through double fermentation, which, due to its pungent acidity, serves as an excellent alchemical solvent and extractant.
@@ -5422,52 +5950,6 @@ It is available for very little money in every household, on farms, in taverns, 
     \wbif{phasesix}{
         \vspace{3mm}
 \faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
-
-
-    \subsection*{Butterfly dragon secretion}
-
-    If one is careful, butterfly dragons can be milked. They secrete a very strange secretion, which immediately makes the person who consumes it fall into a sleep with fascinating dreams.
-
-If the potion is administered or taken, the person consuming it will sleep soundly for at least eight hours. Double rest is applied for this time. The sleeper is at most to be awakened by real pain.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.10 \\
-        \textbf{\trans{price_label}:} & 200 \\
-        \textbf{\trans{rarity_label}:} & Rare \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}\faIcon{spider}\hspace{0.5em}    }{}
-
-
-    \subsection*{Rock troll claws (Lithocrinus tirakanis)}
-
-    The claws of a rock troll are not claws in the biological sense, but mineralized growths made of hardened keratin and concentrated ores.
-
-They reflect the unbridled physical regenerative power of the trolls, whose skin has entered into a symbiosis with the rock of the Shadow Rocks.
-
-A single, intact claw is about the size of a short sword.
-Their color ranges from deep gray to obsidian black, often with layers reminiscent of slate.
-
-They are so hard that they spark when they hit metal. Ordinary blades usually dull immediately when used on them.
-
-In alchemy, the entire claw is almost never used, but rather a processed form. The claw must be laboriously worked with diamond files or hardened steel chisels. 
-
-Finely grated shavings or dust are used as ingredients. This dust is heavy, ash-colored, and glitters when exposed to light.
-The dust must be extremely fine. Chips that are too coarse will not dissolve in the potion and can seriously injure the user's esophagus when consumed. Alternatively, it is advisable to strain the liquid through a sieve after brewing.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 1.00 \\
-        \textbf{\trans{price_label}:} & 125 \\
-        \textbf{\trans{rarity_label}:} & Rare \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{flask}\hspace{0.5em}    }{}
 
 
     \subsection*{Herbal blend}
@@ -5503,25 +5985,9 @@ The dust must be extremely fine. Chips that are too coarse will not dissolve in 
 \faIcon{flask}\hspace{0.5em}\faIcon{magic}\hspace{0.5em}    }{}
 
 
-    \subsection*{Copper shavings}
+    \subsection*{Spruce Resin}
 
-    In copper smithies, these shavings are a common byproduct. In alchemy, copper serves as a direct conductor of elemental forces. It channels heat and kinetic energy into the brew, so that when consumed, the effects are transferred to the drinker’s body without delay.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 1.00 \\
-        \textbf{\trans{price_label}:} & 5 \\
-        \textbf{\trans{rarity_label}:} & Common \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
-
-
-    \subsection*{Marshmallow (Althaea officinalis)}
-
-    The root of this medicinal plant is used. This is prepared cold and must infuse for about two hours. Only after infusion, the liquid is strained and then heated. The substances provide protection for the mucous membranes and have an anti-irritant effect. A helpful medicinal plant for gastrointestinal problems and a cough.
+    Sticky amber drops scraped from the bark of young spruces. The resin smells of forest and smoke and gives salves and tinctures their body.
 
     \begin{tabular}{@{}ll@{}}
         \textbf{\trans{weight_label}:} & 0.10 \\
@@ -5533,28 +5999,6 @@ The dust must be extremely fine. Chips that are too coarse will not dissolve in 
     \wbif{phasesix}{
         \vspace{3mm}
 \faIcon{eye}\hspace{0.5em}\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
-
-
-    \subsection*{Moonlight Lily (Lilium lunaris)}
-
-    The moonlight lily is a rare, night-blooming plant of wondrous beauty. Its flawless, narrow petals have a silvery-white hue and seem to emit a soft, cool glow even in the deepest darkness.
-
-While it remains tightly closed during the day and looks like an inconspicuous, withered bud, it only fully opens its flower after dusk. A fine, silvery pollen gathers around the central stigma, leaving glittering trails in the air at the slightest touch. The plant exudes a slightly sweet, cool fragrance reminiscent of fresh evening dew and delicate mint.
-
-It thrives exclusively in shady, damp places. It is found primarily on the mossy shores of abandoned forest lakes, near the mist from mountain waterfalls, or in clearings deep within the thickets of the gorge mountains. The Moonlight Lily never grows in large clusters, but always as a rare solitary bloom sheltered by old tree roots.
-
-Translated with DeepL.com (free version)
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.10 \\
-        \textbf{\trans{price_label}:} & 20 \\
-        \textbf{\trans{rarity_label}:} & Uncommon \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
 
 
     \subsection*{Salvia (Salvia officinalis)}
@@ -5589,22 +6033,6 @@ Translated with DeepL.com (free version)
 \faIcon{flask}\hspace{0.5em}    }{}
 
 
-    \subsection*{Troll blood vial}
-
-    A vial filled with blood of a troll.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.10 \\
-        \textbf{\trans{price_label}:} & 30 \\
-        \textbf{\trans{rarity_label}:} & Rare \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{flask}\hspace{0.5em}\faIcon{magic}\hspace{0.5em}    }{}
-
-
     \subsection*{Scale of a river nymph}
 
     The river nymph is an extremely shy creature, which, according to rumors in alchemical circles, no mortal being in Tirakan has ever truly seen. The only tangible proof of its existence are its scales.
@@ -5629,22 +6057,6 @@ According to an old legend, on lonely nights, river nymphs sit enthroned on moss
 \faIcon{flask}\hspace{0.5em}    }{}
 
 
-    \subsection*{Amber}
-
-    A smooth, oval-shaped amber with a warm golden hue. Its polished surface is slightly transparent and reflects light in a fascinating way. The hand-sized stone looks like a natural talisman due to its curved shape.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.10 \\
-        \textbf{\trans{price_label}:} & 50 \\
-        \textbf{\trans{rarity_label}:} & Uncommon \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{cube}\hspace{0.5em}    }{}
-
-
     \subsection*{Pine Resin}
 
     The protective blood of the tree. When the rough bark of a pine tree is damaged, whether by the bite of a wild animal or the clumsy axe of a lumberjack, this tough, golden-yellow liquid oozes out.
@@ -5667,24 +6079,6 @@ Once you get this stuff on your hands, the only way to get rid of the glue is wi
     \wbif{phasesix}{
         \vspace{3mm}
 \faIcon{flask}\hspace{0.5em}    }{}
-
-
-    \subsection*{Calcium Chloride}
-
-    Calcium chloride is a compound of calcium and chlorine with the formula CaCl\_2.
-
-Chemically speaking, the calcium in it has an oxidation state of +2 and the chlorine has an oxidation state of -1. This substance is found in nature mainly dissolved in salt brines. When calcium chloride binds with water and solidifies, it forms very rare minerals: the dihydrate is called sinjarite, while the hexahydrate is known as antarcticite. However, it can also be easily ordered online.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 1.00 \\
-        \textbf{\trans{price_label}:} & 50 \\
-        \textbf{\trans{rarity_label}:} & Common \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{plane}\hspace{0.5em}\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}\faIcon{spider}\hspace{0.5em}    }{}
 
 
     \subsection*{Harpy Blood Vial}
@@ -5722,58 +6116,6 @@ Silver shavings serve as an energetic anchor. They prevent the unstable componen
 \faIcon{flask}\hspace{0.5em}    }{}
 
 
-    \subsection*{Death Poppy}
-
-    The poppy of the dead is cultivated exclusively on the asgoran island of Linya, the plant can be cultivated nowhere else. The plant is a poppy-like flower about twenty fingers high, which is partially colored black. 
-
-The poppy of the dead is used for all kinds of rituals and potions, which makes the plant a real export of Asgoran.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.10 \\
-        \textbf{\trans{price_label}:} & 20 \\
-        \textbf{\trans{rarity_label}:} & Uncommon \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
-
-
-    \subsection*{Poison of a Scorpion}
-
-    The venom of the scorpion, native to the arid regions of Tirakan, is an amber-colored to pale green secretion obtained by milking the venom gland.
-
-In nature, it serves as a weapon for these animals to paralyze their prey. Alchemists and assassins value this highly potent neurotoxin for its insidious, muscle-paralyzing effect.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 1.00 \\
-        \textbf{\trans{price_label}:} & 2300 \\
-        \textbf{\trans{rarity_label}:} & Rare \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
-
-
-    \subsection*{Platinum shavings}
-
-    Platinum can only be worked at extreme temperatures, which is why these shavings are a sought-after commodity in master workshops. The metal does not react with the potion itself, but acts purely as a catalyst. It forces sluggish magical essences to react immediately and enhances the final effect.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 1.00 \\
-        \textbf{\trans{price_label}:} & 250 \\
-        \textbf{\trans{rarity_label}:} & Rare \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
-
-
     \subsection*{Goldnugget}
 
     A small piece of unprocessed gold, about 5 grams.
@@ -5788,62 +6130,6 @@ In nature, it serves as a weapon for these animals to paralyze their prey. Alche
     \wbif{phasesix}{
         \vspace{3mm}
 \faIcon{cube}\hspace{0.5em}    }{}
-
-
-    \subsection*{Mountain Wyvern Bile}
-
-    Bile is a highly viscous, bright golden yellow to poison green liquid stored in the gallbladder of mountain wyverns.
-
-It has a pungent, sulfurous odor with a hint of burnt copper. Even inhaling the pure vapors can burn the nasal mucous membranes.
-
-In Tiraka, it is believed that bile contains the “essence of unquenched hunger.” In alchemy, it is used as a catalyst to forcibly fuse other ingredients that would normally repel each other.
-
-Extracting bile is a difficult undertaking for an alchemist, as it requires the utmost precision under adverse conditions.
-
-The bile must be extracted within 1D6 hours after the creature's death. After that, the gallbladder begins to decompose and the liquid loses its alchemical potency.
-
-Surgical instruments made of hardened steel or special ceramic knives are required. Simple iron would be corroded by the acid within seconds.
-
-The procedure is as follows: The carcass must be secured on its back.
-A deep cut below the sternum exposes the liver.
-The gallbladder is a bulging, pulsating sac. It must be clamped at the top before being carefully cut out. A successful Dexterity (or Medicine) roll against DC 8 is required.
-
-If the sac bursts, the harvester immediately suffers 1D6 damage from chemical burns, and the ingredient is irretrievably lost. 
-
-Wyvern bile cannot be stored in normal glass vials, as it will eventually “blind” the glass and cause it to become brittle. Experienced adventurers use lead-lined clay jugs or pure quartz vessels to safely transport the substance home.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 2.50 \\
-        \textbf{\trans{price_label}:} & 500 \\
-        \textbf{\trans{rarity_label}:} & Rare \\
-        \textbf{\trans{concealment_label}:} & 1 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{flask}\hspace{0.5em}    }{}
-
-
-    \subsection*{Dried Fireflies}
-
-    Fireflies can be found almost everywhere in Tirakan’s temperate latitudes on balmy summer evenings.
-
-They are most commonly found at the edges of dense forests or in blooming gardens, provided the climate remains mild. At twilight, the insects can be brushed off the leaves with a fine-mesh net.
-
-In the art of brewing, the dried light-emitting organ on the beetle’s abdomen is primarily used. It is ground in a mortar and dissolved by gently adding alcohol or spring water.
-
-They add cold energy and bioluminescence to brews.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.05 \\
-        \textbf{\trans{price_label}:} & 1 \\
-        \textbf{\trans{rarity_label}:} & Uncommon \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
 
 
     \subsection*{Sunblossom}
@@ -5868,26 +6154,6 @@ The leaves should be picked at midday, when the sun is at its highest and the fl
 \faIcon{flask}\hspace{0.5em}    }{}
 
 
-    \subsection*{Eyebright}
-
-    Eyebright is a delicate but highly prized herb that grows primarily in sunny clearings and along dusty roadsides.
-
-In alchemy, the plant is primarily used fresh, as its delicate flowers quickly lose their potency when exposed to adverse conditions.
-
-The herb is considered an excellent potence enhancer for elixirs that promote sharpness, perception, and mental clarity, which is why it is often used to make eye ointments to combat glare or potions to sharpen the senses.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.50 \\
-        \textbf{\trans{price_label}:} & 0 \\
-        \textbf{\trans{rarity_label}:} & Common \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
-
-
     \subsection*{Common Bloodweed}
 
     Bloodweed is a ground-level plant that is particularly striking due to its fleshy, deep red leaves.
@@ -5910,28 +6176,6 @@ It is best harvested in the early morning hours, before the sun breaks through t
 \faIcon{flask}\hspace{0.5em}    }{}
 
 
-    \subsection*{Seaweed from Lachsund  (Alga asgorania)}
-
-    Eine zähe, dunkelgrüne bis bräunliche Meeresalge mit breiten, ledrigen Blättern, die an den Küsten von Lachsund im kalten Meerwasser gedeiht.
-
-Sie schmeckt extrem salzig und verströmt einen intensiven Duft nach frischer Gischt und Jod.
-
-In der alchemistischen Naturkunde dient er als Stabilisator für den Magen. Seine Inhaltsstoffe beruhigen den Gleichgewichtssinn und binden Giftstoffe im Verdauungstrakt. Für den alltäglichen Verzehr ist er nicht geeignet
-
-Das Gewächs wird in großen Mengen an den felsigen Küsten von Asgoran angespült oder gezielt von den maritimen Sammlern der Siederei Falke aus dem Meer gefischt, getrocknet und verarbeitet. Auf den Fischmärkten von Lachsund ist er körbeweise erhältlich.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.01 \\
-        \textbf{\trans{price_label}:} & 2 \\
-        \textbf{\trans{rarity_label}:} & Common \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
-
-
     \subsection*{Lemon Ginger (Zingiber meridionale)}
 
     A tuberous, fibrous root of light brown color, whose juicy, yellow flesh releases a burning pungency and an intensely fresh citrus aroma when cut open.
@@ -5944,30 +6188,6 @@ The plant thrives in warm, humid conditions and grows magnificently in the ferti
         \textbf{\trans{weight_label}:} & 0.50 \\
         \textbf{\trans{price_label}:} & 4 \\
         \textbf{\trans{rarity_label}:} & Common \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
-
-
-    \subsection*{Panthomic pine cones}
-
-    Panthomean pine cones are the woody, resin-rich fruit clusters of the rare Panthomean mountain pine.
-
-These cones are covered by a hard, almost metallic-looking layer of scales that encloses a deep-purple, highly sticky balsam inside. They possess no inherent magical energy, but are known in alchemy for their powerful preservative, structure-strengthening, and heat-generating properties.
-
-These cones grow exclusively in the icy, storm-lashed heights of the Panthomean peaks, far above the tree line in the rugged highlands.
-
-Harvesting them is arduous, as the cones can only be harvested by hunters or the Hil-JabalJarh.
-
-Occasionally, dwarven mountain caravans bring isolated specimens to markets throughout Tirakan.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.15 \\
-        \textbf{\trans{price_label}:} & 35 \\
-        \textbf{\trans{rarity_label}:} & Rare \\
         \textbf{\trans{concealment_label}:} & 0 \\
     \end{tabular}
 
@@ -5996,9 +6216,105 @@ Occasionally, dwarven mountain caravans bring isolated specimens to markets thro
 
 
 
+    \subsection*{Harmonica}
+
+    A small instrument of wood and tin with a row of channels you blow into and draw from. It fits in any breast pocket and is equally loved by soldiers, cowboys and prisoners.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.10 \\
+        \textbf{\trans{price_label}:} & 10 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{plane}\hspace{0.5em}\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}    }{}
+
+
+    \subsection*{Hunting horn}
+
+    A curved horn of brass or animal horn on a leather strap. It plays signals rather than songs, heard across forest and field: to start the hunt, to gather or to warn.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.50 \\
+        \textbf{\trans{price_label}:} & 25 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 3 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}    }{}
+
+
+    \subsection*{Jaw harp}
+
+    A small iron frame with a thin steel tongue, held against the teeth and plucked. The mouth is the sound box, and the tone twangs in a way people either love or hate. It fits in any pocket.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.05 \\
+        \textbf{\trans{price_label}:} & 2 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{cube}\hspace{0.5em}    }{}
+
+
+    \subsection*{Tahb}
+
+    A string instrument from Al Bah JiRa: three thick iron wires stretched along a stick over a gourd sound box. It sounds very deep, and damping single strings gives the sound ever new colours.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 2.00 \\
+        \textbf{\trans{price_label}:} & 35 \\
+        \textbf{\trans{rarity_label}:} & Uncommon \\
+        \textbf{\trans{concealment_label}:} & 5 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{dragon}\hspace{0.5em}    }{}
+
+
+    \subsection*{Sound glove Taktgefühl}
+
+    A thin glove by WeKnow with sensors in the fingers. Reach into the air with it and you play piano, drums or a whole orchestra, and everyone nearby wearing AR glasses hears and sees it, whether they want to or not. Every song goes into the feed, and whoever pleases gets likes. Whoever plays it rolls Performance with a bonus die.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.20 \\
+        \textbf{\trans{price_label}:} & 450 \\
+        \textbf{\trans{rarity_label}:} & Uncommon \\
+        \textbf{\trans{concealment_label}:} & 1 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{satellite-dish}\hspace{0.5em}    }{}
+
+
+    \subsection*{War drum of the Katora}
+
+    A hollowed tree trunk covered with thick hide and painted with red signs, so heavy that two people carry it. The Katora beat it only for great orc gatherings and war campaigns, and it is heard for miles. Whoever beats it in battle gives all allies within hearing a bonus die on Courage until the drum falls silent.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 30.00 \\
+        \textbf{\trans{price_label}:} & 80 \\
+        \textbf{\trans{rarity_label}:} & Rare \\
+        \textbf{\trans{concealment_label}:} & 20 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{dragon}\hspace{0.5em}    }{}
+
+
     \subsection*{Lute}
 
-    A lute (/ljuːt/[1] or /luːt/) is any plucked string instrument with a neck and a deep round back enclosing a hollow cavity, usually with a sound hole or opening in the body. It may be either fretted or unfretted.
+    A plucked instrument with a bulging body of wooden ribs, a short neck bent back at the head and gut strings. Minstrels accompany songs with it at courts, in taverns and on the road. Whoever plays it rolls Performance.
 
     \begin{tabular}{@{}ll@{}}
         \textbf{\trans{weight_label}:} & 1.50 \\
@@ -6010,6 +6326,150 @@ Occasionally, dwarven mountain caravans bring isolated specimens to markets thro
     \wbif{phasesix}{
         \vspace{3mm}
 \faIcon{eye}\hspace{0.5em}\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}    }{}
+
+
+    \subsection*{Saxophone}
+
+    A curved brass tube with keys and a mouthpiece with a reed. It sounds smoky and warm, the instrument of dance halls, bars and night clubs.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 2.50 \\
+        \textbf{\trans{price_label}:} & 600 \\
+        \textbf{\trans{rarity_label}:} & Uncommon \\
+        \textbf{\trans{concealment_label}:} & 5 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{flag}\hspace{0.5em}\faIcon{plane}\hspace{0.5em}\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}    }{}
+
+
+    \subsection*{Accordion}
+
+    A bellows between two wooden boxes with keys and buttons, pulled and pushed with both arms. On its own it plays like a whole dance band and is heavy enough that you feel your back after an evening.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 8.00 \\
+        \textbf{\trans{price_label}:} & 250 \\
+        \textbf{\trans{rarity_label}:} & Uncommon \\
+        \textbf{\trans{concealment_label}:} & 6 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{plane}\hspace{0.5em}\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}    }{}
+
+
+    \subsection*{Banjo}
+
+    A round drumhead for a body, a long neck and five strings with a bright, jangling sound. You hear it on river steamers, in saloons and on every porch out West.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 2.00 \\
+        \textbf{\trans{price_label}:} & 60 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 5 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}    }{}
+
+
+    \subsection*{Drum kit}
+
+    Bass drum, snare, toms and cymbals on stands. Setting it up or packing it takes half an hour, and it can only be carried in several trips or in a van.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 40.00 \\
+        \textbf{\trans{price_label}:} & 1500 \\
+        \textbf{\trans{rarity_label}:} & Uncommon \\
+        \textbf{\trans{concealment_label}:} & 20 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{flag}\hspace{0.5em}\faIcon{plane}\hspace{0.5em}\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}    }{}
+
+
+    \subsection*{Music box with tracker}
+
+    A pretty music box with a cylinder and a dancer, with a tracking transmitter hidden in its mechanism. Agents give it as a present to people they want to keep an eye on, and the base then sees where the music box is. If someone plays it for a long time, the transmitter grows warm.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.40 \\
+        \textbf{\trans{price_label}:} & 300 \\
+        \textbf{\trans{rarity_label}:} & Rare \\
+        \textbf{\trans{concealment_label}:} & 2 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{fire}\hspace{0.5em}    }{}
+
+
+    \subsection*{Hurdy-gurdy}
+
+    A string instrument with a crank that turns a wheel against the strings and small keys for the melody. It hums and drones without pause, and beggars and minstrels travel the land with it.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 4.00 \\
+        \textbf{\trans{price_label}:} & 50 \\
+        \textbf{\trans{rarity_label}:} & Uncommon \\
+        \textbf{\trans{concealment_label}:} & 6 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}    }{}
+
+
+    \subsection*{Pan flute}
+
+    Seven reed pipes of different lengths bound together with bast and wax. You blow across the open ends, and every pipe gives one note. The instrument of shepherds in the hills.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.30 \\
+        \textbf{\trans{price_label}:} & 4 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 1 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{eye}\hspace{0.5em}    }{}
+
+
+    \subsection*{Chadir}
+
+    A flute from Al Bah JiRa that is played through a thin hose. Its shape and name show that it grew out of a water pipe many centuries ago. In the Land of the Sun they say Charassi kadena marci, which means both Charrassi smokers never die and music will never pass.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.60 \\
+        \textbf{\trans{price_label}:} & 25 \\
+        \textbf{\trans{rarity_label}:} & Uncommon \\
+        \textbf{\trans{concealment_label}:} & 3 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{dragon}\hspace{0.5em}    }{}
+
+
+    \subsection*{Guitar}
+
+    A guitar with six strings and a wooden body. It accompanies songs by the campfire, in pubs and on the road and is quickly tuned.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 2.00 \\
+        \textbf{\trans{price_label}:} & 120 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 5 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{plane}\hspace{0.5em}\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}    }{}
 
 
     \subsection*{Bagpipes}
@@ -6025,6 +6485,246 @@ Occasionally, dwarven mountain caravans bring isolated specimens to markets thro
 
     \wbif{phasesix}{
         \vspace{3mm}
-\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}\faIcon{dragon}\hspace{0.5em}\faIcon{magic}\hspace{0.5em}    }{}
+\faIcon{dragon}\hspace{0.5em}    }{}
+
+
+    \subsection*{Keyboard}
+
+    A portable electronic keyboard with speakers and built-in sounds and rhythms. It stands in for piano, organ and strings and runs on a power supply or batteries.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 7.00 \\
+        \textbf{\trans{price_label}:} & 400 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 8 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{plane}\hspace{0.5em}\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}    }{}
+
+
+    \subsection*{Trumpet}
+
+    A brass instrument with three valves. It sounds signals in the army, plays in bands and jazz cellars and can be heard over any noise.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 1.00 \\
+        \textbf{\trans{price_label}:} & 200 \\
+        \textbf{\trans{rarity_label}:} & Uncommon \\
+        \textbf{\trans{concealment_label}:} & 4 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{plane}\hspace{0.5em}\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}    }{}
+
+
+    \subsection*{Violin}
+
+    A violin with an arched body of maple and spruce, four strings and a horsehair bow, in a lined case. It plays in the concert hall as well as on the street corner.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.50 \\
+        \textbf{\trans{price_label}:} & 150 \\
+        \textbf{\trans{rarity_label}:} & Uncommon \\
+        \textbf{\trans{concealment_label}:} & 3 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{plane}\hspace{0.5em}\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}    }{}
+
+
+    \subsection*{Violin case from the Ausgabe}
+
+    A violin case from the Ausgabe of Division V. On top lies a real violin that can be played, beneath it a false bottom for a submachine gun or a stripped-down rifle. Anyone searching the case rolls Investigation with minimum roll +2 to find the compartment. An agent with a violin case hardly stands out in any century since the eighteenth.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 4.00 \\
+        \textbf{\trans{price_label}:} & 400 \\
+        \textbf{\trans{rarity_label}:} & Rare \\
+        \textbf{\trans{concealment_label}:} & 3 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{fire}\hspace{0.5em}    }{}
+
+
+    \subsection*{Electric guitar with amplifier}
+
+    An electric guitar with pickups, a cable and a small amplifier that needs power. It fills a hall, and if you like, the neighbours' house as well. Stealth rolls nearby are pointless.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 6.00 \\
+        \textbf{\trans{price_label}:} & 900 \\
+        \textbf{\trans{rarity_label}:} & Uncommon \\
+        \textbf{\trans{concealment_label}:} & 6 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{plane}\hspace{0.5em}\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}    }{}
+
+
+    \subsection*{Harp}
+
+    A frame harp of maple with a carved pillar and around thirty strings, large enough to rest on the lap or on the floor in front of you. It is played at courts and in the halls of rich houses.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 5.00 \\
+        \textbf{\trans{price_label}:} & 60 \\
+        \textbf{\trans{rarity_label}:} & Uncommon \\
+        \textbf{\trans{concealment_label}:} & 8 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}    }{}
+
+
+    \subsection*{Flute}
+
+    A simple flute of wood or bone with six finger holes. Shepherds, minstrels and children play it wherever there is wood and time. Whoever plays it rolls Performance.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.20 \\
+        \textbf{\trans{price_label}:} & 3 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 1 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{cube}\hspace{0.5em}    }{}
+
+
+    \subsection*{Fiddle}
+
+    A bowed instrument with a flat body, five strings and a curved bow. It plays for dancing at weddings, fairs and in every tavern.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.60 \\
+        \textbf{\trans{price_label}:} & 20 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 3 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{chess-rook}\hspace{0.5em}    }{}
+
+
+    \subsection*{Busker box Gassenhauer}
+
+    A loudspeaker with a microphone by Orinoko for street music and karaoke. It plays only licensed songs, and every play is billed through WeKnow before the first note sounds. Anyone who wants to sing their own songs has to hack the box, and the Ordnungsdienst does not like that.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 2.00 \\
+        \textbf{\trans{price_label}:} & 120 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 3 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{satellite-dish}\hspace{0.5em}    }{}
+
+
+    \subsection*{Dabla}
+
+    A percussion instrument from Al Bah JiRa: three small drums tuned differently, usually to C, D and E, covered with camel hide. Whoever plays it follows the Quint, the harmony of the Land of the Sun, and no motif lasts longer than two bars.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 3.00 \\
+        \textbf{\trans{price_label}:} & 30 \\
+        \textbf{\trans{rarity_label}:} & Uncommon \\
+        \textbf{\trans{concealment_label}:} & 4 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{dragon}\hspace{0.5em}    }{}
+
+
+    \subsection*{Sternwacht marching drum}
+
+    A small snare drum in grey-blue with the golden ring of stars, the kind the recruiters of the Sternwacht beat in pedestrian zones. Whoever drums it while recruiting or persuading people gets a bonus die on Persuasion. One beat, and people stop to listen.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 4.00 \\
+        \textbf{\trans{price_label}:} & 300 \\
+        \textbf{\trans{rarity_label}:} & Uncommon \\
+        \textbf{\trans{concealment_label}:} & 5 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{satellite-dish}\hspace{0.5em}    }{}
+
+
+    \subsection*{Shawm}
+
+    A conical wooden pipe with a double reed and a flared bell. It is loud and sharp and carries across any market or tournament.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.30 \\
+        \textbf{\trans{price_label}:} & 10 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 2 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{chess-rook}\hspace{0.5em}    }{}
+
+
+    \subsection*{Lyre}
+
+    A sound box of tortoiseshell or wood, two curved arms and a yoke with seven gut strings. Singers accompany heroic songs and drinking bouts with it.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 1.00 \\
+        \textbf{\trans{price_label}:} & 20 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 3 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{eye}\hspace{0.5em}\faIcon{chess-rook}\hspace{0.5em}    }{}
+
+
+    \subsection*{Amplifier Zimmerlautstärke}
+
+    A small guitar amplifier into which the Ausgabe has built a jammer. As long as music plays, no bug in the room can listen in and no phone in the room has a signal. For meetings in hotel rooms where the large jammer would stand out.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 5.00 \\
+        \textbf{\trans{price_label}:} & 900 \\
+        \textbf{\trans{rarity_label}:} & Rare \\
+        \textbf{\trans{concealment_label}:} & 5 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{fire}\hspace{0.5em}    }{}
+
+
+    \subsection*{Hand drum}
+
+    A wooden frame with a stretched skin, struck with the flat hand or a beater. It keeps the beat for dancing, work and marching. Whoever plays it rolls Performance, and it is never quiet.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 1.00 \\
+        \textbf{\trans{price_label}:} & 8 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 3 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{cube}\hspace{0.5em}    }{}
 
 \end{multicols}

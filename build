@@ -31,11 +31,15 @@ APPENDIX_OBJECTS = [
     "body_modifications",
     "foes",
     "recipes",
+    "vehicles",
+    "vehicle_machinery",
 ]
 
 APPENDIX_WORLDS = {
     "recipes": ["tirakan", "phasesix"],
     "quirks": ["tirakan", "nexus", "phasesix"],
+    "vehicles": ["nexus", "phasesix", "sternlos"],
+    "vehicle_machinery": ["nexus", "phasesix", "sternlos"],
 }
 ALL_WORLDS = ["tirakan", "nexus", "phasesix", "sternlos"]
 

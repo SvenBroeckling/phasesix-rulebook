@@ -294,6 +294,16 @@ An abandoned subway station at night with cracked, bare white tiled walls and fl
 A wall sign with garbled script was blurred out with `magick -region 50x72+232+348 -blur 0x10 +region` on the raw render.
 
 
+### `images/chapters/sternlos-appendix-vehicles.png`
+
+Render 1056x1424, final 880x1184. Seeds tried: 7500, 7501, 7502. Used: 7501.
+
+```
+A rain-wet underground garage beneath an old brick building in a Westphalian town at night, seen at eye level along a row of parked vehicles like a showroom. In front a battered dark compact car with its bonnet open, next to it a black motorbike with a teal stripe, then a grey delivery van, and on a charging pad a parked delivery drone the size of a suitcase with four rotors. None of the vehicles has a number plate, badge or lettering. A mechanic of about fifty in an oil-stained grey overall with a chrome cybernetic hand leans over the open engine of the car with a hand lamp. Concrete pillars, puddles on the floor, cables along the low ceiling, a rolling tool cart, and a ramp at the far end that leads up into the rain. Teal and magenta neon tubes along the ceiling and warm sodium-orange work lamps light the garage, and a large screen on the wall shows a gleaming car under golden heavenly light, a pure painting without lettering.
+```
+
+The car's grille emblem and a small wall screen with text-like lines were blurred out with `magick -region 24x26+496+847 -blur 0x5 +region -region 58x42+399+613 -blur 0x6 +region` on the raw render. Seed 7502 was rejected for a number plate.
+
 ### `images/chapters/combat/fighter-sternlos.png`
 
 The column-wide figure in the combat chapter (`\includegraphics[width=\columnwidth]{images/chapters/combat/fighter-\wbidentifier.png}`), like `fighter-nexus.png` and `fighter-phasesix.png`: one armed full-body figure, cut out, 832x1248 RGBA. A cut-out needs a plain backdrop, so this prompt does not use head and tail (their "edge to edge", wet surfaces and neon would fill the background). It was rendered with `render_frei.py` at 832x1248. Seeds tried: 7400, 7401, 7402, 7403. Used: 7401.

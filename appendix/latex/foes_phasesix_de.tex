@@ -1730,6 +1730,20 @@ Ein Kampf gegen ihn ist kaum zu gewinnen. Besser ist es, ihm auszuweichen.\par}
 \foeaction{Revolver}{5}{Durchschlag 1}
 \end{foe}
 
+\begin{foe}{Bootsmann}
+\foebadges{\foebadge{Unterstützer}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Der Bootsmann ist der Unteroffizier der Mannschaft und für Takelage, Anker, Boote und die Arbeit an Deck verantwortlich. Er trägt eine silberne Pfeife an einer Kette um den Hals und einen Tampen, ein kurzes geknotetes Tauende, mit dem er Säumige antreibt. Seine Pfiffe hört man über Sturm und Kanonendonner hinweg, und die Seeleute wissen bei jedem Signal, was zu tun ist. Im Gefecht steht er mitten unter ihnen an Deck.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will das Schiff in Fahrt und die Mannschaft an ihrem Platz halten, treibt Zögernde mit dem Tampen nach vorn und lässt die Waffe erst fallen, wenn der Kapitän die Flagge streicht.}
+\foerule
+\foestats{8}{4}{}{0\,/\,1}{3}{3}{3}
+\foerule
+\foefeature{Zucht an Bord}{\trans{foe_feature_passive}}{Solange der Bootsmann steht, fliehen verbündete Seeleute und Matrosen nicht. Sie geben erst auf, wenn er oder der Kapitän es befiehlt.}
+\foefeature{Bootsmannspfeife}{\trans{foe_feature_action}}{Bis zur nächsten Runde des Bootsmanns erhalten alle verbündeten Seeleute, Matrosen und Piraten, die die Pfeife hören, 2 Meter mehr Bewegung und einen Würfel mehr auf ihren nächsten Nahkampfangriff.}
+\foerule
+\foeaction{Belegnagel}{7}{Wucht 1}
+\foeaction{Tampen}{6}{Blutend 1. Mit dem geknoteten Tauende trifft der Bootsmann auch einen Gegner, der 2 Meter entfernt steht.}
+\end{foe}
+
 \begin{foe}{Büchsenschütze}
 \foebadges{\foebadge{Schütze}\enspace\foebadge{\trans{tier_label} 1}\enspace}
 {\small\itshape Jäger in grünem Rock, die mit einer gezogenen Büchse aus der Deckung schießen. Viele waren vor dem Krieg Förster oder Wildhüter und treffen auf Entfernungen, auf die eine Muskete nur noch streut. Sie kämpfen in losen Gruppen am Waldrand, hinter Hecken und Mauern und suchen sich gezielt Offiziere und Kanoniere aus.\par}
@@ -2378,6 +2392,20 @@ Gefühllose befolgen ihre Regeln wörtlich. Geld, Drohungen und Mitleid bedeuten
 \foeaction{Speer}{6}{Durchschlag 1}
 \end{foe}
 
+\begin{foe}{Kaperkapitän}
+\foebadges{\foebadge{Anführer}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape Kaperkapitäne führen ein bewaffnetes Privatschiff mit einem Kaperbrief, in dem eine Krone ihnen erlaubt, die Schiffe ihrer Feinde aufzubringen. Auf dem Papier sind sie keine Piraten, die Beute teilen sie mit der Krone und den Kaufleuten, die das Schiff ausgerüstet haben. Sie tragen einen guten Rock und einen Dreispitz, einen Säbel und zwei Pistolen im Gürtel. Ihre Mannschaft besteht oft aus denselben Leuten, die in anderen Jahren unter schwarzer Flagge fahren, und wie genau sie es mit der Flagge eines Schiffes nehmen, hängt vom Wert der Ladung ab.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will reiche Prisen, ohne den Kaperbrief zu verlieren, verhandelt lieber mit einer Mannschaft, die sich ergibt, als sie niederzumachen, und führt das Entern selbst an, wenn sich das Gegenüber wehrt.}
+\foerule
+\foestats{15}{4}{}{0\,/\,1}{3}{3}{3}
+\foerule
+\foefeature{Kaperbrief}{\trans{foe_feature_action}}{Der Kapitän hält den Kaperbrief mit dem Siegel seiner Krone hoch und fordert die Übergabe. Soldaten, Marinesoldaten und Beamte dieser Krone und ihrer Verbündeten greifen ihn und seine Leute nicht an, bis jemand den Brief als Fälschung entlarvt oder sie selbst angegriffen werden. Wer sich jetzt ergibt, dem sichert er Leben und persönliche Habe zu.}
+\foefeature{Klar zum Entern!}{\trans{foe_feature_action}}{Bis zu zwei verbündete Seeleute, Matrosen, Piraten oder Enterer in Rufweite bewegen sich sofort bis zu ihrer vollen Bewegung, auch über die Reling auf ein anderes Deck, und greifen danach einmal im Nahkampf an. Das kostet sie keine Aktion.}
+\foerule
+\foeaction{Säbel}{9}{Blutend 1}
+\foeaction{Zwei Pistolen}{8}{Durchschlag 1. Zwei Schüsse, danach dauert das Nachladen eine ganze Runde.}
+\end{foe}
+
 \begin{foe}{Kartellboss}
 \foebadges{\foebadge{Anführer}\enspace\foebadge{\trans{tier_label} 2}\enspace}
 {\small\itshape Ein Mann im weißen Anzug, der aus einer Villa mit Mauer und Wachen den Drogenhandel einer ganzen Region lenkt. Er empfängt Besucher am Schreibtisch, bezahlt Polizisten und Richter und lässt verschwinden, wer ihm im Weg steht.\par}
@@ -2657,6 +2685,20 @@ Im Kampf halten sie die Reihe geschlossen und decken sich gegenseitig mit den Sc
 \foefeature{Disziplin}{\trans{foe_feature_passive}}{Solange der Major steht, fliehen seine Soldaten nicht und ergeben sich nicht. Fällt er, so ergeben sich Schergen und Standardgegner in Rufweite, wenn ihnen keine Probe auf Geist gelingt.}
 \foerule
 \foeaction{Pistole}{9}{Durchschlag 1}
+\end{foe}
+
+\begin{foe}{Marineoffizier}
+\foebadges{\foebadge{Anführer}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape Leutnants und Kapitäne eines Kriegsschiffs in blauem Rock mit Messingknöpfen und einem Zweispitz, mit einem Degen an der Seite und einer Pistole im Gürtel. Die meisten sind mit zwölf oder dreizehn Jahren zur See gegangen und haben sich vom Seekadetten hochgedient. Ihre Beförderung hängt an Siegen, Prisen und der Gunst der Admiralität. An Bord entscheiden sie über Strafen und Belohnungen, und gefangene Piraten bringen sie in den nächsten Hafen, wo man sie hängt.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will seine Pflicht erfüllen, Prisen für die nächste Beförderung nehmen und Piraten am Galgen sehen, lässt die Marinesoldaten in Salven feuern und behandelt Piraten, die sich ergeben, nicht als Kriegsgefangene.}
+\foerule
+\foestats{15}{4}{}{0\,/\,1}{2}{3}{3}
+\foerule
+\foefeature{Kommando an Bord}{\trans{foe_feature_passive}}{Fällt der Offizier, so haben seine Marinesoldaten und Matrosen bis zum Ende der nächsten Runde einen Würfel weniger auf alle Angriffe. Danach übernimmt der nächste Offizier oder der Bootsmann das Kommando.}
+\foefeature{Salve!}{\trans{foe_feature_action}}{Alle verbündeten Marinesoldaten mit geladener Muskete, die den Offizier hören, schießen sofort gemeinsam auf ein Ziel, das er bestimmt, und würfeln dabei einen Würfel mehr. Das kostet sie keine Aktion.}
+\foerule
+\foeaction{Degen}{9}{Durchschlag 1}
+\foeaction{Pistole}{8}{Durchschlag 1. Ein Schuss, Nachladen dauert eine ganze Runde.}
 \end{foe}
 
 \begin{foe}{Marinesoldat}
