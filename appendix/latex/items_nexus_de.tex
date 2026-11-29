@@ -38,7 +38,7 @@ Enthält 5 Anwendungen.
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 2 \\
         \textbf{\trans{charges_label}:} & 5\\
-        \textbf{\trans{usage_label}:} & Medizin\\
+        \textbf{\trans{usage_label}:} & Medizin (Erste Hilfe)\\
         \textbf{\trans{dice_label}:} & 1W3\\
         \textbf{\trans{combat_usable_label}:} & \trans{yes_label}\\
     \end{tabular}
@@ -370,38 +370,21 @@ Ist der Werfen-Wurf gelungen, so gilt der Gegner als gefangen. Er benötigt eine
 
 
 
-    \subsection*{Papier}
+    \subsection*{Fesselseil}
 
-    Ein Blatt Papier. Man kann unter anderem darauf schreiben.
+    Dieses Fesselseil ist dafür geeignet feste Knoten zu knüpfen.
 
     \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.10 kg \\
-        \textbf{\trans{price_label}:} & 1 \\
+        \textbf{\trans{weight_label}:} & 1.00 kg \\
+        \textbf{\trans{price_label}:} & 20 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
+        \textbf{\trans{usage_label}:} & Geschick\\
     \end{tabular}
 
     \wbif{phasesix}{
         \vspace{3mm}
-\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{plane}\hspace{0.5em}\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}    }{}
-
-
-    \subsection*{Temporalkommunikator}
-
-    Dieses Gerät ermöglicht die Kommunikation aus anderen Zeiten und gar anderen Welten mit dem 
-N.E.X.U.S. HQ. Hierdurch sind die Agenten in der Lage einen Rückholauftrag zu senden oder 
-einfach nur mit den Mitarbeitern des HQ zu sprechen.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.50 kg \\
-        \textbf{\trans{price_label}:} & 0 \\
-        \textbf{\trans{rarity_label}:} & Selten \\
-        \textbf{\trans{concealment_label}:} & 1 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{fire}\hspace{0.5em}    }{}
+\faIcon{cube}\hspace{0.5em}    }{}
 
 
     \subsection*{Flaschenzug}
@@ -420,91 +403,6 @@ einfach nur mit den Mitarbeitern des HQ zu sprechen.
 \faIcon{cube}\hspace{0.5em}    }{}
 
 
-    \subsection*{Blitzableiter}
-
-    Persönlicher Blitzschutz - In Reihe geschaltet auch als Gruppenschutz in Hochenergie Wäldern
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 5.00 kg \\
-        \textbf{\trans{price_label}:} & 1000 \\
-        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-        \textbf{\trans{usage_label}:} & Alientechnologie\\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{space-shuttle}\hspace{0.5em}\faIcon{fire}\hspace{0.5em}    }{}
-
-
-    \subsection*{Dietriche}
-
-    Wird ein Dietrich mit dem Wissen Schloss knacken verwendet, so wird ein leichter Wurf statt eines normalen Wurfes geworfen.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.20 kg \\
-        \textbf{\trans{price_label}:} & 30 \\
-        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-        \textbf{\trans{usage_label}:} & Schlossknacken, Geschick\\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{cube}\hspace{0.5em}    }{}
-
-
-    \subsection*{Pfeife}
-
-    Eine Pfeife zum Rauchen von Tabak und ähnlichem.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.10 kg \\
-        \textbf{\trans{price_label}:} & 100 \\
-        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{cube}\hspace{0.5em}    }{}
-
-
-    \subsection*{Improvisierter Diedrich}
-
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.01 kg \\
-        \textbf{\trans{price_label}:} & 0 \\
-        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-        \textbf{\trans{usage_label}:} & Schlossknacken\\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{cube}\hspace{0.5em}    }{}
-
-
-    \subsection*{Omnisensor}
-
-    Der Omnisensor ist ein Handheld-Gerät mit einem 7 Zoll Display. Das Gerät ist in der Lage die nähere
-Umgebung nach dem Vorkommen eines Materials, eines Lebewesens oder einer einprogrammierten
-Signatur zu scannen. Zudem zeigt es Daten zur Zusammensetzung der Atmosphäre, der näheren
-Umgebung sowie allen Vorkommens von Elektrizität oder Magie in der Nähe an.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.50 kg \\
-        \textbf{\trans{price_label}:} & 0 \\
-        \textbf{\trans{rarity_label}:} & Außergewöhnlich \\
-        \textbf{\trans{concealment_label}:} & 2 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{fire}\hspace{0.5em}    }{}
-
-
     \subsection*{Gewebeband}
 
     Eine Rolle silbernes Gewebeband, 25 Meter. Es flickt Schläuche und Jacken, hält Kabel fest, verschließt Fenster und Münder und fesselt im Notfall Hände.
@@ -519,86 +417,6 @@ Umgebung sowie allen Vorkommens von Elektrizität oder Magie in der Nähe an.
     \wbif{phasesix}{
         \vspace{3mm}
 \faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}    }{}
-
-
-    \subsection*{Goldener Schlüssel}
-
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 1.00 kg \\
-        \textbf{\trans{price_label}:} & 10 \\
-        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{cube}\hspace{0.5em}    }{}
-
-
-    \subsection*{Fusionszelle}
-
-    Betreibt futuristische Gegenstände
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.50 kg \\
-        \textbf{\trans{price_label}:} & 500 \\
-        \textbf{\trans{rarity_label}:} & Selten \\
-        \textbf{\trans{concealment_label}:} & 2 \\
-        \textbf{\trans{charges_label}:} & 1\\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{space-shuttle}\hspace{0.5em}\faIcon{fire}\hspace{0.5em}    }{}
-
-
-    \subsection*{Nägel}
-
-    Eine handvoll simpler Nägel
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.05 kg \\
-        \textbf{\trans{price_label}:} & 0 \\
-        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{cube}\hspace{0.5em}    }{}
-
-
-    \subsection*{Chamäleonpapier}
-
-    Auf diesem seltsamen Artefakt einer weit entfernten, lange ausgestorbenen Zivilisation sieht der Betrachter immer das, was der Träger dieses Artefakts wünscht. Es kann jeden erdenklichen Ausweis oder jedes andere Dokument abbilden und spontan sein Aussehen ändern. Es hat keine Ladung und kann immer wieder verwendet werden.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.10 kg \\
-        \textbf{\trans{price_label}:} & 0 \\
-        \textbf{\trans{rarity_label}:} & Selten \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{fire}\hspace{0.5em}    }{}
-
-
-    \subsection*{Kleine Pfanne}
-
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 1.00 kg \\
-        \textbf{\trans{price_label}:} & 5 \\
-        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-        \textbf{\trans{usage_label}:} & Kochen\\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{cube}\hspace{0.5em}    }{}
 
 
     \subsection*{Kabelbinder}
@@ -617,20 +435,36 @@ Umgebung sowie allen Vorkommens von Elektrizität oder Magie in der Nähe an.
 \faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}    }{}
 
 
-    \subsection*{Messer}
+    \subsection*{Pinsel}
 
-    Zum Verarbeiten von Tieren
+    Nutze diesen Pinsel um auf einer Leinwand zu malen.
 
     \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.60 kg \\
-        \textbf{\trans{price_label}:} & 10 \\
+        \textbf{\trans{weight_label}:} & 0.10 kg \\
+        \textbf{\trans{price_label}:} & 5 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-        \textbf{\trans{concealment_label}:} & 2 \\
+        \textbf{\trans{concealment_label}:} & 0 \\
     \end{tabular}
 
     \wbif{phasesix}{
         \vspace{3mm}
 \faIcon{cube}\hspace{0.5em}    }{}
+
+
+    \subsection*{Feuerzeug}
+
+    Ein kleines Feuerzeug mit Klappdeckel, gefüllt mit Benzin oder Gas. Es zündet Kerzen, Lunten, Zigaretten und Lagerfeuer und brennt auch bei Wind, solange es nicht leer ist. Im Dunkeln gibt seine Flamme gerade genug Licht, um ein Schlüsselloch oder einen Zettel zu erkennen.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.10 kg \\
+        \textbf{\trans{price_label}:} & 1 \\
+        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{flag}\hspace{0.5em}\faIcon{plane}\hspace{0.5em}\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}    }{}
 
 
     \subsection*{Externes Personenschild}
@@ -657,16 +491,15 @@ Das Personenschild kann nur im HQ wieder aufgeladen werden.
 \faIcon{fire}\hspace{0.5em}    }{}
 
 
-    \subsection*{Brechstange}
+    \subsection*{Pfeife}
 
-    Eine Stange aus geschmiedetem Stahl, an einem Ende flach wie ein Meißel, am anderen zur Klaue gebogen. Damit hebelt man Türen, Fenster, Kisten und Gitter auf und zieht Nägel. Wer mit der Brechstange etwas aufbricht, würfelt einen leichten Wurf statt eines normalen, leise ist es trotzdem nie. Ein theoretischer Physiker soll damit einmal eine ganze Forschungsanlage freigeräumt haben.
+    Eine Pfeife zum Rauchen von Tabak und ähnlichem.
 
     \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 1.00 kg \\
-        \textbf{\trans{price_label}:} & 29 \\
+        \textbf{\trans{weight_label}:} & 0.10 kg \\
+        \textbf{\trans{price_label}:} & 100 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-        \textbf{\trans{concealment_label}:} & 1 \\
-        \textbf{\trans{usage_label}:} & Kraft\\
+        \textbf{\trans{concealment_label}:} & 0 \\
     \end{tabular}
 
     \wbif{phasesix}{
@@ -690,21 +523,57 @@ Das Personenschild kann nur im HQ wieder aufgeladen werden.
 \faIcon{cube}\hspace{0.5em}    }{}
 
 
-    \subsection*{Fesselseil}
+    \subsection*{Papier}
 
-    Dieses Fesselseil ist dafür geeignet feste Knoten zu knüpfen.
+    Ein Blatt Papier. Man kann unter anderem darauf schreiben.
 
     \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 1.00 kg \\
-        \textbf{\trans{price_label}:} & 20 \\
+        \textbf{\trans{weight_label}:} & 0.10 kg \\
+        \textbf{\trans{price_label}:} & 1 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
-        \textbf{\trans{usage_label}:} & Geschick\\
     \end{tabular}
 
     \wbif{phasesix}{
         \vspace{3mm}
-\faIcon{cube}\hspace{0.5em}    }{}
+\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{plane}\hspace{0.5em}\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}    }{}
+
+
+    \subsection*{Omnisensor}
+
+    Der Omnisensor ist ein Handheld-Gerät mit einem 7 Zoll Display. Das Gerät ist in der Lage die nähere
+Umgebung nach dem Vorkommen eines Materials, eines Lebewesens oder einer einprogrammierten
+Signatur zu scannen. Zudem zeigt es Daten zur Zusammensetzung der Atmosphäre, der näheren
+Umgebung sowie allen Vorkommens von Elektrizität oder Magie in der Nähe an.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.50 kg \\
+        \textbf{\trans{price_label}:} & 0 \\
+        \textbf{\trans{rarity_label}:} & Außergewöhnlich \\
+        \textbf{\trans{concealment_label}:} & 2 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{fire}\hspace{0.5em}    }{}
+
+
+    \subsection*{Temporalkommunikator}
+
+    Dieses Gerät ermöglicht die Kommunikation aus anderen Zeiten und gar anderen Welten mit dem 
+N.E.X.U.S. HQ. Hierdurch sind die Agenten in der Lage einen Rückholauftrag zu senden oder 
+einfach nur mit den Mitarbeitern des HQ zu sprechen.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.50 kg \\
+        \textbf{\trans{price_label}:} & 0 \\
+        \textbf{\trans{rarity_label}:} & Selten \\
+        \textbf{\trans{concealment_label}:} & 1 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{fire}\hspace{0.5em}    }{}
 
 
     \subsection*{Kleiner Kessel}
@@ -716,7 +585,7 @@ Das Personenschild kann nur im HQ wieder aufgeladen werden.
         \textbf{\trans{price_label}:} & 5 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
-        \textbf{\trans{usage_label}:} & Kochen\\
+        \textbf{\trans{usage_label}:} & Kochen (Wahrnehmung)\\
     \end{tabular}
 
     \wbif{phasesix}{
@@ -724,61 +593,30 @@ Das Personenschild kann nur im HQ wieder aufgeladen werden.
 \faIcon{cube}\hspace{0.5em}    }{}
 
 
-    \subsection*{Schaufel}
+    \subsection*{Goldener Schlüssel}
 
 
     \begin{tabular}{@{}ll@{}}
         \textbf{\trans{weight_label}:} & 1.00 kg \\
-        \textbf{\trans{price_label}:} & 30 \\
-        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-        \textbf{\trans{concealment_label}:} & 3 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{cube}\hspace{0.5em}    }{}
-
-
-    \subsection*{Feuerzeug}
-
-    Ein kleines Feuerzeug mit Klappdeckel, gefüllt mit Benzin oder Gas. Es zündet Kerzen, Lunten, Zigaretten und Lagerfeuer und brennt auch bei Wind, solange es nicht leer ist. Im Dunkeln gibt seine Flamme gerade genug Licht, um ein Schlüsselloch oder einen Zettel zu erkennen.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.10 kg \\
-        \textbf{\trans{price_label}:} & 1 \\
+        \textbf{\trans{price_label}:} & 10 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
     \end{tabular}
 
     \wbif{phasesix}{
         \vspace{3mm}
-\faIcon{flag}\hspace{0.5em}\faIcon{plane}\hspace{0.5em}\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}    }{}
-
-
-    \subsection*{Hammer}
-
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 2.00 kg \\
-        \textbf{\trans{price_label}:} & 30 \\
-        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-        \textbf{\trans{concealment_label}:} & 1 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
 \faIcon{cube}\hspace{0.5em}    }{}
 
 
-    \subsection*{Pinsel}
+    \subsection*{Kleine Pfanne}
 
-    Nutze diesen Pinsel um auf einer Leinwand zu malen.
 
     \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.10 kg \\
+        \textbf{\trans{weight_label}:} & 1.00 kg \\
         \textbf{\trans{price_label}:} & 5 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
+        \textbf{\trans{usage_label}:} & Kochen (Wahrnehmung)\\
     \end{tabular}
 
     \wbif{phasesix}{
@@ -800,6 +638,168 @@ Das Personenschild kann nur im HQ wieder aufgeladen werden.
     \wbif{phasesix}{
         \vspace{3mm}
 \faIcon{flag}\hspace{0.5em}\faIcon{plane}\hspace{0.5em}\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}\faIcon{fire}\hspace{0.5em}    }{}
+
+
+    \subsection*{Nägel}
+
+    Eine handvoll simpler Nägel
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.05 kg \\
+        \textbf{\trans{price_label}:} & 0 \\
+        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{cube}\hspace{0.5em}    }{}
+
+
+    \subsection*{Blitzableiter}
+
+    Persönlicher Blitzschutz - In Reihe geschaltet auch als Gruppenschutz in Hochenergie Wäldern
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 5.00 kg \\
+        \textbf{\trans{price_label}:} & 1000 \\
+        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+        \textbf{\trans{usage_label}:} & Alientechnologie (Kommunikation)\\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{space-shuttle}\hspace{0.5em}\faIcon{fire}\hspace{0.5em}    }{}
+
+
+    \subsection*{Messer}
+
+    Zum Verarbeiten von Tieren
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.60 kg \\
+        \textbf{\trans{price_label}:} & 10 \\
+        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
+        \textbf{\trans{concealment_label}:} & 2 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{cube}\hspace{0.5em}    }{}
+
+
+    \subsection*{Fusionszelle}
+
+    Betreibt futuristische Gegenstände
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.50 kg \\
+        \textbf{\trans{price_label}:} & 500 \\
+        \textbf{\trans{rarity_label}:} & Selten \\
+        \textbf{\trans{concealment_label}:} & 2 \\
+        \textbf{\trans{charges_label}:} & 1\\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{space-shuttle}\hspace{0.5em}\faIcon{fire}\hspace{0.5em}    }{}
+
+
+    \subsection*{Chamäleonpapier}
+
+    Auf diesem seltsamen Artefakt einer weit entfernten, lange ausgestorbenen Zivilisation sieht der Betrachter immer das, was der Träger dieses Artefakts wünscht. Es kann jeden erdenklichen Ausweis oder jedes andere Dokument abbilden und spontan sein Aussehen ändern. Es hat keine Ladung und kann immer wieder verwendet werden.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.10 kg \\
+        \textbf{\trans{price_label}:} & 0 \\
+        \textbf{\trans{rarity_label}:} & Selten \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{fire}\hspace{0.5em}    }{}
+
+
+    \subsection*{Schaufel}
+
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 1.00 kg \\
+        \textbf{\trans{price_label}:} & 30 \\
+        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
+        \textbf{\trans{concealment_label}:} & 3 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{cube}\hspace{0.5em}    }{}
+
+
+    \subsection*{Dietriche}
+
+    Wird ein Dietrich mit dem Wissen Schloss knacken verwendet, so wird ein leichter Wurf statt eines normalen Wurfes geworfen.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.20 kg \\
+        \textbf{\trans{price_label}:} & 30 \\
+        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+        \textbf{\trans{usage_label}:} & Schlossknacken (Mechanik), Geschick\\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{cube}\hspace{0.5em}    }{}
+
+
+    \subsection*{Brechstange}
+
+    Eine Stange aus geschmiedetem Stahl, an einem Ende flach wie ein Meißel, am anderen zur Klaue gebogen. Damit hebelt man Türen, Fenster, Kisten und Gitter auf und zieht Nägel. Wer mit der Brechstange etwas aufbricht, würfelt einen leichten Wurf statt eines normalen, leise ist es trotzdem nie. Ein theoretischer Physiker soll damit einmal eine ganze Forschungsanlage freigeräumt haben.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 1.00 kg \\
+        \textbf{\trans{price_label}:} & 29 \\
+        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
+        \textbf{\trans{concealment_label}:} & 1 \\
+        \textbf{\trans{usage_label}:} & Kraft\\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{cube}\hspace{0.5em}    }{}
+
+
+    \subsection*{Improvisierter Diedrich}
+
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.01 kg \\
+        \textbf{\trans{price_label}:} & 0 \\
+        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+        \textbf{\trans{usage_label}:} & Schlossknacken (Mechanik)\\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{cube}\hspace{0.5em}    }{}
+
+
+    \subsection*{Hammer}
+
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 2.00 kg \\
+        \textbf{\trans{price_label}:} & 30 \\
+        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
+        \textbf{\trans{concealment_label}:} & 1 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{cube}\hspace{0.5em}    }{}
 
 
     \section{Lichter}
@@ -1539,7 +1539,7 @@ Wer das Visier öffnet und hineingreift, kann den Teleporter auslösen. Dann öf
         \textbf{\trans{price_label}:} & 60 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 8 \\
-        \textbf{\trans{usage_label}:} & Fahrzeuge\\
+        \textbf{\trans{usage_label}:} & Fahrzeuge (Fahren)\\
     \end{tabular}
 
     \wbif{phasesix}{
@@ -1556,7 +1556,7 @@ Wer das Visier öffnet und hineingreift, kann den Teleporter auslösen. Dann öf
         \textbf{\trans{price_label}:} & 120 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 8 \\
-        \textbf{\trans{usage_label}:} & Fahrzeuge\\
+        \textbf{\trans{usage_label}:} & Fahrzeuge (Fahren)\\
     \end{tabular}
 
     \wbif{phasesix}{
@@ -1649,107 +1649,9 @@ Wer das Visier öffnet und hineingreift, kann den Teleporter auslösen. Dann öf
 
 
 
-    \subsection*{Weihwasserflasche}
+    \subsection*{Heilige Schrift}
 
-    Eine Flasche voller Weihwasser.
-
-Wird es gegen Untote, Vampire oder Werwölfe verwendet, so verursacht es 1W6 Treffer.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 1.00 kg \\
-        \textbf{\trans{price_label}:} & 20 \\
-        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-        \textbf{\trans{usage_label}:} & Werfen\\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{spider}\hspace{0.5em}    }{}
-
-
-    \subsection*{Ring, Silber}
-
-    Ein silberner Ring
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.10 kg \\
-        \textbf{\trans{price_label}:} & 10 \\
-        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{cube}\hspace{0.5em}    }{}
-
-
-    \subsection*{Handspiegel}
-
-    Ein einfacher, kleiner Handspiegel
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.30 kg \\
-        \textbf{\trans{price_label}:} & 15 \\
-        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{cube}\hspace{0.5em}    }{}
-
-
-    \subsection*{Goldenes Monokel}
-
-    Ein goldenes Monokel, welches man zum Zweck der guten Sicht vor ein Auge einsetzen kann.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 1.00 kg \\
-        \textbf{\trans{price_label}:} & 150 \\
-        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{dragon}\hspace{0.5em}\faIcon{fire}\hspace{0.5em}    }{}
-
-
-    \subsection*{Früchtekuchen}
-
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.30 kg \\
-        \textbf{\trans{price_label}:} & 10 \\
-        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{cube}\hspace{0.5em}    }{}
-
-
-    \subsection*{Tabakdose}
-
-    Eine Dose um darin Tabak aufzubewaren.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.30 kg \\
-        \textbf{\trans{price_label}:} & 20 \\
-        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{plane}\hspace{0.5em}\faIcon{microchip}\hspace{0.5em}    }{}
-
-
-    \subsection*{Goldene Taschenuhr}
-
-    Eine goldene Taschenuhr an einer Kette.
+    Eine gebundene, alte Ausgabe einer heiligen Schrift.
 
     \begin{tabular}{@{}ll@{}}
         \textbf{\trans{weight_label}:} & 1.00 kg \\
@@ -1760,67 +1662,16 @@ Wird es gegen Untote, Vampire oder Werwölfe verwendet, so verursacht es 1W6 Tre
 
     \wbif{phasesix}{
         \vspace{3mm}
-\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{plane}\hspace{0.5em}\faIcon{microchip}\hspace{0.5em}    }{}
+\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{plane}\hspace{0.5em}\faIcon{microchip}\hspace{0.5em}    }{}
 
 
-    \subsection*{Kruzifix}
+    \subsection*{Brille}
 
-    Ein christliches Kreuz (optional mit Jesus dran genagelt), welches man in einer Hand halten kann.
-
-Wird es in Sichtweite eines Vampirs gebracht, muss der Vampir einen Resistenz Wurf machen. Misslingt der Wurf, so hat dieser in der folgenden Kampfrunde keine Aktionen.
+    Eine Brille, hoffentlich auf deine Sehstärke abgestimmt.
 
     \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.30 kg \\
-        \textbf{\trans{price_label}:} & 10 \\
-        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{spider}\hspace{0.5em}    }{}
-
-
-    \subsection*{Phiole Regenbogenblut von Gargath}
-
-    Eine Phiole voller regenbogenfarbenem Blut von Gargath, dem Wächter des ersten Kreises im verzauberten Wald von Mare.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 1.00 kg \\
-        \textbf{\trans{price_label}:} & 1000 \\
-        \textbf{\trans{rarity_label}:} & Legendär \\
-        \textbf{\trans{concealment_label}:} & 1 \\
-        \textbf{\trans{charges_label}:} & 1\\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{fire}\hspace{0.5em}    }{}
-
-
-    \subsection*{Stoffpuppe}
-
-    Eine einfache Stoffpuppe.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.30 kg \\
-        \textbf{\trans{price_label}:} & 10 \\
-        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{cube}\hspace{0.5em}    }{}
-
-
-    \subsection*{Märchenbuch}
-
-    Ein Buch mit Märchen.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 1.00 kg \\
-        \textbf{\trans{price_label}:} & 10 \\
+        \textbf{\trans{weight_label}:} & 0.40 kg \\
+        \textbf{\trans{price_label}:} & 80 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
     \end{tabular}
@@ -1847,69 +1698,6 @@ Wird es in Sichtweite eines Vampirs gebracht, muss der Vampir einen Resistenz Wu
 \faIcon{fire}\hspace{0.5em}    }{}
 
 
-    \subsection*{Heilige Schrift}
-
-    Eine gebundene, alte Ausgabe einer heiligen Schrift.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 1.00 kg \\
-        \textbf{\trans{price_label}:} & 100 \\
-        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{plane}\hspace{0.5em}\faIcon{microchip}\hspace{0.5em}    }{}
-
-
-    \subsection*{Taschenuhr}
-
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.08 kg \\
-        \textbf{\trans{price_label}:} & 150 \\
-        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{plane}\hspace{0.5em}\faIcon{microchip}\hspace{0.5em}    }{}
-
-
-    \subsection*{Ring, Gold}
-
-    Ein goldener Ring.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.10 kg \\
-        \textbf{\trans{price_label}:} & 60 \\
-        \textbf{\trans{rarity_label}:} & Außergewöhnlich \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{cube}\hspace{0.5em}    }{}
-
-
-    \subsection*{Brille}
-
-    Eine Brille, hoffentlich auf deine Sehstärke abgestimmt.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.40 kg \\
-        \textbf{\trans{price_label}:} & 80 \\
-        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{cube}\hspace{0.5em}    }{}
-
-
     \subsection*{Jonglierbälle}
 
     Entwerder du kannst es, oder du kannst es nicht.
@@ -1926,22 +1714,55 @@ Wird es in Sichtweite eines Vampirs gebracht, muss der Vampir einen Resistenz Wu
 \faIcon{cube}\hspace{0.5em}    }{}
 
 
-    \subsection*{Arlingtonstein}
+    \subsection*{Jade Statue}
 
-    Ein Faustgroßer Obsidianstein mit einer flachen Vorderseite, auf der seltsame altertümliche Symbole manchmal glühend zu sehen sind. Werden die Worte in der alten Schrift gesprochen, kann ein altes oder höllisches Wesen beschworen werden.
+    Eine magische Statue eines glatzköpfigen Mannes mit leuchtenden Augen. Bringt man mehrere dieser Statuen zusammen, so wird man in eine seltsame, außerirdisch wirkende Stadt mit hohen Gebäuden und rötlichem Dunst in der Luft teleportert.
 
     \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.10 kg \\
-        \textbf{\trans{price_label}:} & 1 \\
-        \textbf{\trans{rarity_label}:} & Einmalig \\
+        \textbf{\trans{weight_label}:} & 1.00 kg \\
+        \textbf{\trans{price_label}:} & 10 \\
+        \textbf{\trans{rarity_label}:} & Selten \\
         \textbf{\trans{concealment_label}:} & 0 \\
-        \textbf{\trans{usage_label}:} & Älteres Wissen\\
-        \textbf{\trans{combat_usable_label}:} & \trans{yes_label}\\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{fire}\hspace{0.5em}    }{}
+
+
+    \subsection*{Weihwasserflasche}
+
+    Eine Flasche voller Weihwasser.
+
+Wird es gegen Untote, Vampire oder Werwölfe verwendet, so verursacht es 1W6 Treffer.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 1.00 kg \\
+        \textbf{\trans{price_label}:} & 20 \\
+        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+        \textbf{\trans{usage_label}:} & Werfen\\
     \end{tabular}
 
     \wbif{phasesix}{
         \vspace{3mm}
 \faIcon{spider}\hspace{0.5em}    }{}
+
+
+    \subsection*{Handspiegel}
+
+    Ein einfacher, kleiner Handspiegel
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.30 kg \\
+        \textbf{\trans{price_label}:} & 15 \\
+        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{cube}\hspace{0.5em}    }{}
 
 
     \subsection*{Kaugummi}
@@ -1957,22 +1778,6 @@ Wird es in Sichtweite eines Vampirs gebracht, muss der Vampir einen Resistenz Wu
     \wbif{phasesix}{
         \vspace{3mm}
 \faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}    }{}
-
-
-    \subsection*{Sternenstaub}
-
-    Seltsamer, roter bis regenbogenfarbener Staub einer fremden außerirdischen Stadt. Beim Konsum treten bemerkenswerte Zuwächse an Schnelligkeit und Geschick auf. Nebenwirkungen sind unbekannt.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 1.00 kg \\
-        \textbf{\trans{price_label}:} & 10 \\
-        \textbf{\trans{rarity_label}:} & Selten \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{fire}\hspace{0.5em}    }{}
 
 
     \subsection*{Geisterfalle}
@@ -1991,39 +1796,6 @@ Wird es in Sichtweite eines Vampirs gebracht, muss der Vampir einen Resistenz Wu
     \wbif{phasesix}{
         \vspace{3mm}
 \faIcon{spider}\hspace{0.5em}    }{}
-
-
-    \subsection*{Ouija Board}
-
-    Das Ouija wird von Anhängern des Spiritismus als Hilfsmittel zur Kontaktaufnahme mit Geistern angesehen.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 1.00 kg \\
-        \textbf{\trans{price_label}:} & 200 \\
-        \textbf{\trans{rarity_label}:} & Außergewöhnlich \\
-        \textbf{\trans{concealment_label}:} & 1 \\
-        \textbf{\trans{usage_label}:} & Empathie\\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{spider}\hspace{0.5em}    }{}
-
-
-    \subsection*{Jade Statue}
-
-    Eine magische Statue eines glatzköpfigen Mannes mit leuchtenden Augen. Bringt man mehrere dieser Statuen zusammen, so wird man in eine seltsame, außerirdisch wirkende Stadt mit hohen Gebäuden und rötlichem Dunst in der Luft teleportert.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 1.00 kg \\
-        \textbf{\trans{price_label}:} & 10 \\
-        \textbf{\trans{rarity_label}:} & Selten \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{fire}\hspace{0.5em}    }{}
 
 
     \subsection*{Szepter des Lichts}
@@ -2057,6 +1829,187 @@ Wird es in Sichtweite eines Vampirs gebracht, muss der Vampir einen Resistenz Wu
 \faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}    }{}
 
 
+    \subsection*{Ring, Silber}
+
+    Ein silberner Ring
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.10 kg \\
+        \textbf{\trans{price_label}:} & 10 \\
+        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{cube}\hspace{0.5em}    }{}
+
+
+    \subsection*{Goldene Taschenuhr}
+
+    Eine goldene Taschenuhr an einer Kette.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 1.00 kg \\
+        \textbf{\trans{price_label}:} & 100 \\
+        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{plane}\hspace{0.5em}\faIcon{microchip}\hspace{0.5em}    }{}
+
+
+    \subsection*{Taschenuhr}
+
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.08 kg \\
+        \textbf{\trans{price_label}:} & 150 \\
+        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{plane}\hspace{0.5em}\faIcon{microchip}\hspace{0.5em}    }{}
+
+
+    \subsection*{Märchenbuch}
+
+    Ein Buch mit Märchen.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 1.00 kg \\
+        \textbf{\trans{price_label}:} & 10 \\
+        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{cube}\hspace{0.5em}    }{}
+
+
+    \subsection*{Tabakdose}
+
+    Eine Dose um darin Tabak aufzubewaren.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.30 kg \\
+        \textbf{\trans{price_label}:} & 20 \\
+        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{plane}\hspace{0.5em}\faIcon{microchip}\hspace{0.5em}    }{}
+
+
+    \subsection*{Phiole Regenbogenblut von Gargath}
+
+    Eine Phiole voller regenbogenfarbenem Blut von Gargath, dem Wächter des ersten Kreises im verzauberten Wald von Mare.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 1.00 kg \\
+        \textbf{\trans{price_label}:} & 1000 \\
+        \textbf{\trans{rarity_label}:} & Legendär \\
+        \textbf{\trans{concealment_label}:} & 1 \\
+        \textbf{\trans{charges_label}:} & 1\\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{fire}\hspace{0.5em}    }{}
+
+
+    \subsection*{Ouija Board}
+
+    Das Ouija wird von Anhängern des Spiritismus als Hilfsmittel zur Kontaktaufnahme mit Geistern angesehen.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 1.00 kg \\
+        \textbf{\trans{price_label}:} & 200 \\
+        \textbf{\trans{rarity_label}:} & Außergewöhnlich \\
+        \textbf{\trans{concealment_label}:} & 1 \\
+        \textbf{\trans{usage_label}:} & Empathie\\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{spider}\hspace{0.5em}    }{}
+
+
+    \subsection*{Sternenstaub}
+
+    Seltsamer, roter bis regenbogenfarbener Staub einer fremden außerirdischen Stadt. Beim Konsum treten bemerkenswerte Zuwächse an Schnelligkeit und Geschick auf. Nebenwirkungen sind unbekannt.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 1.00 kg \\
+        \textbf{\trans{price_label}:} & 10 \\
+        \textbf{\trans{rarity_label}:} & Selten \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{fire}\hspace{0.5em}    }{}
+
+
+    \subsection*{Stoffpuppe}
+
+    Eine einfache Stoffpuppe.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.30 kg \\
+        \textbf{\trans{price_label}:} & 10 \\
+        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{cube}\hspace{0.5em}    }{}
+
+
+    \subsection*{Kruzifix}
+
+    Ein christliches Kreuz (optional mit Jesus dran genagelt), welches man in einer Hand halten kann.
+
+Wird es in Sichtweite eines Vampirs gebracht, muss der Vampir einen Resistenz Wurf machen. Misslingt der Wurf, so hat dieser in der folgenden Kampfrunde keine Aktionen.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.30 kg \\
+        \textbf{\trans{price_label}:} & 10 \\
+        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{spider}\hspace{0.5em}    }{}
+
+
+    \subsection*{Arlingtonstein}
+
+    Ein Faustgroßer Obsidianstein mit einer flachen Vorderseite, auf der seltsame altertümliche Symbole manchmal glühend zu sehen sind. Werden die Worte in der alten Schrift gesprochen, kann ein altes oder höllisches Wesen beschworen werden.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.10 kg \\
+        \textbf{\trans{price_label}:} & 1 \\
+        \textbf{\trans{rarity_label}:} & Einmalig \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+        \textbf{\trans{usage_label}:} & Älteres Wissen (Empathie)\\
+        \textbf{\trans{combat_usable_label}:} & \trans{yes_label}\\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{spider}\hspace{0.5em}    }{}
+
+
     \subsection*{Haarnadel}
 
     Kann auch als einfacher Dietrich und Stichwerkzeug dienen.
@@ -2066,7 +2019,7 @@ Wird es in Sichtweite eines Vampirs gebracht, muss der Vampir einen Resistenz Wu
         \textbf{\trans{price_label}:} & 19 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
-        \textbf{\trans{usage_label}:} & Schlossknacken\\
+        \textbf{\trans{usage_label}:} & Schlossknacken (Mechanik)\\
         \textbf{\trans{combat_usable_label}:} & \trans{yes_label}\\
     \end{tabular}
 
@@ -2075,8 +2028,72 @@ Wird es in Sichtweite eines Vampirs gebracht, muss der Vampir einen Resistenz Wu
 \faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{plane}\hspace{0.5em}\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}    }{}
 
 
+    \subsection*{Früchtekuchen}
+
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.30 kg \\
+        \textbf{\trans{price_label}:} & 10 \\
+        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{cube}\hspace{0.5em}    }{}
+
+
+    \subsection*{Goldenes Monokel}
+
+    Ein goldenes Monokel, welches man zum Zweck der guten Sicht vor ein Auge einsetzen kann.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 1.00 kg \\
+        \textbf{\trans{price_label}:} & 150 \\
+        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{dragon}\hspace{0.5em}\faIcon{fire}\hspace{0.5em}    }{}
+
+
+    \subsection*{Ring, Gold}
+
+    Ein goldener Ring.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.10 kg \\
+        \textbf{\trans{price_label}:} & 60 \\
+        \textbf{\trans{rarity_label}:} & Außergewöhnlich \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{cube}\hspace{0.5em}    }{}
+
+
     \section{Zutaten}
 
+
+
+    \subsection*{Kräutermischung}
+
+    Eine leckere Kräutermischung um Essen zu verfeinern.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.10 kg \\
+        \textbf{\trans{price_label}:} & 5 \\
+        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+        \textbf{\trans{charges_label}:} & 10\\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{cube}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
 
 
     \subsection*{Ammoniak}
@@ -2097,6 +2114,24 @@ Die Substanz ist als toxisch eingestuft. In hoher Konzentration wirken Ammoniakd
     \wbif{phasesix}{
         \vspace{3mm}
 \faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{plane}\hspace{0.5em}\faIcon{microchip}\hspace{0.5em}\faIcon{space-shuttle}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}\faIcon{spider}\hspace{0.5em}    }{}
+
+
+    \subsection*{Calciumchlorid}
+
+    Bei Calciumchlorid handelt es sich um eine Verbindung aus Calcium und Chlor mit der Formel CaCl\_2.
+
+Chemisch gesehen befindet sich das Calcium darin in der Oxidationsstufe +2 und das Chlor in der Stufe -1. Man findet diesen Stoff in der Natur vor allem in Salzsolen gelöst. Wenn Calciumchlorid Wasser bindet und fest wird, entstehen daraus sehr seltene Minerale: Das Dihydrat wird als Sinjarit bezeichnet, während das Hexahydrat unter dem Namen Antarcticit bekannt ist. Man kann es jedoch auch einfach online bestellen.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 1.00 kg \\
+        \textbf{\trans{price_label}:} & 50 \\
+        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{plane}\hspace{0.5em}\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}\faIcon{spider}\hspace{0.5em}    }{}
 
 
     \subsection*{Worse than life}
@@ -2132,22 +2167,20 @@ Die Substanz ist als toxisch eingestuft. In hoher Konzentration wirken Ammoniakd
 \faIcon{cube}\hspace{0.5em}    }{}
 
 
-    \subsection*{Calciumchlorid}
+    \subsection*{Goldnugget}
 
-    Bei Calciumchlorid handelt es sich um eine Verbindung aus Calcium und Chlor mit der Formel CaCl\_2.
-
-Chemisch gesehen befindet sich das Calcium darin in der Oxidationsstufe +2 und das Chlor in der Stufe -1. Man findet diesen Stoff in der Natur vor allem in Salzsolen gelöst. Wenn Calciumchlorid Wasser bindet und fest wird, entstehen daraus sehr seltene Minerale: Das Dihydrat wird als Sinjarit bezeichnet, während das Hexahydrat unter dem Namen Antarcticit bekannt ist. Man kann es jedoch auch einfach online bestellen.
+    Ein kleines Stück unverarbeitetes Gold, etwa 5 Gramm.
 
     \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 1.00 kg \\
-        \textbf{\trans{price_label}:} & 50 \\
+        \textbf{\trans{weight_label}:} & 0.05 kg \\
+        \textbf{\trans{price_label}:} & 300 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
     \end{tabular}
 
     \wbif{phasesix}{
         \vspace{3mm}
-\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{plane}\hspace{0.5em}\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}\faIcon{spider}\hspace{0.5em}    }{}
+\faIcon{cube}\hspace{0.5em}    }{}
 
 
     \subsection*{Schlafmohn (Papaver somniferum)}
@@ -2168,39 +2201,6 @@ Das Besondere am Schlafmohn ist, dass fast alle Teile der Pflanze betäubende Wi
     \wbif{phasesix}{
         \vspace{3mm}
 \faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{plane}\hspace{0.5em}\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}\faIcon{spider}\hspace{0.5em}    }{}
-
-
-    \subsection*{Kräutermischung}
-
-    Eine leckere Kräutermischung um Essen zu verfeinern.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.10 kg \\
-        \textbf{\trans{price_label}:} & 5 \\
-        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-        \textbf{\trans{charges_label}:} & 10\\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{cube}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
-
-
-    \subsection*{Goldnugget}
-
-    Ein kleines Stück unverarbeitetes Gold, etwa 5 Gramm.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.05 kg \\
-        \textbf{\trans{price_label}:} & 300 \\
-        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{cube}\hspace{0.5em}    }{}
 
 
     \section{Musikinstrumente}
