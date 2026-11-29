@@ -3,6 +3,7 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
+import glob
 import json
 import os
 import re
@@ -594,7 +595,9 @@ def render_appendix():
         environment.filters["fa_icon"] = fa_icon
         environment.filters["value"] = latex_value
         template = environment.get_template(template)
-        return template.render(categories=data, world=world, language=language)
+        return template.render(
+            categories=data, world=world, language=language, ext_icons=ext_icons
+        )
 
     jobs = [
         (obj, language, world)
@@ -602,6 +605,24 @@ def render_appendix():
         for language in ["en", "de"]
         for world in APPENDIX_WORLDS.get(obj, ALL_WORLDS)
     ]
+
+    # Some dumps (foes) list extensions by identifier only. Collect the icons
+    # from the dumps that carry full extension dicts.
+    ext_icons = {}
+
+    def collect_icons(node):
+        if isinstance(node, dict):
+            if "identifier" in node and "icon" in node:
+                ext_icons.setdefault(node["identifier"], node["icon"])
+            for value in node.values():
+                collect_icons(value)
+        elif isinstance(node, list):
+            for value in node:
+                collect_icons(value)
+
+    for path in glob.glob("appendix/json/*.json"):
+        with open(path) as f:
+            collect_icons(json.load(f))
 
     def render_job(job, report):
         obj, language, world = job

@@ -1,3 +1,4 @@
+<% from "appendix/templates/_macros.tex" import extension_icons %>
 \worldchapter{\trans{spell_modifications_title}}{appendix-spellmodifications}
 \label{ch:appendix-spellmodifications}
 
@@ -46,6 +47,8 @@
         \textbf{\trans{shape_label}:} << modifier.shape_change.name >> << modifier.shape_change.value >>\\
       <% endif %>
     <% endfor %>
+
+    \wbif{phasesix}{\par<< extension_icons(object.extensions, ext_icons)|trim >>}{}
 
     <% endfor %>
     <% endif %>

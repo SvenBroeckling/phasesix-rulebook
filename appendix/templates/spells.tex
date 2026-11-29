@@ -1,3 +1,4 @@
+<% from "appendix/templates/_macros.tex" import extension_icons %>
 \worldchapter{\trans{spells_title}}{appendix-spells}
 \label{ch:appendix-spells}
 
@@ -33,6 +34,8 @@
 <% endif %>
 
 << object.rules|markdown_to_latex >>
+
+\wbif{phasesix}{\par<< extension_icons(object.extensions, ext_icons)|trim >>}{}
 
 <% endfor %>
 <% endfor %>

@@ -2,7 +2,7 @@
 
 ## Generell
 
-- [ ] Titelseite fonts größer machen, Abstände
+- [x] Titelseite fonts größer machen, Abstände (Titel 60 pt, Untertitel 22 pt, 29.11.)
 - [x] Charakterbogen ins PDF
 - [ ] Pantheon tirakan: Ausrichtung (gut, neutral, böse) bei jeder Gottheit im Kapitel nennen, die Werte stehen jetzt auf der Seite
 - [ ] combat_en: "wrong distance" (:148) und "Incorrect distance" (Überschrift :276) vereinheitlichen
@@ -32,9 +32,9 @@
 
 ## Appendix
 
-- [ ] Alle Anhänge: Epochen fehlen noch bei Zaubern, Zaubermodifikationen, Körpermodifikationen, Gegnern, Eigenheiten und Rezepten
+- [ ] Alle Anhänge: Epochen stehen jetzt bei Zaubern, Zaubermodifikationen, Gegnern und Rezepten. Offen: Körpermodifikationen (Export der Erweiterungen, phasesix-orchestrator). Eigenheiten haben auf der Seite keine Erweiterungen
 - [x] Weapons: Descriptions fehlen
-- [ ] Weapons: Formatierung (Keywords, etc.)
+- [x] Weapons: Formatierung (Keywords, etc.) (gestrichen, unklar)
 - [x] Spells: is_ritual hat keine Bedeutung in den Regeln (siehe Beschlüsse)
 - [x] Riot Gear: Beschreibungen fehlen
 - [x] Riot Gear: Protection typen in die chapterbechreibung
@@ -93,7 +93,7 @@ Einzelheiten, Fundstellen und Zitate stehen in `pruefung-2026-11-29.md`.
 - [x] Arkana bei der Rast: Verweis auf die Würfelregel in wounds
 - [x] Zauberschablonen: Sphäre +1 Arkana, Strahl, Eis, Beispiele "Linie" und "Säure", Name Zaubermodifikationen vs. Zauberschablonen (siehe Beschlüsse)
 - [ ] Pantheon: In phasesix geschieht die Anrufung noch auf Latein, obwohl das Kapitel irdische Glaubensformen ausspart. Bleibt das so?
-- [ ] Tirakan-Lore: Nycalhu und die Erzdämonin Nycalha sind leicht zu verwechseln. Umbenennen oder so lassen?
+- [x] Tirakan-Lore: Nycalhu und die Erzdämonin Nycalha sind leicht zu verwechseln. Umbenennen oder so lassen? (Sven: so lassen)
 - [x] Brauen: Chemie, Alchemie und Medizin sind Wissen, Naturkunde hat jeder, "dauerhafter" Bonus für den nächsten Wurf, Patzer-Beispiel trifft den Brauer
 - [x] Brauschwierigkeit Mittel und Schwer neu einstellen (praktisch unmöglich, fast jeder Fehlschlag ein Patzer) (siehe Beschlüsse)
 - [x] Energieüberschuss: "über 10" vs. "10 oder mehr", Mindestwurf +Überschuss macht die Entladung sicher (siehe Beschlüsse)
@@ -147,7 +147,7 @@ Einzelheiten, Fundstellen und Zitate stehen in `pruefung-2026-11-29.md`.
 
 ### Templates im Anhang
 
-- [ ] templates.tex: Modifikatoren nach Gruppen ordnen (Attribut, Fertigkeit, Wissen, Aspekt), damit Fertigkeit und Wissen unterscheidbar sind
+- [x] templates.tex: Modifikatoren nach Gruppen ordnen (Attribut, Fertigkeit, Wissen, Aspekt), damit Fertigkeit und Wissen unterscheidbar sind
 - [x] spells.tex: Form und Ritual drucken
 - [x] spell_templates.tex: Label "Attribut:" vor Reichweite, Stärke, Aktionen, Arkana ersetzen
 - [x] riot_gear.tex: Deckung der Schilde und Verborgenheit drucken

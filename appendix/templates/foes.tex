@@ -1,3 +1,4 @@
+<% from "appendix/templates/_macros.tex" import extension_icons %>
 \worldchapter{\trans{foes_title}}{appendix-foes}
 \label{ch:appendix-foes}
 
@@ -151,6 +152,7 @@
 \foeaction{<< action.name|markdown_to_latex >>}{<< action.skill >>}{<< action.effect|markdown_to_latex >>}
 <% endfor %>
 <% endif %>
+\wbif{phasesix}{\par<< extension_icons(object.extensions, ext_icons)|trim >>}{}
 \end{foe}
 
 <% endfor %>

@@ -1,7 +1,17 @@
 <# Shared Jinja macros for the appendix templates. Not rendered on its own (not in APPENDIX_OBJECTS). #>
 <% macro modifier_rows(modifiers) %>
-<% for cat in modifiers.items() %>
-<% if cat.0 != "knowledge_skills" %>
+<% set groups = [] %>
+<% for key in ["attributes", "skills", "knowledge", "aspects", "spell_origins"] %>
+<% if modifiers[key] %><% set _ = groups.append(key) %><% endif %>
+<% endfor %>
+<% for key in modifiers.keys() %>
+<% if key not in groups and key != "knowledge_skills" and modifiers[key] %><% set _ = groups.append(key) %><% endif %>
+<% endfor %>
+<% for group in groups %>
+<% set cat = (group, modifiers[group]) %>
+<% if groups|length > 1 and group != "spell_origins" %>
+    \multicolumn{2}{@{}l}{\textit{\trans{modifier_group_<< group >>}}}\\
+<% endif %>
 <% for modifier in cat.1.items() %>
 <% if cat.0 == "spell_origins" %>
     \textbf{\trans{spell_origin_label}} & << modifier.0 >>\\
@@ -11,8 +21,11 @@
     \textbf{<< modifier.0 >>} & << modifier.1|value >>\\
 <% endif %>
 <% endfor %>
-<% endif %>
 <% endfor %>
+<% endmacro %>
+
+<% macro extension_icons(extensions, ext_icons) %>
+<% for ext in extensions %><% set icon = ext.icon if ext is mapping else ext_icons.get(ext) %><% if icon is string and icon != "9" %>\faIcon{<< icon|fa_icon >>}\hspace{0.5em}<% endif %><% endfor %>
 <% endmacro %>
 
 <% macro lineage_rows(lineage, world) %>

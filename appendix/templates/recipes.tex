@@ -1,3 +1,4 @@
+<% from "appendix/templates/_macros.tex" import extension_icons %>
 \worldchapter{\trans{recipes_title}}{brewing}
 \label{ch:appendix-recipes}
 
@@ -40,6 +41,8 @@
         <% endfor %>
     \end{denseitemize}
     <% endif %>
+
+    \wbif{phasesix}{\par<< extension_icons(object.extensions, ext_icons)|trim >>}{}
 
     <% endfor %>
     <% endif %>

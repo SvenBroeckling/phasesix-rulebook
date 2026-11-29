@@ -8,15 +8,15 @@
         \fill[black, opacity=0.4] (current page.south west) rectangle (current page.north east);
 
         % Title position (slightly higher for better balance)
-        \coordinate (titlepos) at ([yshift=-5.5cm]current page.north);
+        \coordinate (titlepos) at ([yshift=-5.2cm]current page.north);
 
         % Soft shadow for the title (discrete offsets)
         \foreach \xshift/\yshift in {-1pt/-1pt, -1pt/1pt, 1pt/-1pt, 1pt/1pt} {
             \node(titletext)[
                 text=black!80,
                 opacity=0.5,
-                font=\titlefont\bfseries\fontsize{44}{50}\selectfont,
-                text width=0.85\textwidth,
+                font=\titlefont\bfseries\fontsize{60}{66}\selectfont,
+                text width=0.95\textwidth,
                 align=center
             ] at ([xshift=\xshift, yshift=\yshift]titlepos) {\trans{book_title}};
         }
@@ -24,26 +24,26 @@
         % Main title
         \node[
             text=white,
-            font=\titlefont\bfseries\fontsize{44}{50}\selectfont,
-            text width=0.85\textwidth,
+            font=\titlefont\bfseries\fontsize{60}{66}\selectfont,
+            text width=0.95\textwidth,
             align=center
         ] at (titlepos) {\trans{book_title}};
 
         % Delicate ornament under the title
         \begin{scope}[white, line width=0.8pt]
-            \coordinate (linecenter) at ([yshift=-1.0cm]titletext.south);
-            \draw ($(linecenter) + (-10em,0)$) -- ($(linecenter) + (-1.5em,0)$);
-            \draw ($(linecenter) + (10em,0)$) -- ($(linecenter) + (1.5em,0)$);
+            \coordinate (linecenter) at ([yshift=-1.3cm]titletext.south);
+            \draw ($(linecenter) + (-12em,0)$) -- ($(linecenter) + (-1.5em,0)$);
+            \draw ($(linecenter) + (12em,0)$) -- ($(linecenter) + (1.5em,0)$);
             \node[rotate=45, draw, inner sep=2.5pt] at (linecenter) {};
         \end{scope}
 
         % Subtitle positioned relative to ornament
         \node[
             text=white,
-            font=\titlefont\Large\itshape,
-            text width=0.7\textwidth,
+            font=\titlefont\fontsize{22}{28}\selectfont\itshape,
+            text width=1.1\textwidth,
             align=center
-        ] at ([yshift=-1.8cm]linecenter) {\trans{book_subtitle}};
+        ] at ([yshift=-2.2cm]linecenter) {\trans{book_subtitle}};
 
         % Optional author (kept for future use)
         %\node[
