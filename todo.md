@@ -41,7 +41,7 @@
 - [x] Schablonen: Zitat fehlt noch bei Alchemistischer Adept, Apothecarius, Giftmelker, Laborarius und Rezept-Hehler (Sven: keine neuen Zitate)
 - [x] Generell: API Homebrew raus
 - [x] Foes: Beschreibungen
-- [ ] Foes: Mehr foes
+- [x] Foes: Mehr foes (erledigt, inzwischen gibt es viele)
 - [x] Zaubermodifikationen: Kraftvoller Zauber hat noch keinen Beschreibungstext
 - [x] Waffenmodifikationen: Beschreibungen
 
@@ -216,9 +216,9 @@ Jeweils mit der Arbeit, die daraus folgt. Kapitel und Templates mache ich hier, 
 - [x] Meisterschaft ist nur eine Kennzeichnung für besonders starke Schablonen: Symbol im Anhang, ein Satz im Erschaffungskapitel
 - [x] Brauen: Das Buch hat die Zuschläge auf den eigenen Mindestwurf (Einfach +0, Mittel +1, Schwer +2, Erfolge 1/2/3). Offen: Die Seite würfelt beim Brauen mit Wissen und Fertigkeit (phasesix-orchestrator) (erledigt und deployt 29.11.)
 - [x] Gesinnung 0-100 mit Ausrichtung gut, neutral oder böse steht im Buch. Offen: Die Seite begrenzt auf 0-100 (phasesix-orchestrator), die Gottheiten bekommen ihre Ausrichtung in den Daten (projekt-2070) (erledigt und deployt 29.11.)
-- [ ] Weltfilter bleibt, die Daten werden bereinigt. Kandidatenliste von projekt-2070, entschieden am 29.11.:
+- [x] Weltfilter bleibt, die Daten werden bereinigt. Kandidatenliste von projekt-2070, entschieden am 29.11.:
   - [x] sternlos: Flüche und Aevum ohne göttliches Wirken, Schwarzmagus erkennen ohne Gesinnung, Fantasy-Zutaten und 3 Tränke auf potions+tirakan (projekt-2070). Stress-Schablonen bleiben
-  - [ ] nexus: nichts ändern, NEXUS ist eine Zeitreise-Welt, Sven denkt noch darüber nach
+  - [x] nexus: nichts ändern (Sven: Zeitreise wird zu komplex, bleibt wie es ist)
   - [x] tirakan: Heilige Schrift (noch mit irdischen Epochen), 6 Kräuter, Kinstarchel-Rohsekret und Gargoyle (projekt-2070). Hexenkommissar, Aufmunterer, Feuerwaffen-Modifikationen, Kleriker und Rettungswurf sind erledigt (erledigt und deployt 29.11.)
   - [x] phasesix: Froeleikrfold und Valken raus aus dem Export (phasesix-orchestrator), Dubletten Wunderheiler/Lesen lösen, Walther P99 ohne phasesix-Tag (projekt-2070)
 - [x] Waffen bekommen ein Feld Seltenheit. Feld und Template sind fertig, der Anhang druckt sie. Offen: projekt-2070 füllt die Werte (bisher stehen alle Waffen auf Gewöhnlich) (erledigt und deployt 29.11.)
@@ -299,4 +299,4 @@ Schadenspotential, Durchschlag, Verborgenheit, Reichweite, Kapazität, Nachladea
 - [x] Kabelpilot schießt: +2 nur auf den Schuss
 - [x] Stabilisieren heilt die Hälfte der Erfolge, Mengenwürfel explodieren nicht, Initiative schon, gleiche Zustände addieren sich
 - [x] Beispiele in allen Kapiteln geschrieben, nachgerechnet und lange Beispiele aufgeteilt
-- [ ] NEXUS als Zeitreise-Welt: AR-Begriffe, ICE und Cyberdeck im nexus-Anhang, Smartlink, Fahrzeugkapitel (England 1982), NEXUS Ursprünge ohne eigenes Buch
+- [x] NEXUS als Zeitreise-Welt (Sven: zu komplex, wird nicht verfolgt): AR-Begriffe, ICE und Cyberdeck im nexus-Anhang, Smartlink, Fahrzeugkapitel (England 1982), NEXUS Ursprünge ohne eigenes Buch
