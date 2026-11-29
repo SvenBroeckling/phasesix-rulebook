@@ -15,7 +15,7 @@
         4 & motorcycle, sports car, helicopter, camera drone \\
         5 & racing bike, speedboat, combat drone, maglev train \\
         6 & jet aircraft \\}
-    \gdef\vehknowledge{Every aircraft, helicopters included, also requires the knowledge \textit{Aeronautics}, and every watercraft down to a rowing boat or raft requires \textit{Seafaring}.}
+    \gdef\vehknowledge{Steering an aircraft, including a helicopter or a flying drone, requires the knowledge \textit{Aeronautics} (Driving), and steering a watercraft, down to a rowing boat or raft, requires \textit{Seafaring} (Driving).}
     \gdef\vehfuel{electricity, diesel or hydrogen}
     \gdef\vehnofuel{Rowing boats, canoes and rafts have no gauge, as they run on muscle power.}
     \gdef\vehlargetitle{Large vehicles}
@@ -33,7 +33,7 @@
         3 & small car, off-road vehicle, van \\
         4 & saloon, motorbike, helicopter \\
         5 & speedboat, combat drone \\}
-    \gdef\vehknowledge{Every aircraft, helicopters included, also requires the knowledge \textit{Aeronautics}, and every watercraft down to a rowing boat or raft requires \textit{Seafaring}.}
+    \gdef\vehknowledge{Steering an aircraft, including a helicopter or a flying drone, requires the knowledge \textit{Aeronautics} (Driving), and steering a watercraft, down to a rowing boat or raft, requires \textit{Seafaring} (Driving).}
     \gdef\vehfuel{petrol, diesel or electricity}
     \gdef\vehnofuel{Rowing boats, canoes and rafts have no gauge, as they run on muscle power.}
     \gdef\vehlargetitle{Large vehicles}
@@ -52,7 +52,7 @@
         4 & motorcycle, sports car, helicopter, camera drone \\
         5 & racing bike, speedboat, combat drone, maglev train \\
         6 & jet aircraft, space fighter \\}
-    \gdef\vehknowledge{Every aircraft, helicopters included, also requires the knowledge \textit{Aeronautics}, every watercraft down to a rowing boat or raft requires \textit{Seafaring}, and spaceships require \textit{Astronomy}.}
+    \gdef\vehknowledge{Steering an aircraft, including a helicopter or a flying drone, requires the knowledge \textit{Aeronautics} (Driving), steering a watercraft, down to a rowing boat or raft, requires \textit{Seafaring} (Driving), and steering a spaceship requires \textit{Astronomy}.}
     \gdef\vehfuel{electricity, diesel, hydrogen or fuel for the reactor}
     \gdef\vehnofuel{Carriages, carts, rowing boats and sailing ships have no gauge. Draught animals need fodder, and sails need wind (see \textit{\nameref{sec:vehicles-animals}}).}
     \gdef\vehlargetitle{Large vehicles and spaceships}
@@ -81,7 +81,7 @@ Much like a character, a vehicle has a set of values. In play, handling, speed, 
     \item \textbf{Speed}: the \textit{top speed}, that is, how fast the vehicle can go at most, as a level from 1 to 6 (see below).
     \item \textbf{Structure}: how much the vehicle can take before it becomes a wreck. Structure is the vehicle's equivalent of a character's wounds.
     \item \textbf{Protection}: armour plating and bodywork stop hits like armour does. Protection is a \textit{protection pool} with the same protection types as armour (N, C, F, S and so on) and is written the same way, such as ``N N C''.
-    \item \textbf{Sensors}: the dice the vehicle itself perceives with, for example through cameras or radar.
+    \item \textbf{Sensors}: the dice the vehicle itself perceives with, for example through cameras or radar. Whoever operates the sensors rolls only these dice and does not add their own \textit{Perception}.
     \item \textbf{Autopilot}: the dice the vehicle acts with when nobody is driving. With an autopilot of 0, someone always has to be at the wheel.
     \item \textbf{Seats and cargo}: how many people and how many kilos the vehicle carries.
     \item \textbf{Drive}: what powers the vehicle (\vehdrives). The drive decides what has to be refuelled.
@@ -128,7 +128,7 @@ Whatever machinery changes about the vehicle's values, such as handling $-1$ or 
 \index{Vehicles!driving}\index{Driving}
 \label{sec:vehicles-driving}
 
-Whoever steers a vehicle rolls on \textit{Driving}. The vehicle's \textit{handling} is added or removed as dice, so a nimble vehicle makes even an average driver better. \vehknowledge{} Without that knowledge, the minimum roll is increased by 2.
+Whoever steers a vehicle rolls on \textit{Driving}. The vehicle's \textit{handling} is added or removed as dice, so a nimble vehicle makes even an average driver better. That is all a ground vehicle or a drone on the ground needs. A driver with the knowledge \textit{Vehicles} rolls \textit{Vehicles} (Driving), that is, the value of the knowledge plus \textit{Driving}. Without this knowledge there is no penalty. \vehknowledge{} The driver then rolls the value of the knowledge plus \textit{Driving}, with handling added as usual. Without that knowledge, they roll on \textit{Driving} alone, and the minimum roll is increased by 2. This applies to every roll on \textit{Driving}, manoeuvres and ramming included.
 
 An ordinary drive needs no roll. The driver only rolls when things get difficult, and outside of combat a single roll is enough. Rain, heavy traffic, a narrow old town or a speed that is too high for the road increase the minimum roll.
 
@@ -169,6 +169,16 @@ Every round, each driver rolls on \textit{Driving} on their own turn, with their
 Once pursuer and pursued have both rolled this round, compare their successes. If the pursuer has more successes, they catch up and the distance shrinks by one level. If the pursued has more, the distance grows by one level. On a tie, it stays as it is.
 
 After a chase, every driver who took part gains \textit{Exhausted 1} (see \cref{subsec:condition-exhausted}). The same applies to the driver after a long drive.
+
+\begin{pexample}[Example]
+\wbif{nexus}{In 1982, agent Ana Price flees through Manchester in a saloon, chased by a rider on a motorbike.}{}\wbif{sternlos}{The runner Ana flees through Bielefeld in a saloon, chased by a rider on an electric motorbike Kurier.}{}\wbif{phasesix}{Ana flees in a saloon, chased by a rider on a motorbike.}{} The saloon has handling 0 and top speed 4, the motorbike handling $+2$ and also top speed 4. The GM decides that both are going at a current speed of 3 and that the distance is Near. Ana takes her turn before the rider in every round.
+
+On her first turn, Ana spends one action to raise her current speed to 4. With her second action, she rolls on \textit{Driving}. She has 4 in Driving and is now 1 faster than the motorbike, so she rolls 5 dice and scores 2 successes. The rider also speeds up to 4. She has 3 in Driving and 2 dice for handling, and since both are equally fast, she gets no extra die. With 5 dice she also scores 2 successes, and the distance stays Near.
+\end{pexample}
+
+\begin{pexample}[Example, continued]
+In the second round, the chase leads through a narrow old town, and the GM announces that anyone with a current speed above 3 has the minimum roll increased by 1 there. Ana spends one action to brake to 3 and rolls her 4 dice on 5+. The rider stays at 4 and so gets one extra die, 6 dice in all, but she needs 6+. Ana scores 2 successes and the rider only one, and the distance grows to Far.
+\end{pexample}
 
 \subsection{Manoeuvres}
 \index{Chases!manoeuvres}\index{Manoeuvres}
@@ -249,7 +259,7 @@ Anyone aiming at the passengers attacks them directly. They have the vehicle's c
 \section{Repairs}
 \index{Vehicles!repairs}\index{Repairs}
 
-Anyone handy with tools can get a vehicle going again on the road. A roll on \textit{Mechanics} repairs one structure per success, but on the road at most half of the missing structure. A workshop fixes the rest, and that costs money and time. A successful roll on \textit{Mechanics} with minimum roll +1 fixes one effect from the damage table, such as bent steering.
+Anyone handy with tools can get a vehicle going again on the road. A roll on \textit{Mechanics} repairs one structure per success, but on the road at most half of the missing structure. A workshop fixes the rest, and that costs money and time. A successful roll on \textit{Mechanics} with minimum roll +1 fixes one effect from the damage table, such as bent steering. Repairs are possible in the middle of combat as well, and each roll on \textit{Mechanics} then takes one action.
 
 \section{Fuel}
 \index{Vehicles!fuel}\index{Fuel}
@@ -266,11 +276,21 @@ Not every vehicle needs a driver. If nobody is at the wheel, it acts with its \t
 
 Whoever controls a vehicle remotely by radio or over the network rolls on \textit{Driving} with minimum roll +1, because the images arrive with a delay. The same applies to the drone's sensors and machinery.
 
-\textit{Wire pilots} jack directly into the vehicle through a datajack. The datajack is a body modification (see \cref{ch:appendix-bodymodifications}), and jacking in costs one action, just like jacking out. While jacked in, a wire pilot steers without the remote-control penalty and gets one extra die on \textit{Driving} and likewise on rolls with the sensors and the weapons on the mounts. They also get one extra action on each of their turns, which they may only use for the vehicle, that is, for steering, its weapons or its sensors. The vehicle itself gets no action from this. A wire pilot can only be jacked into one vehicle at a time. Jacking into a second one jacks them out of the first.
+\textit{Wire pilots} jack directly into the vehicle through a datajack. The datajack is a body modification (see \cref{ch:appendix-bodymodifications}), and jacking in costs one action, just like jacking out. While jacked in, a wire pilot steers without the remote-control penalty and gets one extra die on \textit{Driving} and likewise on rolls with the sensors and the weapons on the mounts. They also get one extra action on each of their turns, which they may only use for the vehicle, that is, for steering, its weapons or its sensors. The vehicle itself gets no action from this. If the wire pilot fires the weapons on the mounts, the minimum roll for the shot is increased by 2. Unlike a driver who shoots, their rolls on \textit{Driving} are not affected (see \textit{\nameref{sec:vehicles-combat}}). A wire pilot can only be jacked into one vehicle at a time. Jacking into a second one jacks them out of the first.
 
 The close connection has a price. If the vehicle crashes while the wire pilot is jacked in, they gain \textit{Shocked 2} and also \textit{Exhausted 1} (see \cref{subsec:condition-exhausted}). If the datajack fails, for example because of \wbif{nexus}{a jammer}{ICE} or an energy deficit, the wire pilot is jacked out at once (see \cref{subsec:networked-modifications}).
 
 Remote-controlled vehicles are networked and therefore vulnerable. \wbif{nexus}{A jammer or an EMP grenade disables them.}{ICE can attack and take them over (see \cref{sec:foes-programs}), and a jammer or an EMP grenade disables them.} Drones in the air then land wherever they are.
+
+\begin{pexample}[Example]
+\wbif{nexus}{In 1982, agent Nadia Wells sits in a van at the edge of an airfield in Yorkshire.}{}\wbif{sternlos}{The runner Nadia sits in a van at the edge of the drone port in Herford.}{}\wbif{phasesix}{Nadia sits in a van at the edge of an airfield.}{} Through her datajack she is jacked into a combat drone (handling $+1$, sensors 4) that circles above a warehouse at a current speed of 3. On each of her turns, Nadia has her 2 actions plus a third one that she may only use for the drone.
+
+With this third action she steers the drone at low altitude between two silos, and the GM asks for a roll on \textit{Driving}. The drone flies, so Nadia rolls on the knowledge \textit{Aeronautics} (Driving). She has 3 in Driving and Aeronautics +2, plus 1 die for handling and 1 die for being jacked in. So she rolls 7 dice, and on 5+, because as a wire pilot she does not suffer the remote-control minimum roll +1. With one of her own actions she then uses the drone's sensors to look for guards and rolls the 4 sensor dice and one extra die, so 5 dice on 5+. She needs her second own action in the van to shut the rear door.
+\end{pexample}
+
+\begin{pexample}[Example, continued]
+Shortly afterwards, the guards shoot the drone down, and its structure drops to 0. Since the drone is in flight at that moment, it crashes. It has no occupants, so nobody takes hits, but Nadia is jacked in and gains \textit{Shocked 2} and \textit{Exhausted 1}. She now has 2 dice fewer on every roll, and 3 fewer on Physis attributes, attacks and physical skills.
+\end{pexample}
 
 \section{\vehlargetitle}
 \index{Vehicles!large}\index{Stations}\wbif{phasesix}{\index{Spaceships}}{}
@@ -279,10 +299,33 @@ Remote-controlled vehicles are networked and therefore vulnerable. \wbif{nexus}{
 In a large vehicle, one person cannot do everything at once. Large vehicles therefore have stations: helm, gunnery, engineering and sensors. At each station, one character acts for the vehicle with their own actions, so everyone in the group has something to do.
 \begin{itemize}
     \item \textbf{Helm}: driving, chases and manoeuvres.
-    \item \textbf{Gunnery}: shooting with the weapons on the mounts.
+    \item \textbf{Gunnery}: shooting with the weapons on the mounts. While the vehicle is moving, the gunner has the same increased minimum roll as passengers who shoot (see \textit{\nameref{sec:vehicles-combat}}).
     \item \textbf{Engineering}: rolls on \textit{Mechanics}. \vehengineering
-    \item \textbf{Sensors}: perception with the sensor dice. On a success, the guns get one extra die this round.
+    \item \textbf{Sensors}: a roll with the vehicle's sensor dice only, without the character's \textit{Perception}. On a success, the guns get one extra die this round.
 \end{itemize}
+
+\wbif{phasesix}{
+\begin{pexample}[Example]
+The group fights a frigate with an ironclad (top speed 3, structure 90, sensors 2). The ironclad is going at a current speed of 3 and has 51 structure left. Wiebke is at the helm, Tomas at the sensors, Jale at one of the two chase guns and Dov in engineering.
+
+Tomas goes first. He rolls the ship's 2 sensor dice and scores one success, so the guns get one extra die this round. Jale fires the forward chase gun, which has the values of a ship's cannon. She has 4 in Shooting, plus 8 dice of damage potential and the die from the sensors, 13 dice in all. Since the ship is moving, she needs 6+. She scores 3 hits. Against the cannon's piercing 3, the frigate's 4 units of protection stop only one of them, and two go against its structure.
+\end{pexample}
+
+\begin{pexample}[Example, continued]
+Then the frigate fires a broadside, and the ironclad's structure drops to 43, below half of 90. The GM rolls a 2 on the damage table. The drive is hit, and the top speed drops by 1. On his turn, Dov rolls on \textit{Mechanics} and scores one success, which holds off this effect for one round. So Wiebke keeps driving at speed 3 this round. With his second action, Dov tries to repair the drive and rolls on Mechanics with minimum roll +1, so on 6+. That fails, and next round he has to hold off the effect again or try the repair once more.
+\end{pexample}
+}{}
+\wbif{sternlos}{
+\begin{pexample}[Example]
+The runners have stolen a Sternwacht infantry fighting vehicle (handling $-1$, structure 60, sensors 4) from a low-loader and flee across the fields from an armoured combine harvester of the Erntedank AG. The infantry fighting vehicle has 33 structure left and the stations helm, gunnery and sensors. Wiebke drives, Tomas sits at the sensors and Jale at the HM-60 turret. The current speed is 2.
+
+Tomas goes first. He rolls the vehicle's 4 sensor dice and scores 2 successes, so the guns get one extra die this round. Jale fires the HM-60 in burst mode. She has 4 in Shooting, plus 4 dice of damage potential, 2 dice for the burst and the die from the sensors, 11 dice in all. Since the vehicle is moving, she needs 6+. Her 3 hits are stopped by the harvester's protection, because its 8 units are enough against piercing 2.
+\end{pexample}
+
+\begin{pexample}[Example, continued]
+Then the harvester's turret fires back, and the structure of the infantry fighting vehicle drops to 29, below half of 60. The GM rolls a 4 on the damage table. The steering is hit, and handling drops to $-2$. The infantry fighting vehicle has no engineering station, so nobody holds off the effect, and it applies at once. From now on Wiebke steers with one die fewer, until someone repairs the steering with a roll on \textit{Mechanics} with minimum roll +1.
+\end{pexample}
+}{}
 
 \wbif{phasesix}{
 \textit{Shields} are a second protection pool in front of the vehicle's protection. It recovers one unit at the start of every round as long as the engine is running. In space, the same distance levels apply as on the road. A jump drive is a piece of machinery, and using it takes the ship straight to Lost.

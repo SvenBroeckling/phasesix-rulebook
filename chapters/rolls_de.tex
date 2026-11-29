@@ -6,11 +6,25 @@
 
 Immer wenn ein Charakter eine Aktion mit ungewissem Ausgang durchführt, wird auf einem entsprechenden Wert gewürfelt, der in der Regel von der Spielleiterin festgelegt wird. Das Ergebnis des Wurfes zeigt an, ob und wie gut die Handlung gelungen ist. Dies wird als \textit{Wurf} oder \textit{Probe} bezeichnet.
 
-Alle Würfe werden mit sechsseitigen Würfeln durchgeführt. Die Anzahl der Würfel richtet sich nach dem Wert des Charakters in der jeweiligen Eigenschaft, hinzu kommen eventuell Bonus- oder Schicksalswürfel.
+Alle Proben werden mit sechsseitigen Würfeln gewürfelt, im Buch \textit{W6} genannt. Die Anzahl der Würfel richtet sich nach dem Wert des Charakters in der jeweiligen Eigenschaft, hinzu kommen eventuell Bonus- oder Schicksalswürfel.
 
 Eine Probe ist also ein Wurf mit einer \textit{Anzahl} von Würfeln, wobei ein \textit{Mindestwurf} erreicht werden muss, der durch einen \textit{Schwierigkeitsgrad} modifiziert werden kann. Im Folgenden werden die Elemente näher erläutert.
 
 Diese Art von Proben wird überall außerhalb des Kampfes verwendet. Im Kampf gelten besondere Regeln für die Bestimmung von Treffern und Verletzungen.
+
+\section{Würfelangaben}
+\index{Würfelangaben}\index{W6}\index{W3}
+\label{sec:dice-notation}
+
+Mengen und Dauern in Beschreibungen sind oft als Würfelangabe geschrieben, etwa ``1W3 Kampfrunden'' oder ``2W6 Minuten''. Die Zahl vor dem W gibt an, wie viele Würfel man wirft, die Zahl dahinter, wie viele Seiten der Würfel hat. Die Augen werden zusammengezählt, und eine Zahl mit Plus kommt dazu. ``2W6+6 Runden'' heißt also, dass man zwei W6 wirft, die Augen addiert und 6 dazurechnet.
+
+Außer dem W6 kommen W3, W4, W12 und W20 vor. Für einen W3 wirft man einen W6, halbiert das Ergebnis und rundet auf. Aus 1 und 2 wird also 1, aus 3 und 4 wird 2 und aus 5 und 6 wird 3.
+
+Würfel für Mengen und Dauern explodieren nicht. Zeigt bei ``2W6 Minuten'' ein Würfel eine 6, so zählt er 6, und man würfelt ihn nicht weiter. Die Regel der explodierenden Würfel gilt nur für Würfe, also für Proben, Angriffe und andere Würfe gegen einen Mindestwurf, und außerdem für den Wurf auf die Initiative (siehe \cref{ch:combat}).
+
+\begin{pexample}[Beispiel]
+Eine Wache gibt Alarm, und laut ihrem Gegnerblock treffen in 1W3 Kampfrunden zwei weitere Wachen ein. Die Spielleiterin wirft einen W6 und erhält eine 5. Halbiert und aufgerundet sind das 3, die Verstärkung kommt also nach drei Kampfrunden.
+\end{pexample}
 
 \section{Die Anzahl der Würfel}
 \index{Anzahl der Würfel}\index{Würfel}
@@ -150,4 +164,12 @@ Ein besonderer Wurf ist der Wurf auf die Verborgenheit. Dieser kommt zum Tragen,
 Beobachtet nun eine Person einen Charakter oder die ganze Gruppe, so gilt für den Verborgenheitswurf der Gegenstand mit dem \textit{höchsten} Verborgenheitswert.
 
 Der Beobachter würfelt mit einer Anzahl von Würfeln, die seinem Wahrnehmungswert \textit{plus} dem ermittelten Verborgenheitswert entspricht. Bei Erfolg kann der Beobachter ein auffälliges Objekt ausmachen.
+
+\begin{pexample}[Beispiel]
+\wbif{tirakan}{Am Stadttor mustert ein Torwächter mit Wahrnehmung 2 die Reisende Alva. Sie trägt einen Dolch (Verborgenheit 1) und ein Kurzschwert (Verborgenheit 2). Es zählt der höhere Wert, der Torwächter würfelt also mit 2 + 2 = 4 Würfeln und erhält 1, 3, 4 und 2. Ohne Erfolg bemerkt er die Waffen nicht.
+
+Hätte Alva außerdem ihre leichte Armbrust (Verborgenheit 3) dabei, so würfelte er mit 5 Würfeln.}{Am Eingang eines Clubs mustert ein Wachmann mit Wahrnehmung 2 einen Gast. Der Gast trägt einen Dolch (Verborgenheit 1) und eine Glock (Verborgenheit 1). Es zählt der höchste Wert, der Wachmann würfelt also mit 2 + 1 = 3 Würfeln und erhält 1, 3 und 4. Ohne Erfolg bemerkt er die Waffen nicht.
+
+Hätte der Gast außerdem eine Machete (Verborgenheit 4) dabei, so würfelte der Wachmann mit 6 Würfeln.}
+\end{pexample}
 \end{multicols}

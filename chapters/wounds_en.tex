@@ -43,7 +43,7 @@ When a character's hearts drop to 0 and they have no boosts left, they get the \
 \section{Healing}
 \index{Healing}
 
-There are different ways to heal. Characters can regain lost wounds through \textit{first aid}\wbif{nexus}{}{, a spell} or special items. \textit{First aid} performed with suitable supplies such as bandages heals half the successes of the roll (rounded up).
+There are different ways to heal. Characters can regain lost wounds through \textit{First Aid}\wbif{nexus}{}{, a spell} or special items. \textit{First aid} performed with suitable supplies such as bandages heals half the successes of the roll (rounded up).
 
 \section{The rest}
 \index{Rest}
@@ -86,10 +86,21 @@ If a character is \textit{Consumed by dread}, the condition is always removed at
 If the character has body modifications, their \textit{biostrain} can lower Endurance and so reduce the dice of the rest roll for wounds. It also raises the minimum roll for healing and for every rest roll (see \cref{ch:body_modifications}).
 }{}
 
+\begin{pexample}[Example]
+Alva has Resistance 2, Endurance 3, Willpower 3 and the template \textit{Accomplished Sleeper}. After a hard day she is missing 6 hearts. At the rest she rolls 2 + 3 + 3 = 8 dice. Her minimum roll is 5+, and Accomplished Sleeper lowers it to 4+ for rest rolls. She gets 1, 2, 3, 4, 4, 5, 1 and 6, and the 6 explodes to 6 + 5 = 11. The two fours, the 5 and the 11 are successes, and the 11 is a critical success that counts twice. With 5 successes Alva heals 5 wounds and is only missing one heart.
+\wbif{tirakan,sternlos}{
+Then she rolls for arcana on Charm 1, Conscientiousness 3 and Willpower 3, so 7 dice, again at 4+. She scores 3 successes and regains 3 arcana.
+}{}\wbif{phasesix}{
+If the magic extension is used, she then rolls for arcana on Charm 1, Conscientiousness 3 and Willpower 3, so 7 dice, again at 4+. She scores 3 successes and regains 3 arcana.
+}{}
+\end{pexample}
+
 \section{Conditions}
 \index{Conditions}
 
 A character can have different conditions. These have different effects on the character's actions, but also effects over time. Most conditions have a value, also called their level, which is tracked on the character sheet with a counter.
+
+If a character who already has a condition gets it again, the values add up. \textit{Exhausted 1} plus another \textit{Exhausted 1} makes \textit{Exhausted 2}. Conditions without a value, such as \textit{Prone}, \textit{Grappled} or \textit{Hunkered}, simply stay.
 
 When a condition takes effect at the start of the turn, this means the turn of the affected character, so it happens once in every \textit{combat round} (see \cref{ch:combat}). Outside of combat, the GM decides how often these rolls are made.
 
@@ -106,9 +117,17 @@ A dying character is unconscious. They have no actions and cannot react.
 
 At the start of their turn, the character rolls on their \textit{Resistance}. If this roll succeeds, nothing happens. If it fails, the value of the condition is raised by one. If the value reaches 6, the character dies.
 
-Stabilizing requires successes equal to the character's \textit{Dying} value. This can be a roll on first aid, medicine, or something similarly helpful. If enough successes are achieved, the \textit{Dying} condition is removed. The character stays unconscious, though. They get the \textit{Unconscious} condition with the last value \textit{Dying} had, and wake up as described under \textit{Unconscious}.
+Stabilizing requires successes equal to the character's \textit{Dying} value. This can be a roll on \textit{First Aid}, Medicine or something similarly helpful. If enough successes are achieved, the \textit{Dying} condition is removed. Like any roll on \textit{First Aid}, the roll that stabilizes the character also heals half as many wounds as it has successes (rounded up) if suitable supplies such as bandages are used. The character stays unconscious, though. They get the \textit{Unconscious} condition with the last value \textit{Dying} had, and wake up as described under \textit{Unconscious}.
 
 An attack on a dying character is a \textit{coup de grâce} (see \cref{subsec:coup-de-grace}). If a stabilized character takes another wound before regaining any hearts, they are dying again.
+
+\begin{pexample}[Example]
+A hit takes Hagen's last heart, and he gets Dying 1. At the start of his next turn he rolls on his Resistance 2 and gets 3 and 1. The roll fails, and Dying rises to 2.
+
+Alva reaches him in her turn, applies bandages and rolls on \textit{First Aid}. She needs as many successes as the value of Dying, so 2, and scores 3. Hagen is stabilized. Dying is removed, and he gets Unconscious 2. Because Alva uses bandages, the roll also heals half of her 3 successes, which is 2 wounds rounded up, so Hagen has 2 hearts again.
+
+At the start of his following turn Hagen rolls on his Willpower 3 and scores one success. That is less than the value of 2, so he stays unconscious. One combat round later he scores two successes, the condition is removed, and Hagen comes round.
+\end{pexample}
 
 \subsection{Unconscious}
 \index{Condition!Unconscious}\index{Unconscious}
@@ -136,7 +155,7 @@ The character can put out the fire with one action, for example by rolling on th
 
 At the start of their turn, the character rolls on their \textit{Endurance}. If the roll fails, the character takes one wound for each level of this condition.
 
-This condition ends when the character is bandaged, for example with \textit{first aid}.
+This condition ends when the character is bandaged, for example with \textit{First Aid}.
 
 \subsection{Poisoned}
 \index{Condition!Poisoned}\index{Poisoned}

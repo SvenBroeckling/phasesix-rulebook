@@ -79,21 +79,25 @@ Waffen sind unterschiedlichen Waffengattungen zugeordnet. Im Spiel ist hierbei n
 \begin{itemize}
     \item Äxte
     \item Bögen
+    \item Gewehre
     \item Hiebwaffen
     \item Klingenwaffen
     \item Schleudern
+    \item Schwere Waffen
     \item Stangenwaffen
     \item Wurfwaffen
     \wbif{tirakan}{}{
-    \item Gewehre
     \item Maschinengewehre
     \item Maschinenpistolen
     \item Pistolen
     \item Schrotflinten
-    \item Schwere Waffen
     \item Sturmgewehre
     }
 \end{itemize}
+
+\wbif{tirakan}{
+Gewehre und schwere Waffen sind in Tirakan selten und teuer. Zu den Gewehren gehört etwa die O'Grut Donnerbüchse, zu den schweren Waffen die Schiffskanone und die Drehbasse, die auf Schiffen und Mauern stehen.
+}{}
 
 \wbif{phasesix}{
 In unterschiedlichen Epochen können unterschiedliche Waffengattungen verfügbar sein. Granaten zählen zu Gegenständen, und nicht zu den Waffen.
@@ -141,6 +145,18 @@ Waffen haben immer mindestens einen Angriffsmodus. Diese sind in der Waffentabel
 In zusätzlichen Erweiterungen oder Welten kann es auch weitere Angriffsmodi mit besonderen Regeln geben.
 }{}
 
+\subsubsection{Weitere Schlüsselwörter}
+\index{Schlüsselwörter}\index{Genauigkeit}\index{Kegel}\index{Flächenschaden}\index{Kritische Treffer!Schlüsselwort}
+\label{subsubsec:weapon-keywords}
+
+Manche Waffen und Waffenmodifikationen haben weitere Schlüsselwörter mit einem Wert. Nennt eine Waffenmodifikation ein Schlüsselwort mit Vorzeichen, etwa ``Genauigkeit +1'', so ändert sie den Wert der Waffe um diesen Betrag.
+\begin{itemize}
+    \item \textbf{Genauigkeit X}: Der Mindestwurf von Angriffen mit dieser Waffe sinkt um X, aber nie unter 2.
+    \item \textbf{Kegel X}: Der Angriff trifft alle in einem Kegel vor dem Angreifer, Freund wie Feind. Der Kegel ist X Meter lang und an seinem Ende so breit, wie er lang ist. Der Angreifer würfelt einmal, und jedes Ziel im Kegel wird mit diesem Wurf einzeln angegriffen. Jedes Ziel erhält so viele Treffer, wie der Wurf Erfolge zeigt, und wehrt sie mit seiner eigenen Deckung und seinem eigenen Schutz ab.
+    \item \textbf{Flächenschaden X}: Erzielt der Angriff mindestens einen Treffer, so erleiden das Ziel und alle anderen im Umkreis von X Metern um das Ziel zusätzlich X Treffer mit je 2 Wunden und Durchschlag 1. Diese Treffer gibt es einmal für den ganzen Angriff, unabhängig davon, wie viele Treffer der Angriff selbst erzielt. Deckung und Schutz wirken gegen sie wie gegen jeden anderen Treffer.
+    \item \textbf{Kritische Treffer X}: Die Grenze für kritische Treffer bei Angriffen mit dieser Waffe ändert sich um X. Ein Wert von $-1$ senkt sie also von 11 auf 10.
+\end{itemize}
+
 \subsection{Regeln}
 \index{Regeln}
 
@@ -157,9 +173,9 @@ Zusätzlich zu ausformulierten Regeln gibt es auch die Angabe besonderer verursa
 Eine Waffe mit \textit{Giftkanal} hat eine Kerbe, in die ein Gift aufgetragen wird. Verursacht die Waffe Wunden, so erhält der Getroffene den Zustand Vergiftet in der Stärke dieses Giftes.
 
 \begin{pexample}[Beispiel]
-Hagen wird von einem Kultisten mit einem Dolch mit aufgerauhter Klinge angegriffen. Dieser Dolch verurachst Blutend 1, wenn er eine Wunde verursacht.
+Hagen wird von einem Kultisten mit einem Dolch mit aufgerauter Klinge angegriffen. Dieser Dolch verursacht Blutend 1, wenn er eine Wunde verursacht.
 
-Hagen pariert den Angriff nicht und erhält 2 Wunden. Durch den Effekts des Dolches erhält er zudem den Zustand ``Blutend 1''.
+Hagen pariert den Angriff nicht und erhält 2 Wunden. Durch den Effekt des Dolches erhält er zudem den Zustand ``Blutend 1''.
 \end{pexample}
 
 \subsection{Waffenmodifikationen}
@@ -176,17 +192,18 @@ So lässt sich etwa ein Visier an einer Waffe anbringen. Auch besondere Munition
 \wbif{sternlos}{
 So lässt sich etwa ein Visier an einer Waffe anbringen. Auch besondere Munition wird als Waffenmodifikation dargestellt.
 }{}
+\wbif{tirakan}{
+So lässt sich etwa ein eisernes Visier an einer Armbrust anbringen. Auch besondere Munition wird als Waffenmodifikation dargestellt, etwa Giftpfeile.
+}{}
 
 Waffenmodifikationen sind in die folgenden Kategorien eingeteilt:
 \begin{itemize}
     \item \textbf{Klinge}: etwa eine gehärtete Klinge oder eine besondere Gravur
     \item \textbf{Munition}: besondere Munitionstypen, aber auch Köcher
-    \item \textbf{Griffe}: Lederumwickelte Griffe für Schwerter und ähnliches
-    \wbif{tirakan}{}{
-    \item \textbf{Lauf}: Schalldämpfer für moderne Waffen
-    \item \textbf{Visiere}: Visiere für moderne Waffen
-    \item \textbf{Sondervorrichtung}: Lichter, Dreibeine und ähnliches
-    }
+    \item \textbf{Griffe}: Lederumwickelte Griffe für Schwerter und Ähnliches
+    \wbif{tirakan}{}{\item \textbf{Lauf}: Schalldämpfer für moderne Waffen}
+    \item \textbf{Visiere}: \wbif{tirakan}{Zielhilfen wie das Armbrust-Eisen-Visier}{Visiere für moderne Waffen}
+    \item \textbf{Sondervorrichtung}: \wbif{tirakan}{etwa ein Schnellziehköcher oder eine Schnellziehschlinge}{Lichter, Dreibeine und Ähnliches}
 \end{itemize}
 
 In der Regel verändert diese Waffenmodifikationen einen oder mehrere Werte der Waffe. Sie können jedoch auch eigene Regeln mitbringen.

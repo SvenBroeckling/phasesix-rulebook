@@ -135,4 +135,24 @@ If the roll fails, the modification is not installed, and the patient takes as m
 A body modification can only be removed by surgery. The same rules apply as for installing it: a roll on \textit{Medicine} with the minimum roll increased by the biostrain, one success is enough, and the operation takes one hour per socket.
 
 If the roll fails, the modification stays in place and keeps working, and the patient takes as many wounds as its biostrain.
+
+\begin{pexample}[Example]
+\wbif{nexus}{In 1982, agent Helen Ashby lost her right arm on a mission in Sheffield. The Division V doctor is to fit her with a \textit{cyberarm}, a \textit{datajack} and a \textit{kinetic generator}.}{}\wbif{sternlos}{The runner Helen lost her right arm on a job in Herford. A street doc in Bielefeld is to fit her with a \textit{cyberarm}, a \textit{datajack} and a \textit{kinetic generator}.}{}\wbif{phasesix}{Helen lost her right arm on an adventure. A doctor is to fit her with a \textit{cyberarm}, a \textit{datajack} and a \textit{kinetic generator}.}{}
+
+Helen is human and has 3 sockets in her head, 5 in her torso and 3 in each arm and leg. The datajack takes up one of the 3 sockets in her head, and the cyberarm all 3 in her right arm. The doctor puts the generator into her left arm, where it takes up one of 3 sockets. No location is overloaded, and her torso and legs stay free.
+
+As a human, Helen gets no energy from her lineage\wbif{phasesix,sternlos}{, whereas an android would bring 5 mA}{}. The cyberarm is passive and always needs 3 mA. The datajack needs 1 mA, but only while it is activated, and the generator supplies 8 mA. The total is $3 - 8 = -5$, or $-4$ with the datajack activated. Helen therefore has an energy surplus of 5 or 4 mA, and since that is below 10 mA, there is no risk of discharges.
+\end{pexample}
+
+\begin{pexample}[Example, continued]
+The doctor has 3 in the knowledge \textit{Medicine} and 2 in \textit{First Aid}, so she rolls 5 dice. For the datajack she needs 6+ (biostrain 1), and after one hour the jack is in. For the cyberarm she needs 9+ (biostrain 4). A six that shows a 4 when rolled again makes 10, and after three hours the arm is installed. For the generator she needs 7+ (biostrain 2), but she rolls no six. The generator is not installed, and Helen takes 2 wounds. The doctor can try again after Helen's next rest.
+
+Until then, Helen lacks energy. The cyberarm needs 3 mA and nothing feeds any in, so the total is 3. The \textit{energy deficit} rule applies, and the arm goes offline. It hangs limp from her shoulder, and Strength $+2$ and Hand to Hand Combat $+1$ do not apply, but its biostrain of 4 still counts. If Helen activates the datajack, it goes offline as well, because nothing is left for its 1 mA.
+\end{pexample}
+
+\begin{pexample}[Example, continued]
+At the rest, Helen has a biostrain of 5 from the datajack and the cyberarm. Half of it, rounded up to 3, is added to the minimum roll of her rest roll, so she heals wounds on 8+. Her Endurance does not drop yet, since that needs a biostrain greater than 5. After the rest, the doctor installs the generator, and the arm moves again.
+
+Now Helen has a biostrain of 7. Every roll that heals her and every rest roll she makes has its minimum roll increased by 4\wbif{phasesix,sternlos}{, and so does every spell she casts herself}{}. Anyone giving her first aid therefore needs 9+. Since her biostrain is greater than 5, her Endurance drops by 1, and she rolls one die fewer on the rest roll for wounds. A cyberleg (biostrain 4) would take her to 11 and cost her 2 points of Endurance.
+\end{pexample}
 \end{multicols}

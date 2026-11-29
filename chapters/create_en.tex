@@ -16,7 +16,7 @@ Additionally, character templates can unlock game mechanics, such as learning th
 \section{Reputation}
 \index{Reputation}
 
-A character's reputation reflects their level of fame. Characters earn reputation for each game session (see \cref{ch:advancement}). A new character's lineage sets how much reputation they start with. This is usually 20 points, and the appendix lists it for each lineage as ``Starting reputation''. The game master may grant additional reputation for their campaign.
+A character's reputation reflects their level of fame. Characters earn reputation for each game session (see \cref{ch:advancement}). A new character's lineage sets how much reputation they start with. This is usually 20 points, and the appendix lists it for each lineage as ``Starting reputation''. The GM may grant additional reputation for their campaign.
 
 Reputation is used to add character templates. Each template costs a certain number of reputation points.
 
@@ -26,7 +26,7 @@ Character templates can have negative reputation costs. In this case, the player
 \section{Eras}
 \index{Eras}
 
-Before the campaign or adventure begins, the game master decides which era and extensions to use. This determines which character templates, weapons, armour and items can be used, as well as whether magic, body modifications or priests' actions are possible.
+Before the campaign or adventure begins, the GM decides which era and extensions to use. This determines which character templates, weapons, armour and items can be used, as well as whether magic, body modifications or priests' actions are possible.
 
 The possible eras are:
 
@@ -141,6 +141,10 @@ All of a character's attributes, skills and other values start with a base value
     \item Sockets and energy: from the lineage
     \item Biostrain: 0
     }{}
+    \wbif{phasesix,tirakan}{
+    \item Attitude: 50
+    \item Grace: 0
+    }{}
 \end{itemize}
 
 \subsection{Lineage}
@@ -192,7 +196,7 @@ Languages are recorded on the character sheet.
 \section{Equipment}
 \index{Equipment}
 
-Once the character's stats have been determined using the templates, the character can be equipped with gear. The game master sets a starting capital for the characters for the campaign or adventure.
+Once the character's stats have been determined using the templates, the character can be equipped with gear. The GM sets a starting capital for the characters for the campaign or adventure.
 
 \wbif{tirakan}{
 The starting capital is usually 2,000 Gulden.
@@ -246,4 +250,120 @@ Body modifications (see \cref{ch:appendix-bodymodifications}) can be purchased a
 
 The process of integration by a doctor is not necessary when creating a character; body modifications can simply be noted on the character sheet.
 }
+
+\section{Character creation example}
+\index{Character creation!example}
+\label{sec:creation-example}
+
+Tom creates the character Jamie for Julia's group, with Julia as GM (see also \cref{ch:introduction}).
+
+\wbif{phasesix,nexus}{
+\begin{pexample}[Step 1: Lineage]
+Jamie is a journalist\wbif{nexus}{ who has just joined Division V}{} and a \textit{Human}. The lineage costs no reputation and gives him 2 bonus dice and 2 rerolls. Its base values are 10 maximum wounds, a maximum stress of 6, evasion 0, 0 languages, 0 contacts and 20 starting reputation\wbif{nexus}{, along with the sockets head 3, torso 5, arms 3 each and legs 3 each}{}. All attributes start at 1.
+\end{pexample}
+
+\begin{pexample}[Step 2: Templates]
+Tom chooses ``Journalist'' (8), ``High School'' (6), ``Steady Nerves'' (4) and \wbif{phasesix}{``Cat Person''}{``Division V Recruit''} (5). That makes 23 points, 3 more than his starting reputation. So he also takes ``Superstitious'', which costs $-3$ and gives him 3 points back. Together, the templates now cost exactly 20 points.
+
+Tom notes the rules of the templates as shadows. Jamie sees omens everywhere and has to make a Logic or Willpower test when he meets a bad one (``Superstitious''). \wbif{phasesix}{He also has a cat, and petting it lowers his stress by 2 in just ten minutes (``Cat Person'').}{He receives his equipment from the issue office for each mission (``Division V Recruit'').}
+\end{pexample}
+
+\begin{pexample}[Step 3: Attributes and skills]
+Tom adds the templates' modifiers to the base values. \textit{Education} rises to 4 through ``Journalist'' and ``High School''. \textit{Logic} rises to 2 through ``High School'' and drops back to 1 through ``Superstitious''. \textit{Willpower} is 2 because of ``Steady Nerves'', and all other attributes stay at 1.
+
+Each skill has the value of its attribute plus the modifiers. \textit{Communication} is Education 4 plus 2 from ``Journalist'', so 6. \textit{Investigation} is Apprehension 1 plus 2 from ``Journalist''\wbif{nexus}{ and 1 from ``Division V Recruit'', so 4}{, so 3}. \textit{Perception} is 1 plus 1 from ``Superstitious'', so 2. \wbif{phasesix}{\textit{Empathy} is Charm 1 plus 1 from ``Cat Person'', so 2.}{\textit{Courage} is Willpower 2 plus 1 from ``Division V Recruit'', so 3.} All other skills have the value of their attribute, \textit{Shooting} and \textit{Acrobatics} for example 1.
+
+The knowledge \textit{Myths and legends} (+2) belongs to Communication, so Tom rolls 8 dice for it.\wbif{nexus}{ For \textit{Xenos Knowledge} (+1), which also belongs to Communication, he rolls 7.}{}
+
+Jamie has 2 bonus dice, 3 rerolls (2 from the Human lineage and 1 from ``High School'') and 1 destiny die from ``Journalist''. None of his templates changes the minimum roll (5+) or the actions (2).
+\end{pexample}
+
+\begin{pexample}[Step 4: Other values]
+\textit{Evasion} is the lineage's value (0) plus half the sum of Deftness 1 and Quickness 1, so 1. His maximum wounds stay at 10, because no template changes them. Jamie speaks 0 plus Education 4 plus Logic 1, so 5 \textit{languages}. Tom picks English, French, German, Russian and Latin. For \textit{contacts}, Jamie has 0 plus Charm 1 plus Attractiveness 1, so 2. Tom notes an editor at his newspaper and a police officer in Lindfield.
+
+His maximum stress is 6 plus 1 from ``Steady Nerves'', so 7. His base stress is 0, and Jamie's stress starts at that value.\wbif{nexus}{ Jamie does not have any body modifications installed for now. His biostrain stays at 0, and all his sockets are free.}{}
+\end{pexample}
+
+\begin{pexample}[Step 5: Reputation]
+Tom has spent all 20 points. On the character sheet he writes 20 under \textit{Reputation} and 0 under \textit{Free reputation}.
+\end{pexample}
+
+\begin{pexample}[Step 6: Equipment]
+Julia sets a starting capital of 2,000 pounds. \wbif{phasesix}{Tom buys a camera (100), a trenchcoat (299), a flashlight (40) and, for emergencies, a Colt 1911 (800). That makes 1,239 pounds, and the remaining 761 pounds are Jamie's assets.}{Jamie gets his mission equipment from the issue office, so Tom only buys a camera (100), a trenchcoat (299) and a flashlight (40). That makes 439 pounds, and the remaining 1,561 pounds are Jamie's assets.} The trenchcoat has no encumbrance, so Jamie's evasion stays at 1.
+\end{pexample}
+}{}
+
+\wbif{tirakan}{
+\begin{pexample}[Step 1: Lineage]
+Jamie is a noble knight and an \textit{Asgoran}. The lineage costs no reputation and gives him +1 Deftness, +1 Endurance and the knowledges \textit{Seafaring} (Driving) and \textit{Swimming} (Acrobatics) at +2 each. Its base values are 10 maximum wounds, evasion 0, 0 languages, 0 contacts and 20 starting reputation. It brings no arcana. All attributes start at 1.
+\end{pexample}
+
+\begin{pexample}[Step 2: Templates]
+Tom chooses ``Knight'' (10), ``Aristocratic'' (9) and ``Devout'' (5). That makes 24 points, 4 more than his starting reputation. So he also takes ``Irascible'', which costs $-4$ and gives him 4 points back. Together, the templates now cost exactly 20 points.
+
+Tom notes the rule of ``Irascible'' as a shadow. When Jamie feels insulted, the GM can ask for a Logic roll. If it fails, Jamie goes for whoever insulted him.
+\end{pexample}
+
+\begin{pexample}[Step 3: Attributes and skills]
+Tom adds the templates' modifiers to the base values. \textit{Deftness} rises to 3 through the lineage and ``Knight'', \textit{Endurance} to 4 through the same two, and \textit{Strength} to 2 through ``Knight''. \textit{Willpower} is 2 because of ``Devout'', and \textit{Logic} drops to 0 because of ``Irascible''. All other attributes stay at 1.
+
+Each skill has the value of its attribute plus the modifiers. \textit{Hand to Hand Combat} is Strength 2 plus 2 from ``Knight'' and 1 from ``Aristocratic'', so 5. \textit{Communication} is Education 1 plus 2 from ``Aristocratic'', so 3, and \textit{Religion} is Conscientiousness 1 plus 2 from ``Devout'', also 3. \textit{Politics} and \textit{Deception} are 2 each. All other skills have the value of their attribute, \textit{Nature} and \textit{Performance} for example 1.
+
+For a knowledge, Tom rolls the knowledge value plus its skill. That makes 5 dice each for \textit{Seafaring} (Driving 3, +2) and \textit{Swimming} (Acrobatics 3, +2), 4 for \textit{Riding} (Acrobatics 3, +1) from ``Knight'' and 5 for \textit{Reading/Writing} (Communication 3, +2) from ``Aristocratic''.
+
+None of his templates gives bonus dice, destiny dice or rerolls. The minimum roll (5+) and the actions (2) stay as they are.
+\end{pexample}
+
+\begin{pexample}[Step 4: Other values]
+\textit{Evasion} is the lineage's value (0) plus half the sum of Deftness 3 and Quickness 1, so 2. His maximum wounds are 10 plus 1 from ``Aristocratic'', so 11. Jamie speaks 0 plus Education 1 plus Logic 0, so one \textit{language}, which is his native tongue. For \textit{contacts}, he has 0 plus Charm 1 plus Attractiveness 1, so 2. Tom notes Jamie's liege lord and the priest of his home village.
+
+Neither the lineage nor the templates give Jamie arcana, spell points or an origin, so he casts no spells. His \textit{attitude} starts at 50 and his \textit{grace} at 0.
+\end{pexample}
+
+\begin{pexample}[Step 5: Reputation]
+Tom has spent all 20 points. On the character sheet he writes 20 under \textit{Reputation} and 0 under \textit{Free reputation}.
+\end{pexample}
+
+\begin{pexample}[Step 6: Equipment]
+The starting capital is 2,000 Gulden. Tom buys a bastard sword (850), a chain mail hauberk (600) and a chainmail coif (250). That makes 1,700 Gulden, and the remaining 300 Gulden are Jamie's assets. The hauberk has an encumbrance of 1, so Jamie's evasion drops to 1.
+\end{pexample}
+}{}
+
+\wbif{sternlos}{
+\begin{pexample}[Step 1: Lineage]
+Jamie is a drone pilot and a \textit{Human}. The lineage costs no reputation and gives him 2 bonus dice and 2 rerolls. Its base values are 10 maximum wounds, evasion 0, 0 languages, 0 contacts, 20 starting reputation and the sockets head 3, torso 5, arms 3 each and legs 3 each. A human brings neither energy nor arcana. All attributes start at 1.
+\end{pexample}
+
+\begin{pexample}[Step 2: Templates]
+Tom chooses ``Drone Pilot'' (6), ``Night School IT'' (4), ``Puzzle Lover'' (4), ``Intelligent'' (4), ``Modding'' (3), ``Well Connected'' (4) and ``Basic Citizen'' (0). That makes 25 points, 5 more than his starting reputation. So he also takes ``Smoker'', which costs $-5$ and gives him 5 points back. Together, the templates now cost exactly 20 points.
+
+Tom notes the rules of the templates as shadows. With a datajack, Jamie flies drones as a wire pilot (``Drone Pilot''), and as a citizen of the Basic tier he sees the net with full advertising (``Basic Citizen'').
+\end{pexample}
+
+\begin{pexample}[Step 3: Attributes and skills]
+Tom adds the templates' modifiers to the base values. \textit{Logic} rises to 3 through ``Puzzle Lover'' and ``Intelligent'', \textit{Education} to 2 through ``Intelligent'' and \textit{Apprehension} to 2 through ``Puzzle Lover''. ``Smoker'' lowers \textit{Attractiveness} to 0 and \textit{Endurance} all the way to $-1$. All other attributes stay at 1.
+
+Each skill has the value of its attribute plus the modifiers. \textit{Perception} is Apprehension 2 plus 2 from ``Drone Pilot'', so 4. \textit{Mechanics} has the value of Logic, so 3. All other skills also have the value of their attribute, \textit{Hand to Hand Combat} and \textit{Performance} for example 1.
+
+Three templates bring the knowledge \textit{Hacking} (Mechanics), and Tom adds all three: +1 from ``Drone Pilot'', +1 from ``Night School IT'' and +1 from ``Modding'' make +3. So Tom rolls 6 dice for Hacking. He also has \textit{Computer Science} (Mechanics, +2) with 5 dice, \textit{Electronics} (Mechanics, +1) with 4 and \textit{Aeronautics} (Driving 1, +2) with 3. He rolls Aeronautics when he flies a drone.
+
+From the Human lineage, Jamie also has 2 bonus dice and 2 rerolls. The minimum roll (5+) and the actions (2) stay as they are.
+\end{pexample}
+
+\begin{pexample}[Step 4: Other values]
+\textit{Evasion} is the lineage's value (0) plus half the sum of Deftness 1 and Quickness 1, so 1. His maximum wounds stay at 10. Jamie speaks 0 plus Education 2 plus Logic 3, so 5 \textit{languages}. Tom picks German, English, Turkish, Polish and Dutch. For \textit{contacts}, Jamie has 0 plus Charm 1 plus Attractiveness 0 plus 2 from ``Well Connected'', so 3. Tom notes a dispatcher at Orinoko, a mechanic in Bielefeld's old town and a fence for drone parts.
+
+Jamie's biostrain starts at 0, and he has no arcana.
+\end{pexample}
+
+\begin{pexample}[Step 5: Reputation]
+Tom has spent all 20 points. On the character sheet he writes 20 under \textit{Reputation} and 0 under \textit{Free reputation}.
+\end{pexample}
+
+\begin{pexample}[Step 6: Equipment and body modifications]
+The starting capital is 2,000 euros. So that Jamie can fly as a wire pilot, Tom buys a \textit{Datajack} (500). It takes one socket in the head, has biostrain 1 and an energy demand of 1 mA while it is activated. A human supplies no energy of their own, so an \textit{Implant Battery} (300) goes into the torso. It takes one socket there, has biostrain 1 and supplies 4 mA. Tom also buys a camera drone Augenzeuge (700), an armoured hoodie (400) and tobacco (15). That makes 1,915 euros, and the remaining 85 euros are Jamie's assets.
+
+The datajack gives +1 on Hacking, so Jamie now rolls 7 dice there. When he flies the Augenzeuge jacked in, he rolls 3 dice on \textit{Aeronautics} (Driving), plus 2 for the drone's handling and one for being jacked in, so 6 in all. His biostrain is 2, so the minimum roll goes up by 1 on every roll that heals him and on his rest rolls, to 6+. With the datajack activated, 3 mA of energy are left over, far below the limit of 10 mA. The armoured hoodie has an encumbrance of 1, so Jamie's evasion drops to 0.
+\end{pexample}
+}{}
 \end{multicols}

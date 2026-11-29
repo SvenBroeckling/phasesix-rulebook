@@ -81,19 +81,23 @@ Weapons are assigned to different types of weapons. In the game, only the differ
     \item Blades
     \item Blunt Weapons
     \item Bows
+    \item Heavy weapons
     \item Polearms
+    \item Rifles
     \item Slings
     \item Throwing Weapons
     \wbif{tirakan}{}{
     \item Assault Rifles
-    \item Heavy weapons
     \item Machine guns
     \item Pistols
-    \item Rifles
     \item Shotguns
     \item Submachine guns
     }
 \end{itemize}
+
+\wbif{tirakan}{
+Rifles and heavy weapons are rare and expensive in Tirakan. The rifles include the O'Grut Blunderbuss, the heavy weapons the ship's cannon and the swivel gun, which are mounted on ships and walls.
+}{}
 
 \wbif{phasesix}{
 Different types of weapons may be available in different eras. Grenades count as items, not as weapons.
@@ -141,6 +145,18 @@ Weapons always have at least one attack mode. These are indicated in the weapon 
 In additional extensions or worlds, there may also be other attack modes with special rules.
 }{}
 
+\subsubsection{Other keywords}
+\index{Keywords}\index{Accuracy}\index{Cone}\index{Splash Damage}\index{Critical hits!keyword}
+\label{subsubsec:weapon-keywords}
+
+Some weapons and weapon modifications have further keywords with a value. If a weapon modification gives a keyword with a sign, such as ``Accuracy +1'', it changes the weapon's value by that amount.
+\begin{itemize}
+    \item \textbf{Accuracy X}: The minimum roll of attacks with this weapon drops by X, but never below 2.
+    \item \textbf{Cone X}: The attack hits everyone in a cone in front of the attacker, friend or foe. The cone is X metres long and as wide at its end as it is long. The attacker rolls once, and each target in the cone is attacked separately with that roll. Each target takes as many hits as the roll shows successes and fends them off with its own cover and protection.
+    \item \textbf{Splash Damage X}: If the attack scores at least one hit, the target and everyone else within X metres of the target also take X hits with 2 wounds each and piercing 1. These hits come once for the whole attack, no matter how many hits the attack itself scores. Cover and protection work against them as against any other hit.
+    \item \textbf{Critical Hits X}: The critical hit threshold for attacks with this weapon changes by X. A value of $-1$ therefore lowers it from 11 to 10.
+\end{itemize}
+
 \subsection{Rules}
 \index{Rules}
 
@@ -176,17 +192,18 @@ For example, a sight can be attached to a weapon. Special ammunition is also rep
 \wbif{sternlos}{
 For example, a sight can be attached to a weapon. Special ammunition is also represented as a weapon modification.
 }{}
+\wbif{tirakan}{
+For example, an iron sight can be attached to a crossbow. Special ammunition is also represented as a weapon modification, for example poison arrows.
+}{}
 
 Weapon modifications are divided into the following categories:
 \begin{itemize}
     \item \textbf{Blade}: such as a hardened blade or a special engraving
     \item \textbf{Ammunition}: special types of ammunition, but also quivers
     \item \textbf{Grips}: leather-wrapped handles for swords and the like
-    \wbif{tirakan}{}{
-    \item \textbf{Barrel}: silencers for modern weapons
-    \item \textbf{Sights}: Sights for modern weapons
-    \item \textbf{Gadget}: lights, tripods and the like
-    }
+    \wbif{tirakan}{}{\item \textbf{Barrel}: silencers for modern weapons}
+    \item \textbf{Sights}: \wbif{tirakan}{aiming aids such as the crossbow iron sight}{Sights for modern weapons}
+    \item \textbf{Gadget}: \wbif{tirakan}{for example a quick draw quiver or a quickdraw sling}{lights, tripods and the like}
 \end{itemize}
 
 Usually, these weapon modifications change one or more values of the weapon. However, they can also bring their own rules.

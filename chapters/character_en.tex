@@ -56,7 +56,7 @@ Deftness covers both a character's general physical control as well as their fin
 \subsection{Strength}
 \index{Attribute!Strength}\index{Strength}
 
-Strength is the measure of a character's raw muscle power and physical might. It represents the ability to exert overwhelming physical force, whether to move heavy objects or to inflict devastating damage in combat. A high Strength value is therefore crucial for \textit{Hand to hand combat}, to smash through armor with powerful blows, as well as for \textit{Throwing}, to hurl objects at a target with great force.
+Strength is the measure of a character's raw muscle power and physical might. It represents the ability to exert overwhelming physical force, whether to move heavy objects or to inflict devastating damage in combat. A high Strength value is therefore crucial for \textit{Hand to Hand Combat}, to smash through armor with powerful blows, as well as for \textit{Throwing}, to hurl objects at a target with great force.
 
 \subsection{Attractiveness}
 \index{Attribute!Attractiveness}\index{Attractiveness}
@@ -99,6 +99,56 @@ Protection prevents hits in combat. The protection types of armour are described
 \wbif{phasesix,tirakan}{Protection that comes from the lineage or from a character template such as ``Iron Skin'', ``Battle-Hardened'' or ``Barkskin'' is \textit{innate protection}.}{}
 \wbif{nexus,sternlos}{Protection that comes from the lineage or from a character template such as ``Iron Skin'' or ``Battle-Hardened'' is \textit{innate protection}.}{}
 It works like normal protection (N) and cannot prevent critical hits. Unlike armour protection, it does not stay spent for the rest of the fight. It refreshes at the start of the character's own turn (see \cref{ch:combat}).
+
+\section{Other values}
+\index{Other values}
+\label{sec:other-values}
+
+The character sheet holds a few more values. Their rules are given in chapters of their own.
+
+\subsection{Wounds}
+\index{Wounds}\index{Maximum wounds}
+\label{subsec:values-wounds}
+
+A character's \textit{maximum wounds} give how many wounds they can take before they collapse. The lineage sets the base value, usually 10. Templates with the value \textit{max health} raise or lower it. The character sheet shows one heart for each wound, which is emptied when the character is hurt and filled again when they are healed (see \cref{ch:wounds}).
+
+\subsection{Actions}
+\index{Actions}
+\label{subsec:values-actions}
+
+In combat, a character acts with \textit{actions}. Every activity, such as an attack, reloading a weapon or walking, costs actions, and actions not spent can be saved for reactions during another participant's turn. Every character has 2 actions, and some templates change this value. The actions are refreshed at the start of the character's own turn (see \cref{ch:combat}).
+
+\wbif{phasesix,tirakan,sternlos}{
+\subsection{Arcana}
+\index{Arcana}
+\label{subsec:values-arcana}
+
+\wbif{phasesix}{Arcana only exists in campaigns with magic. }{}\textit{Arcana} is the amount of magic a character can store within themselves. They spend it to cast spells and perform rituals. During a rest, they roll for it and regain one arcana for each success. The lineage sets the most arcana a character can have, usually 0. Templates such as ``Magically gifted'' raise this value (see \cref{ch:magic}).
+}{}
+
+\wbif{phasesix,nexus}{
+\subsection{Stress}
+\index{Stress}
+\label{subsec:values-stress}
+
+\wbif{phasesix}{Stress only exists in campaigns with the Horror extension. }{}Encounters with otherworldly beings and other uncanny experiences wear a character down and give them \textit{stress}. The lineage sets how much stress they can bear at most, 6 for a human. It also sets their \textit{base stress}, usually 0, and stress never drops below this value. When stress reaches the maximum, the character is seized by dread (see \cref{ch:horror}).
+}{}
+
+\wbif{phasesix,nexus,sternlos}{
+\subsection{Biostrain, energy and sockets}
+\index{Biostrain}\index{Energy}\index{Sockets}
+\label{subsec:values-biostrain}
+
+\wbif{phasesix}{These values only exist with the Body Modifications extension. }{}Three values matter for body modifications. \textit{Biostrain} starts at 0 and rises with every modification installed. It makes healing and resting harder, and above 5 it lowers \textit{Endurance}. \textit{Energy} comes from the lineage and from modifications that generate power, and it has to cover the \textit{energy demand} of all modifications. Each part of the body has a number of \textit{sockets} set by the lineage. A human, for example, has 3 in the head and 5 in the torso (see \cref{ch:body_modifications}).
+}{}
+
+\wbif{phasesix,tirakan}{
+\subsection{Attitude and grace}
+\index{Attitude}\index{Grace}
+\label{subsec:values-attitude}
+
+\wbif{phasesix}{Attitude and grace only exist with the Pantheon extension. }{}\textit{Attitude} shows whether a character tends towards good or evil. It ranges from 0 (wholly evil) to 100 (wholly good), and every character starts at 50. \textit{Grace} is the balance between a priest's services and the favours of their deity. It starts at 0 and can become positive or negative (see \cref{ch:pantheon}).
+}{}
 
 \section{Additional dice}
 \index{Additional dice}
@@ -166,9 +216,10 @@ Whenever it comes to assessing political action, this skill is used.
 Attribute: \textit{Charm}
 
 \subsection{Religion}
-\index{Fertigkeit!Religion}\index{Religion}
+\index{Skill!Religion}\index{Religion}
 
-This skill includes knowledge of religious teachings, as well as confidence in performing religious ceremonies.
+This skill covers knowledge of faiths, rites and churches. With it, a character recognises a holy symbol or knows a deity's holy days.
+\wbif{phasesix,tirakan}{Ceremonies such as silent prayer and the ceremonial service are also rolled on Religion (see \cref{sec:religion}).}{}
 
 Attribute: \textit{Conscientiousness}
 
@@ -235,7 +286,7 @@ Attribute: \textit{Conscientiousness}
 \subsection{Driving}
 \index{Skill!Driving}\index{Driving}
 
-The Driving skill describes the driving of all kinds of vehicles. The skill applies to all mobile objects such as ships, vehicles or carriages.
+The Driving skill describes the driving of all kinds of vehicles. The skill applies to all mobile objects such as ships, vehicles or carriages. Some vehicles also need a knowledge, for example \textit{Seafaring} for ships and boats\wbif{tirakan}{}{ and \textit{Aeronautics} for aeroplanes, helicopters and flying drones}. Whoever steers such a vehicle rolls the knowledge plus Driving, for example \textit{Seafaring} (Driving). Without the knowledge they roll Driving alone, and the minimum roll goes up by 2. Carts and other land vehicles need no knowledge. A character with the knowledge \textit{Vehicles} rolls \textit{Vehicles} (Driving) there.\wbif{tirakan}{}{ \Cref{sec:vehicles-driving} lists which vehicles need a knowledge.}
 
 Attribute: \textit{Deftness}
 
@@ -260,8 +311,8 @@ Mechanics includes all manual activities as well as the knowledge of mechanical 
 
 Attribute: \textit{Logic}
 
-\subsection{Hand To Hand Combat}
-\index{Skill!Hand To Hand Combat}\index{Hand To Hand Combat}
+\subsection{Hand to Hand Combat}
+\index{Skill!Hand to Hand Combat}\index{Hand to Hand Combat}
 
 The value of this skill is the basis for attacking with melee weapons. This skill is not usually rolled on directly.
 
@@ -304,7 +355,7 @@ Attribute: \textit{Willpower}
 \section{Knowledge}
 \index{Knowledge}
 
-Knowledge works in a similar way to skills, but the list is not predefined. Characters can have different knowledge skills based on their background, which they can use freely. Knowledge is always associated with a skill. The effective die roll value is the sum of the knowledge value and the skill value.
+Knowledge works in a similar way to skills, but the list is not predefined. Characters can have different knowledge skills based on their background, which they can use freely. Knowledge is always associated with a skill. The effective die roll value is the sum of the knowledge value and the skill value. A character with \textit{Seafaring} +2 and Driving 3 who steers a ship, for example, rolls \textit{Seafaring} (Driving) with 5 dice.
 
 Knowledge is gained through character templates. The character templates indicate whether they bring this knowledge with them.
 \wbif{phasesix,nexus,sternlos}{The templates appendix prints each knowledge with its skill in brackets, for example ``Hacking (Mechanics)''.}{}

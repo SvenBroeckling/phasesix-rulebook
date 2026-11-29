@@ -155,6 +155,35 @@ If a spell modification of the \textit{School} category changes a spell's school
 
 Spells that break other spells, such as many Abjuration spells, are known collectively as \textit{counter-magic}.
 
+\subsection{Variant}
+\index{Variant}\index{Affinity}
+\label{subsec:spell-variants}
+
+Every spell has a \textit{variant}, which the appendix lists under \textit{Variant}. The variant is the spell's element, and a spell modification of the \textit{Affinity} category changes it. The variant determines the spell's damage type (see \cref{subsec:foes-resistances}):
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Variant} & \textbf{Damage type}\\
+\midrule
+Arcana & Magic\\
+Nature & Magic\\
+Light & Light\\
+Mind & Magic\\
+Blood & Magic\\
+Demonic & Magic\\
+Energy & Shock\\
+Air & Magic\\
+Water & Water\\
+Earth & Magic\\
+Fire & Fire\\
+Ice & Cold\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The damage type only matters for resistances and weaknesses.
+
 \subsection{Origin}
 \index{Origin}
 
@@ -205,9 +234,15 @@ Spells that reach into a person's mind, erase their memories, force them to tell
 
 Some origins of magic cannot be licensed in any class: Sanguine Magic (Blood Magic), Demonology, Necrology, Black Magic, Chimerology and Curses. Anyone casting them commits a crime, even with a valid licence for other spells.
 
-For many spells, the appendix lists the class they require, whether they need a special permit, or that they are forbidden. A spell without this entry is forbidden if its origin is one of the forbidden origins. Every other spell requires the class that fits its effect, as decided by the game master.
+For many spells, the appendix lists the class they require, whether they need a special permit, or that they are forbidden. A spell without this entry is forbidden if its origin is one of the forbidden origins. Every other spell requires the class that fits its effect, as decided by the GM.
 
 At ley line warning red, only mages with a class K licence may cast spells.
+
+\begin{pexample}[Example]
+The corporate mage Jana holds a class G magic licence. With it she may cast \textit{Machine Whisper}, which requires class G in the appendix, and every class H spell. For a job, she is to read the data from a crashed drone at the Externsteine. That evening, ley line warning red is in force there, and her licence does not allow her to cast at all. If she casts the spell anyway, she commits a crime, and an MÜV inspector can still read the trace of her spell days later.
+
+A colleague offers to teach her a spell of Sanguine Magic. She may not cast it with any licence, not even with a class K licence.
+\end{pexample}
 }{}
 
 \section{Spell modifications}
@@ -225,7 +260,7 @@ Spell modifications change the values of a spell, and can also add effects or co
         \item Fast Execution (3 spell points): The spell requires one less action, but at least 1 action.
         \item Duration of effect (3 spell points): The duration of the spell is doubled, and the spell costs 1 more arcana.
     \end{itemize}
-    \item Affinity (1 spell point): The element of the spell is changed, turning an ice spell into a fire spell, for example. The affinity sets the spell's damage type and only matters for resistances and weaknesses (see \cref{subsec:foes-resistances}).
+    \item Affinity (1 spell point): The element of the spell is changed, turning an ice spell into a fire spell, for example. The affinity changes the spell's variant and with it its damage type (see \cref{subsec:spell-variants}).
     \item Shape (3 spell points): changes the shape of the spell, for example from a ray to a sphere of a certain diameter. Some shapes cost more arcana, the sphere for instance costs 1 arcana more.
     \item School (7 spell points): changes the school of the spell and with it the casting attribute, for example to damage, control, transmutation or healing. In the appendix, a spell's school is listed under \textit{Type}.
 \end{itemize}
@@ -278,9 +313,36 @@ If a ritual lasts longer than one hour, everyone taking part gains \textit{Exhau
 
 Magic is unstable, and side effects can occur. Whenever a spell roll shows at least \textbf{two ones}, side effects occur, regardless of whether the spell succeeds or fails.
 \begin{itemize}
-    \item The exact effects on the spell are in the hands of the game master. There can be small deviations from the description, but also a complete reversal.
+    \item The exact effects on the spell are in the hands of the GM. There can be small deviations from the description, but also a complete reversal.
     \item Side effects affect magic storages. If side effects occur in the immediate vicinity of a magic storage, or a spell fails there, a d6 is rolled for each arcana stored in it. The storage loses one arcana for every 1 rolled, and that arcana explodes. For each arcana lost, the explosion causes \textbf{3 hits of 2 wounds each} to all characters within 3 paces. It counts as a single attack with \textbf{piercing 1}. Cover and armor apply as usual.
 \end{itemize}
+
+\wbif{tirakan,phasesix}{
+\begin{pexample}[Example]
+The elemental mage Ardo has 9 \textit{spell points} left. He learns \textit{Energy Bolt} from the appendix for 5 spell points and adds two spell modifications, \textit{Fire Affinity} for 1 and \textit{Long Range} for 2 spell points. His character sheet now reads ``Energy Bolt (Fire Affinity, Long Range)'', and he has one spell point left. The spell still costs 1 arcana and takes 1 action, its strength is 1, and its range goes up from 5 to 25 paces. Its variant is now Fire, so it causes \textit{Fire} damage (see \cref{subsec:spell-variants}).
+\end{pexample}
+
+\begin{pexample}[Example, continued]
+At night, a scarecrow comes at Ardo across a stubble field. According to the appendix, it has 8 wounds, no protection and a weakness to fire. Ardo casts the spell and crosses off one of his 4 arcana. Energy Bolt belongs to the Damage school, so Ardo rolls \textit{Spell Casting} 3 plus \textit{Strength} 3, 6 dice in total. His chain mail hauberk is medium armour and does not change his minimum roll, which stays at 5+. The magic level at this place is 3.
+
+Ardo rolls 5, 3, 1, 4, 1, 2. The 5 is a success, the spell works, and its strength goes up from 1 to 2. Energy Bolt causes hits equal to strength plus magic level, 5 hits here. Because of its weakness, each hit causes one wound more, so the scarecrow takes 10 wounds and collapses in flames.
+
+The roll also shows two ones, so side effects occur. The GM decides that sparks from the bolt jump onto the dry stubble, and Ardo now has a burning field in front of him.
+\end{pexample}
+}{}
+\wbif{sternlos}{
+\begin{pexample}[Example]
+The street mage Kira knows elemental magic and has 9 \textit{spell points} left. She learns \textit{Energy Bolt} from the appendix for 5 spell points and adds two spell modifications, \textit{Fire Affinity} for 1 and \textit{Long Range} for 2 spell points. Her character sheet now reads ``Energy Bolt (Fire Affinity, Long Range)'', and she has one spell point left. The spell still costs 1 arcana and takes 1 action, its strength is 1, and its range goes up from 5 to 25 paces. Its variant is now Fire, so it causes \textit{Fire} damage (see \cref{subsec:spell-variants}).
+\end{pexample}
+
+\begin{pexample}[Example, continued]
+In a grain field near Harsewinkel, Kira faces a Roggenmuhme. According to the appendix, it has 9 wounds, a resistance to Physical Damage and a weakness to fire. Kira casts the spell and crosses off one of her 4 arcana. Energy Bolt belongs to the Damage school, so Kira rolls \textit{Spell Casting} 3 plus \textit{Strength} 3, 6 dice in total. Her Cybereye I has a biostrain of 2, and half of that raises her minimum roll by 1 to 6+. The magic level in the field is 2.
+
+Kira rolls 6, 5, 1, 3, 1, 2. She rolls the 6 again, gets a 2 and reaches 8, which is a success. Because of her biostrain, the 5 is not enough. The spell works, and its strength goes up from 1 to 2. Energy Bolt causes hits equal to strength plus magic level, 4 hits here. Because of its weakness, each hit causes one wound more, so the Roggenmuhme takes 8 wounds and has one left.
+
+The roll also shows two ones, so side effects occur. The GM decides that sparks from the bolt jump onto the dry grain, and the field starts to burn.
+\end{pexample}
+}{}
 
 \section{Magic Duel}
 \index{Magic Duel}

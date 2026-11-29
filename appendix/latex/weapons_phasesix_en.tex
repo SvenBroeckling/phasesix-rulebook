@@ -306,29 +306,6 @@ This fixed-blade knife features a strong, single-edged steel blade, often with a
 
 
 
-\subsection*{Armour Crusher}
-
-\begin{pexample}
-A heavy dagger suitable for damaging armour. The thick, three-sided blade ends in a hardened point that slips between plates and through the rings of mail, and the pommel is broad enough to push on it with the other hand. For each hit, the victim loses one protection of their choice in addition to any protection used to avoid wounds.
-\end{pexample}
-
-    {\small Hand to Hand}\\
-
-\begin{tabular}{@{}ll@{}}
-    \textbf{\trans{weight_label}:} & 2.00 kg \\
-    \textbf{\trans{price_label}:} & 650 \\
-    \textbf{\trans{rarity_label}:} & Common \\
-    \textbf{Damage Potential} & 1\\
-    \textbf{Concealment} & 3\\
-    \textbf{Armor Breaker} & 1\\
-\end{tabular}
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}}{}
-
-
-
 \subsection*{Scimitar}
 
 \begin{pexample}
@@ -999,6 +976,29 @@ A straight, double-edged blade that tapers to a sharp, functional point is the c
     \textbf{Damage Potential} & 2\\
     \textbf{Concealment} & 5\\
     \textbf{Range} & 2\\
+\end{tabular}
+
+\wbif{phasesix}{
+    \vspace{3mm}
+\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}}{}
+
+
+
+\subsection*{Armour Crusher}
+
+\begin{pexample}
+A heavy dagger suitable for damaging armour. The thick, three-sided blade ends in a hardened point that slips between plates and through the rings of mail, and the pommel is broad enough to push on it with the other hand. For each hit, the victim loses one protection of their choice in addition to any protection used to avoid wounds.
+\end{pexample}
+
+    {\small Hand to Hand}\\
+
+\begin{tabular}{@{}ll@{}}
+    \textbf{\trans{weight_label}:} & 2.00 kg \\
+    \textbf{\trans{price_label}:} & 650 \\
+    \textbf{\trans{rarity_label}:} & Common \\
+    \textbf{Damage Potential} & 1\\
+    \textbf{Force} & 1\\
+    \textbf{Concealment} & 3\\
 \end{tabular}
 
 \wbif{phasesix}{
@@ -2729,7 +2729,6 @@ This heavy weapon possesses a wide, reinforced stock, built to accommodate four 
     \textbf{Concealment} & 8\\
     \textbf{Actions to ready} & 2\\
     \textbf{Range} & 60\\
-    \textbf{Recoil Compensation} & 1\\
 \end{tabular}
 
 \wbif{phasesix}{
@@ -4432,7 +4431,7 @@ A heavy belt-fed machine gun built for the arm of a Sternwacht exoskeleton. With
 \subsection*{Flamethrower}
 
 \begin{pexample}
-This weapon consists of one or two large metal tanks, worn on the back via a harness, connected by a thick, reinforced hose to a long, metal projector wand. The wand features a trigger assembly and a nozzle, from which it emits a stream of ignited fuel. The flamethrower acts in a cone of 45 degrees. Hits are distributed by the shooter among all enemies in the cone and cause all those hit to have the status Burning 1.
+This weapon consists of one or two large metal tanks, worn on the back via a harness, connected by a thick, reinforced hose to a long, metal projector wand. The wand features a trigger assembly and a nozzle, from which it emits a stream of ignited fuel. The flamethrower hits everyone in a 10 metre cone in front of the shooter, friend and foe alike. Everyone hit is Burning 1.
 \end{pexample}
 
     {\small Burst mode}\\
@@ -4448,7 +4447,7 @@ This weapon consists of one or two large metal tanks, worn on the back via a har
     \textbf{Actions to ready} & 3\\
     \textbf{Range} & 30\\
     \textbf{Burning} & 1\\
-    \textbf{Cone} & 45\\
+    \textbf{Cone} & 10\\
 \end{tabular}
 
 \wbif{phasesix}{

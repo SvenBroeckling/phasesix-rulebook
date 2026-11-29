@@ -2,6 +2,11 @@
 \index{Kampf}
 \label{ch:combat}
 
+% names for the modern example round, set beforehand
+\wbif{phasesix}{\gdef\combatexA{Mara}\gdef\combatexB{Teo}\gdef\combatexplace{einer Tiefgarage}}{}
+\wbif{nexus}{\gdef\combatexA{Lea}\gdef\combatexB{Ruben}\gdef\combatexplace{einer Lagerhalle am Hafen}}{}
+\wbif{sternlos}{\gdef\combatexA{Nox}\gdef\combatexB{Jannik}\gdef\combatexplace{einem Parkhaus am Stadtrand}}{}
+
 \begin{multicols}{2}
 
 \section{Beginn des Kampfes}
@@ -18,7 +23,7 @@ Dazu würfelt jeder Teilnehmer auf W6 entsprechend dem \textit{Schnelligkeitswer
 Eine Schurkin mit Schnelligkeit 4 wirft auf ihre Schnelligkeit und erhält 4, 5, 1 und 17. Ihr Ergebnis ist 27.
 \end{pexample}
 
-Haben zwei Teilnehmer das gleiche Ergebnis, so entscheidet zuerst der Wert \textit{Schnelligkeit} und, wenn auch dieser gleich ist, der Wert \textit{Geschick}. Ist auch dieser gleich, so entscheidet der Zufall.
+Haben zwei Teilnehmer das gleiche Ergebnis, so entscheidet zuerst der Wert \textit{Schnelligkeit} und, wenn auch dieser gleich ist, der Wert \textit{Geschick}. Ist auch dieser gleich, so entscheidet der Zufall. Bei einem Gegner tritt seine \textit{Gewandtheit} an die Stelle von Schnelligkeit und Geschick, und ist auch sie gleich, so entscheidet der Zufall.
 
 \subsection{Blitzreaktion}
 \index{Blitzreaktion}
@@ -167,6 +172,10 @@ Der Rückstoß kann verhindert werden, wenn im Zug z.B. eine andere Aktion zwisc
 Waffen können eine Rückstoßkompensation haben. Dieser Wert senkt den Malus pro Angriff. So wird der Mindestwurf bei einem folgenden Angriff mit einer Waffe mit Rückstoßkompensation 1 nur um 1 angehoben. Eine Rückstoßkompensation von 2 sorgt dafür, dass Rückstoß für die Waffe nicht mehr relevant ist.
 
 Rückstoß wird nicht über mehrere Züge hinweg berücksichtigt, nur innerhalb eines Zuges.
+
+\begin{pexample}[Beispiel]
+Maragas schießt mit einer Glock (9mm), die Rückstoßkompensation 1 hat. Er hat zwei Aktionen und erlangt mit einem Bonuswürfel eine dritte. Damit schießt er dreimal direkt nacheinander im Einzelschuss. Der erste Schuss geht wie gewohnt auf 5+, kritische Treffer gibt es ab 11. Beim zweiten Schuss steigen beide Werte um 2, die Kompensation zieht 1 davon ab, er schießt also auf 6+ und hat kritische Treffer ab 12. Beim dritten Schuss wäre der Malus 4, die Kompensation senkt ihn um 1 je Angriff auf 2. Er schießt auf 7+, kritische Treffer gibt es ab 13.
+\end{pexample}
 }
 
 \subsection{Kritische Treffer}
@@ -397,6 +406,12 @@ Der Wert setzt sich zusammen aus dem Ausweichwert der Abstammung, den Modifikato
 
 Um einem Angriff auszuweichen, wirft der Charakter einen Wurf auf seinen Wert in \textit{Ausweichen}. Der Mindestwurf hierfür ist um die Anzahl an Treffern des Gegners erhöht. Erzielt der Angegriffene mindestens einen Erfolg, so ist er dem Angriff komplett ausgewichen.
 
+\begin{pexample}[Beispiel]
+Maragas hat Geschick 3 und Schnelligkeit 4. Seine Abstammung gibt ihm Ausweichen 0, und keine seiner Schablonen verändert den Wert. Die Hälfte von 3 + 4 ist aufgerundet 4. \wbif{tirakan}{Er trägt eine Lederrüstung und einen Eisenhut mit einer Belastung von je 1}{Er trägt eine Kevlarweste mit Belastung 2}, sein Ausweichen ist also 2.
+
+Ein Gegner schlägt nach ihm und erzielt zwei Treffer. Maragas weicht mit einer aufgehobenen Aktion aus. Der Mindestwurf steigt um die zwei Treffer auf 7+. Er würfelt 3 und 6, die 6 explodiert zu 6 + 2 = 8. Mit diesem einen Erfolg weicht er dem ganzen Angriff aus. Ohne Rüstung hätte er 4 Würfel gehabt.
+\end{pexample}
+
 \section{Nahkampfangriffe parieren}
 \index{Parade}\index{Nahkampf!Parade}
 
@@ -432,7 +447,7 @@ Bei einem gewaltigen Angriff nimmt der Charakter alle seine Kraft zusammen, um e
 \subsection{Entwaffnender Angriff}
 \index{Entwaffnender Angriff}
 
-Mit einem entwaffnenden Angriff versucht der Angreifer, dem Gegner die Waffe aus der Hand zu schlagen. Dazu muss ihm ein Angriff auf den Waffenarm gelingen, dessen Mindestwurf um 2 angehoben ist. Der Angegriffene muss nach dem Angriff auf seine Kraft oder sein Geschick werfen, und mindestens so viele Erfolge erreichen wie der Angreifer Treffer hatte.
+Mit einem entwaffnenden Angriff versucht der Angreifer, dem Gegner die Waffe aus der Hand zu schlagen. Dazu muss ihm ein Angriff auf die Waffe gelingen, dessen Mindestwurf um 2 angehoben ist. Der Angegriffene muss nach dem Angriff auf seine Kraft oder sein Geschick werfen und mindestens so viele Erfolge erreichen, wie der Angreifer Treffer hatte.
 
 Gelingt dem Angegriffenen dies nicht, so wurde er entwaffnet.
 
@@ -488,4 +503,94 @@ Zunächst wird ein W12 geworfen, um die Richtung der Abweichung zu ermitteln. Da
 Danach wird ein W6 geworfen, welcher die Entfernung der Abweichung in Metern ermittelt.
 
 Das geworfene Objekt landet somit an dem ermittelten Ort.
+
+\section{Eine Kampfrunde im Beispiel}
+\index{Kampfrunde!Beispiel}
+\label{sec:combat-round-example}
+
+\wbif{tirakan}{
+\begin{pexample}[Schritt 1: Initiative und Blitzreaktion]
+Am Rand eines Dorfes stellen sich Hagen und Alva einem Landsknecht und einem Bandenführer. Hagen kämpft mit einem Langschwert und trägt eine Lederrüstung (N N N K) und einen Eisenhut (N N). Alva hat eine leichte Armbrust.
+
+Alva hat Schnelligkeit 3 und würfelt 4, 2 und 6. Die 6 explodiert und zeigt danach eine 3, ihr Ergebnis ist 4 + 2 + 9 = 15. Die Gegner würfeln auf ihre Gewandtheit, der Landsknecht kommt auf 12 und der Bandenführer auf 7. Hagen hat Schnelligkeit 2 und kommt auf 9. Die Reihenfolge ist also Alva, Landsknecht, Hagen, Bandenführer.
+
+Dann würfeln die Charaktere auf Auffassungsgabe und die Gegner auf Gewandtheit. Hagen und der Landsknecht schaffen den Wurf und erhalten eine Blitzreaktion, der Bandenführer nicht.
+\end{pexample}
+
+\begin{pexample}[Schritt 2: Alva zielt und schießt]
+Alvas zwei Aktionen werden aufgefrischt. Der Bandenführer steht 30 Meter entfernt hinter einem Bretterzaun, der ihn zur Hälfte verdeckt. Mit der ersten Aktion zielt Alva, die Grenze für kritische Treffer sinkt dadurch von 11 auf 9. Einen größeren Bonus erlaubt ihr Wahrnehmungswert von 2 nicht.
+
+Mit der zweiten Aktion schießt sie im Einzelschuss. Sie würfelt Schießen 4 plus das Schadenspotential 2 der Armbrust, also 6 Würfel auf 5+, und erhält 1, 3, 5, 5, 2 und 6. Die 6 explodiert zu 6 + 4 = 10 und erreicht die gesenkte Grenze. Das sind zwei Treffer und ein kritischer Treffer.
+
+Der Zaun gibt dem Bandenführer eine Deckung von 5+. Er würfelt getrennt, einen Würfel für den kritischen Treffer und zwei für die Treffer. Gegen den kritischen Treffer zeigt der Würfel eine 2, gegen die Treffer eine 5 und eine 1, einer der Treffer ist also verhindert. Der Bandenführer hat keinen Schutz, deshalb spielt der Durchschlag der Armbrust keine Rolle. Der kritische Treffer und der verbliebene Treffer verursachen je eine Wunde, er kann noch 8 Wunden hinnehmen. Eine Blitzreaktion hätte ihm nicht geholfen, denn einem Schuss kann man weder ausweichen, noch kann man ihn parieren.
+\end{pexample}
+
+\begin{pexample}[Schritt 3: Der Landsknecht greift an]
+Der Landsknecht geht mit einer Aktion 4 Meter auf Hagen zu, und mit der zweiten Aktion schwingt er den Zweihänder gegen ihn. Er würfelt 8 Würfel und erhält 1, 2, 3, 4, 5, 5, 6 und 6. Beide Sechsen explodieren. Eine zeigt danach eine 5, die andere eine weitere 6 und dann eine 2. Mit 11 und 14 sind das zwei kritische Treffer, die beiden Fünfen sind zwei Treffer.
+
+Hagen hatte noch keinen Zug, doch mit seiner Blitzreaktion kann er reagieren. Er pariert mit dem Langschwert und würfelt wie bei einem Angriff Nahkampf 4 plus Schadenspotential 2, also 6 Würfel. Er erhält 5, 6, 1, 2, 3 und 4, die 6 explodiert zu 9. Seine zwei Erfolge entfernen die beiden Treffer. Die kritischen Treffer könnte er nur mit kritischen Erfolgen parieren.
+
+Gegen die zwei kritischen Treffer setzt Hagen Schutz ein, sein Schutzpool ist N N N N N K. Der Zweihänder hat Durchschlag 1, die erste Einheit gegen diesen Angriff bleibt also ohne Wirkung. Dafür streicht Hagen ein N. Dann streicht er das K und verhindert einen kritischen Treffer. Gegen den zweiten hat er keinen Schutz vom Typ K mehr und nimmt eine Wunde hin, ihm bleiben 9 von 10 Herzen.
+
+Nach der Parade sind Treffer bei Hagen angekommen, deshalb wirkt auch die Wucht 2 des Zweihänders. Hagen streicht zwei weitere N und wird 2 Meter zurückgestoßen. In seinem Schutzpool bleiben N N.
+\end{pexample}
+
+\begin{pexample}[Schritt 4: Hagen greift an und hebt eine Aktion auf]
+Zu Beginn seines Zuges erhält Hagen seine zwei Aktionen, die Blitzreaktion verfällt. Der Landsknecht steht jetzt 3 Meter entfernt, das Langschwert reicht 2 Meter. Mit einer Aktion geht Hagen bis zu Schnelligkeit + 1 = 3 Meter auf ihn zu und schlägt dabei zu, ohne eine weitere Aktion zu verbrauchen. Der Mindestwurf steigt dafür um 1 auf 6+. Er würfelt 6, 3, 6, 2, 1 und 4, die Sechsen explodieren zu 8 und 10. Das sind zwei Treffer. Der Landsknecht hat beide Aktionen verbraucht und kann weder parieren noch ausweichen. Er hat keinen Schutz, nimmt zwei Wunden hin und kann noch 16 hinnehmen.
+
+Seine zweite Aktion hebt Hagen für eine Reaktion auf, denn der Bandenführer ist noch nicht am Zug gewesen.
+\end{pexample}
+
+\begin{pexample}[Schritt 5: Der Bandenführer greift an]
+Der Bandenführer steht hinter dem Zaun nur 4 Meter von Hagen entfernt. Er geht mit einer Aktion um den Zaun herum auf Hagen zu und sticht mit der zweiten zu. Er würfelt 7 Würfel und erzielt drei Treffer. Hagen versucht mit seiner aufgehobenen Aktion auszuweichen. Die Hälfte von Geschick 3 und Schnelligkeit 2 ist aufgerundet 3, davon geht die Belastung 2 von Lederrüstung und Eisenhut ab, sein Ausweichen ist also 1. Die drei Treffer erhöhen den Mindestwurf auf 8+. Hagen würfelt eine 6, die zu 6 + 1 = 7 explodiert, und das reicht nicht.
+
+Hagen streicht seine letzten zwei N und verhindert damit zwei Treffer. Der dritte verursacht eine Wunde, ihm bleiben 8 Herzen. Die Waffe des Bandenführers hat Blutend 1, und weil sie eine Wunde verursacht hat, erhält Hagen den Zustand \textit{Blutend} 1. Damit ist die Kampfrunde zu Ende.
+\end{pexample}
+
+\begin{pexample}[Schritt 6: Der Zustand wirkt]
+In der nächsten Kampfrunde wirkt das Blutend zu Beginn von Hagens Zug. Er würfelt auf seine Ausdauer 3 und erhält 2, 4 und 1. Der Wurf misslingt, und Hagen nimmt für die eine Stufe des Zustands eine Wunde hin, ihm bleiben 7 Herzen. So geht es in jedem seiner Züge weiter, bis ihn jemand verbindet, etwa Alva mit Bandagen und \textit{Erster Hilfe}.
+\end{pexample}
+}{
+\begin{pexample}[Schritt 1: Initiative und Blitzreaktion]
+In \combatexplace{} stellen sich \combatexA{} und \combatexB{} einem Veteranen und einem Bandenführer. \combatexA{} hat eine Glock (9mm), \combatexB{} kämpft mit einer Machete und trägt eine Kevlarweste (N N N N K K).
+
+\combatexA{} hat Schnelligkeit 3 und würfelt 4, 2 und 6. Die 6 explodiert und zeigt danach eine 3, ihr Ergebnis ist 4 + 2 + 9 = 15. Die Gegner würfeln auf ihre Gewandtheit, der Veteran kommt auf 12 und der Bandenführer auf 7. \combatexB{} hat Schnelligkeit 2 und kommt auf 9. Die Reihenfolge ist also \combatexA{}, Veteran, \combatexB{}, Bandenführer.
+
+Dann würfeln die Charaktere auf Auffassungsgabe und die Gegner auf Gewandtheit. \combatexB{} und der Veteran schaffen den Wurf und erhalten eine Blitzreaktion, der Bandenführer nicht.
+\end{pexample}
+
+\begin{pexample}[Schritt 2: \combatexA{} zielt und schießt]
+\combatexA{} ist am Zug, ihre zwei Aktionen werden aufgefrischt. Der Bandenführer steht 20 Meter entfernt hinter einem Auto, das ihn zur Hälfte verdeckt. Mit der ersten Aktion zielt \combatexA{}, die Grenze für kritische Treffer sinkt dadurch von 11 auf 9. Einen größeren Bonus erlaubt ihr Wahrnehmungswert von 2 nicht.
+
+Mit der zweiten Aktion schießt sie im Einzelschuss. Sie würfelt Schießen 4 plus das Schadenspotential 2 der Glock, also 6 Würfel auf 5+, und erhält 1, 3, 5, 5, 2 und 6. Die 6 explodiert zu 6 + 4 = 10 und erreicht die gesenkte Grenze. Das sind zwei Treffer und ein kritischer Treffer.
+
+Das Auto gibt dem Bandenführer eine Deckung von 5+. Er würfelt getrennt, einen Würfel für den kritischen Treffer und zwei für die Treffer. Gegen den kritischen Treffer zeigt der Würfel eine 2, gegen die Treffer eine 5 und eine 1, einer der Treffer ist also verhindert. Der Bandenführer hat keinen Schutz. Der kritische Treffer und der verbliebene Treffer verursachen je eine Wunde, er kann noch 8 Wunden hinnehmen. Eine Blitzreaktion hätte ihm nicht geholfen, denn einem Schuss kann man weder ausweichen, noch kann man ihn parieren.
+\end{pexample}
+
+\begin{pexample}[Schritt 3: Der Veteran greift an]
+Der Veteran geht mit einer Aktion 4 Meter auf \combatexB{} zu, und mit der zweiten Aktion greift er ihn mit seiner Nahkampfwaffe an. Er würfelt 10 Würfel und erhält 1, 2, 2, 3, 4, 5, 5, 5, 6 und 6. Beide Sechsen explodieren. Eine zeigt danach eine 5, die andere eine weitere 6 und dann eine 3. Mit 11 und 15 sind das zwei kritische Treffer, die drei Fünfen sind drei Treffer.
+
+\combatexB{} hatte noch keinen Zug, doch mit seiner Blitzreaktion kann er reagieren. Er pariert mit der Machete und würfelt wie bei einem Angriff Nahkampf 4 plus Schadenspotential 3, also 7 Würfel. Er erhält 5, 6, 1, 2, 3, 4 und 2, die 6 explodiert zu 9. Seine zwei Erfolge entfernen zwei Treffer. Die kritischen Treffer könnte er nur mit kritischen Erfolgen parieren.
+
+Gegen einen Treffer und zwei kritische Treffer setzt \combatexB{} den Schutz seiner Kevlarweste ein. Die Waffe des Veteranen hat Durchschlag 1, die erste Einheit gegen diesen Angriff bleibt also ohne Wirkung. Dafür streicht \combatexB{} ein N. Die beiden K verhindern die kritischen Treffer, ein weiteres N verhindert den Treffer. Er nimmt keine Wunde hin.
+
+Nach der Parade sind trotzdem Treffer bei ihm angekommen, deshalb wirkt die Wucht 1. \combatexB{} streicht ein drittes N und wird einen Meter zurückgestoßen. In seinem Schutzpool bleibt ein N.
+\end{pexample}
+
+\begin{pexample}[Schritt 4: \combatexB{} greift an und hebt eine Aktion auf]
+Zu Beginn seines Zuges erhält \combatexB{} seine zwei Aktionen, die Blitzreaktion verfällt. Der Veteran steht jetzt 2 Meter entfernt, die Machete reicht nur einen Meter. Mit einer Aktion geht \combatexB{} auf ihn zu, bis zu Schnelligkeit + 1 = 3 Meter, und schlägt dabei zu, ohne eine weitere Aktion zu verbrauchen. Der Mindestwurf steigt dafür um 1 auf 6+. Er würfelt 6, 3, 6, 2, 1, 4 und 5. Die Sechsen explodieren zu 8 und 10, die 5 reicht diesmal nicht. Das sind zwei Treffer. Seinen \textit{Gegenangriff} kann der Veteran nicht nutzen, denn dafür bräuchte er eine aufgehobene Aktion. Er hat keinen Schutz, nimmt zwei Wunden hin und kann noch 25 hinnehmen.
+
+Seine zweite Aktion hebt \combatexB{} für eine Reaktion auf, denn der Bandenführer ist noch nicht am Zug gewesen.
+\end{pexample}
+
+\begin{pexample}[Schritt 5: Der Bandenführer greift an]
+Der Bandenführer steht hinter dem Auto nur 4 Meter von \combatexB{} entfernt. Er geht mit einer Aktion hinter dem Auto hervor auf \combatexB{} zu und sticht mit der zweiten zu. Er würfelt 7 Würfel und erzielt drei Treffer. \combatexB{} versucht mit seiner aufgehobenen Aktion auszuweichen. Die Hälfte von Geschick 3 und Schnelligkeit 2 ist aufgerundet 3, davon geht die Belastung 2 der Kevlarweste ab, sein Ausweichen ist also 1. Die drei Treffer erhöhen den Mindestwurf auf 8+. \combatexB{} würfelt eine 6, die zu 6 + 1 = 7 explodiert, und das reicht nicht.
+
+\combatexB{} streicht sein letztes N und verhindert damit einen Treffer. Die beiden anderen verursachen zwei Wunden, ihm bleiben 8 von 10 Herzen. Die Waffe des Bandenführers hat Blutend 1, und weil sie Wunden verursacht hat, erhält \combatexB{} den Zustand \textit{Blutend} 1. Damit ist die Kampfrunde zu Ende.
+\end{pexample}
+
+\begin{pexample}[Schritt 6: Der Zustand wirkt]
+In der nächsten Kampfrunde wirkt das Blutend zu Beginn des Zuges von \combatexB{}. Er würfelt auf seine Ausdauer 3 und erhält 2, 4 und 1. Der Wurf misslingt, und \combatexB{} nimmt für die eine Stufe des Zustands eine Wunde hin, ihm bleiben 7 Herzen. So geht es in jedem seiner Züge weiter, bis ihn jemand verbindet, etwa \combatexA{} mit Bandagen und \textit{Erster Hilfe}.
+\end{pexample}
+}
 \end{multicols}

@@ -154,6 +154,35 @@ Verzauberung & Attraktivität\\
 
 Zauber, die andere Zauber brechen, etwa viele Zauber der Schule Widerrufung, fasst man unter dem Namen \textit{Gegenmagie} zusammen.
 
+\subsection{Variante}
+\index{Variante}\index{Affinität}
+\label{subsec:spell-variants}
+
+Jeder Zauber hat eine \textit{Variante}, die im Anhang beim Zauber steht. Die Variante ist das Element des Zaubers, eine Zaubermodifikation der Kategorie \textit{Affinität} ändert sie. Aus der Variante ergibt sich die Schadensart des Zaubers (siehe \cref{subsec:foes-resistances}):
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Variante} & \textbf{Schadensart}\\
+\midrule
+Arkana & Magie\\
+Natur & Magie\\
+Licht & Licht\\
+Geist & Magie\\
+Blut & Magie\\
+Dämonisch & Magie\\
+Energie & Schock\\
+Luft & Magie\\
+Wasser & Wasser\\
+Erde & Magie\\
+Feuer & Feuer\\
+Eis & Kälte\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Die Schadensart zählt nur bei Widerständen und Schwächen.
+
 \subsection{Ursprung}
 \index{Ursprung}
 
@@ -207,6 +236,12 @@ Für einige Ursprünge der Magie gibt es in keiner Klasse einen Schein: Sanguine
 Im Anhang steht bei vielen Zaubern, welche Klasse sie verlangen, ob sie eine Sondergenehmigung brauchen oder ob sie verboten sind. Ein Zauber ohne diese Angabe ist verboten, wenn sein Ursprung zu den verbotenen Ursprüngen gehört. Alle anderen verlangen die Klasse, die zu ihrer Wirkung passt, die Spielleiterin legt sie fest.
 
 Bei Kraftlinienwarnung Rot dürfen nur Magier mit Klasse K zaubern.
+
+\begin{pexample}[Beispiel]
+Die Konzernmagierin Jana hat einen Magieschein der Klasse G. Damit darf sie \textit{Maschinenflüstern} wirken, das im Anhang Klasse G verlangt, und alle Zauber der Klasse H. Für einen Auftrag soll sie an den Externsteinen eine abgestürzte Drohne auslesen. An diesem Abend gilt dort Kraftlinienwarnung Rot, und mit ihrem Schein darf sie gar nicht zaubern. Wirkt sie den Zauber trotzdem, so macht sie sich strafbar, und ein Prüfer des MÜV kann die Spur ihres Zaubers noch Tage später lesen.
+
+Ein Kollege bietet ihr an, ihr einen Zauber der Sanguinen Magie beizubringen. Diesen Zauber darf sie mit keinem Schein wirken, auch nicht mit einem Schein der Klasse K.
+\end{pexample}
 }{}
 
 \section{Zaubermodifikationen}
@@ -224,7 +259,7 @@ Zaubermodifikationen verändern die Werte eines Zaubers, können zudem Effekte h
         \item Schnelle Ausführung (3 Zauberpunkte): Der Zauber benötigt eine Aktion weniger, jedoch mindestens 1 Aktion.
         \item Wirkungsdauer (3 Zauberpunkte): Die Wirkungsdauer des Zaubers wird verdoppelt, dafür kostet er 1 Arkana mehr.
     \end{itemize}
-    \item Affinität (1 Zauberpunkt): Das Element des Zaubers wird geändert, so wird z.B. aus einem Eiszauber ein Feuerzauber. Die Affinität legt die Schadensart des Zaubers fest und zählt nur bei Widerständen und Schwächen (siehe \cref{subsec:foes-resistances}).
+    \item Affinität (1 Zauberpunkt): Das Element des Zaubers wird geändert, so wird zum Beispiel aus einem Eiszauber ein Feuerzauber. Die Affinität ändert die Variante des Zaubers und damit seine Schadensart (siehe \cref{subsec:spell-variants}).
     \item Form (3 Zauberpunkte): ändert die Form des Zaubers, zum Beispiel von einem Strahl auf eine Sphäre mit gewissem Durchmesser. Manche Formen kosten mehr Arkana, die Sphäre etwa 1 Arkana mehr.
     \item Schule (7 Zauberpunkte): ändert die Schule des Zaubers und damit sein Zauberattribut, zum Beispiel auf Schaden, Kontrolle, Transmutation oder Heilung. Im Anhang steht die Schule eines Zaubers unter \textit{Typ}.
 \end{itemize}
@@ -280,6 +315,33 @@ Die Magie ist instabil, es können Nebeneffekte auftreten. Immer dann, wenn ein 
     \item Die genauen Auswirkungen auf den Zauber liegen in der Hand der Spielleiterin. Es kann kleine Abweichungen der Beschreibung geben, aber auch eine komplette Umkehr.
     \item Nebeneffekte wirken auf Magiespeicher. Wenn in direkter Nähe eines Magiespeichers Nebeneffekte auftreten oder ein Zauber misslingt, wird für jedes im Magiespeicher gespeicherte Arkana ein W6 geworfen. Der Magiespeicher verliert für jede 1, welche geworfen wird, ein Arkana, und dieses Arkana explodiert. Die Explosion verursacht an allen Charakteren im Umkreis von 3 Schritt für jedes verlorene Arkana \textbf{3 Treffer mit je 2 Wunden}. Sie ist ein einzelner Angriff mit \textbf{Durchschlag 1}. Deckung und Rüstung gelten wie gewohnt.
 \end{itemize}
+
+\wbif{tirakan,phasesix}{
+\begin{pexample}[Beispiel]
+Der Elementarmagier Ardo hat noch 9 \textit{Zauberpunkte} frei. Er lernt den \textit{Energieblitz} aus dem Anhang für 5 Zauberpunkte und nimmt zwei Zaubermodifikationen dazu, \textit{Affinität zu Feuer} für 1 und \textit{Große Reichweite} für 2 Zauberpunkte. Auf seinem Charakterbogen steht nun ``Energieblitz (Affinität zu Feuer, Große Reichweite)'', und ein Zauberpunkt bleibt ihm übrig. Der Zauber kostet weiterhin 1 Arkana und braucht 1 Aktion, seine Stärke ist 1, und seine Reichweite steigt von 5 auf 25 Schritt. Seine Variante ist jetzt Feuer, und damit verursacht er Schaden der Art \textit{Feuer} (siehe \cref{subsec:spell-variants}).
+\end{pexample}
+
+\begin{pexample}[Beispiel, Fortsetzung]
+In der Nacht kommt auf einem Stoppelfeld eine Vogelscheuche auf Ardo zu. Laut Anhang hat sie 8 Wunden, keinen Schutz und eine Schwäche gegen Feuer. Ardo wirkt den Zauber und streicht eines seiner 4 Arkana ab. Der Energieblitz gehört zur Schule Schaden, Ardo würfelt also auf \textit{Zaubern} 3 plus \textit{Kraft} 3, zusammen 6 Würfel. Sein Kettenhemd ist eine mittlere Rüstung und ändert den Mindestwurf nicht, er bleibt bei 5+. Das Magieniveau ist an diesem Ort 3.
+
+Ardo würfelt 5, 3, 1, 4, 1, 2. Die 5 ist ein Erfolg, der Zauber gelingt, und seine Stärke steigt von 1 auf 2. Der Energieblitz verursacht Treffer in Höhe von Stärke plus Magieniveau, hier also 5 Treffer. Wegen der Schwäche verursacht jeder Treffer eine Wunde mehr, die Vogelscheuche erhält 10 Wunden und fällt brennend in sich zusammen.
+
+Der Wurf zeigt aber zwei Einsen, es kommt also zu Nebeneffekten. Die Spielleiterin entscheidet, dass Funken des Blitzes auf das trockene Stoppelfeld springen, und Ardo hat nun ein brennendes Feld vor sich.
+\end{pexample}
+}{}
+\wbif{sternlos}{
+\begin{pexample}[Beispiel]
+Die Straßenmagierin Kira beherrscht Elementarmagie und hat noch 9 \textit{Zauberpunkte} frei. Sie lernt den \textit{Energieblitz} aus dem Anhang für 5 Zauberpunkte und nimmt zwei Zaubermodifikationen dazu, \textit{Affinität zu Feuer} für 1 und \textit{Große Reichweite} für 2 Zauberpunkte. Auf ihrem Charakterbogen steht nun ``Energieblitz (Affinität zu Feuer, Große Reichweite)'', und ein Zauberpunkt bleibt ihr übrig. Der Zauber kostet weiterhin 1 Arkana und braucht 1 Aktion, seine Stärke ist 1, und seine Reichweite steigt von 5 auf 25 Schritt. Seine Variante ist jetzt Feuer, und damit verursacht er Schaden der Art \textit{Feuer} (siehe \cref{subsec:spell-variants}).
+\end{pexample}
+
+\begin{pexample}[Beispiel, Fortsetzung]
+In einem Kornfeld bei Harsewinkel stellt sich Kira einer Roggenmuhme. Laut Anhang hat die Muhme 9 Wunden, einen Widerstand gegen Physikalischen Schaden und eine Schwäche gegen Feuer. Kira wirkt den Zauber und streicht eines ihrer 4 Arkana ab. Der Energieblitz gehört zur Schule Schaden, Kira würfelt also auf \textit{Zaubern} 3 plus \textit{Kraft} 3, zusammen 6 Würfel. Ihr Cyberauge I hat eine Biolast von 2, die Hälfte davon erhöht ihren Mindestwurf um 1 auf 6+. Das Magieniveau ist auf dem Feld 2.
+
+Kira würfelt 6, 5, 1, 3, 1, 2. Die 6 würfelt sie weiter und kommt mit einer 2 auf 8, das ist ein Erfolg. Die 5 reicht wegen der Biolast nicht. Der Zauber gelingt, und seine Stärke steigt von 1 auf 2. Der Energieblitz verursacht Treffer in Höhe von Stärke plus Magieniveau, hier also 4 Treffer. Wegen der Schwäche verursacht jeder Treffer eine Wunde mehr, die Muhme erhält 8 Wunden und hat noch eine übrig.
+
+Der Wurf zeigt aber zwei Einsen, es kommt also zu Nebeneffekten. Die Spielleiterin entscheidet, dass Funken des Blitzes auf das trockene Korn springen, und das Feld beginnt zu brennen.
+\end{pexample}
+}{}
 
 \section{Magisches Duell}
 \index{Magisches Duell}

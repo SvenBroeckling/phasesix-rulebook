@@ -50,7 +50,15 @@ Die Kosten der Gefälligkeiten werden von der Gunst abgezogen. Gunstpunkte kann 
 
 Die \textit{Gesinnung} zeigt, ob ein Charakter eher gut oder eher böse handelt. Sie ist ein Wert von 0 bis 100, dabei ist 0 ganz böse und 100 ganz gut. Jeder Charakter beginnt mit einer Gesinnung von 50. Handelt er deutlich gut oder böse, so ändert die Spielleiterin seine Gesinnung in Schritten von 5, aber nie unter 0 oder über 100.
 
-Jede Gottheit hat eine Ausrichtung, sie ist gut, neutral oder böse. Die Gesinnung eines Priesters ist gegensätzlich zu seiner Gottheit, wenn sie über 66 liegt und er einer bösen Gottheit dient, oder wenn sie unter 33 liegt und er einer guten Gottheit dient. Neutrale Gottheiten haben keine gegensätzliche Gesinnung.
+Jede Gottheit hat eine Ausrichtung, sie ist gut, neutral oder böse. Die Gesinnung eines Priesters ist gegensätzlich zu seiner Gottheit, wenn sie über 66 liegt und er einer bösen Gottheit dient, oder wenn sie unter 33 liegt und er einer guten Gottheit dient. Neutrale Gottheiten haben keine gegensätzliche Gesinnung.\wbif{tirakan}{ Die Ausrichtung der Götter Tirakans steht bei ihrer Beschreibung (siehe \cref{sec:die-gotter}).}{}
+
+\section{Religion}
+\index{Religion}\index{Fertigkeit!Religion}
+\label{sec:religion}
+
+Die Fertigkeit \textit{Religion} umfasst das Wissen über Glaubensrichtungen, Riten und Kirchen. Mit ihr erkennt ein Charakter etwa ein heiliges Symbol, kennt die Feiertage einer Gottheit oder weiß, wer in einer Kirche das Sagen hat.
+
+Auf Religion wird auch bei Zeremonien gewürfelt, so bei der stillen Andacht und beim zeremoniellen Gottesdienst. Die Formen der Anrufung werden dagegen mit den Attributen gewürfelt, die bei ihnen stehen.
 
 \section{Reliquien}
 \index{Reliquien}
@@ -80,7 +88,7 @@ Allen Formen der Anrufung gemein ist der Einfluss der Umgebung, der Verfassung d
     \item Die Bitte ist nicht die erste Bitte des Tages: \textbf{+2}
     \item Es wird ein Opfer dargebracht: \textbf{-3}
     \item Der Priester verwendet Weihrauch: \textbf{-2}
-    \item Die Anrufung geschieht auf \wbif{tirakan}{Doldag}{Latein}: \textbf{-2}
+    \item Die Anrufung geschieht \wbif{tirakan}{auf Doldag}{}\wbif{phasesix}{in einer alten Sakralsprache}{}: \textbf{-2}
     \item Die Anrufung wird gesungen (zusätzliche Darbietungsprobe): \textbf{-5}
     \item Das vorherrschende Glaubensniveau: \textbf{-Glaubensniveau}
     \item Zusätzliche Priester bei der Anrufung: \textbf{-Anzahl}
@@ -162,6 +170,26 @@ Wunder & Ein Sturm legt sich, ein Brand erlischt oder ein Fluss weicht zurück, 
 \end{tabular}
 \end{center}
 
+\begin{pexample}[Beispiel]
+\wbif{tirakan}{Die Priesterin Alrun dient Gronar, dem Titanen der Erde und Schutztitan der Bauern. Gronar ist gut, und Alruns Gesinnung liegt bei 45, sie ist also nicht gegensätzlich zu ihm. Im siebten Jahrhundert herrscht das Glaubensniveau 3.}{}\wbif{phasesix}{Die Priesterin Mira dient einer guten Göttin des Lebens und der Felder. Mira hat eine Gesinnung von 45, sie ist also nicht gegensätzlich zu ihrer Göttin. Es herrscht das übliche Glaubensniveau von 3.}{} Auf einem Hof hat sich ein Knecht bei der Ernte mit der Sense geschnitten, und die Priesterin spricht eine geringe Bitte um eine kleine Heilung. Ihre Gunst ist 4, und am Morgen hat sie schon einmal um ein Zeichen gebeten. Die Spielleiterin legt die Kosten der Bitte auf 3 Gunst fest.
+
+Ihr Mindestwurf beginnt bei 5+ und ändert sich so:
+\begin{denseitemize}
+    \item Gunst 4: -2
+    \item keine Kerzen und keine sauberen Tücher auf dem Hof: +5
+    \item nicht die erste Bitte des Tages: +2
+    \item der erste Laib Brot aus der neuen Ernte als Opfer: -3
+    \item Anrufung \wbif{tirakan}{auf Doldag}{}\wbif{phasesix}{in der alten Sakralsprache ihres Ordens}{}: -2
+    \item Glaubensniveau 3: -3
+\end{denseitemize}
+
+Das ergibt einen Mindestwurf von 2+. Die geringe Bitte ist ein Charme-Wurf und braucht einen Erfolg. Mit Charme 3 würfelt die Priesterin 4, 1, 2, das sind zwei Erfolge. Der Knecht heilt eine Wunde, und ihre Gunst sinkt von 4 auf 1. Läge ihre Gesinnung unter 33, so käme wegen der guten Gottheit +15 hinzu, und sie bräuchte eine 17.
+\end{pexample}
+
+\begin{pexample}[Beispiel, Fortsetzung]
+Am Abend verbringt sie eine Stunde in stiller Andacht und würfelt dafür auf \textit{Religion}. Die stille Andacht ist keine Anrufung, die Modifikationen oben gelten also nicht, und ihr Mindestwurf ist 5+. Mit Religion 4 würfelt sie 5, 2, 5, 1. Die zwei Erfolge bringen ihr zwei Gunstpunkte, ihre Gunst steigt auf 3.
+\end{pexample}
+
 \begin{quote}
 Ein Wort zum Wirken der Götter. Das Wirken der Götter ist teilweise mit festen Regeln beschrieben. Die meisten Beschreibungen bleiben aber eher vage. Dies soll dem Umstand Rechnung tragen, dass das Wesen und Wirken der Götter allein ihre Sache ist. Spielleiterin und Spieler sollten sich spontan darauf einlassen, was passiert, wenn ein Gott oder Dämon in das Weltgeschehen eingreift.
 \end{quote}
@@ -178,14 +206,14 @@ Die Weihe kostet den Priester 7 Gunstpunkte.
 \subsection{Stille Andacht}
 \index{Stille Andacht}
 
-Einmal pro Tag kann der Priester eine Stunde in stiller Andacht an seine Gottheit verbringen. Hierfür wirft er einen \textbf{Charme} Wurf und fügt für jeden Erfolg einen Gunstpunkt hinzu.
+Einmal pro Tag kann der Priester eine Stunde in stiller Andacht an seine Gottheit verbringen. Hierfür würfelt er auf \textbf{Religion} und erhält für jeden Erfolg einen Gunstpunkt.
 
 \subsection{Zeremonieller Gottesdienst}
 \index{Zeremonieller Gottesdienst}
 
 Der zeremonielle Gottesdienst ist ein Dienst an der Gottheit, um ihr Wirken zu stärken und ihr Wort zu verbreiten. Der Gottesdienst kann sowohl eine klassische Zeremonie zum Andenken der Gottheit als auch so etwas wie eine rituelle Beerdigung oder ein Exorzismus sein. Im Rahmen des zeremoniellen Gottesdienstes können geringe Bitten oder Anrufungen erfolgen, das müssen sie jedoch nicht.
 
-Ein zeremonieller Gottesdienst bringt dem Priester für jeden Teilnehmer einen Gunst-Punkt ein, bis zum doppelten \textbf{Glaubensniveau} pro Gottesdienst. Wird dabei eine Bitte oder Anrufung ausgeführt werden diese Kosten wieder abgezogen.
+Für den Gottesdienst würfelt der Priester auf \textbf{Religion} und braucht einen Erfolg. Gelingt der Wurf, so bringt ihm der Gottesdienst für jeden Teilnehmer einen Gunstpunkt ein, bis zum doppelten \textbf{Glaubensniveau} pro Gottesdienst. Misslingt er, so bringt der Gottesdienst keine Gunst. Wird dabei eine Bitte oder Anrufung ausgeführt, so werden deren Kosten wie gewohnt von der Gunst abgezogen.
 \wbif{tirakan}{
 \section{Die Götter}\label{sec:die-gotter}
 
@@ -194,6 +222,8 @@ Sie waren Töchter und Söhne unbekannter Eltern, und sie existierten in Einheit
 Sieben Verräter unter ihnen spalteten sich ab, und so blieben vier Götter auf der hellen Seite.
 
 \subsection{Chronar - Gott der Zeit}\label{subsec:chronar-gott-der-zeit}
+
+Ausrichtung: \textit{gut}
 
 Chronar ist der Älteste der Geschwister, er wacht über den Fluss der Zeit.
 Er wird oft als oberster Gott dargestellt und ihm werden die größten Tempel und Kathedralen errichtet.
@@ -204,11 +234,15 @@ Der höchste Feiertag, der mit Chronar in Verbindung gebracht wird, ist der letz
 
 \subsection{Nadal - Wächterin der Magie}\label{subsec:nadal-wachterin-der-magie}
 
+Ausrichtung: \textit{gut}
+
 Nadal, die jüngste der Geschwister ist es, die die Magie auf die Welt brachte, und die sie auch bis heute hütet.
 Alle Magie der Welt fließt durch ihre Hände und wird von ihr geleitet, zumindest ist es das, was die Priester und Anhänger von Nadal predigen.
 Die Tempel der Nadal sind Orte des Studiums und der Lehre der Magie, und es wird ein höherer Wert auf Ruhe und Abgeschiedenheit als auf Prunk und große Gottesdienste gelegt.
 
 \subsection{Algor - Behüter des Lichts}\label{subsec:algor-behuter-des-lichts}
+
+Ausrichtung: \textit{gut}
 
 Die Darstellungen von Algor als Gott treten sehr selten auf, häufig wird er als das Symbol der Sonne auf den Schriften und Tempeln dargestellt.
 Selten sieht man ihn als jungen Mann mit einem kristallenen Stab in der Hand abgebildet, noch seltener wird er als alter Mann mit einem schlichten Holzstab skizziert.
@@ -217,6 +251,8 @@ und 6. Jahrhundert.
 Algor wird am ersten Tag des neuen Jahres gefeiert, mit dem Fest des neuen Jahres, das direkt an die Feierlichkeiten des Jahreswechsels anschließt.
 
 \subsection{Herbarin - Der Gefallene}\label{subsec:herbarin-der-gefallene}
+
+Ausrichtung: \textit{neutral}
 
 Herbarin war der zweitjüngste der elf Geschwister, die von unbekannten Eltern dazu auserkoren wurden, die Götter der Welt Tirakan zu sein.
 Im dritten Zeitalter wurde er tödlich von dem Dämon Brahas getroffen, und sank sterbend und von Hass und Verbitterung erfüllt auf das Eis der Ebenen zu Kaal wo sich seine Spur für immer verlor.
@@ -228,6 +264,8 @@ Missgunst und Abneigung führte sie auf einen dunklen Pfad, und sie folgten fort
 
 \subsection{Thzularn - Dunkle Göttin des Hasses}\label{subsec:thzularn-dunkle-gottin-des-hasses}
 
+Ausrichtung: \textit{böse}
+
 Thzularn gilt als Auslöserin des Streites zwischen den Göttern.
 Sie führte die dunklen Götter an und schürte das Feuer des Hasses.
 Sie gilt als unberechenbar und abgrundtief grausam, und ihre Anhänger opfern ihr oft mehr als nur ihr Leben.
@@ -236,12 +274,16 @@ Ihr Bruder und Geliebter ist Dogan, der Meister der schwarzen Magie.
 
 \subsection{Dogan - Dunkler Gott der Magie}\label{subsec:dogan-dunkler-gott-der-magie}
 
+Ausrichtung: \textit{böse}
+
 Dogan, Thzularns Bruder und Geliebter, brachte in der Zeit der Dämonenzüge eine grausame, dunkle Magie, die die Kräfte der Dämonen vervielfachte und das Gleichgewicht der Welt bedrohte.
 Auch wenn seine Kräfte denen der Nadal unterlegen sind, ist seine Kraft immer noch present, und seine Anhänger wissen von ihr Gebrauch zu machen.
 
 Besonders die höheren Künste der Magie verleiten dazu, die Kräfte des Dogan zu benutzen, hat sich ein Begabter jedoch einmal dazu entschlossen, Dogan zu dienen, wird dieser ihm wohl nie wieder die Freiheit geben.
 
 \subsection{Seth'Nra - Dunkle Göttin, Wächterin der Pforte}\label{subsec:sethnra-dunkle-gottin-wachterin-der-pforte}
+
+Ausrichtung: \textit{böse}
 
 Seth'Nra ist es, die die Toten empfängt, falls sie sich im Angesicht des Rhodd'hrom für den falschen Weg entscheiden.
 Die Toten werden für immer zu ihren Sklaven, und zu den Sklaven der Nekrologen und Begabten, die sich für ihren Weg entschieden haben.
@@ -251,16 +293,22 @@ Erbarmungslos treibt er die ihm Untergebenen zur Arbeit an und holt angeblich un
 
 \subsection{Rhodd'hrom - Dunkler Gott der verfluchten Seelen}\label{subsec:rhodd'hrom-dunkler-gott-der-verfluchten-seelen}
 
+Ausrichtung: \textit{böse}
+
 Vor langer Zeit, als die Dämonen schon lange in die Flucht geschlagen waren und langsam Ruhe auf der Welt einkehrte, gelang es Rhodd'hrom, den Platz an der Seelenwaage einzunehmen, und so über das Schicksal der Toten zu bestimmen.
 Diese Prüfung ist es, die jeder Mensch nach seinem Tod auf sich nehmen muss, besteht seine Seele nicht gegen die Stärke des dunklen Gottes, so ist er für immer ein Sklave von Seth'Nra.
 
 \subsection{Ranorh - Dunkler Gott des verdammten Heeres}\label{subsec:ranorh-dunkler-gott-des-verdammten-heeres}
+
+Ausrichtung: \textit{böse}
 
 Zu der Zeit, als die Dämonen in die Unterwelt vertrieben wurden, wurde auch Ranorh's Einfluß auf die Welt geringer.
 Der Gott, der als Anführer der Dämonen selbst die Gestalt eines Dämons anzunehmen pflegt, hat eine bedeutende Anhängerschaft unter den Dämonologen.
 Diener des Ranorh zu sein verspricht treue und starke Sklaven, jedoch auch eine sichere Unendlichkeit in der Unterwelt.
 
 \subsection{Ishaa'Nra - Dunkle Göttin der Verführung}\label{subsec:ishaa'nra-dunkle-gottin-der-verfuhrung}
+
+Ausrichtung: \textit{böse}
 
 Ishaa'Nra ist nicht so mächtig wie ihr Bruder Chronar, und ihre Versuche, das Zeitgefüge nachhaltig zu stören, scheinen bislang vergebens gewesen zu sein.
 Jedoch bietet sie ihren menschlichen Verehrern die Macht, die Zeit zu beeinflussen, wenn auch nur in geringem Maße.
@@ -270,6 +318,8 @@ Ihre Verführungskünste sind von nichts übertroffen, auch gewährt sie ihren A
 Als Ishaa'Nras Bote tritt Nughlhuu häufig auf, er gilt als der zeitlose Übermittler, der Verkünder des widernatürlichen, vorzeitigen Todes.
 
 \subsection{Dhas'Garyll - Der Geflohene}\label{subsec:dhasgaryll-der-geflohene}
+
+Ausrichtung: \textit{neutral}
 
 Der Verbleib von Dhas'Garyll ist ein ungelöstes Rätsel, das die Gelehrten bis heute beschäftigt.
 Der dunkle Gott, der einst im Zentrum des dämonischen Einflusses stand, zog sich zurück, sobald er die Dämonen in den Schlund gestoßen und ihn verschlossen hatte.
@@ -285,6 +335,8 @@ Oft wurden sie bei ihrem Wirken beobachtet.
 
 \subsection{Ce-Nya - Titanin des Nebels}\label{subsec:ce-nya-titanin-des-nebels}
 
+Ausrichtung: \textit{gut}
+
 Ce-Nya ist wohl die geheimnisvollste Titanin.
 Über sie gibt es viele Gerüchte, und vieles ist noch völlig unbekannt.
 Mit ihr wird keine Gestalt verbunden, nur die Wölfe, ihre Diener, sind sehr häufig anzutreffen.
@@ -293,6 +345,8 @@ Ihre Tempel liegen versteckt und sind häufig für Fremde der Stadt nicht einfac
 
 \subsection{Dilae - Titanin der Magie}\label{subsec:dilae-titanin-der-magie}
 
+Ausrichtung: \textit{gut}
+
 Dilae ist nach Ce-Nya die geheimnisvollste der Titanen.
 Sie dient Nadal im Sinne der Magie, und ihre Tempel sind, ähnlich denen der Nadal, eher mit Bibliotheken denn mit mit zeremoniellen Orten vergleichbar.
 Ihre Dienerwesen sind wohl die seltsamsten Wesen, die auf der Welt vorkommen.
@@ -300,6 +354,8 @@ Die Bolde gibt es in allen nur erdenklichen Gestalten, und sie sind in ihrer Art
 Dilae gebietet über die Magie und ist Schutztitanin der Begabten.
 
 \subsection{Ginae - Titanin des Wassers}\label{subsec:ginae-titanin-des-wassers}
+
+Ausrichtung: \textit{gut}
 
 Ginae, die Titanin des Wassers, wurde von Chronar geschaffen, und schloss die Morgalas für immer in den Tiefen des Schlundes nahe der Ebene von Jaar ein.
 Ginae gilt als aüßerst launisch und wechselhaft in ihren Handlungen auf der Welt.
@@ -310,12 +366,16 @@ Allen voran steht Hydonia, die legendenbehaftete große Hydra aus dem Felsenmeer
 
 \subsection{Gronar - Titan der Erde}\label{subsec:gronar-titan-der-erde}
 
+Ausrichtung: \textit{gut}
+
 Auch von Gronar ist wenig bekannt.
 Gronar dient dem Humus und der Erde, und gilt als ein sanftmütiger, den Menschen zugetaner Titan.
 Seine Diener sind die Riesen, und auch wenn die Menschen sie sehr selten zu Gesicht bekommen, gibt es wohl mehr, als man annimmt.
 Gronar gebietet über das Leben selbst und ist Schutztitan der Bauern.
 
 \subsection{Jogran - Titanin des Eises}\label{subsec:jogran-titanin-des-eises}
+
+Ausrichtung: \textit{gut}
 
 Jogran steht für das Eis und den Winter.
 Jogran wird nachgesagt, sie hätte einen Eispalast weit im Norden, in einem Land, das von grausamen großen Wesen bewohnt wird.
@@ -324,11 +384,15 @@ Sie gebietet über den Winter und das Eis und ist Schutztitanin der Jäger.
 
 \subsection{Nilan - Titan des Lichts}\label{subsec:nilan-titan-des-lichts}
 
+Ausrichtung: \textit{gut}
+
 Nilan ist der Titan des Lichts, und die Menschen bauen ihm große, helle Tempel, die denen des Algor ähnlich sind.
 Ihm dienen die geflügelten Schlangen, die weit draußen auf der See heimisch sind und nur selten über dem Land zu sehen sind.
 Nilan wird dem Recht und dem Gesetz zugesprochen und ist Schutztitan aller Paladine.
 
 \subsection{Pailos - Titan der Luft}\label{subsec:pailos-titan-der-luft}
+
+Ausrichtung: \textit{gut}
 
 Pailos, Herr über die Luft, das Wetter und die Winde, gilt als ein gütiges Wesen, dass im Dienste der Götter die Winde der Welt lenkt und anfacht.
 Er gebietet über das Wetter und die Wetteränderungen und ist Schutztitan der Gaukler, der Hochstapler und der Scharlatane.
@@ -337,6 +401,8 @@ Seine Diener sind die Pegasi, geflügelte Pferde, die in den großen Steppen des
 
 \subsection{Rogal - Titan des Erzes}\label{subsec:rogal-titan-des-erzes}
 
+Ausrichtung: \textit{gut}
+
 Rogal ist der Titan des Erzes, Schutztitan der Schmiede.
 Seinem Sohn Taurus dienen die Minotauren, menschenähnliche Wesen mit Köpfen gleich denen der Stiere.
 Die Minotauren leben tief unter der Oberfläche, und man sagt ihnen nach, dass sie die einzigen Wesen seien, die Kontakt zu den verfluchten Morgalas haben.
@@ -344,6 +410,8 @@ Die Minotauren leben tief unter der Oberfläche, und man sagt ihnen nach, dass s
 Rogal wird mit Standhaftigkeit und Treue in Verbindung gebracht.
 
 \subsection{Tador - Titan des Steins}\label{subsec:tador-titan-des-steins}
+
+Ausrichtung: \textit{gut}
 
 Der mächtige Tador, Schutztitan der Bergleute, ist der Vater des Steins.
 Er gebietet über die Sicherheit und den Schutz.
@@ -354,6 +422,8 @@ Nur selten wagen sie sich auf die Oberfläche.
 Die Eingänge zu ihren Höhlen liegen versteckt in den Wäldern des Nordens.
 
 \subsection{Zyral - Titanin des Feuers}\label{subsec:zyral-titanin-des-feuers}
+
+Ausrichtung: \textit{gut}
 
 Zyral brachte den Wesen auf der Welt das Feuer, und rüstete sie zum Kampf.
 Geschaffen von Chronar ist Zyral die Schutztitanin der Krieger und kämpfenden Klassen, und sie gebietet über Waffen und den erfolgreichen Kampf.
@@ -373,11 +443,15 @@ Erzdämonen haben direkte Dienerwesen, die üblicherweise in ihrer Nähe zugegen
 
 \subsection{Duglaraan - Der verfluchte Ersäufer - I}\label{subsec:duglaraan-der-verfluchte-ersaufer}
 
+Ausrichtung: \textit{böse}
+
 Die erste Domäne ist die Welt des Wassers, über die Duglaraan mit äußerster Grausamkeit herrscht.
 Duglaraan, der verfluchte Ersäufer und Schänder der Seefahrt, hat die Gestalt einer riesigen Seeschlange mit sieben Köpfen und großen Hörnern auf der Rückseite der Wirbel.
 Seine beiden Dienerwesen, Shuugai und Ganod, sind nicht besser als er, sie sind seine Begleiter und haben eine sehr ähnliche Gestalt, wenn auch wesentlich kleiner.
 
 \subsection{Calysporn - Der verfluchte Herrscher des Nebels - II}\label{subsec:calysporn-der-verfluchte-herrscher-des-nebels}
+
+Ausrichtung: \textit{böse}
 
 Über diese Domäne herrscht Calysporn, der verfluchte Herrscher des Nebels und der Nacht.
 Calysporn, der keine feste Gestalt hat, wird begleitet von Dugai und Sarag'Roh, die beide eine menschenähnliche Gestalt haben, wenn auch ihre Körper nur aus Nebel bestehen.
@@ -388,6 +462,8 @@ Dem Dämonologen können sie die Gabe der Unsichtbarkeit oder des Nebelkörpers 
 
 \subsection{Gyral - Der verfluchte Entzünder - III}\label{subsec:gyral-der-verfluchte-entzunder}
 
+Ausrichtung: \textit{böse}
+
 Die dritte Domäne ist die Welt des Feuers.
 Über diese Welt herrscht Gyral, auch Gyralph genannt, mit seinen furchtbaren Dienern.
 Gyralph, eine große Gestalt gleich einem Troll, trägt den Kopf eines Adlers.
@@ -397,12 +473,16 @@ Seine Diener, Nugshu und Tulhu, gleichen den Greifen, jedoch tragen sie vier Hö
 
 \subsection{Cthupheen - Der Tod aus der Erde - IV}\label{subsec:cthupheen-der-tod-aus-der-erde}
 
+Ausrichtung: \textit{böse}
+
 Wer immer Cthupheen begegnet, wird diese Begegnung sein Leben lang nicht vergessen.
 Viele hundert Schritt misst der gigantische, irdene Wurm, an dessen Maul tausende von Zähnen gleich denen des Haifisches prangen.
 Wenn auch seine Begleiter, Ijothu und Shoggu Hai, um vieles kleiner sind, so haben sie auch noch eine Länge von mehreren Schritt und einen Durchmesser von gut einem halben Schritt.
 Die schwarzen Würmer gelten als der Tod aus der Erde und verschlingen oder erwürgen ihre Opfer.
 
 \subsection{Brahas - Vater der Sucht - V}\label{subsec:brahas-vater-der-sucht}
+
+Ausrichtung: \textit{böse}
 
 Über die fünfte Domäne herrscht Brahas, der den Gott Herbarin mit einem Felsen tödlich getroffen hat.
 Er wird als der Vater der Sucht und der Schänder der Freuden bezeichnet.
@@ -416,10 +496,14 @@ Allerdings hat dies noch kein Mensch dokumentieren können, sodass diese Qual au
 
 \subsection{Lhugghu - Der verfluchte Herr der Katastrophen - VI}\label{subsec:lhugghu-der-verfluchte-herr-der-katastrophen}
 
+Ausrichtung: \textit{böse}
+
 Lhugghu, der diese Domäne anführt, ist der dämonische Herr des Windes und des Sturms, der Erschaffer des Chaos und des Neides.
 Lhugghu hat die Gestalt einer schwarzen Wolke ohne ein Gesicht, und seine Diener, Zzibra und Cayogbaar, begleiten ihn in Form von mißgestalteten Raben ohne Flügel und mit schwarzer Haut.
 
 \subsection{Haiphen - Der verfluchte Bringer des Todes mit dem Stahl - VII}\label{subsec:haiphen-der-verfluchte-bringer-des-todes-mit-dem-stahl}
+
+Ausrichtung: \textit{böse}
 
 Die siebte Domäne wird beherrscht von Haiphen, der die menschliche Form eines Kriegers in schwarzer Rüstung, jedoch ohne ein Gesicht hat.
 Haiphen, der als verfluchter Herr des Erzes und Bringer des Todes mit dem Stahl bezeichnet wird, trägt ein blau glühendes Schwert und einen brennenden Streitkolben, mit dem er tödliche Wunden schlägt.
@@ -428,12 +512,16 @@ Er gilt vielen Söldnern, welche sogar dem Echsenheer oder den Minotauren dienen
 
 \subsection{Lothcam - Der verfluchte Beherrscher der Schatten - VIII}\label{subsec:lothcam-der-verfluchte-beherrscher-der-schatten}
 
+Ausrichtung: \textit{böse}
+
 Lothcam, der Beherrscher der Schatten und Schattenwesen hat die Gestalt einer riesigen Amöbe oder eines riesigen Wurms.
 Seine Diener sind Thurgroth und Brasho.
 Lothcam folgt seinem eigenen Plan.
 Er will nichts anderes als die Herrschaft über ganz Tirakan.
 
 \subsection{Nughlhuu - Der Bote Ishaa'Nras - IX}\label{subsec:nughlhuu-der-bote-ishaa'nras}
+
+Ausrichtung: \textit{böse}
 
 Nughlhuu ist ein Vierbeiner, der einem Einhorn gleicht.
 Schwarze Flüssigkeit trieft dauerhaft von seinem mageren, fast verhungerten Körper.
@@ -442,11 +530,15 @@ Die beiden Begleiter Nughlhuus haben die Gestalt skelettierter Vögel, von deren
 
 \subsection{Iiinyca - Der Schänder der magischen Kraft - X}\label{subsec:iiinyca-der-schander-der-magischen-kraft}
 
+Ausrichtung: \textit{böse}
+
 Iiinyca, der Schänder der Magischen Kraft, ist der Herrscher über die zehnte Domäne, die dämonische Welt der Magie.
 Iiinyca tritt selbst nicht in Erscheinung und ist nur als unglaublich starke dämonische Magie zu erahnen, die alles magische in ihrer Umgebung stört und selbst von nicht Begabten wahrgenommen wird.
 Iiinycas Begleiter, Tur Oggu und Yogzzi, sind dunkle, grausame Bolde, die mit ihren scharfen Zähnen und mit unheiliger Magie starke Gegner für jeden Rechtschaffenden darstellen.
 
 \subsection{Nycalha - Die verfluchte Herrin der perversen Lust - XI}\label{subsec:nycalha-die-verfluchte-herrin-der-perversen-lust}
+
+Ausrichtung: \textit{böse}
 
 Die elfte Domäne wird angeführt von Nycalha, die die dämonische Eifersucht und die perverse Lust bringt.
 Nycalha's Gestalt ist die einer großen Frau mit bleicher, kranker Haut, die kein Haupthaar hat.
@@ -454,11 +546,15 @@ Ihre Begleiter, Bradhi und Flamer, treten als Zwillingspaar auf, beides wundersc
 
 \subsection{Nyphen - Der Herr des kalten Todes - XII}\label{subsec:nyphen-der-herr-des-kalten-todes}
 
+Ausrichtung: \textit{böse}
+
 Nyphen, der verfluchte Herr des Eises und des kalten Todes, ist eine kristallene, tiefblaue Gestalt mit tausenden von Dornen und Stacheln.
 Die riesenhafte, eiskalte Wesenheit wird begleitet von Lhuu und Baarhai, schwarzen, krötenförmigen Dämonen.
 Deren Stacheln, vom Körper geschossen, reissen furchtbare Wunden die niemals heilen.
 
 \subsection{Wisgu - Gebieter des Ersten Bundes - XIII}\label{subsec:wisgu-gebieter-des-ersten-bundes}
+
+Ausrichtung: \textit{böse}
 
 Wisgu, Hasser der Elfen und Zwerge, Gebieter des ersten Bundes ist eine nicht greifbare Gestalt aus Staub und reiner Energie.
 Im dritten Zeitalter ging Wisgu den Bund mit den Morgalas ein, und versklavte sie zu immerwährender Dienerschaft.
@@ -477,6 +573,8 @@ Ihre Macht war der der Götter gleich, und sie sollten die Geschichte Tirakans i
 
 \subsection{Hagarun - Die die Liebe und den Hass eines ganzen Volkes in sich trägt}\label{subsec:hagarun-die-die-liebe-und-den-hass-eines-ganzen-volkes-in-sich-tragt}
 
+Ausrichtung: \textit{neutral}
+
 Hagarun ist die Reisende der Emotionen, ein Wesen, das die tiefsten Gefühle der Sterblichen in sich aufnimmt.
 Ihre Erscheinung ist wandelbar und spiegelt die Seelen derer wider, die sie betrachten.
 Mal erscheint sie als strahlende, mal als schattenhafte Gestalt, je nachdem, welche Emotionen sie in sich trägt.
@@ -488,6 +586,8 @@ Ihre Macht liegt nicht in der direkten Manipulation, sondern in der Verstärkung
 
 \subsection{Irminar - Der Ruhe ist}\label{subsec:irminar-der-ruhe-ist}
 
+Ausrichtung: \textit{neutral}
+
 Irminar verkörpert Stille und Unveränderlichkeit als Gegenpol zu Modordes ständiger Bewegung.
 Er ist der Reisende des Gleichgewichts, dessen Gegenwart als unendliche Nacht empfunden wird.
 In den wenigen Überlieferungen, die ihn beschreiben, wird er als ein schweigendes, in Nebel gehülltes Wesen dargestellt, dessen Augen die Ewigkeit zu durchdringen scheinen.
@@ -498,6 +598,8 @@ Sein Wirken zeigt sich vor allem in Momenten, in denen das Chaos die Welt aus de
 Viele sehen in ihm die unsichtbare Hand, die Tirakan im Gleichgewicht hält.
 
 \subsection{Modorde - Der das Sein beendet und neu erschafft}\label{subsec:modorde-der-das-sein-beendet-und-neu-erschafft}
+
+Ausrichtung: \textit{neutral}
 
 Modorde ist ein Reisender des Wandels, der Zerstörung und der Wiedergeburt.
 Sein Wesen ist geprägt von einem tiefen Verständnis des Vergehens und des Neubeginns.
@@ -511,6 +613,8 @@ Die Legende erzählt, dass Modorde selbst das Zeitalter der Drachen beendete, um
 
 
 \subsection{Odovacar - Der Feuer und Leben aus der Ferne bringt}\label{subsec:odovacar-der-feuer-und-leben-aus-der-ferne-bringt}
+
+Ausrichtung: \textit{neutral}
 
 Odovacar ist der Reisende des Feuers, ein ungezähmter Geist, der sowohl Leben als auch Zerstörung bringt.
 Er wird oft als brennende Gestalt beschrieben, ein wandelnder Sturm aus Flammen und Hitze.
@@ -527,12 +631,16 @@ Den Legenden nach leben vier dieser sieben Kinder noch heute auf Tirakan, wenngl
 
 \subsection{Tar - Der Mutige}\label{subsec:tar-der-mutige}
 
+Ausrichtung: \textit{gut}
+
 Tar der Mutige war das erste Kind der Reisenden und ist somit der Älteste der sieben Geschwister.
 Tar, der auch der mächtigste der Drachen ist, hält sich bis heute hauptsächlich in den nördlichen Bergen auf.
 Von den Elfenvölkern als Halbgott verehrt, nimmt er bei den Atiarel den Platz des höchsten Gottes ein.
 Nach dem Drachen Tar ist auch ein Fluss benannt, der von den Bergen der Atiarel durch die Ebenen von Meridian bis zum Felsenmeer fließt.
 
 \subsection{Aspersia - Die Gefallene}\label{subsec:aspersia-die-gefallene}
+
+Ausrichtung: \textit{böse}
 
 Während des Kampfes am Schlund wurde Aspersia mit den Dämonen hinabgezogen.
 Ihr Schicksal ist nicht bekannt.
@@ -544,6 +652,8 @@ Diese wurden fortan Sethlarn genannt.
 
 \subsection{Derumir - Der Rote}\label{subsec:derumir---der-rote}
 
+Ausrichtung: \textit{neutral}
+
 Derumir, „der Rote“, ist einer der sieben Urdrachen, die von den Reisenden geschaffen wurden, um über die Welt zu wachen.
 Seine leuchtend roten Schuppen und die feurige Aura, die ihn umgibt, machen ihn zu einem Symbol elementarer Urkraft.
 
@@ -554,20 +664,28 @@ Er bevorzugt die Nähe von brodelnden Vulkanen und urzeitlichen Lavaströmen, un
 
 \subsection{Saranor - Der Schnelle}\label{subsec:saranor-der-schnelle}
 
+Ausrichtung: \textit{neutral}
+
 Saranor der Schnelle zog sich aufgrund einer Auseinandersetzung mit den Reisenden von der Oberfläche Tirakans zurück.
 
 \subsection{Tedasiél}\label{subsec:tedasiel}
+
+Ausrichtung: \textit{neutral}
 
 Tedasiél geriet während der Zeit der Dienerwesen in einen Streit mit Irminar und wurde von ihm getötet.
 Die Legenden erzählen davon, dass sein Tod mit dem Auflehnen der Drachen gegen die Reisenden zu tun hat.
 
 \subsection{Samusa - Die Mutter}\label{subsec:samusa-die-mutter}
 
+Ausrichtung: \textit{gut}
+
 Die älteste Tochter der Hagarun ist die Mutter des Volkes der Elfen.
 Als die Drachen den Verrat an ihren Eltern begingen war sie es, die die Elfen gebar.
 Seither ist, unter Anderem in der Iana Alyaria, von Samusas Hort die Rede, wenn es um den Ritus geht.
 
 \subsection{Héroda - Der aus der Nacht kommt}\label{subsec:heroda-der-aus-der-nacht-kommt}
+
+Ausrichtung: \textit{neutral}
 
 Héroda ist einer der sieben Urdrachen von Tirakan, die von den Reisenden am Ende des ersten Zeitalters geschaffen wurden.
 Wie seine Geschwister ist Héroda ein göttliches, unsterbliches Wesen, das sich von der Welt der Sterblichen fernhält.
@@ -584,6 +702,8 @@ Völker wie die Quitaron oder Xordai beten ihre eigenen, den Reichen fremden Got
 
 \subsection{Argorin - Der Erschaffer}\label{subsec:argorin-der-erschaffer}
 
+Ausrichtung: \textit{gut}
+
 Die Xordai unterscheiden sich in ihrem Glauben von den meisten Völkern Tirakans.
 Diese verehren in vielfältigen Formen die vier bzw.
 sieben Götter, die auch von den Menschen als höchste Wesen der Welt angesehen werden.
@@ -596,6 +716,8 @@ Seine Taten sind weise, und er kennt seinen Weg hin zu einer besseren Welt ohne 
 
 \subsection{Dargumir - Der Narr}\label{subsec:dargumir-der-narr}
 
+Ausrichtung: \textit{neutral}
+
 Dargumir ist der Narr.
 Er ist Argorins Gefährte und begleitet ihn auf der immerwährenden Suche.
 Anders als Argorin ist er fern von einem inneren Frieden.
@@ -604,6 +726,8 @@ Er ist die Hoffnungslosigkeit, steht aber auch für das Leben im absoluten Jetzt
 Dargumir wird die Zerstörung und der Tod zugeschrieben.
 
 \subsection{Akhrosch - Der Gott der Orks}\label{subsec:akhrosch-der-gott-der-orks}
+
+Ausrichtung: \textit{neutral}
 
 Der erste Vater war Akhrosch.
 Damals, kurz nachdem Licht von Dunkelheit durch den Allvater und die Allmutter getrennt wurde, erschien er auf Tirakan.
@@ -615,11 +739,15 @@ Gemeinsam jagten sie die damaligen Lebewesen Tirakans und gebaren viele Kinder.
 
 \subsection{Taxaros - Herr des Feuers}\label{subsec:taxaros-herr-des-feuers}
 
+Ausrichtung: \textit{neutral}
+
  Taxaros ist ein mächtiger Feuerelementarer, der, schätzungsweise im 8. Jahrhundert, durch Meister Astrum Fabula zur Akademie von Jaar nach Tirakan geholt wurde.
  Unklar ist allerdings, wie Fabula dies vollbringen konnte, da dieser Meister der Schwarzen Magie zu Jaar war.
  Man vermutet, dass er, bei dem mehrere Dekaden dauernden Ritual das nötig war, um Taxaros zu binden, Hilfe durch einen Elementaristen hatte.
 
 \subsection{Robärthrunius - Mystischer Klabauter}\label{subsec:robarthrunius-mystischer-klabauter}
+
+Ausrichtung: \textit{neutral}
 
 Robärthrunius ist ein Mythischer König der Klabauter, der auf einem verzauberten Schiff die Meere kreuzen soll.
 Er wird von vielen als gottgleich bezeichnet, doch es gibt immer wieder Geschichten, die seine Sterblichkeit andeuten.
@@ -631,10 +759,14 @@ Vielleicht teilt er mit den Stürmen mehr als nur die Liebe zum Meer - vielleich
 
 \subsection{Hirrukh - Der, der das Rad der Schöpfung in Händen hält}\label{subsec:hirrukh-der-der-das-rad-der-schopfung-in-handen-halt}
 
+Ausrichtung: \textit{neutral}
+
 Die Goblins der Asch-Ta-Khi verehren das Gottwesen Hirrukh, welches in ihrem Augen das Rad der Schöpfung in den Händen hält.
 Hirrukh wird bei den verschiedenen Sippen unterschiedlich verehrt, mal als Heiler und Lebensspender, mal als wilder Krieger oder rachsüchtiger Vernichter.
 
 \subsection{Caltae - Minotaurenschamanin}\label{subsec:caltae-minotaurenschamanin}
+
+Ausrichtung: \textit{neutral}
 
 Caltae ist die Gefährtin von Taurus.
 Sie war es, bevor die Minotauren für tausend Jahre in eine Lethargie verfielen, und sie wird es für immer sein.
@@ -642,6 +774,8 @@ Caltae lag mit Taurus in der Kammer des Schlafs, paralysiert und unfähig, sich 
 Mit dem Erwachen von Taurus im Jahre 0 EC erwachte auch sie, und sie sollte für die nächsten 1000 Jahre die gewissenhafte Seite von Taurus sein.
 
 \subsection{Der Chronist}\label{subsec:der-chronist}
+
+Ausrichtung: \textit{neutral}
 
 Der Chronist ist eine mythische Gestalt Tirakans, die angeblich die Geschichte der Welt in seiner Ganzheit aufzeichnet.
 Einige sprechen von ihm als eine Wesenheit fern dieser Welt, andere behaupten es sei Chronar selbst der die Geschichte in seinem ewigen Buch festhält.
@@ -652,6 +786,8 @@ Die Gestalt des Chronisten und des Erzählers existiert allenfalls in magietheor
 Sie spielen keinerlei Rolle im Geschehen der ersten 950 Jahre des fünften Zeitalters.
 
 \subsection{Der Träumer}\label{subsec:der-traumer}
+
+Ausrichtung: \textit{neutral}
 
 Es gelang ihm kaum, seine Freude zu verbergen.
 Lange hatte er auf diesen Moment warten müssen.

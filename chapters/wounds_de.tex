@@ -86,10 +86,21 @@ Ist der Charakter \textit{Von Grauen erfasst}, so wird dieser Zustand bei der Ra
 Hat der Charakter Körpermodifikationen, so kann seine \textit{Biolast} die Ausdauer senken und damit die Würfel des Rastwurfs für Wunden verringern. Außerdem erhöht sie den Mindestwurf für die Heilung und für jeden Rastwurf (siehe \cref{ch:body_modifications}).
 }{}
 
+\begin{pexample}[Beispiel]
+Alva hat Resistenz 2, Ausdauer 3, Willenskraft 3 und die Schablone \textit{Guter Schläfer}. Nach einem harten Tag fehlen ihr 6 Herzen. Bei der Rast würfelt sie mit 2 + 3 + 3 = 8 Würfeln. Ihr Mindestwurf ist 5+, für Rastwürfe senkt Guter Schläfer ihn auf 4+. Sie erhält 1, 2, 3, 4, 4, 5, 1 und 6, die 6 explodiert zu 6 + 5 = 11. Die beiden Vieren, die 5 und die 11 sind Erfolge, und die 11 ist ein kritischer Erfolg, der doppelt zählt. Mit 5 Erfolgen heilt Alva 5 Wunden, ihr fehlt nur noch ein Herz.
+\wbif{tirakan,sternlos}{
+Danach würfelt sie für die Arkana auf Charme 1, Gewissenhaftigkeit 3 und Willenskraft 3, also mit 7 Würfeln, wieder auf 4+. Sie erzielt 3 Erfolge und erhält 3 Arkana zurück.
+}{}\wbif{phasesix}{
+Wird mit der Magieerweiterung gespielt, so würfelt sie danach für die Arkana auf Charme 1, Gewissenhaftigkeit 3 und Willenskraft 3, also mit 7 Würfeln, wieder auf 4+. Sie erzielt 3 Erfolge und erhält 3 Arkana zurück.
+}{}
+\end{pexample}
+
 \section{Zustände}
 \index{Zustände}
 
 Ein Charakter kann verschiedene Zustände haben. Diese haben verschiedene Auswirkungen auf das Handeln des Charakters, aber auch Effekte über Zeit. Die meisten Zustände haben einen Wert, auch Stufe genannt, der auf dem Charakterbogen mit einem Zähler vermerkt wird.
+
+Erhält ein Charakter einen Zustand, den er schon hat, so addieren sich die Werte. Aus \textit{Erschöpfung 1} und einer weiteren \textit{Erschöpfung 1} wird also \textit{Erschöpfung 2}. Zustände ohne Wert wie \textit{Am Boden}, \textit{Gepackt} oder \textit{In der Hocke} bleiben einfach bestehen.
 
 Wirkt ein Zustand zu Beginn des Zuges, so ist der Zug des betroffenen Charakters gemeint. Das geschieht also einmal in jeder \textit{Kampfrunde} (siehe \cref{ch:combat}). Außerhalb eines Kampfes legt die Spielleiterin fest, wie oft diese Würfe stattfinden.
 
@@ -106,9 +117,17 @@ Ein sterbender Charakter ist bewusstlos. Er hat keine Aktionen und kann nicht re
 
 Zu Beginn seines Zuges würfelt der Charakter auf seine \textit{Resistenz}. Gelingt dieser Wurf, so passiert nichts. Misslingt er, so wird der Wert des Zustands um eins angehoben. Erreicht der Wert 6, so stirbt der Charakter.
 
-Für das Stabilisieren sind Erfolge entsprechend dem Wert von \textit{Sterbend} erforderlich. Hierbei kann es sich um einen Wurf auf \textit{Erste Hilfe}, Medizin oder etwas ähnlich Hilfreiches handeln. Sind genug Erfolge erreicht, so wird der Zustand \textit{Sterbend} entfernt. Der Charakter bleibt danach bewusstlos. Er erhält den Zustand \textit{Bewusstlos} mit dem Wert, den \textit{Sterbend} zuletzt hatte, und erwacht, wie bei \textit{Bewusstlos} beschrieben.
+Für das Stabilisieren sind Erfolge entsprechend dem Wert von \textit{Sterbend} erforderlich. Hierbei kann es sich um einen Wurf auf \textit{Erste Hilfe}, Medizin oder etwas ähnlich Hilfreiches handeln. Sind genug Erfolge erreicht, so wird der Zustand \textit{Sterbend} entfernt. Wie jeder Wurf auf \textit{Erste Hilfe} heilt auch der Wurf, der den Charakter stabilisiert, halb so viele Wunden, wie er Erfolge hat (aufgerundet), wenn dabei passende Utensilien wie Bandagen verwendet werden. Der Charakter bleibt danach bewusstlos. Er erhält den Zustand \textit{Bewusstlos} mit dem Wert, den \textit{Sterbend} zuletzt hatte, und erwacht, wie bei \textit{Bewusstlos} beschrieben.
 
 Ein Angriff auf einen sterbenden Charakter ist ein \textit{Coup de grâce} (siehe \cref{subsec:coup-de-grace}). Nimmt ein stabilisierter Charakter eine weitere Wunde, bevor er Herzen zurückerhalten hat, so ist er wieder sterbend.
+
+\begin{pexample}[Beispiel]
+Ein Treffer nimmt Hagen das letzte Herz, und er erhält Sterbend 1. Zu Beginn seines nächsten Zuges würfelt er auf seine Resistenz 2 und erhält 3 und 1. Der Wurf misslingt, Sterbend steigt auf 2.
+
+Alva erreicht ihn in ihrem Zug, legt Bandagen an und würfelt auf \textit{Erste Hilfe}. Sie braucht so viele Erfolge wie der Wert von Sterbend, also 2, und erzielt 3. Hagen ist stabilisiert. Sterbend wird entfernt, und er erhält Bewusstlos 2. Weil Alva Bandagen verwendet, heilt der Wurf außerdem die Hälfte ihrer 3 Erfolge, aufgerundet also 2 Wunden, und Hagen hat wieder 2 Herzen.
+
+Zu Beginn seines folgenden Zuges würfelt Hagen auf seine Willenskraft 3 und erzielt einen Erfolg. Das ist weniger als der Wert 2, er bleibt bewusstlos. Eine Kampfrunde später erzielt er zwei Erfolge, der Zustand wird entfernt, und Hagen kommt wieder zu sich.
+\end{pexample}
 
 \subsection{Bewusstlos}
 \index{Zustand!Bewusstlos}\index{Bewusstlos}

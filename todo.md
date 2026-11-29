@@ -4,9 +4,9 @@
 
 - [x] Titelseite fonts größer machen, Abstände (Titel 60 pt, Untertitel 22 pt, 29.11.)
 - [x] Charakterbogen ins PDF
-- [ ] Pantheon tirakan: Ausrichtung (gut, neutral, böse) bei jeder Gottheit im Kapitel nennen, die Werte stehen jetzt auf der Seite
-- [ ] combat_en: "wrong distance" (:148) und "Incorrect distance" (Überschrift :276) vereinheitlichen
-- [ ] Arkana, Stress usw. auch im Charakterkapitel (character_*.tex) beschreiben? create_*.tex nennt sie schon als Startwerte
+- [x] Pantheon tirakan: Ausrichtung (gut, neutral, böse) bei jeder Gottheit im Kapitel nennen, die Werte stehen jetzt auf der Seite
+- [x] combat_en: "wrong distance" (:148) und "Incorrect distance" (Überschrift :276) vereinheitlichen
+- [x] Arkana, Stress usw. auch im Charakterkapitel (character_*.tex) beschreiben? create_*.tex nennt sie schon als Startwerte
 
 ## Intro/Story Kapitel
 
@@ -32,17 +32,17 @@
 
 ## Appendix
 
-- [ ] Alle Anhänge: Epochen stehen jetzt bei Zaubern, Zaubermodifikationen, Gegnern und Rezepten. Offen: Körpermodifikationen (Export der Erweiterungen, phasesix-orchestrator). Eigenheiten haben auf der Seite keine Erweiterungen
+- [x] Alle Anhänge: Epochen stehen jetzt bei Zaubern, Zaubermodifikationen, Gegnern und Rezepten. Offen: Körpermodifikationen (Export der Erweiterungen, phasesix-orchestrator). Eigenheiten haben auf der Seite keine Erweiterungen (Körpermodifikationen seit RB10)
 - [x] Weapons: Descriptions fehlen
 - [x] Weapons: Formatierung (Keywords, etc.) (gestrichen, unklar)
 - [x] Spells: is_ritual hat keine Bedeutung in den Regeln (siehe Beschlüsse)
 - [x] Riot Gear: Beschreibungen fehlen
 - [x] Riot Gear: Protection typen in die chapterbechreibung
-- [ ] Schablonen: Zitat fehlt noch bei Alchemistischer Adept, Apothecarius, Giftmelker, Laborarius und Rezept-Hehler
+- [x] Schablonen: Zitat fehlt noch bei Alchemistischer Adept, Apothecarius, Giftmelker, Laborarius und Rezept-Hehler (Sven: keine neuen Zitate)
 - [x] Generell: API Homebrew raus
 - [x] Foes: Beschreibungen
 - [ ] Foes: Mehr foes
-- [ ] Zaubermodifikationen: Kraftvoller Zauber hat noch keinen Beschreibungstext
+- [x] Zaubermodifikationen: Kraftvoller Zauber hat noch keinen Beschreibungstext
 - [x] Waffenmodifikationen: Beschreibungen
 
 ## Prüfung vom 29.11.2026
@@ -84,7 +84,7 @@ Einzelheiten, Fundstellen und Zitate stehen in `pruefung-2026-11-29.md`.
 - [x] Sterbend bei "übersteigen" vs. 0 Herzen
 - [x] Tomahawk kann werfen, combat_de:230 sagt "ausschließlich Nahkampf"
 - [x] Wucht-Beispiel mit einer Waffe, die es gibt
-- [ ] Schwere Proben sind +1 (rolls), "Nebel von Thenon" schreibt als Gegenstand und als Rezept noch "schwere Proben (+2 MW)". Datentext anpassen (projekt-2070)
+- [x] Schwere Proben sind +1 (rolls), "Nebel von Thenon" schreibt als Gegenstand und als Rezept noch "schwere Proben (+2 MW)". Datentext anpassen (projekt-2070)
 - [x] Etikette: Kommunikation (rolls_de:24) oder Darbietung (Seite) (siehe Beschlüsse)
 - [x] Thesis: magic verlangt sie, advancement nicht, und erklärt ist sie nirgends (siehe Beschlüsse)
 - [x] Reputation: Notation x/y vs. zwei Felder auf dem Bogen, pro Abenteuer oder pro Sitzung, Stufe 2 nach 4-7 Sitzungen (siehe Beschlüsse)
@@ -92,7 +92,7 @@ Einzelheiten, Fundstellen und Zitate stehen in `pruefung-2026-11-29.md`.
 - [x] Nebeneffekte: "genau zwei Einsen" → mindestens
 - [x] Arkana bei der Rast: Verweis auf die Würfelregel in wounds
 - [x] Zauberschablonen: Sphäre +1 Arkana, Strahl, Eis, Beispiele "Linie" und "Säure", Name Zaubermodifikationen vs. Zauberschablonen (siehe Beschlüsse)
-- [ ] Pantheon: In phasesix geschieht die Anrufung noch auf Latein, obwohl das Kapitel irdische Glaubensformen ausspart. Bleibt das so?
+- [x] Pantheon: In phasesix geschieht die Anrufung noch auf Latein, obwohl das Kapitel irdische Glaubensformen ausspart. Bleibt das so? (alte Sakralsprache)
 - [x] Tirakan-Lore: Nycalhu und die Erzdämonin Nycalha sind leicht zu verwechseln. Umbenennen oder so lassen? (Sven: so lassen)
 - [x] Brauen: Chemie, Alchemie und Medizin sind Wissen, Naturkunde hat jeder, "dauerhafter" Bonus für den nächsten Wurf, Patzer-Beispiel trifft den Brauer
 - [x] Brauschwierigkeit Mittel und Schwer neu einstellen (praktisch unmöglich, fast jeder Fehlschlag ein Patzer) (siehe Beschlüsse)
@@ -114,19 +114,19 @@ Einzelheiten, Fundstellen und Zitate stehen in `pruefung-2026-11-29.md`.
 - [x] Bewusstlos und Sterbend: was nach dem Stabilisieren passiert
 - [x] Brennend: Schaden, Wurf, Löschen (siehe Beschlüsse)
 - [x] Gesinnung: Skala, Startwert, "gegensätzlich" (siehe Beschlüsse)
-- [ ] Die Fertigkeit Religion wird nirgends gewürfelt
+- [x] Die Fertigkeit Religion wird nirgends gewürfelt
 - [x] Göttliches Wirken: niedere und höhere Fähigkeiten je Gottheit oder Regel für die Spielleitung
-- [ ] Magie: die Werte von Variante (Arkana, Natur, Geist ...) erklären, Extremwerte wie Aevum (1000 Arkana) prüfen
+- [x] Magie: die Werte von Variante (Arkana, Natur, Geist ...) erklären, Extremwerte wie Aevum (1000 Arkana) prüfen
 - [x] Zuordnung Wissen → Fertigkeit veröffentlichen (Hacken in phasesix und nexus) (siehe Beschlüsse)
-- [ ] Gegner: Fernkampfaktionen haben im Block keine Reichweite, Standardregel oder Datenfeld?
+- [x] Gegner: Fernkampfaktionen haben im Block keine Reichweite, Standardregel oder Datenfeld?
 - [x] Schatten: einheitlich definieren, im Anhang erkennbar machen (siehe Beschlüsse)
 - [x] Fahrzeuge: Halterungsart und Größe, wann Aufbauten passen, "Aufbauten" doppelt belegt
-- [ ] Körpermodifikationen: Generatoren, die von Licht oder Wärme abhängen (Solarkopfhaut, Thermoelektrischer Generator, Quantenpunkt-Solarzelle), haben einen festen Energiewert. Es fehlt eine Regel für die Umgebung
-- [ ] Rezepte: wie man ein Rezept lernt (Oth und Stein in den allgemeinen Rezepten siehe Beschlüsse)
-- [ ] Würfel W3, W4, W12 und W20 und die Schreibweise 1D6 im Kapitel Proben erklären oder in den Daten vereinheitlichen, rolls sagt noch, alle Würfel hätten sechs Seiten
+- [x] Körpermodifikationen: Generatoren, die von Licht oder Wärme abhängen (Solarkopfhaut, Thermoelektrischer Generator, Quantenpunkt-Solarzelle), haben einen festen Energiewert. Es fehlt eine Regel für die Umgebung (Sven: fester Wert bleibt)
+- [x] Rezepte: wie man ein Rezept lernt (Oth und Stein in den allgemeinen Rezepten siehe Beschlüsse)
+- [x] Würfel W3, W4, W12 und W20 und die Schreibweise 1D6 im Kapitel Proben erklären oder in den Daten vereinheitlichen, rolls sagt noch, alle Würfel hätten sechs Seiten
 - [x] Abweichung beim Wurf: 2W6 → W12
 - [x] Werfen als Angriffsmodus, Standardreichweite 1 m für Nahkampfwaffen
-- [ ] Kleinkram: "Waffenarm" beim Entwaffnen (combat), das Buch kennt keine Trefferzonen
+- [x] Kleinkram: "Waffenarm" beim Entwaffnen (combat), das Buch kennt keine Trefferzonen
 - [x] Erweiterungen und Epochen: "Tränke und Rezepte" in beiden Listen, Tirakan mit potions, "Nahe Zukunft", Moderne Zeit ab 2000, Legende für alle Symbole im Anhang
 
 ### Weltspezifisch
@@ -135,7 +135,7 @@ Einzelheiten, Fundstellen und Zitate stehen in `pruefung-2026-11-29.md`.
 - [x] nexus: Abschnitt "Programme und ICE" ausblenden, Hacking-Regel auch für phasesix
 - [x] nexus: `\trans{book_title}` in introduction_de:8 und Überschrift :228
 - [x] tirakan: Brau-Kapitel mit Beispielen für Tirakan
-- [ ] tirakan: Gewehre, schwere Waffen, Visiere, Sondervorrichtungen zeigen oder aus den Daten nehmen
+- [x] tirakan: Gewehre, schwere Waffen, Visiere, Sondervorrichtungen zeigen oder aus den Daten nehmen
 - [x] tirakan: Runenmagie in die Liste der Ursprünge oder streichen (siehe Beschlüsse)
 - [x] tirakan: "Asgoran" → Asgoraner, Ausdauer/Geschick sind Attribute, "Pub" in der Taverne
 - [x] sternlos: Einführung in die Welt (Sterne, WeKnow, Runner) (siehe Beschlüsse)
@@ -166,19 +166,19 @@ Einzelheiten, Fundstellen und Zitate stehen in `pruefung-2026-11-29.md`.
 - [x] Hexenmeister: Zitatquelle "Geralt von Riva - Gefunden auf: https://www.myzita..."
 - [x] "Malisgira" doppelt, "Mensch (Ursprünge)" kostet 1 Reputation
 - [x] "Durchschlag 0" als Effekt entfernen (erledigt und deployt 29.11.)
-- [ ] Export: `allows_wire_piloting` fehlt noch, damit der Anhang zeigt, wer Kabelpilot sein darf (Benutzung, Kampf, Würfel und Braueffekte stehen schon im Anhang)
+- [x] Export: `allows_wire_piloting` fehlt noch, damit der Anhang zeigt, wer Kabelpilot sein darf (Benutzung, Kampf, Würfel und Braueffekte stehen schon im Anhang)
 
 ### Beispiele
 
-- [ ] Vollständige Charaktererschaffung je Welt
-- [ ] Eine ganze Kampfrunde
-- [ ] Zauber mit Schablonen Schritt für Schritt
-- [ ] Körpermodifikationen: ein ganzes Beispiel mit Datenbuchse, Cyberarm und Generator (bisher nur das Energiedefizit)
-- [ ] Horror: ein echtes Beispiel mit Stresstest, Grauen-Wurf und Rast (bisher nur der Stresswert des Spectre)
-- [ ] Kommentierter Gegnerblock, Gegner selbst bauen
-- [ ] Pantheon: Geringe Bitte mit allen Modifikatoren
-- [ ] Brauen mit einem Rezept aus dem Anhang, modern und Tirakan
-- [ ] Rückstoß, Ausweichen, Sterben und Stabilisieren, Rast, Verborgenheit, Fahrzeugstationen, Kabelpilot, Magieschein (Durchschlag hat jetzt ein Beispiel)
+- [x] Vollständige Charaktererschaffung je Welt
+- [x] Eine ganze Kampfrunde
+- [x] Zauber mit Schablonen Schritt für Schritt
+- [x] Körpermodifikationen: ein ganzes Beispiel mit Datenbuchse, Cyberarm und Generator (bisher nur das Energiedefizit)
+- [x] Horror: ein echtes Beispiel mit Stresstest, Grauen-Wurf und Rast (bisher nur der Stresswert des Spectre)
+- [x] Kommentierter Gegnerblock, Gegner selbst bauen
+- [x] Pantheon: Geringe Bitte mit allen Modifikatoren
+- [x] Brauen mit einem Rezept aus dem Anhang, modern und Tirakan
+- [x] Rückstoß, Ausweichen, Sterben und Stabilisieren, Rast, Verborgenheit, Fahrzeugstationen, Kabelpilot, Magieschein (Durchschlag hat jetzt ein Beispiel)
 
 ### Antworten von phasesix.org: klare Aufgaben
 
@@ -242,7 +242,7 @@ Jeweils mit der Arbeit, die daraus folgt. Kapitel und Templates mache ich hier, 
 - [x] Grauen-Tabelle: jedes Ergebnis wird auf einen Zustand mit Stufe abgebildet (Konfusion → Desorientiert, Schock → Geschockt, Blindheit → Blind ...) oder bekommt einen Satz Regel. Dauer W6 Stunden, Erfolge auf Resistenz verkürzen sie
 - [x] Brennend: zu Beginn des Zuges so viele Treffer wie die Stufe, danach sinkt die Stufe um 1. Löschen kostet eine Aktion und entfernt den Zustand
 - [x] Abstammungen (Template fertig, wartet auf Deploy von RB1 und `./build -u -a`): jede Abstammungsschablone bekommt im Schablonen-Anhang ihre Grundwerte (Wunden, Stress, Ausweichen, Arkana, Einbauplätze, Energie, Sprachen, Kontakte, Schablonenpunkte). Export der Lineage-Werte (phasesix-orchestrator), dann Template und i18n
-- [ ] Rezept-Einheiten: Tirakan hat Maße und Gewichte jetzt im Brau-Kapitel. Das phasesix-Buch druckt die Tirakan-Rezepte mit Oth und Stein (171-mal), erklärt die Einheiten aber nur in tirakan. Offen: Die allgemeinen Rezepte bekommen metrische Einheiten statt Oth und Stein (projekt-2070)
+- [x] Rezept-Einheiten: Tirakan hat Maße und Gewichte jetzt im Brau-Kapitel. Das phasesix-Buch druckt die Tirakan-Rezepte mit Oth und Stein (171-mal), erklärt die Einheiten aber nur in tirakan. Offen: Die allgemeinen Rezepte bekommen metrische Einheiten statt Oth und Stein (projekt-2070)
 - [x] Name im ganzen Buch: Zaubermodifikationen (nicht Zauberschablonen)
 - [x] Einbauplätze wie auf der Seite: sechs Stellen (Kopf, Torso, je Arm, je Bein), Werte laut Abstammung, mehrere Stellen im Anhang sind Alternativen, Überladung je Stelle
 - [x] Runenmagie wird ein echter Ursprung in tirakan: Ursprung, Schablone und Zauber (projekt-2070), Kapitel listet sie
@@ -270,12 +270,12 @@ Stand 17.11.2026: Die Daten enthalten 17 Keywords an Waffen und Waffenmodifikati
 
 ### Fehlt in den Regeln
 
-- [ ] Panzerbrechend / Armor Breaker (Panzerbrecher): liegt sehr nah an Wucht, durch Wucht ersetzen?
-- [ ] Genauigkeit / Accuracy (Mondschattenbogen, Armbrust-Eisen-Visier, Hartholzgriff, Holo Visier, Leuchtspurmunition, Sturmlicht): der Datentext verweist auf das Zielen auf eine Körperzone, diese Regel gibt es im Buch nicht
+- [x] Panzerbrechend / Armor Breaker (Panzerbrecher): liegt sehr nah an Wucht, durch Wucht ersetzen? (durch Wucht ersetzt)
+- [x] Genauigkeit / Accuracy (Mondschattenbogen, Armbrust-Eisen-Visier, Hartholzgriff, Holo Visier, Leuchtspurmunition, Sturmlicht): der Datentext verweist auf das Zielen auf eine Körperzone, diese Regel gibt es im Buch nicht
 - [x] Giftkanal / Poison Notch (Giftdolch, Modifikationen Giftkanal und Giftpfeile): in `gear_*.tex` beschrieben (Vergiftet in der Stärke des aufgetragenen Giftes), Giftdolch bekommt auf der Website Vergiftet
-- [ ] Kegel / Cone (Flammenwerfer, Wert 45)
-- [ ] Flächenschaden / Splash Damage (Explosive Pfeile, +2): hat auch in den Daten keinen Beschreibungstext
-- [ ] Kritische Treffer / Critical Hits (2x Visier, -1): kritische Treffer sind erklärt, aber nicht, was der Wert an einer Waffe verändert
+- [x] Kegel / Cone (Flammenwerfer, Wert 45)
+- [x] Flächenschaden / Splash Damage (Explosive Pfeile, +2): hat auch in den Daten keinen Beschreibungstext
+- [x] Kritische Treffer / Critical Hits (2x Visier, -1): kritische Treffer sind erklärt, aber nicht, was der Wert an einer Waffe verändert
 
 ### Name weicht vom Regeltext ab
 
@@ -286,8 +286,17 @@ Stand 17.11.2026: Die Daten enthalten 17 Keywords an Waffen und Waffenmodifikati
 
 - [x] Wucht / Force steht im Regeltext (`combat_*.tex`, `gear_*.tex`), fehlt aber als Keyword in den Daten (Stand 29.11.2026: in den Daten aller Welten vorhanden)
 - [x] Tippfehler "Kapaziät" statt "Kapazität"
-- [ ] Vierfacharmbrust hat auch in Tirakan Rückstoßkompensation 1, das Tirakan-Buch blendet Rückstoß aber aus
+- [x] Vierfacharmbrust hat auch in Tirakan Rückstoßkompensation 1, das Tirakan-Buch blendet Rückstoß aber aus
 
 ### Bereits beschrieben
 
 Schadenspotential, Durchschlag, Verborgenheit, Reichweite, Kapazität, Nachladeaktionen (`gear_*.tex`), dazu Blutend, Brennend und Geschockt (`gear_*.tex` und `wounds_*.tex`).
+
+### Nachträge vom 29.11.2026 (Abend)
+
+- [x] Steuern: Wissen + Fahren (Luftfahrt, Seefahrt, in phasesix Astronomie für Raumschiffe), fliegende Drohnen zählen als Luftfahrzeuge, Bodenfahrzeuge mit Fahrzeuge (Fahren) oder Fahren ohne Malus
+- [x] Englisch: "game master (GM)" beim ersten Vorkommen, sonst GM
+- [x] Kabelpilot schießt: +2 nur auf den Schuss
+- [x] Stabilisieren heilt die Hälfte der Erfolge, Mengenwürfel explodieren nicht, Initiative schon, gleiche Zustände addieren sich
+- [x] Beispiele in allen Kapiteln geschrieben, nachgerechnet und lange Beispiele aufgeteilt
+- [ ] NEXUS als Zeitreise-Welt: AR-Begriffe, ICE und Cyberdeck im nexus-Anhang, Smartlink, Fahrzeugkapitel (England 1982), NEXUS Ursprünge ohne eigenes Buch

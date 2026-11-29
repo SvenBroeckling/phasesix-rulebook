@@ -306,29 +306,6 @@ Dieses Messer mit feststehender Klinge besitzt eine kräftige, einschneidige Sta
 
 
 
-\subsection*{Panzerbrecher}
-
-\begin{pexample}
-Ein schwerer Dolch, welcher zum Beschädigen von Rüstungen geeignet ist. Die dicke, dreikantige Klinge läuft in einer gehärteten Spitze aus, die zwischen die Platten und durch die Ringe eines Kettenhemds dringt, und der Knauf ist breit genug, um mit der zweiten Hand nachzudrücken. Für jeden Treffer verliert das Opfer einen Schutz nach seiner Wahl zusätzlich zu evtl. eingesetztem Schutz.
-\end{pexample}
-
-    {\small Nahkampf}\\
-
-\begin{tabular}{@{}ll@{}}
-    \textbf{\trans{weight_label}:} & 2.00 kg \\
-    \textbf{\trans{price_label}:} & 650 \\
-    \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-    \textbf{Schadenspotential} & 1\\
-    \textbf{Verborgenheit} & 3\\
-    \textbf{Panzerbrechend} & 1\\
-\end{tabular}
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}}{}
-
-
-
 \subsection*{Krummsäbel}
 
 \begin{pexample}
@@ -999,6 +976,29 @@ Eine gerade, zweischneidige Klinge, die zu einer scharfen, funktionalen Spitze z
     \textbf{Schadenspotential} & 2\\
     \textbf{Verborgenheit} & 5\\
     \textbf{Reichweite} & 2\\
+\end{tabular}
+
+\wbif{phasesix}{
+    \vspace{3mm}
+\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}}{}
+
+
+
+\subsection*{Panzerbrecher}
+
+\begin{pexample}
+Ein schwerer Dolch, welcher zum Beschädigen von Rüstungen geeignet ist. Die dicke, dreikantige Klinge läuft in einer gehärteten Spitze aus, die zwischen die Platten und durch die Ringe eines Kettenhemds dringt, und der Knauf ist breit genug, um mit der zweiten Hand nachzudrücken. Für jeden Treffer verliert das Opfer einen Schutz nach seiner Wahl zusätzlich zu evtl. eingesetztem Schutz.
+\end{pexample}
+
+    {\small Nahkampf}\\
+
+\begin{tabular}{@{}ll@{}}
+    \textbf{\trans{weight_label}:} & 2.00 kg \\
+    \textbf{\trans{price_label}:} & 650 \\
+    \textbf{\trans{rarity_label}:} & Gewöhnlich \\
+    \textbf{Schadenspotential} & 1\\
+    \textbf{Wucht} & 1\\
+    \textbf{Verborgenheit} & 3\\
 \end{tabular}
 
 \wbif{phasesix}{
@@ -2729,7 +2729,6 @@ Diese schwere Waffe besitzt einen breiten, verstärkten Schaft, der vier horizon
     \textbf{Verborgenheit} & 8\\
     \textbf{Aktionen zum Bereitmachen} & 2\\
     \textbf{Reichweite} & 60\\
-    \textbf{Rückstoßkompensation} & 1\\
 \end{tabular}
 
 \wbif{phasesix}{
@@ -4430,7 +4429,7 @@ Ein schweres Maschinengewehr mit Patronengurt, gebaut für den Arm eines Exoskel
 \subsection*{Flammenwerfer}
 
 \begin{pexample}
-Diese Waffe besteht aus einem oder zwei großen Metalltanks, die mit einem Gurtzeug auf dem Rücken getragen und durch einen dicken, verstärkten Schlauch mit einem langen, metallenen Strahlrohr verbunden sind. Das Strahlrohr verfügt über eine Abzugseinheit und eine Düse, aus der es einen Strahl entzündeten Treibstoffs aussendet. Der Flammenwerfer wirkt in einem 45-Grad-Kegel. Treffer werden vom Schützen unter allen Gegnern im Kegel verteilt und verursachen bei allen Getroffenen den Status Brennend 1.
+Diese Waffe besteht aus einem oder zwei großen Metalltanks, die mit einem Gurtzeug auf dem Rücken getragen und durch einen dicken, verstärkten Schlauch mit einem langen, metallenen Strahlrohr verbunden sind. Das Strahlrohr verfügt über eine Abzugseinheit und eine Düse, aus der es einen Strahl entzündeten Treibstoffs aussendet. Der Flammenwerfer trifft alle in einem Kegel von 10 Metern vor dem Schützen, Freund wie Feind. Alle Getroffenen sind Brennend 1.
 \end{pexample}
 
     {\small Feuerstoß}\\
@@ -4446,7 +4445,7 @@ Diese Waffe besteht aus einem oder zwei großen Metalltanks, die mit einem Gurtz
     \textbf{Aktionen zum Bereitmachen} & 3\\
     \textbf{Reichweite} & 30\\
     \textbf{Brennend} & 1\\
-    \textbf{Kegel} & 45\\
+    \textbf{Kegel} & 10\\
 \end{tabular}
 
 \wbif{phasesix}{

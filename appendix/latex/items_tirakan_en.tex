@@ -57,25 +57,6 @@ In addition, each consumption carries the risk of creeping madness: If the chara
 \faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
 
 
-    \subsection*{Guild Elixir}
-
-    Consuming a dose immediately lowers Exhausted by 1. In addition, the user gains a +1 die bonus on all checks requiring concentration or alertness for the next 1W6 hours.
-
-A golden-yellow, shimmering potion that smells fresh, like meadow flowers and pungent resin. Originally developed in the scholars’ chambers of Toran to keep the mind alert during long hours of study, this elixir has quickly become popular among night watchmen and artisans throughout the interior.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.20 kg \\
-        \textbf{\trans{price_label}:} & 30 \\
-        \textbf{\trans{rarity_label}:} & Common \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-        \textbf{\trans{charges_label}:} & 3\\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
-
-
     \subsection*{Laughter Potion}
 
     The player must laugh out loud at every incident, no matter how minor, at the next opportunity (Duration: 2D6 minutes).
@@ -172,6 +153,25 @@ The brew appears as a thick, opalescent essence with a deep-sea-blue sheen, brew
         \textbf{\trans{rarity_label}:} & Legendary \\
         \textbf{\trans{concealment_label}:} & 0 \\
         \textbf{\trans{charges_label}:} & 1\\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
+
+
+    \subsection*{Meridian Clarity}
+
+    Neutralizes mild and moderate toxins in the bloodstream and sharpens the senses to protect the mind from hallucinations. When a dose is taken, the “Poisoned” condition is instantly neutralized. Additionally, the user gains a +1 die bonus on all resistance checks against mind-altering effects or hallucinations for the next 1D6 hours.
+
+A crystal-clear, slightly silvery-shimmering liquid in which the finest particles of charcoal settle at the bottom like stardust in the night sky. The potion tastes cool, astringent, and has a strong flavor of dried thistle. It was distilled according to the hermetic principles of Meridia to both purify the blood of toxic waste and steel the mind against the veil of hallucinations.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.40 kg \\
+        \textbf{\trans{price_label}:} & 82 \\
+        \textbf{\trans{rarity_label}:} & Uncommon \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+        \textbf{\trans{charges_label}:} & 2\\
     \end{tabular}
 
     \wbif{phasesix}{
@@ -294,27 +294,6 @@ After ingestion, the character immediately falls into a 24-hour state of suspend
 \faIcon{flask}\hspace{0.5em}    }{}
 
 
-    \subsection*{Flying Snake Venom Vial}
-
-    A vial filled with the venom of a flying snake.
-
-Effect:
-The victim feels an immediate chill at the wound site that spreads through their limbs like lead. This causes severe drowsiness and slowed reflexes.
-The victim must pass a Resistance check against MW 8. On a failure, the movement range is reduced by 2 points for 1D6 combat rounds. Additionally, the victim suffers Exhausted 1D3.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.20 kg \\
-        \textbf{\trans{price_label}:} & 40 \\
-        \textbf{\trans{rarity_label}:} & Rare \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-        \textbf{\trans{combat_usable_label}:} & \trans{yes_label}\\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{flask}\hspace{0.5em}\faIcon{dragon}\hspace{0.5em}    }{}
-
-
     \subsection*{Encourager}
 
     Instantly dispels all worries and sadness. The Shocked condition ends at once.
@@ -353,6 +332,27 @@ A deep red, gently shimmering distillate stored in a cut-glass vial. When shaken
     \wbif{phasesix}{
         \vspace{3mm}
 \faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
+
+
+    \subsection*{Flying Snake Venom Vial}
+
+    A vial filled with the venom of a flying snake.
+
+Effect:
+The victim feels an immediate chill at the wound site that spreads through their limbs like lead. This causes severe drowsiness and slowed reflexes.
+The victim must pass a Resistance check against MW 8. On a failure, the movement range is reduced by 2 points for 1D6 combat rounds. Additionally, the victim suffers Exhausted 1D3.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.20 kg \\
+        \textbf{\trans{price_label}:} & 40 \\
+        \textbf{\trans{rarity_label}:} & Rare \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+        \textbf{\trans{combat_usable_label}:} & \trans{yes_label}\\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{flask}\hspace{0.5em}\faIcon{dragon}\hspace{0.5em}    }{}
 
 
     \subsection*{Elixir of elven power}
@@ -394,20 +394,18 @@ A thick, deep-brown liquid that smells of bitter resin, damp oak bark, and fores
 \faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
 
 
-    \subsection*{Jesbechea's Magical Garden}
+    \subsection*{Mist of Thenon}
 
-    If a charge (approx. 33 Oth) is poured or sprayed onto the ground, a blooming, densely overgrown oasis of berry bushes, wildflowers, and edible roots sprouts up within 1D6 minutes over an area of up to 10 square meters—even on bare rock or dry desert sand.
+    When broken (Throw check, DC 5+), it instantly creates a stationary cloud of fog with a radius of 3 meters that lasts for 5 rounds. All creatures within it are afflicted with the condition Blind 2, and their vision is severely impaired (attacks and perception checks from outside to inside and vice versa are considered difficult rolls with minimum roll +1).
 
-The plants immediately bear ripe fruits and berries, which provide provisions for up to 4 people for an entire day (and also heal 1W3 wounds when consumed as fresh food). If the environment is extremely hostile (e.g., freezing cold or toxic soil), the plants will survive for at least 24 hours before slowly withering away.
-
-This silky, golden-yellow, shimmering elixir was developed in the legendary brewing kitchens of Sharifi Jesbechea III in Al'Bah JiRa. It was originally designed to keep the barren sandy soils fertile even during severe droughts. A single spilled drop causes fresh greenery to sprout from the driest rock in the blink of an eye.
+A dark-tinted glass vial with a viscous, yellowish secretion clinging to its bottom. Resting on top of it is a greenish-gray, viscous essence made from ribwort plantain and bound amber. If the glass is broken, the components react instantly and release an impenetrable, milky smoke.
 
     \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.10 kg \\
-        \textbf{\trans{price_label}:} & 120 \\
+        \textbf{\trans{weight_label}:} & 0.50 kg \\
+        \textbf{\trans{price_label}:} & 885 \\
         \textbf{\trans{rarity_label}:} & Uncommon \\
         \textbf{\trans{concealment_label}:} & 0 \\
-        \textbf{\trans{charges_label}:} & 3\\
+        \textbf{\trans{charges_label}:} & 1\\
     \end{tabular}
 
     \wbif{phasesix}{
@@ -451,25 +449,6 @@ A bluish, cloudy, pungent-smelling brew originally brewed by the barbarian tribe
     \wbif{phasesix}{
         \vspace{3mm}
 \faIcon{flask}\hspace{0.5em}    }{}
-
-
-    \subsection*{Mist of Thenon}
-
-    When broken (Throw check, DC 5+), it instantly creates a stationary cloud of fog with a radius of 3 meters that lasts for 5 rounds. All creatures within it are afflicted with the condition Blind 2, and their vision is severely impaired (attacks and perception checks from outside to inside and vice versa are considered difficult checks with a +2 DC).
-
-A dark-tinted glass vial with a viscous, yellowish secretion clinging to its bottom. Resting on top of it is a greenish-gray, viscous essence made from ribwort plantain and bound amber. If the glass is broken, the components react instantly and release an impenetrable, milky smoke.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.50 kg \\
-        \textbf{\trans{price_label}:} & 885 \\
-        \textbf{\trans{rarity_label}:} & Uncommon \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-        \textbf{\trans{charges_label}:} & 1\\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
 
 
     \subsection*{Grammis Elexir}
@@ -518,6 +497,25 @@ The White Essence glows with a soft, silvery-red-golden shimmer and feels cool t
 \faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
 
 
+    \subsection*{Guild Elixir}
+
+    Consuming a dose immediately lowers Exhausted by 1. In addition, the user gains a +1 die bonus on all checks requiring concentration or alertness for the next 1D6 hours.
+
+A golden-yellow, shimmering potion that smells fresh, like meadow flowers and pungent resin. Originally developed in the scholars’ chambers of Toran to keep the mind alert during long hours of study, this elixir has quickly become popular among night watchmen and artisans throughout the interior.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.20 kg \\
+        \textbf{\trans{price_label}:} & 30 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+        \textbf{\trans{charges_label}:} & 3\\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
+
+
     \subsection*{Lesser Potion of Healing}
 
     Heals 1d3 wounds when applied. Contains 3 applications.
@@ -548,25 +546,6 @@ A light, golden-shimmering potion that smells enticingly of chamomile and a ligh
         \textbf{\trans{weight_label}:} & 0.10 kg \\
         \textbf{\trans{price_label}:} & 15 \\
         \textbf{\trans{rarity_label}:} & Common \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-        \textbf{\trans{charges_label}:} & 2\\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
-
-
-    \subsection*{Meridian Clarity}
-
-    Neutralizes mild and moderate toxins in the bloodstream and sharpens the senses to protect the mind from hallucinations. When a dose is taken, the “Poisoned” condition is instantly neutralized. Additionally, the user gains a +1 die bonus on all resistance checks against mind-altering effects or hallucinations for the next 1W6 hours.
-
-A crystal-clear, slightly silvery-shimmering liquid in which the finest particles of charcoal settle at the bottom like stardust in the night sky. The potion tastes cool, astringent, and has a strong flavor of dried thistle. It was distilled according to the hermetic principles of Meridia to both purify the blood of toxic waste and steel the mind against the veil of hallucinations.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.40 kg \\
-        \textbf{\trans{price_label}:} & 82 \\
-        \textbf{\trans{rarity_label}:} & Uncommon \\
         \textbf{\trans{concealment_label}:} & 0 \\
         \textbf{\trans{charges_label}:} & 2\\
     \end{tabular}
@@ -719,6 +698,25 @@ A cloudy, slightly greenish emulsion that smells suspiciously of rancid fat and 
 \faIcon{umbrella}\hspace{0.5em}\faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
 
 
+    \subsection*{Felsenfeuer Distillate}
+
+    The concentrated active ingredients accelerate cell regeneration and heal 1D3 wounds.
+
+A clear, pale amber distillate that carries the subtle, earthy scent of the Meridian Highlands. It was distilled with absolute hermetic precision to extract even the finest active ingredients from comfrey without damaging them. A reliable companion for any battered traveler who values their life a few guilders.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.20 kg \\
+        \textbf{\trans{price_label}:} & 30 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+        \textbf{\trans{charges_label}:} & 1\\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
+
+
     \subsection*{Potion of Might}
 
     After ingesting the potion, the character feels their muscles harden and their senses sharpen. The number of dice rolled by the player is doubled. The potion lasts for 2D6 minutes. The user also ignores Exhausted and all penalties due to wounds and receives temporary armor protection of 2 against normal physical damage (2xN), which is added to existing armor.
@@ -770,25 +768,6 @@ As soon as the effect wears off, the magic takes its toll: the character immedia
     \wbif{phasesix}{
         \vspace{3mm}
 \faIcon{flask}\hspace{0.5em}\faIcon{dragon}\hspace{0.5em}    }{}
-
-
-    \subsection*{Felsenfeuer Distillate}
-
-    The concentrated active ingredients accelerate cell regeneration and heal 1W3 wounds.
-
-A clear, pale amber distillate that carries the subtle, earthy scent of the Meridian Highlands. It was distilled with absolute hermetic precision to extract even the finest active ingredients from comfrey without damaging them. A reliable companion for any battered traveler who values their life a few guilders.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.20 kg \\
-        \textbf{\trans{price_label}:} & 30 \\
-        \textbf{\trans{rarity_label}:} & Common \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-        \textbf{\trans{charges_label}:} & 1\\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
 
 
     \subsection*{Falk's Tran Ointment}
@@ -889,6 +868,27 @@ A thick, red-gold shimmering essence in a heavy vial, the glass of which has tur
         \textbf{\trans{rarity_label}:} & Rare \\
         \textbf{\trans{concealment_label}:} & 0 \\
         \textbf{\trans{charges_label}:} & 1\\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{dragon}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
+
+
+    \subsection*{Jesbechea's Magical Garden}
+
+    If a charge (approx. 33 Oth) is poured or sprayed onto the ground, a blooming, densely overgrown oasis of berry bushes, wildflowers, and edible roots sprouts up within 1D6 minutes over an area of up to 10 square meters—even on bare rock or dry desert sand.
+
+The plants immediately bear ripe fruits and berries, which provide provisions for up to 4 people for an entire day (and also heal 1D3 wounds when consumed as fresh food). If the environment is extremely hostile (e.g., freezing cold or toxic soil), the plants will survive for at least 24 hours before slowly withering away.
+
+This silky, golden-yellow, shimmering elixir was developed in the legendary brewing kitchens of Sharifi Jesbechea III in Al'Bah JiRa. It was originally designed to keep the barren sandy soils fertile even during severe droughts. A single spilled drop causes fresh greenery to sprout from the driest rock in the blink of an eye.
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 0.10 kg \\
+        \textbf{\trans{price_label}:} & 120 \\
+        \textbf{\trans{rarity_label}:} & Uncommon \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+        \textbf{\trans{charges_label}:} & 3\\
     \end{tabular}
 
     \wbif{phasesix}{
@@ -2979,6 +2979,22 @@ When it is removed, time catches up with the wearer.
 \faIcon{flask}\hspace{0.5em}\faIcon{dragon}\hspace{0.5em}    }{}
 
 
+    \subsection*{Shard of tanium}
+
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{\trans{weight_label}:} & 1.00 kg \\
+        \textbf{\trans{price_label}:} & 9999 \\
+        \textbf{\trans{rarity_label}:} & Rare \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+        \textbf{\trans{dice_label}:} & 2d6\\
+    \end{tabular}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{dragon}\hspace{0.5em}    }{}
+
+
     \subsection*{Ring, Silver}
 
     A silver ring
@@ -3041,22 +3057,6 @@ When it is removed, time catches up with the wearer.
     \wbif{phasesix}{
         \vspace{3mm}
 \faIcon{cube}\hspace{0.5em}    }{}
-
-
-    \subsection*{Shard of tanium}
-
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 1.00 kg \\
-        \textbf{\trans{price_label}:} & 9999 \\
-        \textbf{\trans{rarity_label}:} & Rare \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-        \textbf{\trans{dice_label}:} & 2W6\\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{dragon}\hspace{0.5em}    }{}
 
 
     \subsection*{Book of an Academy Student}

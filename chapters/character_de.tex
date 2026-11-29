@@ -100,6 +100,56 @@ Schutz verhindert im Kampf Treffer. Die Schutzarten der Rüstungen sind in \cref
 \wbif{nexus,sternlos}{Bringt die Abstammung oder eine Charakterschablone wie ``Eisenhaut'' oder ``Kampferprobt'' Schutz mit, so ist das \textit{angeborener Schutz}.}{}
 Er wirkt wie normaler Schutz (N) und kann keine kritischen Treffer verhindern. Anders als der Schutz einer Rüstung ist er nach dem Einsatz nicht bis zum Ende des Kampfes verbraucht, sondern erneuert sich zu Beginn jedes eigenen Zuges (siehe \cref{ch:combat}).
 
+\section{Weitere Werte}
+\index{Weitere Werte}
+\label{sec:other-values}
+
+Auf dem Charakterbogen stehen noch weitere Werte. Ihre Regeln stehen jeweils in einem eigenen Kapitel.
+
+\subsection{Wunden}
+\index{Wunden}\index{Maximale Wunden}
+\label{subsec:values-wounds}
+
+Wie viele Wunden ein Charakter hinnehmen kann, bevor er zusammenbricht, geben seine \textit{maximalen Wunden} an. Den Grundwert legt die Abstammung fest, meist sind es 10. Schablonen mit dem Wert \textit{Maximale Lebenspunkte} erhöhen oder senken ihn. Auf dem Charakterbogen steht für jede Wunde ein Herz, das bei einer Verletzung geleert und bei einer Heilung wieder gefüllt wird (siehe \cref{ch:wounds}).
+
+\subsection{Aktionen}
+\index{Aktionen}
+\label{subsec:values-actions}
+
+Im Kampf handelt ein Charakter mit \textit{Aktionen}. Jede Handlung wie ein Angriff, das Nachladen einer Waffe oder das Gehen kostet Aktionen, und nicht verbrauchte Aktionen kann er für Reaktionen im Zug eines anderen Teilnehmers aufheben. Jeder Charakter hat 2 Aktionen, manche Schablonen ändern diesen Wert. Zu Beginn jedes eigenen Zuges werden die Aktionen aufgefrischt (siehe \cref{ch:combat}).
+
+\wbif{phasesix,tirakan,sternlos}{
+\subsection{Arkana}
+\index{Arkana}
+\label{subsec:values-arcana}
+
+\wbif{phasesix}{Arkana gibt es nur in Kampagnen mit Magie. }{}\textit{Arkana} ist die Menge an Magie, die ein Charakter in sich speichern kann. Er verbraucht es, wenn er Zauber wirkt oder Rituale ausführt. Bei der Rast würfelt er dafür und erhält für jeden Erfolg ein Arkana zurück. Wie viel Arkana er höchstens haben kann, legt die Abstammung fest, meist ist es 0. Schablonen wie ``Magisch Begabt'' erhöhen den Wert (siehe \cref{ch:magic}).
+}{}
+
+\wbif{phasesix,nexus}{
+\subsection{Stress}
+\index{Stress}
+\label{subsec:values-stress}
+
+\wbif{phasesix}{Stress gibt es nur in Kampagnen mit der Erweiterung Horror. }{}Begegnungen mit außerweltlichen Wesen und andere unheimliche Erlebnisse setzen einem Charakter zu und bringen ihm \textit{Stress}. Die Abstammung legt fest, wie viel Stress er höchstens verkraftet, beim Menschen sind es 6. Sie legt auch seinen \textit{Basisstress} fest, meist 0, und unter diesen Wert sinkt der Stress nicht. Erreicht der Stress das Maximum, so wird der Charakter von Grauen erfasst (siehe \cref{ch:horror}).
+}{}
+
+\wbif{phasesix,nexus,sternlos}{
+\subsection{Biolast, Energie und Einbauplätze}
+\index{Biolast}\index{Energie}\index{Einbauplätze}
+\label{subsec:values-biostrain}
+
+\wbif{phasesix}{Diese Werte gibt es nur mit der Erweiterung Körpermodifikationen. }{}Für Körpermodifikationen zählen drei Werte. Die \textit{Biolast} beginnt bei 0 und steigt mit jeder eingebauten Modifikation. Sie erschwert Heilung und Rast und senkt ab einem Wert über 5 die \textit{Ausdauer}. Die \textit{Energie} liefern die Abstammung und Modifikationen, die Strom erzeugen. Sie muss den \textit{Energiebedarf} aller Modifikationen decken. Jede Stelle des Körpers hat eine Zahl an \textit{Einbauplätzen}, die die Abstammung festlegt. Ein Mensch hat zum Beispiel 3 im Kopf und 5 im Torso (siehe \cref{ch:body_modifications}).
+}{}
+
+\wbif{phasesix,tirakan}{
+\subsection{Gesinnung und Gunst}
+\index{Gesinnung}\index{Gunst}
+\label{subsec:values-attitude}
+
+\wbif{phasesix}{Gesinnung und Gunst gibt es nur mit der Erweiterung Pantheon. }{}Die \textit{Gesinnung} zeigt, ob ein Charakter eher gut oder eher böse handelt. Sie liegt zwischen 0 (ganz böse) und 100 (ganz gut), und jeder Charakter beginnt bei 50. Die \textit{Gunst} gibt das Verhältnis zwischen den Diensten eines Priesters und den Gefälligkeiten seiner Gottheit an. Sie beginnt bei 0 und kann positiv wie negativ werden (siehe \cref{ch:pantheon}).
+}{}
+
 \section{Zusatzwürfel}
 \index{Zusatzwürfel}
 
@@ -167,7 +217,8 @@ Attribut: \textit{Charme}
 \subsection{Religion}
 \index{Fertigkeit!Religion}\index{Religion}
 
-Diese Fertigkeit umfasst die Kenntnis von religiösen Lehren, aber auch die Sicherheit bei der Durchführung religiöser Zeremonien.
+Diese Fertigkeit umfasst das Wissen über Glaubensrichtungen, Riten und Kirchen. Mit ihr erkennt ein Charakter etwa ein heiliges Symbol oder kennt die Feiertage einer Gottheit.
+\wbif{phasesix,tirakan}{Auf Religion wird auch bei Zeremonien wie der stillen Andacht und dem zeremoniellen Gottesdienst gewürfelt (siehe \cref{sec:religion}).}{}
 
 Attribut: \textit{Gewissenhaftigkeit}
 
@@ -232,7 +283,7 @@ Attribut: \textit{Gewissenhaftigkeit}
 \subsection{Fahren}
 \index{Fertigkeit!Fahren}\index{Fahren}
 
-Die Fertigkeit Fahren beschreibt das Führen von Fahrzeugen aller Art. Hierbei trifft die Fertigkeit auf alle fahrbaren Objekte wie etwa Schiffe, Fahrzeuge oder Kutschen zu.
+Die Fertigkeit Fahren beschreibt das Führen von Fahrzeugen aller Art. Hierbei trifft die Fertigkeit auf alle fahrbaren Objekte wie etwa Schiffe, Fahrzeuge oder Kutschen zu. Für manche Fahrzeuge braucht man zusätzlich ein Wissen, für Schiffe und Boote etwa \textit{Seefahrt}\wbif{tirakan}{}{ und für Flugzeuge, Hubschrauber und fliegende Drohnen \textit{Luftfahrt}}. Wer ein solches Fahrzeug steuert, würfelt auf das Wissen plus Fahren, zum Beispiel auf \textit{Seefahrt} (Fahren). Fehlt das Wissen, so würfelt er nur auf Fahren, und der Mindestwurf ist um 2 erhöht. Für Wagen und andere Fahrzeuge an Land braucht man kein Wissen. Wer das Wissen \textit{Fahrzeuge} hat, würfelt dort auf \textit{Fahrzeuge} (Fahren).\wbif{tirakan}{}{ Welche Fahrzeuge ein Wissen brauchen, steht in \cref{sec:vehicles-driving}.}
 
 Attribut: \textit{Geschick}
 
@@ -301,7 +352,7 @@ Attribut: \textit{Willenskraft}
 \section{Wissen}
 \index{Wissen}
 
-Wissen funktioniert ähnlich wie Fertigkeiten, allerdings ist hier die Liste nicht vorgegeben. Charaktere können aufgrund ihres Werdegangs verschiedene Wissensfertigkeiten haben, die sie frei einsetzen können. Wissen wird jeweils einer Fertigkeit zugeordnet. Der effektive Wert, auf den gewürfelt wird, setzt sich aus dem Wissenswert und dem Fertigkeitswert zusammen.
+Wissen funktioniert ähnlich wie Fertigkeiten, allerdings ist hier die Liste nicht vorgegeben. Charaktere können aufgrund ihres Werdegangs verschiedene Wissensfertigkeiten haben, die sie frei einsetzen können. Wissen wird jeweils einer Fertigkeit zugeordnet. Der effektive Wert, auf den gewürfelt wird, setzt sich aus dem Wissenswert und dem Fertigkeitswert zusammen. Wer zum Beispiel mit \textit{Seefahrt} +2 und Fahren 3 ein Schiff steuert, würfelt auf \textit{Seefahrt} (Fahren) mit 5 Würfeln.
 
 Wissen wird durch Charakterschablonen erlangt. Auf den Charakterschablonen ist angegeben, ob diese Wissen mitbringen.
 \wbif{phasesix,nexus,sternlos}{Im Anhang der Charakterschablonen steht bei jedem Wissen die zugehörige Fertigkeit in Klammern, etwa ``Hacken (Mechanik)''.}{}

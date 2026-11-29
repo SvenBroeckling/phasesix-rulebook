@@ -79,22 +79,22 @@ Waffen verursachen \textit{Physikalischen Schaden}, wenn kein Schlüsselwort und
     \item \textit{Kälte}: Frost, Eis und eisiger Wind.
     \item \textit{Licht}: Sonnenlicht, grelles Licht und Angriffe, die mit Licht wirken.
     \item \textit{Wasser}: Güsse, Wasserstrahlen, Wellen und Untertauchen.
-\wbif{nexus}{    \item \textit{Magie}: übernatürliche Kräfte, etwa von Artefakten oder paranormalen Wesen.}{    \item \textit{Magie}: Zauber, deren Affinität zu keiner anderen Schadensart gehört (siehe unten), und andere magische Wirkungen.}
+\wbif{nexus}{    \item \textit{Magie}: übernatürliche Kräfte, etwa von Artefakten oder paranormalen Wesen.}{    \item \textit{Magie}: Zauber, deren Variante zu keiner anderen Schadensart gehört (siehe unten), und andere magische Wirkungen.}
     \item \textit{Schock}: Strom und Blitze. Dazu gehört der Zustand \textit{Geschockt}.
     \item \textit{Gift}: Gifte und giftige Gase. Dazu gehört der Zustand \textit{Vergiftet}.
 \end{denseitemize}
 
 \wbif{nexus}{}{
-Die Schadensart eines Zaubers ergibt sich aus seiner Affinität:
+Die Schadensart eines Zaubers ergibt sich aus seiner Variante (siehe \cref{subsec:spell-variants}):
 \begin{denseitemize}
     \item Feuer: \textit{Feuer}
     \item Eis: \textit{Kälte}
     \item Wasser: \textit{Wasser}
     \item Licht: \textit{Licht}
     \item Energie: \textit{Schock}
-    \item jede andere Affinität: \textit{Magie}
+    \item jede andere Variante: \textit{Magie}
 \end{denseitemize}
-Ändert eine Zaubermodifikation die Affinität, so ändert sich damit auch die Schadensart.
+Ändert eine Zaubermodifikation der Kategorie \textit{Affinität} die Variante, so ändert sich damit auch die Schadensart.
 }
 
 ``Aktionen stehlen'' ist ein Effekt und gehört zu keiner Schadensart. Hat ein Gegner einen Widerstand dagegen, so können Schicksalswürfel ihm keine Aktionen stehlen. Hat er eine Schwäche dagegen, so verliert er für jeden Schicksalswürfel, der ihm eine Aktion stiehlt, zwei Aktionen. Der Charakter erhält wie gewohnt nur eine.
@@ -102,7 +102,7 @@ Die Schadensart eines Zaubers ergibt sich aus seiner Affinität:
 \subsection{Aktionen}
 \index{Gegner!Aktionen}
 
-Jede Aktion im Block hat eine Zahl im farbigen Kästchen. Sie ist die Zahl der Würfel, die der Gegner für diese Aktion wirft, die Waffe ist darin bereits enthalten. Der Mindestwurf ist 5+ wie bei den Charakteren, und bei einem Angriff ist jeder Erfolg ein \textit{Treffer}. Danach folgt der Effekt, zum Beispiel ``Durchschlag 1'' oder ``Blutend 1''. Ein Angriff kann wie jeder andere Angriff pariert werden, und man kann ihm ausweichen, wenn die Regeln aus \cref{ch:combat} es erlauben.
+Jede Aktion im Block hat eine Zahl im farbigen Kästchen. Sie ist die Zahl der Würfel, die der Gegner für diese Aktion wirft, die Waffe ist darin bereits enthalten. Der Mindestwurf ist 5+ wie bei den Charakteren, und bei einem Angriff ist jeder Erfolg ein \textit{Treffer}. Danach folgt der Effekt, zum Beispiel ``Durchschlag 1'' oder ``Blutend 1''. Ein Angriff kann wie jeder andere Angriff pariert werden, und man kann ihm ausweichen, wenn die Regeln aus \cref{ch:combat} es erlauben. Nennt eine Fernkampfaktion keine Reichweite, etwa ``Fernkampfwaffe 6'', so reicht sie so weit wie eine passende Waffe aus dem Waffenanhang (siehe \cref{ch:appendix-weapons}), im Zweifel 30 Meter.
 \wbif{tirakan}{}{
 Nennt eine Aktion den Angriffsmodus \textit{Feuerstoß}, so sind die zwei zusätzlichen Würfel schon in der Zahl im Kästchen enthalten.
 }
@@ -146,6 +146,22 @@ Merkmale sind Fähigkeiten ohne eigenen Wurf, ihr Text sagt, was passiert. Es gi
     \item \textit{Aktion}: kostet eine Aktion im eigenen Zug, etwa ``Ruft Verstärkung''.
     \item \textit{Reaktion}: kostet eine aufgehobene Aktion und folgt den Regeln für Reaktionen, etwa ``Gegenangriff''.
 \end{denseitemize}
+
+\begin{pexample}[Beispiel]
+Die \textit{Wache} aus dem Anhang ist ein Standardgegner der Stufe 1 und passt damit zu einer Gruppe mit bis zu 50 Reputation. Ihr Block liest sich so:
+\begin{denseitemize}
+    \item Wunden 7: Nimmt sie die siebte Wunde, so fällt sie aus dem Kampf.
+    \item Bewegung 4: Mit einer Aktion legt sie 4 Meter zurück.
+    \item Aktionen 2: wie ein Charakter.
+\wbif{phasesix,nexus}{    \item Stress 0/1: Ein gelungener Stresstest kostet keinen Stress, ein misslungener einen.}{}
+    \item Stärke 3, Gewandtheit 3, Geist 2: Für die Initiative, die Blitzreaktion, das Ausweichen und die Parade würfelt sie mit 3 Würfeln, für Wahrnehmung mit 2.
+    \item Keine Widerstände, keine Schwächen, kein Schutz: \textit{Durchschlag} wirkt gegen sie nicht, \textit{Wucht} stößt sie aber zurück.
+    \item Alarm (Aktion): Mit einer Aktion ruft oder pfeift sie, und in 1W3 Kampfrunden treffen zwei weitere Wachen ein (zum W3 siehe \cref{sec:dice-notation}).
+    \item Nahkampfwaffe 7, Wucht 1: Sie würfelt 7 Würfel auf 5+, jeder Erfolg ist ein Treffer. Weil sie eine Nahkampfaktion hat, darf sie Nahkampfangriffe parieren.
+    \item Fernkampfwaffe 6, Durchschlag 1: Sie würfelt 6 Würfel. Eine Reichweite steht nicht dabei. Gibt die Spielleiterin ihr \wbif{tirakan}{eine leichte Armbrust, so reicht der Schuss 60 Meter}{eine Pistole, so reicht der Schuss 50 Meter}, sonst 30 Meter.
+\end{denseitemize}
+Laut Motiv und Taktik ruft die Wache bei Ärger zuerst Verstärkung, und mit Papieren oder Geld kommt die Gruppe oft ohne Kampf an ihr vorbei.
+\end{pexample}
 
 \section{Rollen}
 \index{Gegner!Rollen}\index{Rollen}
@@ -216,14 +232,14 @@ Die Stufe eines Gegners zeigt, gegen welche Gruppe er ein angemessener Gegner is
     Stufe & Reputation & Wunden & Würfel & Schutz \\
     \midrule
     1 & bis 50 & 6--8 & 6--7 & 4 \\
-    2 & 51--100 & 10--12 & 8--9 & 6 \\
-    3 & 101--200 & 15--18 & 10--11 & 8 \\
-    4 & ab 201 & 22--27 & 12--13 & 10 \\
+    2 & 51--100 & 9--12 & 8--9 & 6 \\
+    3 & 101--200 & 14--18 & 10--11 & 8 \\
+    4 & ab 201 & 21--27 & 12--13 & 10 \\
     \bottomrule
 \end{tabular}
 \end{center}
 
-Wunden und Würfel sind Richtwerte für einen Standardgegner und seinen Hauptangriff. Der Schutz ist die Obergrenze für die wenigen Gegner, die überhaupt welchen haben. Neue Charaktere beginnen mit 20 Reputation und erhalten 5 bis 10 je Sitzung, eine Gruppe erreicht Stufe 2 also nach etwa vier bis sieben Sitzungen. Je Stufe steigen die Wunden auf das Anderthalbfache, und der Hauptangriff erhält zwei Würfel mehr. Die anderen Rollen weichen davon ab, wie die Tabelle unter \textit{\nameref{subsec:foes-costs}} zeigt.
+Wunden und Würfel sind Richtwerte für einen Standardgegner und seinen Hauptangriff. Der Schutz ist die Obergrenze für die wenigen Gegner, die überhaupt welchen haben. Neue Charaktere beginnen mit 20 Reputation und erhalten 5 bis 10 je Sitzung, eine Gruppe erreicht Stufe 2 also nach etwa vier bis sieben Sitzungen. Je Stufe steigen die Wunden auf das Anderthalbfache (aufgerundet), und der Hauptangriff erhält zwei Würfel mehr. Die anderen Rollen weichen davon ab, wie die Tabelle unter \textit{\nameref{subsec:foes-costs}} zeigt.
 
 Die meisten Gegner im Anhang liegen auf Stufe 1 oder 2.\wbif{nexus}{ Ein Wolf mit 7 Würfeln für den Biss ist ein Standardgegner der Stufe 1.}{}\wbif{sternlos}{ Ein Wachroboter mit 8 Wunden und 7 Würfeln für den Elektroschocker ist ein Standardgegner der Stufe 1.}{}\wbif{phasesix,tirakan}{ Ein Echsenkrieger mit 8 Wunden und 6 Würfeln für den Speer ist ein Standardgegner der Stufe 1, ein Wolf ebenso.}{}
 
@@ -368,6 +384,20 @@ Der Einsatzleiter der Konzernsicherheit ist ein Anführer (3 Punkte), und sechs 
 Motive und Taktik: Der Einsatzleiter soll das Lager halten, bis Verstärkung kommt, und schickt die Drohnen voraus. Die Drohnen folgen seinen Markierungen. Fällt er, so kehren sie zu ihrer Ladestation zurück.
 \end{pexample}
 }{}
+
+\subsection{Eigene Gegner bauen}
+\index{Gegner!eigene bauen}
+\label{subsec:foes-custom}
+
+Fehlt im Anhang ein passender Gegner, so baut man ihn mit den Tabellen unter \textit{\nameref{sec:foes-tiers}} und \textit{\nameref{subsec:foes-costs}}. Man wählt eine Rolle und nimmt ihre Richtwerte für Wunden, Aktionen und Würfel. Für jede Stufe über 1 steigen die Wunden auf das Anderthalbfache (aufgerundet), und der Hauptangriff erhält zwei Würfel mehr. Stärke, Gewandtheit, Geist und Bewegung wählt man so, dass sie zum Wesen passen. Dazu kommen ein Motiv, ein oder zwei Merkmale und die Aktionen.
+
+\begin{pexample}[Beispiel]
+\wbif{tirakan}{Die Spielleiterin braucht einen Wilderer, der die Gruppe aus dem Unterholz beschießt. Sie macht ihn zum Schützen der Stufe 1 und nimmt aus der Tabelle 6 Wunden, 2 Aktionen und 7 Würfel für den Hauptangriff. Daraus wird die Aktion ``Langbogen 7, Durchschlag 1, bis 150 Meter'', so weit wie der Langbogen im Anhang reicht. Für den Nahkampf erhält er ``Jagdmesser 5''. Stärke 2, Gewandtheit 4, Geist 3 und Bewegung 4 passen zu einem flinken Jäger. Als Merkmal bekommt er ``Unterholz'' (passiv): Im Wald hat er gegen Fernkampfangriffe eine Deckung von 5+. Motive und Taktik: will seine Beute behalten, schießt aus dem Wald und flieht, sobald jemand auf ihn zustürmt.}{Die Spielleiterin braucht einen Heckenschützen, der die Gruppe von einem Dach aus beschießt. Sie macht ihn zum Schützen der Stufe 1 und nimmt aus der Tabelle 6 Wunden, 2 Aktionen und 7 Würfel für den Hauptangriff. Daraus wird die Aktion ``Gewehr 7, Durchschlag 1, bis 200 Meter''. Für den Nahkampf erhält er ``Messer 5''. Stärke 2, Gewandtheit 4, Geist 3 und Bewegung 4 passen zu einem Schützen, der lieber Abstand hält. Als Merkmal bekommt er ``Gute Stellung'' (passiv): Auf dem Dach hat er gegen Fernkampfangriffe eine Deckung von 5+. Motive und Taktik: will seinen Auftrag erledigen, ohne gesehen zu werden, und wechselt die Stellung, sobald jemand auf das Dach kommt.}
+
+Als Schütze kostet er 2 Punkte. Für eine normale Begegnung mit vier Charakteren der Stufe 1 hat die Spielleiterin 8 Punkte. Sie stellt ihn zu einem Bandenführer (Anführer, 3 Punkte) und sechs Handlangern (Schergen, 3 Punkte), zusammen sind das 8 Punkte.
+
+Soll er gefährlicher sein, so hebt sie ihn auf Stufe 2. Er hat dann 9 Wunden und 9 Würfel für den Hauptangriff. Da er eine Stufe über der Gruppe liegt, kostet er das Anderthalbfache, also 3 Punkte. Damit das Budget von 8 Punkten bleibt, lässt sie zwei Handlanger weg.
+\end{pexample}
 
 \wbif{phasesix,sternlos}{
 \section{Programme und ICE}

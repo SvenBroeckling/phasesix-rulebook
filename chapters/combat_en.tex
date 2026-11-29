@@ -2,6 +2,11 @@
 \index{Combat}
 \label{ch:combat}
 
+% names for the modern example round, set beforehand
+\wbif{phasesix}{\gdef\combatexA{Mara}\gdef\combatexB{Teo}\gdef\combatexplace{an underground car park}}{}
+\wbif{nexus}{\gdef\combatexA{Lea}\gdef\combatexB{Ruben}\gdef\combatexplace{a warehouse at the docks}}{}
+\wbif{sternlos}{\gdef\combatexA{Nox}\gdef\combatexB{Jannik}\gdef\combatexplace{a multi-storey car park on the edge of town}}{}
+
 \begin{multicols}{2}
 
 \section{Start of combat}
@@ -18,7 +23,7 @@ Each player rolls d6 according to the \textit{quickness} value. The exploding di
 A rogue with quickness 4 rolls on her speed and gets 4, 5, 1 and 17. Her result is 27.
 \end{pexample}
 
-If two combatants have the same result, the \textit{Quickness} value decides first, and if this is also the same, the \textit{Deftness} value. If that is the same as well, chance decides.
+If two combatants have the same result, the \textit{Quickness} value decides first, and if this is also the same, the \textit{Deftness} value. If that is the same as well, chance decides. For a foe, its \textit{Dexterity} takes the place of Quickness and Deftness, and if that is the same as well, chance decides.
 
 \subsection{Quick Reaction}
 \index{Quick Reaction}
@@ -145,7 +150,7 @@ Here, a possible \textit{recoil penalty} must be taken into account if the chara
 
 The number of dice is initially equal to the character's respective skill value (shooting, hand to hand combat, throwing) plus the \textit{damage potential} of the weapon.
 
-The hit roll can also be modified by other circumstances. The \textit{attack mode} can change the number of dice, and attacking at the \textit{wrong distance} raises the minimum roll.
+The hit roll can also be modified by other circumstances. The \textit{attack mode} can change the number of dice, and attacking at an \textit{incorrect distance} raises the minimum roll.
 
 Each success causes a \textit{hit} to the target of the attack. How the target can prevent damage is described under \textit{Cover} and \textit{Protection and Piercing}.
 
@@ -162,6 +167,10 @@ The recoil can be prevented if, for example, another action is inserted between 
 Weapons can have a recoil compensation. This value lowers the malus per attack. Thus, the minimum roll for a subsequent attack with a weapon with recoil compensation 1 is only raised by 1. A recoil compensation of 2 ensures that recoil is no longer relevant for the weapon.
 
 Recoil does not carry over from one turn to the next. It only counts within a single turn.
+
+\begin{pexample}[Example]
+Maragas fires a Glock (9mm), which has recoil compensation 1. He has two actions and gains a third with a bonus die. He uses them to fire three single shots directly one after the other. The first shot is made at 5+ as usual, with critical hits from 11. For the second shot, both values go up by 2, minus 1 for the compensation, so he shoots at 6+ and scores critical hits from 12. For the third shot the penalty would be 4, and the compensation lowers it by 1 per attack to 2. He shoots at 7+, with critical hits from 13.
+\end{pexample}
 }
 
 \subsection{Critical hits}
@@ -392,6 +401,12 @@ The \textit{Evasion} value is made up of the lineage's Evasion value, the modifi
 
 To dodge an attack, the character rolls on his \textit{Evasion} value. The minimum roll for this is increased by the number of hits the opponent scores. If the attacked person scores at least one success, he has completely dodged the attack.
 
+\begin{pexample}[Example]
+Maragas has Deftness 3 and Quickness 4. His lineage gives him Evasion 0, and none of his templates change the value. Half of 3 + 4, rounded up, is 4. \wbif{tirakan}{He wears leather armour and a kettle hat with encumbrance 1 each}{He wears a Kevlar vest with encumbrance 2}, so his Evasion is 2.
+
+An opponent strikes at him and scores two hits. Maragas dodges with a saved action. The two hits raise the minimum roll to 7+. He rolls 3 and 6, and the 6 explodes to 6 + 2 = 8. With this one success he dodges the whole attack. Without armour he would have had 4 dice.
+\end{pexample}
+
 \section{Parry melee attacks}
 \index{Parry}\index{Melee!parry}
 
@@ -427,7 +442,7 @@ In a massive attack, the character gathers all his strength to deliver a massive
 \subsection{Disarming attack}
 \index{Disarming attack}
 
-With a disarming attack, the attacker tries to knock the weapon out of the opponent's hand. To do this, he must succeed in an attack on the weapon's arm, with a minimum roll raised by 2. The attacked person must roll on his strength or deftness after the attack, and achieve at least as many successes as the attacker had hits.
+With a disarming attack, the attacker tries to knock the weapon out of the opponent's hand. To do this, he must succeed in an attack on the weapon, with a minimum roll raised by 2. After the attack, the defender must roll on their Strength or Deftness and achieve at least as many successes as the attacker had hits.
 
 If the attacked fails to do so, he has been disarmed.
 
@@ -480,7 +495,97 @@ If the roll on \textit{throwing} shows no success, then the roll has failed. In 
 
 First, roll a d12 to determine the direction of the deviation. The result of the throw gives the direction in the way of the ``clock'', seen by the throwing character looking at the target. A 3 thus deviates to the right of the target, as seen by the throwing character.
 
-Then a D6 is thrown, which determines the distance of the deviation in meters.
+Then a d6 is thrown, which determines the distance of the deviation in meters.
 
 The thrown object thus lands at the determined location.
+
+\section{An example combat round}
+\index{Combat round!example}
+\label{sec:combat-round-example}
+
+\wbif{tirakan}{
+\begin{pexample}[Step 1: Initiative and Quick Reaction]
+At the edge of a village, Hagen and Alva face a Landsknecht and a gang leader. Hagen fights with a long sword and wears leather armour (N N N C) and a kettle hat (N N). Alva carries a light crossbow.
+
+Alva has Quickness 3 and rolls 4, 2 and 6. The 6 explodes and then shows a 3, so her result is 4 + 2 + 9 = 15. The foes roll on their Dexterity: the Landsknecht gets 12 and the gang leader 7. Hagen has Quickness 2 and gets 9. The order is Alva, Landsknecht, Hagen, gang leader.
+
+Then the characters roll on Apprehension and the foes on Dexterity. Hagen and the Landsknecht succeed and get a Quick Reaction, but the gang leader does not.
+\end{pexample}
+
+\begin{pexample}[Step 2: Alva aims and shoots]
+Alva's two actions are refreshed. The gang leader stands 30 metres away behind a plank fence that hides half of him. With her first action Alva aims, which lowers the critical hit threshold from 11 to 9. Her Perception value of 2 allows no bigger bonus.
+
+With her second action she fires a single shot. She rolls Shooting 4 plus the crossbow's damage potential 2, so 6 dice at 5+, and gets 1, 3, 5, 5, 2 and 6. The 6 explodes to 6 + 4 = 10 and reaches the lowered threshold. That makes two hits and one critical hit.
+
+The fence gives the gang leader 5+ cover. He rolls separately, one die for the critical hit and two for the hits. Against the critical hit the die shows a 2, against the hits a 5 and a 1, so one of the hits is prevented. The gang leader has no protection, so the crossbow's piercing does not matter. The critical hit and the remaining hit cause one wound each, and he can take 8 more wounds. A Quick Reaction would not have helped him, as a shot can be neither dodged nor parried.
+\end{pexample}
+
+\begin{pexample}[Step 3: The Landsknecht attacks]
+The Landsknecht uses one action to walk 4 metres up to Hagen and the second to strike with his two-handed sword. He rolls 8 dice and gets 1, 2, 3, 4, 5, 5, 6 and 6. Both sixes explode. One then shows a 5, the other another 6 and then a 2. With 11 and 14, these are two critical hits, and the two fives are two hits.
+
+Hagen has not had a turn yet, but his Quick Reaction lets him react. He parries with his long sword and rolls as if attacking: Hand to Hand Combat 4 plus damage potential 2, so 6 dice. He gets 5, 6, 1, 2, 3 and 4, and the 6 explodes to 9. His two successes remove the two hits. He could only parry the critical hits with critical successes.
+
+Against the two critical hits Hagen uses protection. His protection pool is N N N N N C. The two-handed sword has piercing 1, so the first unit he spends against this attack has no effect. Hagen removes an N for it. Then he removes the C and prevents one critical hit. Against the second one he has no C protection left, so he takes a wound and has 9 of 10 hearts left.
+
+Hits got through to Hagen after the parry, so the sword's force 2 applies as well. Hagen removes two more N and is pushed back 2 metres. N N remain in his protection pool.
+\end{pexample}
+
+\begin{pexample}[Step 4: Hagen attacks and saves an action]
+At the start of his turn Hagen gets his two actions, and the Quick Reaction expires. The Landsknecht is now 3 metres away, and the long sword reaches 2 metres. With one action Hagen walks up to Quickness + 1 = 3 metres towards him and strikes on the way without using another action. The minimum roll goes up by 1 to 6+ for this. He rolls 6, 3, 6, 2, 1 and 4, and the sixes explode to 8 and 10. That makes two hits. The Landsknecht has used both his actions and can neither parry nor dodge. He has no protection, takes two wounds and can take 16 more.
+
+Hagen saves his second action for a reaction, since the gang leader has not had his turn yet.
+\end{pexample}
+
+\begin{pexample}[Step 5: The gang leader attacks]
+The gang leader stands behind the fence only 4 metres from Hagen. He uses one action to walk around the fence towards Hagen and the second to stab him. He rolls 7 dice and scores three hits. Hagen tries to dodge with his saved action. Half of Deftness 3 and Quickness 2, rounded up, is 3. The encumbrance 2 of leather armour and kettle hat is subtracted, so his Evasion is 1. The three hits raise the minimum roll to 8+. Hagen rolls a 6, which explodes to 6 + 1 = 7, and that is not enough.
+
+Hagen removes his last two N and prevents two hits. The third causes a wound, and he has 8 hearts left. The gang leader's weapon has Bleeding 1, and because it caused a wound, Hagen gets the \textit{Bleeding} 1 condition. This ends the combat round.
+\end{pexample}
+
+\begin{pexample}[Step 6: The condition takes effect]
+In the next combat round, the bleeding takes effect at the start of Hagen's turn. He rolls on his Endurance 3 and gets 2, 4 and 1. The roll fails, and Hagen takes one wound for the condition's one level, leaving him 7 hearts. This goes on every turn until someone treats him, for example Alva with bandages and \textit{First Aid}.
+\end{pexample}
+}{
+\begin{pexample}[Step 1: Initiative and Quick Reaction]
+In \combatexplace{}, \combatexA{} and \combatexB{} face a veteran and a gang leader. \combatexA{} has a Glock (9mm), \combatexB{} fights with a machete and wears a Kevlar vest (N N N N C C).
+
+\combatexA{} has Quickness 3 and rolls 4, 2 and 6. The 6 explodes and then shows a 3, so her result is 4 + 2 + 9 = 15. The foes roll on their Dexterity: the veteran gets 12 and the gang leader 7. \combatexB{} has Quickness 2 and gets 9. The order is \combatexA{}, veteran, \combatexB{}, gang leader.
+
+Then the characters roll on Apprehension and the foes on Dexterity. \combatexB{} and the veteran succeed and get a Quick Reaction, but the gang leader does not.
+\end{pexample}
+
+\begin{pexample}[Step 2: \combatexA{} aims and shoots]
+It is \combatexA{}'s turn, and her two actions are refreshed. The gang leader stands 20 metres away behind a car that hides half of him. With her first action \combatexA{} aims, which lowers the critical hit threshold from 11 to 9. Her Perception value of 2 allows no bigger bonus.
+
+With her second action she fires a single shot. She rolls Shooting 4 plus the Glock's damage potential 2, so 6 dice at 5+, and gets 1, 3, 5, 5, 2 and 6. The 6 explodes to 6 + 4 = 10 and reaches the lowered threshold. That makes two hits and one critical hit.
+
+The car gives the gang leader 5+ cover. He rolls separately, one die for the critical hit and two for the hits. Against the critical hit the die shows a 2, against the hits a 5 and a 1, so one of the hits is prevented. The gang leader has no protection. The critical hit and the remaining hit cause one wound each, and he can take 8 more wounds. A Quick Reaction would not have helped him, as a shot can be neither dodged nor parried.
+\end{pexample}
+
+\begin{pexample}[Step 3: The veteran attacks]
+The veteran uses one action to walk 4 metres up to \combatexB{} and the second to strike with his melee weapon. He rolls 10 dice and gets 1, 2, 2, 3, 4, 5, 5, 5, 6 and 6. Both sixes explode. One then shows a 5, the other another 6 and then a 3. With 11 and 15, these are two critical hits, and the three fives are three hits.
+
+\combatexB{} has not had a turn yet, but his Quick Reaction lets him react. He parries with his machete and rolls as if attacking: Hand to Hand Combat 4 plus damage potential 3, so 7 dice. He gets 5, 6, 1, 2, 3, 4 and 2, and the 6 explodes to 9. His two successes remove two hits. He could only parry the critical hits with critical successes.
+
+Against one hit and two critical hits \combatexB{} uses the protection of his Kevlar vest. The veteran's weapon has piercing 1, so the first unit he spends against this attack has no effect. \combatexB{} removes an N for it. The two C prevent the critical hits, and another N prevents the hit. He takes no wound.
+
+Hits still got through to him after the parry, so the force 1 applies. \combatexB{} removes a third N and is pushed back one metre. One N remains in his protection pool.
+\end{pexample}
+
+\begin{pexample}[Step 4: \combatexB{} attacks and saves an action]
+At the start of his turn \combatexB{} gets his two actions, and the Quick Reaction expires. The veteran is now 2 metres away, and the machete only reaches one metre. With one action \combatexB{} walks towards him, up to Quickness + 1 = 3 metres, and strikes on the way without using another action. The minimum roll goes up by 1 to 6+ for this. He rolls 6, 3, 6, 2, 1, 4 and 5. The sixes explode to 8 and 10, and this time the 5 is not enough. That makes two hits. The veteran cannot use his \textit{Counterattack}, because it needs a saved action. He has no protection, takes two wounds and can take 25 more.
+
+\combatexB{} saves his second action for a reaction, since the gang leader has not had his turn yet.
+\end{pexample}
+
+\begin{pexample}[Step 5: The gang leader attacks]
+The gang leader stands behind the car only 4 metres from \combatexB{}. He uses one action to come out from behind the car towards \combatexB{} and the second to stab him. He rolls 7 dice and scores three hits. \combatexB{} tries to dodge with his saved action. Half of Deftness 3 and Quickness 2, rounded up, is 3. The Kevlar vest's encumbrance 2 is subtracted, so his Evasion is 1. The three hits raise the minimum roll to 8+. \combatexB{} rolls a 6, which explodes to 6 + 1 = 7, and that is not enough.
+
+\combatexB{} removes his last N and prevents one hit. The other two cause two wounds, leaving him 8 of 10 hearts. The gang leader's weapon has Bleeding 1, and because it caused wounds, \combatexB{} gets the \textit{Bleeding} 1 condition. This ends the combat round.
+\end{pexample}
+
+\begin{pexample}[Step 6: The condition takes effect]
+In the next combat round, the bleeding takes effect at the start of \combatexB{}'s turn. He rolls on his Endurance 3 and gets 2, 4 and 1. The roll fails, and \combatexB{} takes one wound for the condition's one level, leaving him 7 hearts. This goes on every turn until someone treats him, for example \combatexA{} with bandages and \textit{First Aid}.
+\end{pexample}
+}
 \end{multicols}

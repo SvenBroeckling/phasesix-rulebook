@@ -15,7 +15,7 @@
         4 & Motorrad, Sportwagen, Hubschrauber, Kameradrohne \\
         5 & Rennmaschine, Schnellboot, Kampfdrohne, Magnetbahn \\
         6 & Düsenflugzeug \\}
-    \gdef\vehknowledge{Für jedes Luftfahrzeug, auch für einen Hubschrauber, braucht man zusätzlich das Wissen \textit{Luftfahrt}, für jedes Wasserfahrzeug bis hin zum Ruderboot und zum Floß das Wissen \textit{Seefahrt}.}
+    \gdef\vehknowledge{Wer dagegen ein Luftfahrzeug steuert, auch einen Hubschrauber oder eine fliegende Drohne, braucht das Wissen \textit{Luftfahrt} (Fahren), und wer ein Wasserfahrzeug steuert, bis hin zum Ruderboot und zum Floß, braucht \textit{Seefahrt} (Fahren).}
     \gdef\vehfuel{Strom, Diesel oder Wasserstoff}
     \gdef\vehnofuel{Ruderboote, Kanus und Flöße haben keine Anzeige, sie fahren mit Muskelkraft.}
     \gdef\vehlargetitle{Große Fahrzeuge}
@@ -33,7 +33,7 @@
         3 & Kleinwagen, Geländewagen, Lieferwagen \\
         4 & Limousine, Motorrad, Hubschrauber \\
         5 & Schnellboot, Kampfdrohne \\}
-    \gdef\vehknowledge{Für jedes Luftfahrzeug, auch für einen Hubschrauber, braucht man zusätzlich das Wissen \textit{Luftfahrt}, für jedes Wasserfahrzeug bis hin zum Ruderboot und zum Floß das Wissen \textit{Seefahrt}.}
+    \gdef\vehknowledge{Wer dagegen ein Luftfahrzeug steuert, auch einen Hubschrauber oder eine fliegende Drohne, braucht das Wissen \textit{Luftfahrt} (Fahren), und wer ein Wasserfahrzeug steuert, bis hin zum Ruderboot und zum Floß, braucht \textit{Seefahrt} (Fahren).}
     \gdef\vehfuel{Benzin, Diesel oder Strom}
     \gdef\vehnofuel{Ruderboote, Kanus und Flöße haben keine Anzeige, sie fahren mit Muskelkraft.}
     \gdef\vehlargetitle{Große Fahrzeuge}
@@ -52,7 +52,7 @@
         4 & Motorrad, Sportwagen, Hubschrauber, Kameradrohne \\
         5 & Rennmaschine, Schnellboot, Kampfdrohne, Magnetbahn \\
         6 & Düsenflugzeug, Raumjäger \\}
-    \gdef\vehknowledge{Für jedes Luftfahrzeug, auch für einen Hubschrauber, braucht man zusätzlich das Wissen \textit{Luftfahrt}, für jedes Wasserfahrzeug bis hin zum Ruderboot und zum Floß das Wissen \textit{Seefahrt} und für Raumschiffe das Wissen \textit{Astronomie}.}
+    \gdef\vehknowledge{Wer dagegen ein Luftfahrzeug steuert, auch einen Hubschrauber oder eine fliegende Drohne, braucht das Wissen \textit{Luftfahrt} (Fahren), wer ein Wasserfahrzeug steuert, bis hin zum Ruderboot und zum Floß, braucht \textit{Seefahrt} (Fahren), und wer ein Raumschiff steuert, braucht \textit{Astronomie}.}
     \gdef\vehfuel{Strom, Diesel, Wasserstoff oder Brennstoff für den Reaktor}
     \gdef\vehnofuel{Kutschen, Karren, Ruderboote und Segelschiffe haben keine Anzeige. Zugtiere brauchen Futter, und Segel brauchen Wind (siehe \textit{\nameref{sec:vehicles-animals}}).}
     \gdef\vehlargetitle{Große Fahrzeuge und Raumschiffe}
@@ -81,7 +81,7 @@ Sie bauen auf den Regeln für Proben und Kampf auf (siehe \cref{ch:rolls} und \c
     \item \textbf{Tempo}: das \textit{Höchsttempo}, also wie schnell das Fahrzeug höchstens fahren kann, als Stufe von 1 bis 6 (siehe unten).
     \item \textbf{Struktur}: wie viel das Fahrzeug aushält, bevor es zum Wrack wird. Die Struktur entspricht den Wunden eines Charakters.
     \item \textbf{Schutz}: Panzerung und Karosserie fangen Treffer ab wie eine Rüstung. Der Schutz ist ein \textit{Schutzpool} mit denselben Schutzarten wie bei Rüstungen (N, K, F, S und so weiter) und wird auch so geschrieben, etwa ``N N K''.
-    \item \textbf{Sensoren}: die Würfel, mit denen das Fahrzeug selbst wahrnimmt, etwa über Kameras oder Radar.
+    \item \textbf{Sensoren}: die Würfel, mit denen das Fahrzeug selbst wahrnimmt, etwa über Kameras oder Radar. Wer die Sensoren bedient, würfelt nur mit diesen Würfeln, seine eigene \textit{Wahrnehmung} kommt nicht dazu.
     \item \textbf{Autopilot}: die Würfel, mit denen das Fahrzeug ohne Fahrer handelt. Bei einem Autopiloten von 0 braucht es immer jemanden am Steuer.
     \item \textbf{Sitze und Fracht}: wie viele Menschen und wie viele Kilo das Fahrzeug trägt.
     \item \textbf{Antrieb}: womit das Fahrzeug fährt (\vehdrives). Der Antrieb bestimmt, was getankt werden muss.
@@ -128,7 +128,7 @@ Was ein Aufbau an den Werten des Fahrzeugs ändert, etwa Handling $-1$ oder Sens
 \index{Fahrzeuge!Fahren}\index{Fahren}
 \label{sec:vehicles-driving}
 
-Wer ein Fahrzeug steuert, würfelt auf \textit{Fahren}. Das \textit{Handling} des Fahrzeugs kommt als Würfel dazu oder fällt weg, ein wendiges Fahrzeug macht also auch einen mittelmäßigen Fahrer besser. \vehknowledge{} Fehlt das Wissen, so ist der Mindestwurf um 2 erhöht.
+Wer ein Fahrzeug steuert, würfelt auf \textit{Fahren}. Das \textit{Handling} des Fahrzeugs kommt als Würfel dazu oder fällt weg, ein wendiges Fahrzeug macht also auch einen mittelmäßigen Fahrer besser. Für Bodenfahrzeuge und Drohnen am Boden reicht das. Wer das Wissen \textit{Fahrzeuge} hat, würfelt dabei auf \textit{Fahrzeuge} (Fahren), also den Wert des Wissens plus \textit{Fahren}. Ohne dieses Wissen gibt es keinen Malus. \vehknowledge{} Der Fahrer würfelt dann den Wert des Wissens plus \textit{Fahren}, und das Handling kommt wie gewohnt dazu. Fehlt ihm das Wissen, so würfelt er nur auf \textit{Fahren}, und der Mindestwurf ist um 2 erhöht. Das gilt für jede Probe auf \textit{Fahren}, auch bei Manövern und beim Rammen.
 
 Eine gewöhnliche Fahrt braucht keinen Wurf. Erst wenn es schwierig wird, würfelt der Fahrer, und außerhalb des Kampfes reicht dafür eine einzige Probe. Regen, dichter Verkehr, eine enge Altstadt oder ein Tempo, das für die Strecke zu hoch ist, erhöhen den Mindestwurf.
 
@@ -169,6 +169,16 @@ In jeder Runde würfelt jeder Fahrer in seinem eigenen Zug auf \textit{Fahren}, 
 Haben Verfolger und Verfolgter in dieser Runde gewürfelt, so vergleicht man ihre Erfolge. Hat der Verfolger mehr Erfolge, so holt er auf, und der Abstand sinkt um eine Stufe. Hat der Verfolgte mehr, so wächst der Abstand um eine Stufe. Bei Gleichstand bleibt er, wie er ist.
 
 Nach einer Verfolgungsjagd erhält jeder Fahrer, der daran beteiligt war, \textit{Erschöpfung 1} (siehe \cref{subsec:condition-exhausted}). Dasselbe gilt für den Fahrer nach einer langen Fahrt.
+
+\begin{pexample}[Beispiel]
+\wbif{nexus}{Agentin Ana Price flieht 1982 in einer Limousine durch Manchester vor einer Verfolgerin auf einem Motorrad.}{}\wbif{sternlos}{Die Runnerin Ana flieht in einer Limousine durch Bielefeld vor einer Verfolgerin auf einem Elektromotorrad Kurier.}{}\wbif{phasesix}{Ana flieht in einer Limousine vor einer Verfolgerin auf einem Motorrad.}{} Die Limousine hat Handling 0 und Höchsttempo 4, das Motorrad Handling $+2$ und ebenfalls Höchsttempo 4. Die Spielleiterin legt fest, dass beide mit einem aktuellen Tempo von 3 fahren und der Abstand Nah ist. Ana ist in jeder Runde vor der Verfolgerin an der Reihe.
+
+In ihrem ersten Zug erhöht Ana mit einer Aktion das aktuelle Tempo auf 4. Mit der zweiten Aktion würfelt sie auf \textit{Fahren}. Sie hat 4 in Fahren und ist jetzt um 1 schneller als das Motorrad, also würfelt sie 5 Würfel und erzielt 2 Erfolge. Die Verfolgerin beschleunigt ebenfalls auf 4. Sie hat 3 in Fahren und 2 Würfel für das Handling, und weil beide gleich schnell sind, bekommt sie keinen Würfel dazu. Mit 5 Würfeln erzielt auch sie 2 Erfolge, und der Abstand bleibt Nah.
+\end{pexample}
+
+\begin{pexample}[Beispiel, Fortsetzung]
+In der zweiten Runde geht es durch eine enge Altstadt, und die Spielleiterin sagt an, dass dort jeder mit einem aktuellen Tempo über 3 einen um 1 erhöhten Mindestwurf hat. Ana bremst mit einer Aktion auf 3 und würfelt mit ihren 4 Würfeln auf 5+. Die Verfolgerin bleibt bei 4 und hat damit einen Würfel mehr, also 6 Würfel, braucht aber 6+. Ana erzielt 2 Erfolge, die Verfolgerin nur einen, und der Abstand wächst auf Weit.
+\end{pexample}
 
 \subsection{Manöver}
 \index{Verfolgungsjagd!Manöver}\index{Manöver}
@@ -249,7 +259,7 @@ Wer auf die Insassen zielt, greift sie direkt an. Sie haben dabei die Deckung de
 \section{Reparatur}
 \index{Fahrzeuge!Reparatur}\index{Reparatur}
 
-Wer schrauben kann, bringt ein Fahrzeug auch unterwegs wieder in Gang. Eine Probe auf \textit{Mechanik} repariert eine Struktur je Erfolg, unterwegs aber höchstens die Hälfte der fehlenden Struktur. Den Rest richtet eine Werkstatt, und die kostet Geld und Zeit. Eine Folge aus der Schadenstabelle, etwa eine verzogene Lenkung, behebt eine gelungene Probe auf \textit{Mechanik} mit Mindestwurf +1.
+Wer schrauben kann, bringt ein Fahrzeug auch unterwegs wieder in Gang. Eine Probe auf \textit{Mechanik} repariert eine Struktur je Erfolg, unterwegs aber höchstens die Hälfte der fehlenden Struktur. Den Rest richtet eine Werkstatt, und die kostet Geld und Zeit. Eine Folge aus der Schadenstabelle, etwa eine verzogene Lenkung, behebt eine gelungene Probe auf \textit{Mechanik} mit Mindestwurf +1. Auch mitten im Kampf kann man reparieren, jede Probe auf \textit{Mechanik} kostet dann eine Aktion.
 
 \section{Treibstoff}
 \index{Fahrzeuge!Treibstoff}\index{Treibstoff}
@@ -266,11 +276,21 @@ Nicht jedes Fahrzeug braucht einen Fahrer. Sitzt niemand am Steuer, so handelt e
 
 Wer ein Fahrzeug per Funk oder über das Netz fernsteuert, würfelt auf \textit{Fahren} mit Mindestwurf +1, weil die Bilder mit Verzögerung ankommen. Dasselbe gilt für die Sensoren und Aufbauten der Drohne.
 
-\textit{Kabelpiloten} klinken sich über eine Datenbuchse direkt in das Fahrzeug ein. Die Datenbuchse ist eine Körpermodifikation (siehe \cref{ch:appendix-bodymodifications}), und das Einklinken kostet ebenso eine Aktion wie das Ausklinken. Eingeklinkt steuert ein Kabelpilot ohne den Malus der Fernsteuerung, und er erhält einen Würfel mehr auf \textit{Fahren} und ebenso auf Proben mit den Sensoren und den Waffen der Aufbauten. Außerdem hat er in jedem seiner Züge eine zusätzliche Aktion, die er nur für das Fahrzeug nutzen darf, also zum Steuern, für die Waffen der Aufbauten oder für die Sensoren. Das Fahrzeug selbst bekommt dadurch keine Aktion. Ein Kabelpilot kann immer nur in einem Fahrzeug eingeklinkt sein. Klinkt er sich in ein zweites ein, so ist er aus dem ersten ausgeklinkt.
+\textit{Kabelpiloten} klinken sich über eine Datenbuchse direkt in das Fahrzeug ein. Die Datenbuchse ist eine Körpermodifikation (siehe \cref{ch:appendix-bodymodifications}), und das Einklinken kostet ebenso eine Aktion wie das Ausklinken. Eingeklinkt steuert ein Kabelpilot ohne den Malus der Fernsteuerung, und er erhält einen Würfel mehr auf \textit{Fahren} und ebenso auf Proben mit den Sensoren und den Waffen der Aufbauten. Außerdem hat er in jedem seiner Züge eine zusätzliche Aktion, die er nur für das Fahrzeug nutzen darf, also zum Steuern, für die Waffen der Aufbauten oder für die Sensoren. Das Fahrzeug selbst bekommt dadurch keine Aktion. Feuert der Kabelpilot die Waffen der Aufbauten ab, so ist der Mindestwurf für den Schuss um 2 erhöht. Seine Proben auf \textit{Fahren} bleiben davon unberührt, anders als bei einem Fahrer, der schießt (siehe \textit{\nameref{sec:vehicles-combat}}). Ein Kabelpilot kann immer nur in einem Fahrzeug eingeklinkt sein. Klinkt er sich in ein zweites ein, so ist er aus dem ersten ausgeklinkt.
 
 Die enge Verbindung hat einen Preis. Crasht das Fahrzeug, während der Kabelpilot eingeklinkt ist, so erhält er \textit{Geschockt 2} und zusätzlich \textit{Erschöpfung 1} (siehe \cref{subsec:condition-exhausted}). Fällt die Datenbuchse aus, etwa durch \wbif{nexus}{einen Störsender}{ICE} oder ein Energiedefizit, so ist der Kabelpilot sofort ausgeklinkt (siehe \cref{subsec:networked-modifications}).
 
 Ferngesteuerte Fahrzeuge sind vernetzt und damit angreifbar. \wbif{nexus}{Ein Störsender oder eine EMP-Granate legt sie lahm.}{ICE kann sie angreifen und übernehmen (siehe \cref{sec:foes-programs}), ein Störsender oder eine EMP-Granate legt sie lahm.} Drohnen in der Luft landen dann dort, wo sie gerade sind.
+
+\begin{pexample}[Beispiel]
+\wbif{nexus}{Agentin Nadia Wells sitzt 1982 in einem Lieferwagen am Rand eines Flugfelds in Yorkshire.}{}\wbif{sternlos}{Die Runnerin Nadia sitzt in einem Lieferwagen am Rand des Drohnenhafens in Herford.}{}\wbif{phasesix}{Nadia sitzt in einem Lieferwagen am Rand eines Flugfelds.}{} Über ihre Datenbuchse ist sie in eine Kampfdrohne (Handling $+1$, Sensoren 4) eingeklinkt, die mit einem aktuellen Tempo von 3 über einer Lagerhalle kreist. In jedem ihrer Züge hat Nadia ihre 2 Aktionen und dazu eine dritte, die sie nur für die Drohne nutzen darf.
+
+Mit dieser dritten Aktion steuert sie die Drohne im Tiefflug zwischen zwei Silos hindurch, und die Spielleiterin verlangt dafür eine Probe auf \textit{Fahren}. Die Drohne fliegt, also würfelt Nadia auf das Wissen \textit{Luftfahrt} (Fahren). Sie hat 3 in Fahren und Luftfahrt +2, dazu kommen 1 Würfel für das Handling und 1 Würfel, weil sie eingeklinkt ist. Sie würfelt also 7 Würfel, und zwar auf 5+, denn als Kabelpilotin entfällt für sie der Mindestwurf +1 der Fernsteuerung. Mit einer ihrer eigenen Aktionen sucht sie danach mit den Sensoren der Drohne nach Wachen und würfelt mit den 4 Sensorwürfeln und einem Würfel mehr, also mit 5 Würfeln auf 5+. Ihre zweite eigene Aktion braucht sie im Lieferwagen, um die Hecktür zu schließen.
+\end{pexample}
+
+\begin{pexample}[Beispiel, Fortsetzung]
+Kurz darauf schießen die Wachen die Drohne ab, und ihre Struktur sinkt auf 0. Weil die Drohne in diesem Moment fliegt, crasht sie. Insassen hat sie keine, also nimmt niemand Treffer, aber Nadia ist eingeklinkt und erhält \textit{Geschockt 2} und \textit{Erschöpfung 1}. Damit hat sie bei jedem Wurf 2 Würfel weniger, bei Physis-Attributen, Angriffen und körperlichen Fertigkeiten sogar 3.
+\end{pexample}
 
 \section{\vehlargetitle}
 \index{Fahrzeuge!große}\index{Stationen}\wbif{phasesix}{\index{Raumschiffe}}{}
@@ -279,10 +299,33 @@ Ferngesteuerte Fahrzeuge sind vernetzt und damit angreifbar. \wbif{nexus}{Ein St
 In einem großen Fahrzeug kann ein Einzelner nicht alles zugleich tun. Große Fahrzeuge haben deshalb Stationen: Steuer, Geschütz, Maschine und Sensoren. An jeder Station sitzt ein Charakter und handelt mit seinen eigenen Aktionen für das Fahrzeug, so hat jeder in der Gruppe etwas zu tun.
 \begin{itemize}
     \item \textbf{Steuer}: Fahren, Verfolgung und Manöver.
-    \item \textbf{Geschütz}: Schießen mit den Waffen der Aufbauten.
+    \item \textbf{Geschütz}: Schießen mit den Waffen der Aufbauten. Fährt das Fahrzeug, so gilt für den Schützen derselbe erhöhte Mindestwurf wie für Insassen, die schießen (siehe \textit{\nameref{sec:vehicles-combat}}).
     \item \textbf{Maschine}: Proben auf \textit{Mechanik}. \vehengineering
-    \item \textbf{Sensoren}: Wahrnehmung mit den Sensoren-Würfeln. Gelingt sie, erhalten die Geschütze in dieser Runde einen Würfel mehr.
+    \item \textbf{Sensoren}: eine Probe nur mit den Sensorwürfeln des Fahrzeugs, ohne die \textit{Wahrnehmung} des Charakters. Gelingt sie, erhalten die Geschütze in dieser Runde einen Würfel mehr.
 \end{itemize}
+
+\wbif{phasesix}{
+\begin{pexample}[Beispiel]
+Die Gruppe kämpft mit einem Panzerschiff (Höchsttempo 3, Struktur 90, Sensoren 2) gegen eine Fregatte. Das Panzerschiff fährt mit einem aktuellen Tempo von 3 und hat noch 51 Struktur. Wiebke steht am Steuer, Tomas an den Sensoren, Jale an einem der beiden Jagdgeschütze und Dov an der Maschine.
+
+Tomas ist als Erster an der Reihe. Er würfelt mit den 2 Sensorwürfeln des Schiffs und erzielt einen Erfolg, die Geschütze erhalten also in dieser Runde einen Würfel mehr. Jale schießt mit dem vorderen Jagdgeschütz, das die Werte einer Schiffskanone hat. Sie hat 4 in Schießen, dazu kommen 8 Würfel Schadenspotential und der Würfel der Sensoren, zusammen 13 Würfel. Weil das Schiff fährt, braucht sie 6+. Sie erzielt 3 Treffer. Gegen den Durchschlag 3 der Kanone hält die Fregatte mit ihren 4 Schutzeinheiten nur einen davon auf, und zwei gehen gegen ihre Struktur.
+\end{pexample}
+
+\begin{pexample}[Beispiel, Fortsetzung]
+Dann feuert die Fregatte eine Breitseite, und die Struktur des Panzerschiffs sinkt auf 43, also unter die Hälfte von 90. Die Spielleiterin würfelt auf der Schadenstabelle eine 2. Der Antrieb ist getroffen, und das Höchsttempo sinkt um 1. In seinem Zug würfelt Dov auf \textit{Mechanik} und erzielt einen Erfolg, mit dem er diese Folge eine Runde lang aufhält. Wiebke fährt in dieser Runde also weiter mit Tempo 3. Mit seiner zweiten Aktion versucht Dov, den Antrieb zu reparieren, und würfelt auf Mechanik mit Mindestwurf +1, also auf 6+. Das misslingt, und in der nächsten Runde muss er die Folge wieder aufhalten oder die Reparatur erneut versuchen.
+\end{pexample}
+}{}
+\wbif{sternlos}{
+\begin{pexample}[Beispiel]
+Die Runner haben einen Schützenpanzer der Sternwacht (Handling $-1$, Struktur 60, Sensoren 4) von einem Tieflader gestohlen und fliehen damit über die Felder vor einem gepanzerten Mähdrescher der Erntedank AG. Der Schützenpanzer hat noch 33 Struktur und die Stationen Steuer, Geschütz und Sensoren. Wiebke steuert, Tomas sitzt an den Sensoren und Jale am Waffenturm HM-60. Das aktuelle Tempo ist 2.
+
+Tomas ist als Erster an der Reihe. Er würfelt mit den 4 Sensorwürfeln des Schützenpanzers und erzielt 2 Erfolge, die Geschütze erhalten also in dieser Runde einen Würfel mehr. Jale schießt mit dem HM-60 im Feuerstoß. Sie hat 4 in Schießen, dazu kommen 4 Würfel Schadenspotential, 2 Würfel für den Feuerstoß und der Würfel der Sensoren, zusammen 11 Würfel. Weil der Panzer fährt, braucht sie 6+. Ihre 3 Treffer bleiben im Schutz des Mähdreschers hängen, denn gegen den Durchschlag 2 reichen seine 8 Schutzeinheiten aus.
+\end{pexample}
+
+\begin{pexample}[Beispiel, Fortsetzung]
+Dann schießt der Waffenturm des Mähdreschers zurück, und die Struktur des Schützenpanzers sinkt auf 29, also unter die Hälfte von 60. Die Spielleiterin würfelt auf der Schadenstabelle eine 4. Die Lenkung ist getroffen, und das Handling sinkt auf $-2$. Eine Station Maschine hat der Schützenpanzer nicht, also hält niemand die Folge auf, und sie gilt sofort. Wiebke steuert ab jetzt mit einem Würfel weniger, bis jemand die Lenkung mit einer Probe auf \textit{Mechanik} mit Mindestwurf +1 repariert.
+\end{pexample}
+}{}
 
 \wbif{phasesix}{
 \textit{Schilde} sind ein zweiter Schutzpool, der vor dem Schutz des Fahrzeugs liegt. Er erholt sich zu Beginn jeder Runde um eine Einheit, solange die Maschine läuft. Im All gelten dieselben Abstandsstufen wie auf der Straße. Ein Sprungantrieb ist ein Aufbau, und sein Einsatz bringt das Schiff sofort auf Abgehängt.

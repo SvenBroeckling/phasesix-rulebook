@@ -79,22 +79,22 @@ Weapons cause \textit{Physical Damage} unless a keyword or an effect of the weap
     \item \textit{Cold}: frost, ice and freezing wind.
     \item \textit{Light}: sunlight, glaring light and attacks that work through light.
     \item \textit{Water}: splashes, jets of water, waves and being held under.
-\wbif{nexus}{    \item \textit{Magic}: supernatural powers, such as those of artefacts or paranormal beings.}{    \item \textit{Magic}: spells whose affinity belongs to none of the other damage types (see below), and other magical effects.}
+\wbif{nexus}{    \item \textit{Magic}: supernatural powers, such as those of artefacts or paranormal beings.}{    \item \textit{Magic}: spells whose variant belongs to none of the other damage types (see below), and other magical effects.}
     \item \textit{Shock}: electricity and lightning. The \textit{Shocked} condition belongs to it.
     \item \textit{Poison}: poisons and toxic gases. The \textit{Poisoned} condition belongs to it.
 \end{denseitemize}
 
 \wbif{nexus}{}{
-A spell's damage type follows from its affinity:
+A spell's damage type follows from its variant (see \cref{subsec:spell-variants}):
 \begin{denseitemize}
     \item Fire: \textit{Fire}
     \item Ice: \textit{Cold}
     \item Water: \textit{Water}
     \item Light: \textit{Light}
     \item Energy: \textit{Shock}
-    \item any other affinity: \textit{Magic}
+    \item any other variant: \textit{Magic}
 \end{denseitemize}
-If a spell modification changes the affinity, the damage type changes with it.
+If a spell modification of the \textit{Affinity} category changes the variant, the damage type changes with it.
 }
 
 ``Steal actions'' is an effect and belongs to no damage type. If a foe resists it, destiny dice cannot steal its actions. If it is weak against it, it loses two actions for every destiny die that steals one of its actions. The character still gains only one.
@@ -102,7 +102,7 @@ If a spell modification changes the affinity, the damage type changes with it.
 \subsection{Actions}
 \index{Foes!actions}
 
-Every action in the block has a number in a coloured box. It is the number of dice the foe rolls for that action, the weapon is already included. The minimum roll is 5+ as for characters, and in an attack every success is a \textit{hit}. The effect follows, for example ``Piercing 1'' or ``Bleeding 1''. An attack can be parried like any other attack, and it can be dodged where the rules in \cref{ch:combat} allow it.
+Every action in the block has a number in a coloured box. It is the number of dice the foe rolls for that action, the weapon is already included. The minimum roll is 5+ as for characters, and in an attack every success is a \textit{hit}. The effect follows, for example ``Piercing 1'' or ``Bleeding 1''. An attack can be parried like any other attack, and it can be dodged where the rules in \cref{ch:combat} allow it. If a ranged action gives no range, such as ``Ranged weapon 6'', it reaches as far as a fitting weapon from the weapons appendix (see \cref{ch:appendix-weapons}), 30 metres by default.
 \wbif{tirakan}{}{
 If an action names the \textit{burst} attack mode, the two extra dice are already included in the number in the box.
 }
@@ -146,6 +146,22 @@ Features are abilities without a roll of their own, their text says what happens
     \item \textit{Action}: costs one action in the foe's own turn, such as ``Calls for reinforcements''.
     \item \textit{Reaction}: costs a saved action and follows the rules for reactions, such as ``Counterattack''.
 \end{denseitemize}
+
+\begin{pexample}[Example]
+The \textit{Guard} from the appendix is a tier 1 standard foe, so it suits a group with up to 50 reputation. Its block reads like this:
+\begin{denseitemize}
+    \item Wounds 7: When it takes the seventh wound, it drops out of the fight.
+    \item Movement 4: It covers 4 metres with one action.
+    \item Actions 2: the same as a character.
+\wbif{phasesix,nexus}{    \item Stress 0/1: A successful stress test causes no stress, a failed one causes 1.}{}
+    \item Strength 3, Dexterity 3, Mind 2: It rolls 3 dice for initiative, quick reaction, dodging and parrying, and 2 for perception.
+    \item No resistances, no weaknesses, no protection: \textit{piercing} has no effect on it, but \textit{force} still pushes it back.
+    \item Raise the alarm (action): With one action it shouts or blows a whistle, and two more guards arrive in 1d3 combat rounds (for the d3, see \cref{sec:dice-notation}).
+    \item Melee weapon 7, force 1: It rolls 7 dice at 5+, and every success is a hit. Because it has a melee action, it may parry melee attacks.
+    \item Ranged weapon 6, piercing 1: It rolls 6 dice. No range is given. If the GM gives it \wbif{tirakan}{a light crossbow, the shot reaches 60 metres}{a pistol, the shot reaches 50 metres}, otherwise 30 metres.
+\end{denseitemize}
+Its motives and tactics say that the guard calls for help first when trouble starts, and with papers or money the group can often get past it without a fight.
+\end{pexample}
 
 \section{Roles}
 \index{Foes!roles}\index{Roles}
@@ -216,14 +232,14 @@ A foe's tier shows which group it is a fair opponent for. The group's tier follo
     Tier & Reputation & Wounds & Dice & Protection \\
     \midrule
     1 & up to 50 & 6--8 & 6--7 & 4 \\
-    2 & 51--100 & 10--12 & 8--9 & 6 \\
-    3 & 101--200 & 15--18 & 10--11 & 8 \\
-    4 & 201 and more & 22--27 & 12--13 & 10 \\
+    2 & 51--100 & 9--12 & 8--9 & 6 \\
+    3 & 101--200 & 14--18 & 10--11 & 8 \\
+    4 & 201 and more & 21--27 & 12--13 & 10 \\
     \bottomrule
 \end{tabular}
 \end{center}
 
-Wounds and dice are guidelines for a standard foe and its main attack. Protection is the upper limit for the few foes that have any. New characters start with 20 reputation and gain 5 to 10 per session, so a group reaches tier 2 after about four to seven sessions. With each tier, wounds rise by half and the main attack gains two dice. The other roles differ from these values, as the table under \textit{\nameref{subsec:foes-costs}} shows.
+Wounds and dice are guidelines for a standard foe and its main attack. Protection is the upper limit for the few foes that have any. New characters start with 20 reputation and gain 5 to 10 per session, so a group reaches tier 2 after about four to seven sessions. With each tier, wounds rise by half (rounded up) and the main attack gains two dice. The other roles differ from these values, as the table under \textit{\nameref{subsec:foes-costs}} shows.
 
 Most foes in the appendix are at tier 1 or 2.\wbif{nexus}{ A wolf with 7 dice for its bite is a tier 1 standard foe.}{}\wbif{sternlos}{ A security robot with 8 wounds and 7 dice for its stun gun is a tier 1 standard foe.}{}\wbif{phasesix,tirakan}{ A lizard warrior with 8 wounds and 6 dice for its spear is a tier 1 standard foe, and so is a wolf.}{}
 
@@ -368,6 +384,20 @@ The incident commander of corporate security is a leader (3 points), and six sec
 Motives and tactics: the incident commander is to hold the warehouse until reinforcements arrive and sends the drones ahead. The drones follow his markings. If he falls, they return to their charging station.
 \end{pexample}
 }{}
+
+\subsection{Building your own foes}
+\index{Foes!building your own}
+\label{subsec:foes-custom}
+
+If the appendix has no fitting foe, you build one with the tables under \textit{\nameref{sec:foes-tiers}} and \textit{\nameref{subsec:foes-costs}}. Pick a role and take its guideline values for wounds, actions and dice. For each tier above 1, wounds rise by half (rounded up) and the main attack gains two dice. Choose Strength, Dexterity, Mind and Movement to suit the creature. Then add a motive, one or two features and the actions.
+
+\begin{pexample}[Example]
+\wbif{tirakan}{The GM needs a poacher who shoots at the group from the undergrowth. She makes him a tier 1 ranged foe and takes 6 wounds, 2 actions and 7 dice for the main attack from the table. This becomes the action ``Longbow 7, piercing 1, up to 150 metres'', as far as the longbow in the appendix reaches. For melee he gets ``Hunting knife 5''. Strength 2, Dexterity 4, Mind 3 and Movement 4 suit a nimble hunter. As a feature he gets ``Undergrowth'' (passive): in the forest he has 5+ cover against ranged attacks. Motives and tactics: wants to keep his game, shoots from the forest and flees as soon as someone charges at him.}{The GM needs a sniper who shoots at the group from a rooftop. She makes him a tier 1 ranged foe and takes 6 wounds, 2 actions and 7 dice for the main attack from the table. This becomes the action ``Rifle 7, piercing 1, up to 200 metres''. For melee he gets ``Knife 5''. Strength 2, Dexterity 4, Mind 3 and Movement 4 suit a shooter who prefers to keep his distance. As a feature he gets ``Good position'' (passive): on the roof he has 5+ cover against ranged attacks. Motives and tactics: wants to finish the job without being seen and changes position as soon as someone gets onto the roof.}
+
+As a ranged foe he costs 2 points. For a normal encounter with four tier 1 characters the GM has 8 points. She puts him together with a gang leader (leader, 3 points) and six henchmen (minions, 3 points), which makes 8 points in total.
+
+To make him more dangerous, she raises him to tier 2. He then has 9 wounds and 9 dice for the main attack. Since he is one tier above the group, he costs one and a half times as much, so 3 points. To stay within the budget of 8 points, she leaves out two henchmen.
+\end{pexample}
 
 \wbif{phasesix,sternlos}{
 \section{Programs and ICE}

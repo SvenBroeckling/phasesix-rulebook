@@ -1,4 +1,4 @@
-<% from "appendix/templates/_macros.tex" import modifier_rows %>
+<% from "appendix/templates/_macros.tex" import modifier_rows, extension_icons %>
 \worldchapter{\trans{body_modifications_title}}{appendix-bodymodifications}
 \label{ch:appendix-bodymodifications}
 
@@ -30,6 +30,7 @@
 \textbf{\trans{biostrain_label}:} & << object.bio_strain >>\\
 \textbf{\trans{energy_label}:} & << object.energy_consumption_ma >> mA \\
 <% if object.charges %>\textbf{\trans{charges_label}:} & << object.charges >>\\<% endif %>
+<% if object.allows_wire_piloting %>\textbf{\trans{wire_piloting_label}:} & \trans{yes_label}\\<% endif %>
 \end{tabular}
 
 \textbf{\trans{socket_label}}\\
@@ -42,6 +43,8 @@
 << modifier_rows(object.modifiers)|trim >>
 \end{tabular}
 <% endif %>
+
+\wbif{phasesix}{\par<< extension_icons(object.extensions or [], ext_icons)|trim >>}{}
 
 <% endfor %>
 <% endfor %>
