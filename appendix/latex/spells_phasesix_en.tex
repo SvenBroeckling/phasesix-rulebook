@@ -14,7 +14,7 @@
     \textbf{\trans{arcana_cost_label}:} & 1\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 1\\
-\textbf{\trans{duration_label}:} & 4d6 minutes\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Magic level+1 D6 minutes\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Illusion\\
 \textbf{\trans{variant_label}:} & Arcana\\
 \end{tabular}
@@ -46,7 +46,7 @@ Within a radius of \textbf{power}+\textbf{magic level} meters, the spell instant
     \textbf{\trans{arcana_cost_label}:} & 1\\
     \textbf{\trans{range_label}:} & 200\\
     \textbf{\trans{actions_label}:} & 1\\
-\textbf{\trans{duration_label}:} & Power d6 minutes\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Magic level D6 minutes\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Illusion\\
 \textbf{\trans{variant_label}:} & Light\\
 \end{tabular}
@@ -62,7 +62,7 @@ In the magician's field of vision, a glitter is created anywhere on an area 10*\
     \textbf{\trans{arcana_cost_label}:} & 2\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 1\\
-\textbf{\trans{duration_label}:} & Power*2 d6 minutes\\    \textbf{\trans{concentration_label}:} & Ja \\
+\textbf{\trans{duration_label}:} & (Magic level+1)D6 minutes\\    \textbf{\trans{concentration_label}:} & Ja \\
 \textbf{\trans{type_label}:} & Illusion\\
 \textbf{\trans{variant_label}:} & Arcana\\
 \end{tabular}
@@ -78,7 +78,7 @@ The great illusion! Within a radius of \textbf{power}*20 steps around the wizard
     \textbf{\trans{arcana_cost_label}:} & 1\\
     \textbf{\trans{range_label}:} & 2\\
     \textbf{\trans{actions_label}:} & 1\\
-\textbf{\trans{duration_label}:} & Power d6 minutes\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Magic level D6 minutes\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Illusion\\
 \textbf{\trans{variant_label}:} & Nature\\
 \end{tabular}
@@ -96,7 +96,7 @@ Magic level 5+: The smell is so intense that anyone who smells it is significant
     \textbf{\trans{arcana_cost_label}:} & 1\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 1\\
-\textbf{\trans{duration_label}:} & Magic Level minutes\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Magic level minutes\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Illusion\\
 \textbf{\trans{variant_label}:} & Arcana\\
 \end{tabular}
@@ -112,7 +112,7 @@ The caster appears in a perfect form. All good features are highlighted. The cas
     \textbf{\trans{arcana_cost_label}:} & 2\\
     \textbf{\trans{range_label}:} & 10\\
     \textbf{\trans{actions_label}:} & 1\\
-\textbf{\trans{duration_label}:} & Magic Level rounds\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Magic level rounds\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Illusion\\
 \textbf{\trans{variant_label}:} & Light\\
 \end{tabular}
@@ -130,7 +130,7 @@ A successful roll on Perception against the \textbf{power} of the spell allows i
     \textbf{\trans{arcana_cost_label}:} & 2\\
     \textbf{\trans{range_label}:} & 10\\
     \textbf{\trans{actions_label}:} & 1\\
-\textbf{\trans{duration_label}:} & Magic Level rounds\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Magic level rounds\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Illusion\\
 \textbf{\trans{variant_label}:} & Light\\
 \end{tabular}
@@ -202,6 +202,125 @@ Artikulation: Der Zaubernde kann jede Sprache akzentfrei und fließend sprechen,
 Skriptorium: Unbekannte Schriftzeichen (sogar Hieroglyphen oder Runen) werden visuell so interpretiert, dass ihr Sinn klar vor dem geistigen Auge erscheint. Der Magier kann diese Zeichen ebenso flüssig verfassen.
 
 
+\subsection*{Metamorphosis of the Primal Form}
+
+\begin{tabular}{@{}ll@{}}
+    \textbf{\trans{spell_points_label}:} & 5\\
+    \textbf{\trans{arcana_cost_label}:} & 4\\
+    \textbf{\trans{range_label}:} & 20\\
+    \textbf{\trans{actions_label}:} & 4\\
+    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{type_label}:} & Transmutation\\
+\textbf{\trans{variant_label}:} & Arcana\\
+\end{tabular}
+
+
+Mode of Effect
+This spell allows the caster to completely reorganize the physical form—including bone structure, tissue, and organ functions. The transformation is so fundamental that the target not only looks like the new form, but fully adopts its biological properties (strength, senses, method of movement).
+
+Self-Transformation: The mage can transform themselves into any natural creature, another humanoid being, or even a specific person.
+
+Other-Transformation: The spell can be cast on a target within range. This can be used as a blessing (healing deformities, adapting to environments, etc.) or as a curse (transforming an opponent into a harmless animal).
+
+Partial-Aspect Transformation: It is possible to change only parts of the body (e.g., grow gills, harden the skin, or form wings).
+
+
+\subsection*{Blind Spot}
+
+\begin{tabular}{@{}ll@{}}
+    \textbf{\trans{spell_points_label}:} & 10\\
+    \textbf{\trans{arcana_cost_label}:} & 3\\
+    \textbf{\trans{range_label}:} & 0\\
+    \textbf{\trans{actions_label}:} & 1\\
+\textbf{\trans{duration_label}:} & Power minutes\\    \textbf{\trans{concentration_label}:} & Ja \\
+\textbf{\trans{type_label}:} & Illusion\\
+\textbf{\trans{variant_label}:} & Light\\
+\end{tabular}
+
+\begin{quote}
+Auf der Aufnahme geht die Tür ganz von allein auf. Dreimal.
+    \begin{flushright}
+    -- Ein Wachmann in Gütersloh
+    \end{flushright}
+\end{quote}
+
+For \textbf{power} minutes the target is invisible to eyes, cameras, drones and augmented reality. Dogs, spirits and mages with Magic Lore above \textbf{power}+\textbf{magic level} still notice it. Anyone who touches or attacks the target ends the spell for themselves.
+
+Magic licence: Forbidden (no class)
+
+
+\subsection*{Static}
+
+\begin{tabular}{@{}ll@{}}
+    \textbf{\trans{spell_points_label}:} & 7\\
+    \textbf{\trans{arcana_cost_label}:} & 2\\
+    \textbf{\trans{range_label}:} & 20\\
+    \textbf{\trans{actions_label}:} & 1\\
+\textbf{\trans{duration_label}:} & Power rounds\\    \textbf{\trans{concentration_label}:} & Ja \\
+\textbf{\trans{type_label}:} & Illusion\\
+\textbf{\trans{variant_label}:} & Energy\\
+\end{tabular}
+
+\begin{quote}
+Zehn Sekunden ohne Werbung. Ich habe geweint.
+    \begin{flushright}
+    -- Ein Passant unter den Stelzen
+    \end{flushright}
+\end{quote}
+
+Around a point within range, augmented reality and all radio signals dissolve into static for \textbf{power} combat rounds, radius \textbf{magic level}×5 metres. Drones lose their link and land or hover aimlessly, cameras show only noise. Hacking rolls in the area have minimum roll +2, ICE suffers one hit each round.
+
+Magic licence: Class K
+
+
+\subsection*{Borrowed Stars}
+
+\begin{tabular}{@{}ll@{}}
+    \textbf{\trans{spell_points_label}:} & 5\\
+    \textbf{\trans{arcana_cost_label}:} & 1\\
+    \textbf{\trans{range_label}:} & 0\\
+    \textbf{\trans{actions_label}:} & 1\\
+\textbf{\trans{duration_label}:} & Power hours\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{type_label}:} & Illusion\\
+\textbf{\trans{variant_label}:} & Light\\
+\end{tabular}
+
+\begin{quote}
+Fünf Sterne für einen Abend. Morgen bin ich wieder ich.
+    \begin{flushright}
+    -- Eine Kundin von Henny Brockmann
+    \end{flushright}
+\end{quote}
+
+For \textbf{power} hours augmented reality shows a Civic Score of the caster's choice above the target's head. Bouncers, security locks and neighbours see the borrowed stars. A checking device of the municipal enforcement reveals the deception if its user scores more successes on Investigation than \textbf{power}+\textbf{magic level}.
+
+Magic licence: Forbidden (no class)
+
+
+\subsection*{Borrowed Face}
+
+\begin{tabular}{@{}ll@{}}
+    \textbf{\trans{spell_points_label}:} & 8\\
+    \textbf{\trans{arcana_cost_label}:} & 2\\
+    \textbf{\trans{range_label}:} & 0\\
+    \textbf{\trans{actions_label}:} & 2\\
+\textbf{\trans{duration_label}:} & Power hours\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{type_label}:} & Illusion\\
+\textbf{\trans{variant_label}:} & Light\\
+\end{tabular}
+
+\begin{quote}
+Sie haben Ihre eigene Wohnung um 3 Uhr betreten. Bitte bewerten Sie Ihren Besuch.
+    \begin{flushright}
+    -- Ping von Hilde
+    \end{flushright}
+\end{quote}
+
+For \textbf{power} hours the target's face, voice and Nachbarschaft profile appear as those of another person the caster has seen and heard. Someone who knows the target well may roll Perception and recognises it with more successes than \textbf{power}+\textbf{magic level}.
+
+Magic licence: Forbidden (no class)
+
+
 \section{White Magic}
 
 
@@ -262,7 +381,7 @@ The caster can detect the magical talent and alignment of a person in his field 
     \textbf{\trans{arcana_cost_label}:} & 1\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 1\\
-\textbf{\trans{duration_label}:} & Power rounds\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Magic level+1 rounds\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Conjuration\\
 \textbf{\trans{variant_label}:} & Earth\\
 \end{tabular}
@@ -298,7 +417,7 @@ The caster's hand releases a flash of bright white light that strikes up to \tex
     \textbf{\trans{arcana_cost_label}:} & 1\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 1\\
-\textbf{\trans{duration_label}:} & 5 minutes\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Magic level+1 minutes\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Abjuration\\
 \textbf{\trans{variant_label}:} & Arcana\\
 \end{tabular}
@@ -350,7 +469,7 @@ The caster creates a bright circle of light of \textbf{Power}*2 meters radius ar
     \textbf{\trans{arcana_cost_label}:} & 3\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 1\\
-    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & 1 seconds\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Transmutation\\
 \textbf{\trans{variant_label}:} & Light\\
 \end{tabular}
@@ -418,7 +537,7 @@ The wall moves at a speed of \textbf{magic level}+1 steps per combat round.
     \textbf{\trans{arcana_cost_label}:} & 2\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 1\\
-\textbf{\trans{duration_label}:} & Magic level d6 minutes\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Magic level minutes\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Control\\
 \textbf{\trans{variant_label}:} & Mind\\
 \end{tabular}
@@ -456,7 +575,7 @@ The ghosts roll dice according to their remaining wounds. If they achieve as man
     \textbf{\trans{arcana_cost_label}:} & 1\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 1\\
-\textbf{\trans{duration_label}:} & Magic Level+1 d6 minutes\\    \textbf{\trans{concentration_label}:} & Ja \\
+\textbf{\trans{duration_label}:} & Magic level+1 D6 minutes\\    \textbf{\trans{concentration_label}:} & Ja \\
 \textbf{\trans{type_label}:} & Illusion\\
 \textbf{\trans{variant_label}:} & Mind\\
 \end{tabular}
@@ -520,7 +639,7 @@ The caster heals the target for \textbf{power}*\textbf{magic level} wounds.
     \textbf{\trans{arcana_cost_label}:} & 1\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 1\\
-\textbf{\trans{duration_label}:} & Magic Level hours\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Magic level hours\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Illusion\\
 \textbf{\trans{variant_label}:} & Light\\
 \end{tabular}
@@ -536,7 +655,7 @@ The spellcaster makes a transparent statue appear, shaped after the model - a st
     \textbf{\trans{arcana_cost_label}:} & 1\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 1\\
-\textbf{\trans{duration_label}:} & Magic Level d6 days\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Magic level D6 days\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Divination\\
 \textbf{\trans{variant_label}:} & Mind\\
 \end{tabular}
@@ -559,6 +678,78 @@ The magus can detect the disposition and alignment of any mage he sees for up to
 
 
 The caster banishes a transformation taking place in front of him. The transformer may roll his Magic Lore value against the caster's spell, increasing the minimum roll of the spell by the \textbf{power} of the End Transmutation spell. If the roll shows a success, the transformation remains.
+
+
+\subsection*{Compel Truth}
+
+\begin{tabular}{@{}ll@{}}
+    \textbf{\trans{spell_points_label}:} & 6\\
+    \textbf{\trans{arcana_cost_label}:} & 2\\
+    \textbf{\trans{range_label}:} & 5\\
+    \textbf{\trans{actions_label}:} & 1\\
+\textbf{\trans{duration_label}:} & Power minutes\\    \textbf{\trans{concentration_label}:} & Ja \\
+\textbf{\trans{type_label}:} & Control\\
+\textbf{\trans{variant_label}:} & Light\\
+\end{tabular}
+
+\begin{quote}
+Ich darf schweigen? Steht das im Vertrag?
+    \begin{flushright}
+    -- Ein Zeuge bei der Vorsorge AG
+    \end{flushright}
+\end{quote}
+
+For \textbf{power} minutes the target can only say what it believes to be true. It may stay silent. To lie it rolls Willpower and needs more successes than \textbf{power}+\textbf{magic level}.
+
+Magic licence: Class K, only with a special MÜV permit
+
+
+\subsection*{Night Shift}
+
+\begin{tabular}{@{}ll@{}}
+    \textbf{\trans{spell_points_label}:} & 5\\
+    \textbf{\trans{arcana_cost_label}:} & 1\\
+    \textbf{\trans{range_label}:} & 0\\
+    \textbf{\trans{actions_label}:} & 1\\
+\textbf{\trans{duration_label}:} & Power hours\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{type_label}:} & Healing\\
+\textbf{\trans{variant_label}:} & Light\\
+\end{tabular}
+
+\begin{quote}
+Drei Schichten am Stück, null Fehler. Danach habe ich im Bus geschlafen bis Herford.
+    \begin{flushright}
+    -- Eine Kraft in einem Qualitätszentrum von WeKnow
+    \end{flushright}
+\end{quote}
+
+The target stays awake and clear-headed for \textbf{power}+\textbf{magic level} hours, without fatigue and without penalties for lack of sleep. When the spell ends it falls asleep at once and cannot be woken for \textbf{power} hours.
+
+Magic licence: Class G
+
+
+\subsection*{Staunch Blood}
+
+\begin{tabular}{@{}ll@{}}
+    \textbf{\trans{spell_points_label}:} & 4\\
+    \textbf{\trans{arcana_cost_label}:} & 1\\
+    \textbf{\trans{range_label}:} & 0\\
+    \textbf{\trans{actions_label}:} & 1\\
+\textbf{\trans{duration_label}:} & Power hours\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{type_label}:} & Healing\\
+\textbf{\trans{variant_label}:} & Nature\\
+\end{tabular}
+
+\begin{quote}
+Erst atmen, dann bezahlen.
+    \begin{flushright}
+    -- Eine Wunderheilerin in Baumheide
+    \end{flushright}
+\end{quote}
+
+The caster touches a dying or bleeding person. All bleeding stops, and the target loses no further wounds from its injuries for \textbf{power}+\textbf{magic level} hours. Nothing is healed.
+
+Magic licence: Class H
 
 
 \section{Black Magic}
@@ -589,7 +780,7 @@ The minimum roll of the charm roll is 7-\textbf{magic level}. The caster can giv
     \textbf{\trans{arcana_cost_label}:} & 2\\
     \textbf{\trans{range_label}:} & 10\\
     \textbf{\trans{actions_label}:} & 1\\
-\textbf{\trans{duration_label}:} & Power*5 minutes\\    \textbf{\trans{concentration_label}:} & Ja \\
+\textbf{\trans{duration_label}:} & Power minutes\\    \textbf{\trans{concentration_label}:} & Ja \\
 \textbf{\trans{type_label}:} & Control\\
 \textbf{\trans{variant_label}:} & Mind\\
 \end{tabular}
@@ -611,7 +802,7 @@ The spell lasts for \textbf{power} minutes. Once a minute, the victim casts on h
     \textbf{\trans{arcana_cost_label}:} & 2\\
     \textbf{\trans{range_label}:} & 20\\
     \textbf{\trans{actions_label}:} & 1\\
-\textbf{\trans{duration_label}:} & Magic Level+1 rounds\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Magic level+1 rounds\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Conjuration\\
 \textbf{\trans{variant_label}:} & Blood\\
 \end{tabular}
@@ -703,7 +894,7 @@ The spell lasts for one night.
     \textbf{\trans{arcana_cost_label}:} & 3\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 1\\
-\textbf{\trans{duration_label}:} & Magic Level days\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Magic level days\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Control\\
 \textbf{\trans{variant_label}:} & Mind\\
 \end{tabular}
@@ -748,6 +939,78 @@ The spell lasts for \textbf{Power} minutes.
 
 
 In a circle of \textbf{Power} meters in diameter, \textbf{Power} tentacle-like black tongues grow out of the ground, holding creatures of any kind. Touching the tentacles decreases the held's arcana value by \textbf{magic level} points per combat round. Physical damage does not occur. The tentacles have 3 possible wounds. If they are not destroyed, they remain indefinitely.
+
+
+\subsection*{Hellfire}
+
+\begin{tabular}{@{}ll@{}}
+    \textbf{\trans{spell_points_label}:} & 10\\
+    \textbf{\trans{arcana_cost_label}:} & 3\\
+    \textbf{\trans{range_label}:} & 8\\
+    \textbf{\trans{actions_label}:} & 1\\
+    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{type_label}:} & Damage\\
+\textbf{\trans{variant_label}:} & Fire\\
+\end{tabular}
+
+\begin{quote}
+Die Wand war danach sauberer als vorher.
+    \begin{flushright}
+    -- Bericht einer Streife des Ordnungsdienstes
+    \end{flushright}
+\end{quote}
+
+A cone of black fire bursts from the caster's hands and burns only living flesh. Concrete, clothing, paper and machines remain unharmed. Every living being in the cone suffers \textbf{power}+\textbf{magic level} hits with Piercing 1 and is Burning 1. Androids and drones feel nothing.
+
+Magic licence: Forbidden (no class)
+
+
+\subsection*{Foreign Will}
+
+\begin{tabular}{@{}ll@{}}
+    \textbf{\trans{spell_points_label}:} & 12\\
+    \textbf{\trans{arcana_cost_label}:} & 3\\
+    \textbf{\trans{range_label}:} & 10\\
+    \textbf{\trans{actions_label}:} & 2\\
+\textbf{\trans{duration_label}:} & Power rounds\\    \textbf{\trans{concentration_label}:} & Ja \\
+\textbf{\trans{type_label}:} & Control\\
+\textbf{\trans{variant_label}:} & Mind\\
+\end{tabular}
+
+\begin{quote}
+Ich habe gesehen, wie meine Hand die Tür aufmacht. Ich habe nur zugesehen.
+    \begin{flushright}
+    -- Aussage vor dem Amtsgericht Detmold
+    \end{flushright}
+\end{quote}
+
+The caster takes over the target's body. The target rolls Willpower. If it scores fewer successes than \textbf{power}+\textbf{magic level}, its body performs any action the caster commands for \textbf{power} combat rounds. The target stays fully conscious and remembers everything. Commands that would kill the target break the spell.
+
+Magic licence: Forbidden (no class)
+
+
+\subsection*{Phantom Pain}
+
+\begin{tabular}{@{}ll@{}}
+    \textbf{\trans{spell_points_label}:} & 7\\
+    \textbf{\trans{arcana_cost_label}:} & 2\\
+    \textbf{\trans{range_label}:} & 15\\
+    \textbf{\trans{actions_label}:} & 1\\
+\textbf{\trans{duration_label}:} & Power rounds\\    \textbf{\trans{concentration_label}:} & Ja \\
+\textbf{\trans{type_label}:} & Illusion\\
+\textbf{\trans{variant_label}:} & Mind\\
+\end{tabular}
+
+\begin{quote}
+Die Ärztin hat nichts gefunden. Das macht es nicht besser.
+    \begin{flushright}
+    -- Ein Patient in Bethel
+    \end{flushright}
+\end{quote}
+
+The target feels pain without a wound, as if being burned. It rolls Willpower. If it scores fewer successes than \textbf{power}+\textbf{magic level}, it loses one action per round for \textbf{power} combat rounds. Protection and painkillers do not help.
+
+Magic licence: Forbidden (no class)
 
 
 \section{Elemental Magic}
@@ -812,7 +1075,7 @@ The effect lasts \textbf{Power}*2 minutes.
     \textbf{\trans{arcana_cost_label}:} & 2\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 1\\
-\textbf{\trans{duration_label}:} & Magic Level days\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Magic level days\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Conjuration\\
 \textbf{\trans{variant_label}:} & Nature\\
 \end{tabular}
@@ -848,7 +1111,7 @@ If living creatures are hit, the game master distributes the damage among the vi
     \textbf{\trans{arcana_cost_label}:} & 2\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 1\\
-\textbf{\trans{duration_label}:} & Magic Level rounds\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Magic level rounds\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Conjuration\\
 \textbf{\trans{variant_label}:} & Air\\
 \end{tabular}
@@ -864,7 +1127,7 @@ The caster blurs against the background. Only a slight flicker in the air reveal
     \textbf{\trans{arcana_cost_label}:} & 3\\
     \textbf{\trans{range_label}:} & 2\\
     \textbf{\trans{actions_label}:} & 1\\
-\textbf{\trans{duration_label}:} & Magic Level minutes\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Magic level minutes\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Transmutation\\
 \textbf{\trans{variant_label}:} & Nature\\
 \end{tabular}
@@ -938,7 +1201,7 @@ The storm can be controlled at a speed of two meters per action. This control re
     \textbf{\trans{arcana_cost_label}:} & 2\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 5\\
-    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Power hours\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Healing\\
 \textbf{\trans{variant_label}:} & Water\\
 \end{tabular}
@@ -946,7 +1209,7 @@ The storm can be controlled at a speed of two meters per action. This control re
 
 The caster completely undresses and lies face down in flowing water, which is so large that the caster is completely submerged in it. There he lets himself drift.
 
-During the whole time of floating, the caster draws life energy from the river, and heals \textbf{power}+\textbf{magic level} wounds in an hour. During this time he can not and does not have to breathe, and not perceive his environment.
+During the whole time of floating, the caster draws life energy from the river, and heals \textbf{power}+\textbf{magic level} wounds in an hour. During this time he can not and does not have to breathe, and not perceive his environment. The effect lasts at most \textbf{power} hours.
 
 
 \subsection*{Charcoal stone}
@@ -956,7 +1219,7 @@ During the whole time of floating, the caster draws life energy from the river, 
     \textbf{\trans{arcana_cost_label}:} & 1\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 1\\
-\textbf{\trans{duration_label}:} & Magic Level hours\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Magic level hours\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Transmutation\\
 \textbf{\trans{variant_label}:} & Energy\\
 \end{tabular}
@@ -1028,7 +1291,7 @@ Tendrils sprout from the fingers of the caster with breathtaking speed, growing 
     \textbf{\trans{arcana_cost_label}:} & 1\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 1\\
-\textbf{\trans{duration_label}:} & 1 hours\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Power rounds\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Conjuration\\
 \textbf{\trans{variant_label}:} & Nature\\
 \end{tabular}
@@ -1048,7 +1311,7 @@ They decay into a withered heap after one hour. Until then, the tendrils also gi
     \textbf{\trans{arcana_cost_label}:} & 2\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 20\\
-\textbf{\trans{duration_label}:} & Magic Level hours\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Magic level hours\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Transmutation\\
 \textbf{\trans{variant_label}:} & Nature\\
 \end{tabular}
@@ -1058,7 +1321,7 @@ The caster places five amber crystals in the shape of a pentagram at the place w
 
 The portal remains \textbf{magic level} hours and can transport \textbf{power}*2 people or animals.
 
-At the location of the amber pentagram, an ivy plant begins to grow in a circle and form a vortex. The vortex forms a maw in the center which leads through a portal to a location known to the caster at a distance of 20 miles. When the caster enters the portal, he immediately appears on the other side at the destination.
+At the location of the amber pentagram, an ivy plant begins to grow in a circle and form a vortex. The vortex forms a maw in the center which leads through a portal to a location known to the caster at a distance of 30 kilometres. When the caster enters the portal, he immediately appears on the other side at the destination.
 
 
 \subsection*{Eye of Seth'Nra}
@@ -1090,7 +1353,7 @@ The spell lasts for \textbf{magic level}*5 minutes.
     \textbf{\trans{arcana_cost_label}:} & 2\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 1\\
-\textbf{\trans{duration_label}:} & Magic Level rounds\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Magic level rounds\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Transmutation\\
 \textbf{\trans{variant_label}:} & Energy\\
 \end{tabular}
@@ -1114,7 +1377,7 @@ For the next \textbf{magic level} combat rounds, the weapon ignores the opponent
 \end{tabular}
 
 
-The caster enchants up to \textbf{magic level} arrows with the element of wind.
+The caster enchants up to \textbf{magic level} arrows or other projectiles with the element of wind.
 On a successfull cast the weapon ignores armor.
 The arrow hits the victim with such force that they have to throw their resistance. If it scores less than the strength of the spell, the victim is thrown to the ground.
 
@@ -1266,7 +1529,7 @@ The object remains (\textbf{power}+\textbf{magic level})*10 minutes.
     \textbf{\trans{arcana_cost_label}:} & 1\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 1\\
-    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Power hours\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Healing\\
 \textbf{\trans{variant_label}:} & Water\\
 \end{tabular}
@@ -1274,7 +1537,7 @@ The object remains (\textbf{power}+\textbf{magic level})*10 minutes.
 
 The caster instructs the person to be treated to remove their clothes and lie down in a flowing body of water. There the caster stands next to the person to be treated and places his hand on his head. 
 
-During the whole time of the drifting, the person to be treated draws life energy corresponding to \textbf{power}+\textbf{magic level} wounds per minute from the river. During this time he cannot and does not have to breathe. He is not aware of his surroundings. The caster must stand beside him during the entire time.
+During the whole time of the drifting, the person to be treated draws life energy corresponding to \textbf{power}+\textbf{magic level} wounds per minute from the river. During this time he cannot and does not have to breathe. He is not aware of his surroundings. The caster must stand beside him during the entire time. The effect lasts at most \textbf{power} hours.
 
 
 \subsection*{Cold}
@@ -1347,6 +1610,72 @@ The spell lasts for \textbf{power} combat rounds.
 
 
 Fires a bolt of pure energy at an enemy. The bolt deals \textbf{ Power}-3 hits and has a penetration 2. The victim gets Shocked \textbf{magic level} even if the spell does not cause any wounds.
+
+
+\subsection*{Elementary Quiver of Transmutation}
+
+\begin{tabular}{@{}ll@{}}
+    \textbf{\trans{spell_points_label}:} & 5\\
+    \textbf{\trans{arcana_cost_label}:} & 1\\
+    \textbf{\trans{range_label}:} & 0\\
+    \textbf{\trans{actions_label}:} & 1\\
+    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{type_label}:} & Conjuration\\
+\textbf{\trans{variant_label}:} & Nature\\
+\end{tabular}
+
+
+This magically enchanted quiver recognizes the wielder's active spell and transforms ordinary arrows or other projectiles into elemental projectiles that correspond to the spell being cast. The transformation occurs instantly when the arrow is drawn.
+
+
+\subsection*{Aeralis Ascendere}
+
+\begin{tabular}{@{}ll@{}}
+    \textbf{\trans{spell_points_label}:} & 5\\
+    \textbf{\trans{arcana_cost_label}:} & 3\\
+    \textbf{\trans{range_label}:} & 0\\
+    \textbf{\trans{actions_label}:} & 2\\
+    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{type_label}:} & Enchantment\\
+\textbf{\trans{variant_label}:} & Air\\
+\end{tabular}
+
+
+When the caster casts Aeralis Ascendere, the air itself answers.
+
+First, the world falls silent. Sounds become muffled, as if the breath of the surroundings were holding still. A cool wind brushes over skin and clothing, not by chance, but deliberately—as though the element were testing the will of the one who calls it.
+
+Fine currents gather beneath the feet, invisible yet perceptible. The weight of the body begins to yield, as if gravity has forgotten its claim. The caster rises slowly, borne aloft by an updraft of pure elemental will.
+
+In flight, movement does not feel like walking or jumping, but like letting go. Thoughts guide the direction, emotions the speed. The wind adapts—sometimes gently carrying, sometimes powerfully pulling—always in harmony with the caster’s inner calm.
+
+Flying is no longer a forced act, but a natural state. The body becomes part of the current, a living thought in the sky.
+
+The spell ends without a sound. The wind withdraws, the weight returns—gently, respectfully, as if the air had only briefly lent the caster out to remind them of freedom.
+
+
+\subsection*{Short Circuit}
+
+\begin{tabular}{@{}ll@{}}
+    \textbf{\trans{spell_points_label}:} & 7\\
+    \textbf{\trans{arcana_cost_label}:} & 2\\
+    \textbf{\trans{range_label}:} & 15\\
+    \textbf{\trans{actions_label}:} & 1\\
+    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{type_label}:} & Damage\\
+\textbf{\trans{variant_label}:} & Energy\\
+\end{tabular}
+
+\begin{quote}
+Ihr Arm ist nicht kaputt. Er hat nur kurz nachgedacht.
+    \begin{flushright}
+    -- Rieke Hollenhorst
+    \end{flushright}
+\end{quote}
+
+A lightning bolt jumps from the caster to a target and from there to every drone, implant and android within \textbf{magic level} metres. The first target suffers \textbf{power} hits with Piercing 1 and is Shocked 1. Against machines, androids and body modifications every hit counts twice.
+
+Magic licence: Class K
 
 
 \section{Shamanism}
@@ -1445,7 +1774,7 @@ The caster tracks down the exact location of the animal. He knows at that moment
     \textbf{\trans{arcana_cost_label}:} & 1\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 1\\
-\textbf{\trans{duration_label}:} & Magic Level minutes\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Magic level minutes\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Transmutation\\
 \textbf{\trans{variant_label}:} & Nature\\
 \end{tabular}
@@ -1465,7 +1794,7 @@ The effect lasts for \textbf{magic level} minutes.
     \textbf{\trans{arcana_cost_label}:} & 3\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 3\\
-\textbf{\trans{duration_label}:} & Magic Level minutes\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Magic level minutes\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Conjuration\\
 \textbf{\trans{variant_label}:} & Nature\\
 \end{tabular}
@@ -1503,7 +1832,7 @@ Magic level 4+: The water has a healing power. Drinking it heals \textbf{magic l
     \textbf{\trans{arcana_cost_label}:} & 1\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 1\\
-\textbf{\trans{duration_label}:} & Magic Level minutes\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Magic level minutes\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Conjuration\\
 \textbf{\trans{variant_label}:} & Fire\\
 \end{tabular}
@@ -1605,7 +1934,7 @@ The spell lasts \textbf{power}+\textbf{magic level} minutes.
     \textbf{\trans{arcana_cost_label}:} & 1\\
     \textbf{\trans{range_label}:} & 50\\
     \textbf{\trans{actions_label}:} & 1\\
-\textbf{\trans{duration_label}:} & 8 hours\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Magic level hours\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Enchantment\\
 \textbf{\trans{variant_label}:} & Nature\\
 \end{tabular}
@@ -1624,7 +1953,7 @@ If the animal is hostile to the caster the spell casting roll is a difficult rol
     \textbf{\trans{arcana_cost_label}:} & 1\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 1\\
-\textbf{\trans{duration_label}:} & Magic Level d6 rounds\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Magic level D6 hours\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Conjuration\\
 \textbf{\trans{variant_label}:} & Earth\\
 \end{tabular}
@@ -1635,6 +1964,30 @@ The caster creates \textbf{power} living bioluminescent beings within 10 paces. 
 The creatures follow the caster and provide a pleasant light around the caster for the duration of their existence. They have no combat abilities, they are plants that crawl on the ground. 
 
 They last for \textbf{magic level} D6 hours and then disintegrate.
+
+
+\subsection*{Sense Enemies}
+
+\begin{tabular}{@{}ll@{}}
+    \textbf{\trans{spell_points_label}:} & 5\\
+    \textbf{\trans{arcana_cost_label}:} & 1\\
+    \textbf{\trans{range_label}:} & 0\\
+    \textbf{\trans{actions_label}:} & 1\\
+\textbf{\trans{duration_label}:} & Power hours\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{type_label}:} & Divination\\
+\textbf{\trans{variant_label}:} & Nature\\
+\end{tabular}
+
+\begin{quote}
+Der Fuchs hat sich umgedreht. Wir gehen hinten raus.
+    \begin{flushright}
+    -- Jutta Rensing
+    \end{flushright}
+\end{quote}
+
+For \textbf{power} hours the caster senses who within \textbf{magic level}×10 metres intends harm against him. He knows direction and rough distance, not the person. He does not sense androids or drones.
+
+Magic licence: Class G
 
 
 \section{Sanguine Magic}
@@ -1824,7 +2177,7 @@ The caster looks backward from the time of death into the dead person's past. In
     \textbf{\trans{arcana_cost_label}:} & 2\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 3\\
-\textbf{\trans{duration_label}:} & Magic Level*2 rounds\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Magic level*2 rounds\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Transmutation\\
 \textbf{\trans{variant_label}:} & Blood\\
 \end{tabular}
@@ -1860,7 +2213,7 @@ Each wound caused, the sword absorbs. For each wound absorbed, the sword gets on
     \textbf{\trans{arcana_cost_label}:} & 3\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 1\\
-    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Magic level rounds\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Illusion\\
 \textbf{\trans{variant_label}:} & Blood\\
 \end{tabular}
@@ -1878,7 +2231,7 @@ Each victim makes a roll on his willPower. If it does not succeed according to t
     \textbf{\trans{arcana_cost_label}:} & 3\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 1\\
-\textbf{\trans{duration_label}:} & Power hours\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Magic level hours\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Conjuration\\
 \textbf{\trans{variant_label}:} & Blood\\
 \end{tabular}
@@ -2016,7 +2369,7 @@ The bone shield lasts \textbf{power} combat rounds.
     \textbf{\trans{arcana_cost_label}:} & 1\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 10\\
-\textbf{\trans{duration_label}:} & Magic Level hours\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Magic level hours\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Conjuration\\
 \textbf{\trans{variant_label}:} & Mind\\
 \end{tabular}
@@ -2025,6 +2378,30 @@ The bone shield lasts \textbf{power} combat rounds.
 The caster must kneel in the centre of the area to be enchanted and drill a bone splinter into the ground. 
 
 The caster creates an unnatural growth of bone that grows to full size within 25 minutes. Within a radius of max. \textbf{power} steps, a large growth of bones is created. The necrologist can climb walls with the help of the bone growth, or make it break open gaps in doors. The bone growth remains for \textbf{magic level} hours, after which it disintegrates into dust. The caster only gives the growth an approximate direction, he cannot control it.
+
+
+\subsection*{Last Sight}
+
+\begin{tabular}{@{}ll@{}}
+    \textbf{\trans{spell_points_label}:} & 8\\
+    \textbf{\trans{arcana_cost_label}:} & 2\\
+    \textbf{\trans{range_label}:} & 0\\
+    \textbf{\trans{actions_label}:} & 3\\
+    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{type_label}:} & Divination\\
+\textbf{\trans{variant_label}:} & Mind\\
+\end{tabular}
+
+\begin{quote}
+Er hat zuletzt an seine Sterne gedacht. Nicht an seine Kinder.
+    \begin{flushright}
+    -- Ein Totenseher in Paderborn
+    \end{flushright}
+\end{quote}
+
+The caster lays a hand on the eyes of a corpse dead for at most \textbf{power} days. He sees the last \textbf{power}+\textbf{magic level} minutes of its life through its eyes and feels what the dead person felt. Afterwards the caster rolls Willpower; on a failure he gains 1 stress.
+
+Magic licence: Forbidden (no class)
 
 
 \section{Mysticism}
@@ -2055,7 +2432,7 @@ The caster can be transported a maximum of \textbf{Power} kilometers. His body a
     \textbf{\trans{arcana_cost_label}:} & 1\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 1\\
-\textbf{\trans{duration_label}:} & Magic Level rounds\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Magic level rounds\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Conjuration\\
 \textbf{\trans{variant_label}:} & Arcana\\
 \end{tabular}
@@ -2087,13 +2464,61 @@ The victim feels a feeling chosen by the caster. This is a concrete feeling, suc
     \textbf{\trans{arcana_cost_label}:} & 1\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 1\\
-\textbf{\trans{duration_label}:} & Magic Level d6 rounds\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Magic level D6 rounds\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Enchantment\\
 \textbf{\trans{variant_label}:} & Air\\
 \end{tabular}
 
 
 The caster accelerates. His speed and range for \textit{Running} and \textit{Walking} are increased by \textit{Power\textbf{ for }magic level}\_ d6 rounds.
+
+
+\subsection*{Impulse Buy}
+
+\begin{tabular}{@{}ll@{}}
+    \textbf{\trans{spell_points_label}:} & 5\\
+    \textbf{\trans{arcana_cost_label}:} & 1\\
+    \textbf{\trans{range_label}:} & 10\\
+    \textbf{\trans{actions_label}:} & 1\\
+\textbf{\trans{duration_label}:} & Power hours\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{type_label}:} & Control\\
+\textbf{\trans{variant_label}:} & Mind\\
+\end{tabular}
+
+\begin{quote}
+Ich wollte gar keinen Pudding. Jetzt habe ich zwölf.
+    \begin{flushright}
+    -- Ein Zuschauer der Lichtschau in Detmold
+    \end{flushright}
+\end{quote}
+
+The caster plants a wish in the target: to buy, do or visit one particular thing. The target believes the wish is its own. It rolls Willpower. If it scores fewer successes than \textbf{power}+\textbf{magic level}, it follows the wish within \textbf{power} hours, unless the wish is dangerous or goes against its principles.
+
+Magic licence: Class G, only with a special MÜV permit
+
+
+\subsection*{Mind Probe}
+
+\begin{tabular}{@{}ll@{}}
+    \textbf{\trans{spell_points_label}:} & 8\\
+    \textbf{\trans{arcana_cost_label}:} & 2\\
+    \textbf{\trans{range_label}:} & 5\\
+    \textbf{\trans{actions_label}:} & 2\\
+\textbf{\trans{duration_label}:} & Power minutes\\    \textbf{\trans{concentration_label}:} & Ja \\
+\textbf{\trans{type_label}:} & Divination\\
+\textbf{\trans{variant_label}:} & Mind\\
+\end{tabular}
+
+\begin{quote}
+Ihre PIN ist der Geburtstag Ihrer Mutter. Das sollten Sie ändern.
+    \begin{flushright}
+    -- Eine Gedankenleserin in Leinewebers Keller
+    \end{flushright}
+\end{quote}
+
+The caster reads the target's thoughts. The target rolls Willpower. For each success the caster has above the target, the target silently answers one question the caster asks in thought. The target notices that someone is in its head.
+
+Magic licence: Class K, only with a special MÜV permit
 
 
 \section{Hermeticism}
@@ -2128,7 +2553,7 @@ The caster must succeed in a test of willpower against the minimum roll \textbf{
     \textbf{\trans{arcana_cost_label}:} & 2\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 1\\
-\textbf{\trans{duration_label}:} & Magic Level*10 minutes\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Magic level*10 minutes\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Control\\
 \textbf{\trans{variant_label}:} & Mind\\
 \end{tabular}
@@ -2272,7 +2697,7 @@ Education, Logic, and Deftness decrease by \textbf{magic level} points. The ench
     \textbf{\trans{arcana_cost_label}:} & 2\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 1\\
-\textbf{\trans{duration_label}:} & Power rounds\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Power+Magic level rounds\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Enchantment\\
 \textbf{\trans{variant_label}:} & Arcana\\
 \end{tabular}
@@ -2288,7 +2713,7 @@ The victim of the enchantment is trapped in the place where it is for \textbf{po
     \textbf{\trans{arcana_cost_label}:} & 1\\
     \textbf{\trans{range_label}:} & 1\\
     \textbf{\trans{actions_label}:} & 1\\
-\textbf{\trans{duration_label}:} & Magic Level minutes\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Magic level minutes\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Transmutation\\
 \textbf{\trans{variant_label}:} & Light\\
 \end{tabular}
@@ -2322,7 +2747,7 @@ At the time of performance, the hermeticist only has to maintain the sphere with
 
 During the time of the creation of the image, the hermeticist binds the spirit and soul of the target person to it. At the time of execution, a sphere of pure magic is created not far from the painting, which mostly floats in the air in a semi-transparent matt white. This sphere forms arms which glide like hoses over the heads of the victims to be provided. With a continuous humming sound, the sphere collects the innards of the victims and then condenses them into the image.
 
-The hermeticist thus creates a firm bond between the spirit and soul of the target person and the painting. The spirit in the painting is able to enter any person in the immediate vicinity of the painting at any time within one second. The target person then lives on in this person until his or her death or an exorcism, and then enters the painting again. It completely dominates the person, feels their feelings and lives completely in them. This process of dominating and regressing only comes to an end once the image is destroyed or the target person has returned to the image four times. After that, he remains in the image.
+The hermeticist thus creates a firm bond between the spirit and soul of the target person and the painting. The spirit in the painting is able to enter any person in the immediate vicinity of the painting at any time within one second. The target person then lives on in this person until his or her death or an exorcism, and then enters the painting again. It completely dominates the person, feels their feelings and lives completely in them. This process of dominating and regressing only comes to an end once the image is destroyed or the target person has returned to the image \textbf{power}+\textbf{magic level} times. After that, he remains in the image.
 
 The created image is itself almost indestructible. It is considered an artefact of the Hermeticist level and requires the same effort to destroy as any other artefact of that level. Only immense magical influence or divine work can destroy the object.
 
@@ -2361,7 +2786,103 @@ The caster can cleanse an area of \textit{spellpower} square steps in size of an
 For the duration of the spell, the caster may spend Arcana as if it were Protection. Each Arcana spent in accordance with the Protection rule counts as one “protection against critical hits.”
 
 
-\section{Necromancy}
+\subsection*{Soul Rend}
+
+\begin{tabular}{@{}ll@{}}
+    \textbf{\trans{spell_points_label}:} & 7\\
+    \textbf{\trans{arcana_cost_label}:} & 2\\
+    \textbf{\trans{range_label}:} & 20\\
+    \textbf{\trans{actions_label}:} & 1\\
+    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{type_label}:} & Damage\\
+\textbf{\trans{variant_label}:} & Mind\\
+\end{tabular}
+
+\begin{quote}
+Keine Spuren, keine Hülsen, keine Versicherung, die zahlt.
+    \begin{flushright}
+    -- Ein Schadensprüfer der Vorsorge AG
+    \end{flushright}
+\end{quote}
+
+The caster thrusts pure magic against the life in a target. The target suffers \textbf{power} hits that normal protection does not stop. Androids, drones and other machines are immune to the spell.
+
+Magic licence: Class K
+
+
+\subsection*{Shockwave}
+
+\begin{tabular}{@{}ll@{}}
+    \textbf{\trans{spell_points_label}:} & 6\\
+    \textbf{\trans{arcana_cost_label}:} & 2\\
+    \textbf{\trans{range_label}:} & 10\\
+    \textbf{\trans{actions_label}:} & 1\\
+    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{type_label}:} & Damage\\
+\textbf{\trans{variant_label}:} & Air\\
+\end{tabular}
+
+\begin{quote}
+Prüfklasse K, Unterpunkt Menschenmengen. Steht so im Formular.
+    \begin{flushright}
+    -- Ein Konzernmagier am Bahnhof Bielefeld
+    \end{flushright}
+\end{quote}
+
+An invisible wave discharges at a point within range, with a radius of \textbf{magic level} metres. Every target in it suffers \textbf{power} hits with Force 1 and must pass an Acrobatics roll with minimum roll +1 or be knocked to the ground.
+
+Magic licence: Class K
+
+
+\subsection*{Memory Shears}
+
+\begin{tabular}{@{}ll@{}}
+    \textbf{\trans{spell_points_label}:} & 10\\
+    \textbf{\trans{arcana_cost_label}:} & 3\\
+    \textbf{\trans{range_label}:} & 0\\
+    \textbf{\trans{actions_label}:} & 3\\
+    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{type_label}:} & Control\\
+\textbf{\trans{variant_label}:} & Mind\\
+\end{tabular}
+
+\begin{quote}
+Sie hatten einen schönen Abend. Mehr müssen Sie nicht wissen.
+    \begin{flushright}
+    -- Ein Prüfer des MÜV
+    \end{flushright}
+\end{quote}
+
+The caster lays a hand on the target's forehead and cuts out the memory of the last \textbf{power} hours. The target rolls Willpower; with fewer successes than \textbf{power}+\textbf{magic level} the memory is lost. The target feels the gap and knows that something is missing.
+
+Magic licence: Class K, only with a special MÜV permit
+
+
+\subsection*{Machine Whisper}
+
+\begin{tabular}{@{}ll@{}}
+    \textbf{\trans{spell_points_label}:} & 5\\
+    \textbf{\trans{arcana_cost_label}:} & 1\\
+    \textbf{\trans{range_label}:} & 2\\
+    \textbf{\trans{actions_label}:} & 1\\
+\textbf{\trans{duration_label}:} & Power minutes\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{type_label}:} & Divination\\
+\textbf{\trans{variant_label}:} & Energy\\
+\end{tabular}
+
+\begin{quote}
+Der Kühlschrank ist nicht böse. Er ist nur sehr gut erzogen.
+    \begin{flushright}
+    -- Ein Smart-Home-Techniker in Herford
+    \end{flushright}
+\end{quote}
+
+The caster lays a hand on a device, drone or android and understands what it was built for, what state it is in and whom it obeys. For \textbf{power} minutes he gets \textbf{magic level} bonus dice on Hacking rolls against this device.
+
+Magic licence: Class G
+
+
+\section{Spirit Summoning}
 
 
 \subsection*{Death Vision}
@@ -2371,7 +2892,7 @@ For the duration of the spell, the caster may spend Arcana as if it were Protect
     \textbf{\trans{arcana_cost_label}:} & 2\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 1\\
-\textbf{\trans{duration_label}:} & Special rounds\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Power rounds\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Divination\\
 \textbf{\trans{variant_label}:} & Blood\\
 \end{tabular}
@@ -2385,9 +2906,7 @@ To die proudly when it is no longer possible to live proudly. Death of one's own
 
 The victim is tormented by a very realistic vision of his death, the manner of death can be determined by the caster. The vision includes dying, the rotting of the flesh and the decay of the bones to dust. The victim does not take any physical harm from the spell, though there is a possibility that he may be traumatized by the death vision. For the duration of the spell, the victim is barely capable of any meaningful action. 
 
-The victim can attempt to abort the spell with a willPower check. This requires as many successes as the spell has \textbf{Power}.
-
-The spell lasts until the willPower check is successful.
+The victim rolls Willpower once per combat round. If it scores at least as many successes as the spell has \textbf{Power}, the vision ends. At the latest it ends on its own after \textbf{Power} combat rounds.
 
 
 \subsection*{Call animal spirit}
@@ -2433,7 +2952,7 @@ The caster goes into a light trance, his voice changes and resembles that of the
     \textbf{\trans{arcana_cost_label}:} & 2\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 1\\
-\textbf{\trans{duration_label}:} & Magic Level rounds\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Magic level rounds\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Abjuration\\
 \textbf{\trans{variant_label}:} & Blood\\
 \end{tabular}
@@ -2483,7 +3002,7 @@ The caster creates \textbf{Power} living armors. The armors can perform simple d
     \textbf{\trans{arcana_cost_label}:} & 3\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 15\\
-\textbf{\trans{duration_label}:} & Magic Level hours\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Magic level hours\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Conjuration\\
 \textbf{\trans{variant_label}:} & Mind\\
 \end{tabular}
@@ -2599,7 +3118,7 @@ Should the target's body die during the possession, the spirit abruptly disappea
     \textbf{\trans{arcana_cost_label}:} & 5\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 15\\
-\textbf{\trans{duration_label}:} & Magic Level*5 actions\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Magic level*5 actions\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Conjuration\\
 \textbf{\trans{variant_label}:} & Nature\\
 \end{tabular}
@@ -2636,6 +3155,30 @@ The caster can also be banished in spirit form. When exorcised, the caster ends 
 The spell lasts for \textbf{power}+\textbf{magic level} minutes.
 
 
+\subsection*{Call City Spirit}
+
+\begin{tabular}{@{}ll@{}}
+    \textbf{\trans{spell_points_label}:} & 8\\
+    \textbf{\trans{arcana_cost_label}:} & 3\\
+    \textbf{\trans{range_label}:} & 0\\
+    \textbf{\trans{actions_label}:} & 5\\
+\textbf{\trans{duration_label}:} & Power hours\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{type_label}:} & Conjuration\\
+\textbf{\trans{variant_label}:} & Mind\\
+\end{tabular}
+
+\begin{quote}
+Der Tunnel wollte eine Kerze und meinen alten Fahrschein.
+    \begin{flushright}
+    -- Ein Geisterflüsterer in Bielefeld
+    \end{flushright}
+\end{quote}
+
+The caster calls the spirit of a place: an underpass, a station, a car park or an old motorway. The spirit answers \textbf{power} questions about everything that happened at that place, or helps there for \textbf{power} hours by jamming doors, putting out lights or leading strangers astray. Spirits want a gift that suits the place.
+
+Magic licence: Class G
+
+
 \section{Demonology}
 
 
@@ -2664,7 +3207,7 @@ The minimum roll for this spell is 7-\textbf{magic level}. Modifiers for charact
     \textbf{\trans{arcana_cost_label}:} & 2\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 1\\
-\textbf{\trans{duration_label}:} & Magic Level hours\\    \textbf{\trans{concentration_label}:} & Ja \\
+\textbf{\trans{duration_label}:} & Magic level hours\\    \textbf{\trans{concentration_label}:} & Ja \\
 \textbf{\trans{type_label}:} & Transmutation\\
 \textbf{\trans{variant_label}:} & Demonic\\
 \end{tabular}
@@ -2736,7 +3279,7 @@ The spell heals (\textbf{power}+\textbf{magic level})*2 wounds.
     \textbf{\trans{arcana_cost_label}:} & 2\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 1\\
-\textbf{\trans{duration_label}:} & Magic Level*5 minutes\\    \textbf{\trans{concentration_label}:} & Ja \\
+\textbf{\trans{duration_label}:} & Magic level*5 minutes\\    \textbf{\trans{concentration_label}:} & Ja \\
 \textbf{\trans{type_label}:} & Transmutation\\
 \textbf{\trans{variant_label}:} & Demonic\\
 \end{tabular}
@@ -2866,7 +3409,7 @@ The transformation lasts \textbf{power} minutes. He receives a bonus of \textbf{
     \textbf{\trans{arcana_cost_label}:} & 1\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 2\\
-\textbf{\trans{duration_label}:} & Magic Level nights\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Magic level nights\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Conjuration\\
 \textbf{\trans{variant_label}:} & Demonic\\
 \end{tabular}
@@ -2983,7 +3526,7 @@ It is said that there are demons who withdraw the pact from pactors, which would
     \textbf{\trans{arcana_cost_label}:} & 2\\
     \textbf{\trans{range_label}:} & 15\\
     \textbf{\trans{actions_label}:} & 1\\
-\textbf{\trans{duration_label}:} & Magic Level d6 rounds\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Magic level D6 rounds\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Conjuration\\
 \textbf{\trans{variant_label}:} & Demonic\\
 \end{tabular}
@@ -3084,7 +3627,7 @@ A bright star shows the caster the way to his intended destination.
     \textbf{\trans{arcana_cost_label}:} & 1\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 1\\
-\textbf{\trans{duration_label}:} & Magic Level nights\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Magic level nights\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Transmutation\\
 \textbf{\trans{variant_label}:} & Light\\
 \end{tabular}
@@ -3161,7 +3704,7 @@ The spell remains active for \textbf{power} combat rounds.
     \textbf{\trans{arcana_cost_label}:} & 3\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 3\\
-\textbf{\trans{duration_label}:} & Magic Level hours\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Magic level hours\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Healing\\
 \textbf{\trans{variant_label}:} & Blood\\
 \end{tabular}
@@ -3177,7 +3720,7 @@ In a gruesome ritual, the caster sacrifices a small creature to temporarily incr
     \textbf{\trans{arcana_cost_label}:} & 3\\
     \textbf{\trans{range_label}:} & 10\\
     \textbf{\trans{actions_label}:} & 3\\
-\textbf{\trans{duration_label}:} & Magic Level*5 hours\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Magic level*5 hours\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Control\\
 \textbf{\trans{variant_label}:} & Mind\\
 \end{tabular}
@@ -3227,7 +3770,7 @@ The caster's body becomes covered in additional scales. He gains \textbf{spell p
     \textbf{\trans{arcana_cost_label}:} & 3\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 2\\
-\textbf{\trans{duration_label}:} & 3 rounds\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Magic level rounds\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Damage\\
 \textbf{\trans{variant_label}:} & Blood\\
 \end{tabular}
@@ -3259,7 +3802,7 @@ The caster can see up to \textbf{power} × \textbf{magic level} steps in total d
     \textbf{\trans{arcana_cost_label}:} & 2\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 2\\
-\textbf{\trans{duration_label}:} & Magic Level minutes\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Magic level minutes\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Illusion\\
 \textbf{\trans{variant_label}:} & Light\\
 \end{tabular}
@@ -3291,7 +3834,7 @@ The target takes damage equal to the spell's \textbf{power} each day the curse i
     \textbf{\trans{arcana_cost_label}:} & 3\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 3\\
-\textbf{\trans{duration_label}:} & Magic Level hours\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Magic level hours\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Conjuration\\
 \textbf{\trans{variant_label}:} & Blood\\
 \end{tabular}
@@ -3325,7 +3868,7 @@ The attribute penalties are not removed until the damage is fully healed.
     \textbf{\trans{arcana_cost_label}:} & 3\\
     \textbf{\trans{range_label}:} & 10\\
     \textbf{\trans{actions_label}:} & 3\\
-\textbf{\trans{duration_label}:} & Spell Power rounds\\    \textbf{\trans{concentration_label}:} & Ja \\
+\textbf{\trans{duration_label}:} & Power+Magic level rounds\\    \textbf{\trans{concentration_label}:} & Ja \\
 \textbf{\trans{type_label}:} & Control\\
 \textbf{\trans{variant_label}:} & Light\\
 \end{tabular}
@@ -3357,7 +3900,7 @@ A sharp acid thorn is hurled at the target, causing poison damage equal to the s
     \textbf{\trans{arcana_cost_label}:} & 4\\
     \textbf{\trans{range_label}:} & 15\\
     \textbf{\trans{actions_label}:} & 4\\
-\textbf{\trans{duration_label}:} & Magic Level minutes\\    \textbf{\trans{concentration_label}:} & Ja \\
+\textbf{\trans{duration_label}:} & Magic level minutes\\    \textbf{\trans{concentration_label}:} & Ja \\
 \textbf{\trans{type_label}:} & Control\\
 \textbf{\trans{variant_label}:} & Mind\\
 \end{tabular}
@@ -3398,7 +3941,7 @@ The caster gains a bonus of \textbf{magic level} to an attribute corresponding t
     \textbf{\trans{arcana_cost_label}:} & 4\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 10\\
-\textbf{\trans{duration_label}:} & 10-Power months\\    \textbf{\trans{concentration_label}:} & Ja \\
+    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Transmutation\\
 \textbf{\trans{variant_label}:} & Nature\\
 \end{tabular}
@@ -3418,7 +3961,7 @@ The caster encloses one or more crocodile eggs with his hands and speaks the ver
     \textbf{\trans{arcana_cost_label}:} & 3\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 30\\
-    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Power*10 minutes\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Transmutation\\
 \textbf{\trans{variant_label}:} & Nature\\
 \end{tabular}
@@ -3441,7 +3984,7 @@ The chimera may consist of a maximum of \textbf{magic level} animals.
     \textbf{\trans{arcana_cost_label}:} & 2\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 2\\
-\textbf{\trans{duration_label}:} & Power+Magic level years\\    \textbf{\trans{concentration_label}:} & Ja \\
+\textbf{\trans{duration_label}:} & Power+Magic level years\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Transmutation\\
 \textbf{\trans{variant_label}:} & Blood\\
 \end{tabular}
@@ -3463,7 +4006,7 @@ The curse can be broken by countermagic, divine work or a blessing. Likewise, th
     \textbf{\trans{arcana_cost_label}:} & 2\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 2\\
-\textbf{\trans{duration_label}:} & Magic Level d6 minutes\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Magic level D6 minutes\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Control\\
 \textbf{\trans{variant_label}:} & Mind\\
 \end{tabular}
@@ -3504,7 +4047,7 @@ The curse can be broken by countermagic, divine work or a blessing. Likewise, th
     \textbf{\trans{arcana_cost_label}:} & 3\\
     \textbf{\trans{range_label}:} & 40\\
     \textbf{\trans{actions_label}:} & 10\\
-\textbf{\trans{duration_label}:} & Power months\\    \textbf{\trans{concentration_label}:} & Ja \\
+\textbf{\trans{duration_label}:} & Power months\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Damage\\
 \textbf{\trans{variant_label}:} & Blood\\
 \end{tabular}
@@ -3611,7 +4154,7 @@ The curse can be broken by countermagic, divine work or a blessing. Likewise, th
     \textbf{\trans{arcana_cost_label}:} & 1\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 1\\
-\textbf{\trans{duration_label}:} & Magic Level d6 seconds\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{duration_label}:} & Magic level D6 seconds\\    \textbf{\trans{concentration_label}:} & Nein \\
 \textbf{\trans{type_label}:} & Control\\
 \textbf{\trans{variant_label}:} & Mind\\
 \end{tabular}
@@ -3622,6 +4165,54 @@ The caster must speak the curse while touching the victim.
 The victim is immediately seized by panic. The only thought that can be held for the next \textbf{magic level} d6 seconds is GET AWAY HERE. However, the fear can be shaken off by a test of willpower. The minimum roll of this trial is increased by the strength of the spell.
 
 The curse can be broken by countermagic, divine work or a blessing. Likewise, the curse ends if the caster drops the spell or becomes unconscious.
+
+
+\subsection*{Rust Rot}
+
+\begin{tabular}{@{}ll@{}}
+    \textbf{\trans{spell_points_label}:} & 8\\
+    \textbf{\trans{arcana_cost_label}:} & 2\\
+    \textbf{\trans{range_label}:} & 0\\
+    \textbf{\trans{actions_label}:} & 2\\
+\textbf{\trans{duration_label}:} & Power minutes\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{type_label}:} & Transmutation\\
+\textbf{\trans{variant_label}:} & Earth\\
+\end{tabular}
+
+\begin{quote}
+Garantie gilt nicht bei Fremdeinwirkung. Magie ist Fremdeinwirkung.
+    \begin{flushright}
+    -- Kundendienst von Immerda
+    \end{flushright}
+\end{quote}
+
+The caster touches a metal object or a person with cyberware and speaks the curse. For \textbf{power} minutes the metal rusts and crumbles: a weapon loses one point of damage potential per minute, a body modification fails after \textbf{magic level} minutes until it is repaired. Androids suffer one hit every minute.
+
+Magic licence: Forbidden (no class)
+
+
+\subsection*{Sick Note}
+
+\begin{tabular}{@{}ll@{}}
+    \textbf{\trans{spell_points_label}:} & 6\\
+    \textbf{\trans{arcana_cost_label}:} & 2\\
+    \textbf{\trans{range_label}:} & 0\\
+    \textbf{\trans{actions_label}:} & 2\\
+\textbf{\trans{duration_label}:} & Power days\\    \textbf{\trans{concentration_label}:} & Nein \\
+\textbf{\trans{type_label}:} & Enchantment\\
+\textbf{\trans{variant_label}:} & Nature\\
+\end{tabular}
+
+\begin{quote}
+Montag krank, Dienstag krank, Mittwoch befördert. Mein Kollege war am Mittwoch krank.
+    \begin{flushright}
+    -- Ein Kunde eines Fluchhändlers
+    \end{flushright}
+\end{quote}
+
+The caster must touch the target or own something of it, a hair or a used cup. The next morning the target falls ill with fever and aching limbs for \textbf{power} days. During that time all its rolls have minimum roll +1. From a power of 3 it stays in bed.
+
+Magic licence: Forbidden (no class)
 
 
 \end{multicols}

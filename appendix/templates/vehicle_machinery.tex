@@ -1,0 +1,51 @@
+<# Mountable machinery, rendered right after vehicles.tex in the same appendix chapter (no chapter page of its own). #>
+\begin{multicols}{2}
+
+\section{\trans{vehicle_machinery_title}}
+\label{sec:appendix-vehicle-machinery}
+
+<% for category in categories %>
+<% if category.objects %>
+
+\subsection{<< category.name|markdown_to_latex >>}
+
+<% for object in category.objects %>
+
+\subsubsection*{<< object.name|markdown_to_latex >>}
+
+<% if object.description %>
+\begin{pexample}
+<< object.description|markdown_to_latex >>
+\end{pexample}
+<% endif %>
+
+\begin{tabular}{@{}ll@{}}
+    \textbf{\trans{size_label}:} & << object.size_label|markdown_to_latex >> \\
+<% if object.weapon %>
+    \textbf{\trans{weapon_label}:} & << object.weapon|markdown_to_latex >> \\
+<% endif %>
+<% if object.item %>
+    \textbf{\trans{item_label}:} & << object.item|markdown_to_latex >> \\
+<% endif %>
+<% for key in ["handling", "speed", "size", "structure", "sensors", "shields"] %>
+<% if object.modifiers[key] %>
+    \textbf{\trans{<< key >>_label}:} & << "%+d"|format(object.modifiers[key]) >> \\
+<% endif %>
+<% endfor %>
+<% if object.protections %>
+    \textbf{\trans{protection_label}:} & <% for protection in object.protections %><% for i in range(protection.value) %><< protection.letter >> <% endfor %><% endfor %>\\
+<% endif %>
+    \textbf{\trans{price_label}:} & << object.price >> \\
+    \textbf{\trans{rarity_label}:} & << object.rarity|markdown_to_latex >> \\
+\end{tabular}
+
+\wbif{phasesix}{
+    \vspace{3mm}
+    <% for ext in object.extensions %>\faIcon{<< ext.icon|fa_icon >>}\hspace{0.5em}<% endfor %>
+}{}
+
+<% endfor %>
+<% endif %>
+<% endfor %>
+
+\end{multicols}

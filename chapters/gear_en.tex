@@ -33,15 +33,15 @@ Items are sorted into the following categories:
 
 Items can have various properties relevant to the game. All items have the following properties:
 \begin{itemize}
-    \item \textbf{Price}: this is the average purchase price of the item when it is acquired. This price is expressed in \wbif{tirakan}{Gulden}{the main unit of the currency used}.
+    \item \textbf{Price}: this is the average purchase price of the item when it is acquired. This price is expressed in \wbif{tirakan}{Gulden}{\wbif{sternlos}{euros}{the main unit of the currency used}}.
     \item \textbf{Rarity}: Rarity describes how available the item is. It can be \textit{common}, \textit{uncommon}, \textit{rare}, \textit{legendary} or \textit{unique}.
     \item \textbf{Weight}: the weight of the item. This is used to judge the carrying capacity of the character, although there is no rule for overloading here.
     \item \textbf{Concealment}: the concealment indicates how easy an item is to find if an observer is specifically looking for it. A higher value here represents an item that is easier to find.
 \end{itemize}
 
-\wbif{tirakan}{}{
+\wbif{phasesix}{
 An object is always assigned to one or more extensions. For example, there are items that are only available if the magic extension has been selected for the game.
-}
+}{}
 
 \subsection{Item rules}
 \index{Item rules}
@@ -86,9 +86,12 @@ Weapons are assigned to different types of weapons. In the game, only the differ
     }
 \end{itemize}
 
-\wbif{tirakan}{}{
+\wbif{phasesix}{
 Different types of weapons may be available in different eras. Grenades count as items, not as weapons.
-}
+}{}
+\wbif{nexus,sternlos}{
+Grenades count as items, not as weapons.
+}{}
 
 \subsection{Properties}
 \index{Properties}
@@ -102,6 +105,7 @@ Weapons have the following properties:
     \item \textbf{Type}: The type of the weapon indicates to which weapon class the weapon belongs.
     \item \textbf{Damage potential}: This value is indicated by a number of dice. The dice represent the potential of the weapon to do more damage and are added to the skill value on attack rolls.
     \item \textbf{Piercing}: Reduces the target's protection by the number of protection units specified. For the protection to have effect, the target must expend more protection units than the piercing of the weapon.
+    \item \textbf{Force}: If at least one hit reaches the target, the target removes as many protection units of their choice from their protection pool as the force value and is pushed back the same number of metres from the attacker. This applies even if the target prevents all hits with protection (see \cref{ch:combat}).
     \item \textbf{Actions to ready}: Weapons can take a different amount of time to ready. It usually takes one action to change or pick up a weapon. However, there are also very fast weapons that can be switched to without delay, and also very complex weapons.
     \item \textbf{Range (metres)}: The range is given for all weapon types. For ranged and thrown weapons, it indicates the maximum range at which a target can be reasonably hit. Melee weapons with a range of more than one metre can be used at the indicated range, such as pole weapons.
 \end{itemize}
@@ -142,6 +146,8 @@ In addition to formulated rules, there is also the specification of special caus
     \item Burning X
 \end{itemize}
 
+A weapon with a \textit{poison notch} has a notch into which a poison is applied. If the weapon causes wounds, the target gains the Poisoned condition at the strength of that poison.
+
 \begin{pexample}[Example]
 Hagen is attacked by a cultist wielding a dagger with a roughened blade. This dagger inflicts Bleeding 1 when it causes wounds.
 
@@ -153,9 +159,15 @@ Hagen does not parry the attack and receives two wounds. Due to the dagger's eff
 
 In addition to weapons, there is a list of weapon modifications. These allow weapons to be modified.
 
-\wbif{tirakan}{}{
+\wbif{phasesix}{
 In the modern era, for example, it is possible to attach a sight to a weapon. But special ammunition is also represented as a weapon modification, for example, the \textit{Horror extension} brings silver ammunition.
-}
+}{}
+\wbif{nexus}{
+For example, a sight can be attached to a weapon. Special ammunition is also represented as a weapon modification, for example silver ammunition.
+}{}
+\wbif{sternlos}{
+For example, a sight can be attached to a weapon. Special ammunition is also represented as a weapon modification.
+}{}
 
 Weapon modifications are divided into the following categories:
 \begin{itemize}
@@ -184,6 +196,8 @@ Armour is divided into categories:
     \item Light armour
     \item Medium armour
     \item Heavy armour
+    \item Head and throat
+    \item Arms and legs
     \item Shield
 \end{itemize}
 
@@ -222,15 +236,19 @@ The protection of all armour pieces is combined into a protection pool that can 
 
 \wbif{tirakan}{
 The standard currency is the \textit{gulden}, and all items are priced in this unit. One gulden is equal to 100 \textit{deut}. You can buy one golden \textit{ounce} for 250 gulden, and one \textit{ingot} for 4 ounces.
-}{
+}{}
+\wbif{sternlos}{
+Payment is made in \textit{euros}, and all items are priced in this unit. One euro has 100 \textit{cents}.
+}{}
+\wbif{phasesix,nexus}{
 In different scenarios and worlds, there can be different currencies. Each character and campaign is assigned a currency table that specifies the different units of currency. Characters can record their wealth on the character sheet. Currency tables are e.g.
 \begin{itemize}
     \item Euro
     \item Dollar
     \item Taler
-    \item Guilder (Realms of Tirakan)
+    \item Guilder\wbif{phasesix}{ (Realms of Tirakan)}{}
     \item Yuan
 \end{itemize}
 Whether currency plays a role in the game is entirely up to the group and the game leader, it is optional.
-}
+}{}
 \end{multicols}

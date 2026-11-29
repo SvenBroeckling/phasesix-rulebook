@@ -49,7 +49,7 @@ The participant may perform an action for each of his available actions (see \te
 
 Once the last participant has acted, the next \textit{combat round} begins with the first participant.
 
-Both ``Start of Round'' and ``End of Round'' are phases in which reactions can be made. To do this, players must save actions and perceive the last \textit{actor} directly. Some effects, such as spells, can also be carried out during these phases.
+Both ``Start of Round'' and ``End of Round'' are phases in which reactions can be made. To do this, players must save actions and perceive the last \textit{actor} directly. Some effects\wbif{nexus}{}{, such as spells,} can also be carried out during these phases.
 
 \subsection{Actor and actions}
 \index{Actor and actions}
@@ -115,6 +115,8 @@ Bonus and destiny dice can be used in combat to gain or steal actions.
 To gain an additional action, a \textit{bonus die} can be subtracted. The additional action is available immediately, even for a reaction.
 
 If a \textit{destiny die} is spent, an action can be stolen from an opponent. This is no longer available to the opponent in his current (or next, if it is not his turn) turn. The participant who spent the destiny die has the action immediately available, even as a reaction.
+
+In each \textit{combat round}, a character can gain at most one additional action through a bonus die and steal at most one action with a destiny die.
 
 Spending dice for actions does not itself take an action.
 
@@ -321,6 +323,19 @@ Hagen's player decides to use the ``N'' protection to remove two of the normal h
 John has just escaped from hospital. He is wearing a surgical gown with ``B'' protection, which protects against bleeding. He is attacked with a knife in the street. The attacker rolls ``1 critical hit, 1 wound''. John cannot prevent the critical hit, but he uses the ``B'' protection to avoid the normal hit. He removes the ``B'' protection from his protection pool for this fight and takes one wound from the critical hit.
 \end{pexample}
 }
+
+\subsection{Force}
+\index{Force}
+
+Some attacks strike with so much force that even good armour cannot absorb the blow. If at least one \textit{hit} reaches the target after \textit{cover} and parry, the target removes as many protection units of their choice from their \textit{protection pool} as the \textit{force} value and is pushed back the same number of metres from the attacker. This applies even if the target prevents all hits with \textit{protection}.
+
+A target with less protection in the pool removes what is left. If the target runs into an obstacle while being pushed back, they stop there.
+
+\textit{Piercing} makes it more expensive to fend off a single attack, while \textit{force} wears the armour down for the rest of the fight. A weapon with both follows both rules.
+
+\begin{pexample}[Example]
+Maragas wears armour with the protection value ``N N K''. An opponent strikes with a club with force 1 and scores two hits. Maragas prevents both with his ``N'' protection and takes no wound. Because of the force, he still has to remove another protection unit, which leaves him only the ``K'' protection. He is also pushed back one metre.
+\end{pexample}
 
 \subsection{Wounds}
 \index{Wounds}

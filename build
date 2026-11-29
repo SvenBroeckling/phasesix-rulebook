@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 
 import argparse
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass
 import json
 import os
 import re
 import shutil
 import subprocess
 import sys
+import threading
+import time
 
 import dotenv
 import requests
@@ -15,7 +18,7 @@ from jinja2 import Environment, FileSystemLoader
 
 LANGUAGES = ["de en"]
 MEDIA = ["online print"]
-IDS = ["phasesix nexus tirakan"]
+IDS = ["phasesix nexus tirakan sternlos"]
 APPENDIX_OBJECTS = [
     "templates",
     "weapons",
@@ -28,10 +31,22 @@ APPENDIX_OBJECTS = [
     "body_modifications",
     "foes",
     "recipes",
+    "vehicles",
+    "vehicle_machinery",
 ]
 
 APPENDIX_WORLDS = {
     "recipes": ["tirakan", "phasesix"],
+    "quirks": ["tirakan", "nexus", "phasesix"],
+    "vehicles": ["nexus", "phasesix", "sternlos"],
+    "vehicle_machinery": ["nexus", "phasesix", "sternlos"],
+}
+ALL_WORLDS = ["tirakan", "nexus", "phasesix", "sternlos"]
+
+# World books whose world filter on phasesix.org has a different name.
+# ?world=project2070 returns what a character of the world Sternlos can use.
+API_WORLDS = {
+    "sternlos": "project2070",
 }
 
 dotenv.load_dotenv()
@@ -72,11 +87,10 @@ def main():
             for language in args.languages[0].split()
             for id in args.ids[0].split()
         ]
-        print("Uploading")
         run_parallel_jobs(
             "Uploading rulebook",
             publish_variants,
-            lambda variant: publish(*variant, debug=args.debug),
+            lambda variant, report: publish(*variant, report, debug=args.debug),
             lambda variant: " ".join(variant),
             max_workers=3,
         )
@@ -85,7 +99,7 @@ def main():
     run_parallel_jobs(
         "Building character sheet",
         variants,
-        lambda variant: build_character_sheets(*variant),
+        lambda variant, report: build_character_sheets(*variant, report),
         lambda variant: " ".join(variant),
     )
 
@@ -93,46 +107,50 @@ def main():
         run_parallel_jobs(
             "Building main document",
             variants,
-            lambda variant: build_rulebook(*variant),
+            lambda variant, report: build_rulebook(*variant, report),
             lambda variant: " ".join(variant),
         )
 
     if args.preview:
         for id, language, media in variants:
-            preview_files.extend(preview_paths(id, language, media, args.character_sheets_only))
+            preview_files.extend(
+                preview_paths(id, language, media, args.character_sheets_only)
+            )
 
     if preview_files:
         preview(preview_files)
 
-def publish(id, language, debug=False):
+
+def publish(id, language, report, debug=False):
     # Upload the online rulebook and the online character sheet.
     if not os.environ.get("API_KEY"):
-        return "skipped: API key unavailable"
+        raise JobFailed("skipped: API key unavailable")
 
-    outcomes = [
-        "rulebook "
-        + upload_pdf(
-            f"output/{id}_{language}_online.pdf",
-            {
-                "world_identifier": id,
-                "document": "rulebook",
-                "variant": "online",
-                "language": language,
-            },
-            debug,
-        ),
-        "character sheet "
-        + upload_pdf(
-            f"output/charactersheet_{id}_{language}_online.pdf",
-            {
-                "world_identifier": id,
-                "document": "character_sheet",
-                "language": language,
-            },
-            debug,
-        ),
-    ]
-    return ", ".join(outcomes)
+    report("uploading rulebook")
+    rulebook = upload_pdf(
+        f"output/{id}_{language}_online.pdf",
+        {
+            "world_identifier": API_WORLDS.get(id, id),
+            "document": "rulebook",
+            "variant": "online",
+            "language": language,
+        },
+        debug,
+    )
+    report("uploading character sheet")
+    character_sheet = upload_pdf(
+        f"output/charactersheet_{id}_{language}_online.pdf",
+        {
+            "world_identifier": API_WORLDS.get(id, id),
+            "document": "character_sheet",
+            "language": language,
+        },
+        debug,
+    )
+    message = f"rulebook {rulebook}, character sheet {character_sheet}"
+    if rulebook != "uploaded" or character_sheet != "uploaded":
+        raise JobFailed(message)
+    return message
 
 
 def upload_pdf(pdf_path, data, debug=False):
@@ -148,7 +166,9 @@ def upload_pdf(pdf_path, data, debug=False):
         with open(pdf_path, "rb") as f:
             files = {"file": (os.path.basename(pdf_path), f, "application/pdf")}
             headers = {"Authorization": os.environ.get("API_KEY")}
-            resp = requests.post(url, data=data, files=files, headers=headers, timeout=120)
+            resp = requests.post(
+                url, data=data, files=files, headers=headers, timeout=120
+            )
     except Exception as e:
         return f"failed: {e}"
 
@@ -169,88 +189,326 @@ def preview(paths):
     subprocess.Popen(["firefox", *paths])
 
 
+class JobFailed(Exception):
+    """Raised by a job worker to mark the job as failed with a short message."""
+
+
+@dataclass
+class JobState:
+    label: str
+    stage: str = "queued"
+    detail: str = ""
+    started: float | None = None
+    finished: float | None = None
+    outcome: str = ""
+    ok: bool = True
+
+
+SPINNER = "⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏"
+RESET = "\033[0m"
+GREEN = "\033[32m"
+RED = "\033[31m"
+CYAN = "\033[36m"
+DIM = "\033[2m"
+
+
+def format_duration(seconds):
+    seconds = int(seconds)
+    return f"{seconds // 60}:{seconds % 60:02d}"
+
+
+class Progress:
+    """Status of a set of parallel jobs.
+
+    On a terminal, one line per job is redrawn in place a few times per
+    second. Otherwise every stage change and every finished job is printed
+    as its own line, so logs (e.g. from Docker) stay readable.
+    """
+
+    def __init__(self, action, labels):
+        self.action = action
+        self.jobs = [JobState(label) for label in labels]
+        self.live = sys.stdout.isatty()
+        self.lock = threading.Lock()
+        self.started = time.monotonic()
+        self.drawn = 0
+        self.stopped = threading.Event()
+        self.ticker = threading.Thread(target=self._tick, daemon=True)
+
+    def start(self):
+        if self.live:
+            sys.stdout.write("\033[?25l")  # hide cursor while redrawing
+            with self.lock:
+                self._draw()
+            self.ticker.start()
+        else:
+            labels = ", ".join(job.label for job in self.jobs)
+            self._print(f"{len(self.jobs)} job(s): {labels}")
+
+    def update(self, index, stage, detail=""):
+        with self.lock:
+            job = self.jobs[index]
+            if job.started is None:
+                job.started = time.monotonic()
+            changed = stage != job.stage
+            job.stage = stage
+            job.detail = detail
+            if changed and not self.live:
+                self._print(f"{job.label}: {stage}")
+
+    def finish(self, index, ok, outcome):
+        with self.lock:
+            job = self.jobs[index]
+            job.finished = time.monotonic()
+            if job.started is None:
+                job.started = job.finished
+            job.ok = ok
+            job.outcome = outcome
+            if not self.live:
+                done = sum(j.finished is not None for j in self.jobs)
+                status = outcome if ok else f"FAILED: {outcome}"
+                duration = format_duration(job.finished - job.started)
+                self._print(
+                    f"[{done}/{len(self.jobs)}] {job.label}: {status} [{duration}]"
+                )
+
+    def close(self):
+        self.stopped.set()
+        if self.ticker.is_alive():
+            self.ticker.join()
+        with self.lock:
+            if self.live:
+                self._draw()
+                sys.stdout.write("\033[?25h")
+                sys.stdout.flush()
+            else:
+                self._print(self._summary(time.monotonic()))
+
+    def _tick(self):
+        while not self.stopped.wait(0.25):
+            with self.lock:
+                self._draw()
+
+    def _print(self, message):
+        print(f"{self.action}: {message}", flush=True)
+
+    def _summary(self, now):
+        done = sum(job.finished is not None for job in self.jobs)
+        failed = sum(job.finished is not None and not job.ok for job in self.jobs)
+        summary = f"{done}/{len(self.jobs)} done"
+        if failed:
+            summary += f", {failed} failed"
+        return f"{summary} [{format_duration(now - self.started)}]"
+
+    def _draw(self):
+        lines = self._lines()
+        out = f"\033[{self.drawn}F" if self.drawn else ""
+        out += "".join(f"\033[2K{line}\n" for line in lines)
+        out += "\033[J"
+        sys.stdout.write(out)
+        sys.stdout.flush()
+        self.drawn = len(lines)
+
+    def _lines(self):
+        now = time.monotonic()
+        columns, rows = shutil.get_terminal_size()
+        # Keep the block below the terminal height, otherwise the terminal
+        # scrolls and the cursor can no longer reach the first line.
+        room = max(rows - 3, 1)
+        shown = self.jobs
+        if len(shown) > room:
+            shown = [job for job in shown if job.finished is None or not job.ok]
+        if len(shown) > room:
+            shown = shown[: room - 1]
+        width = max(len(job.label) for job in self.jobs)
+
+        lines = [f"{self.action}: {self._summary(now)}"[: columns - 1]]
+        lines += [self._job_line(job, width, now, columns) for job in shown]
+        hidden = len(self.jobs) - len(shown)
+        if hidden:
+            lines.append(f"  … {hidden} more")
+        return lines
+
+    def _job_line(self, job, width, now, columns):
+        if job.finished is not None:
+            symbol, color = ("✓", GREEN) if job.ok else ("✗", RED)
+            text = f"{job.outcome} [{format_duration(job.finished - job.started)}]"
+        elif job.started is not None:
+            symbol, color = SPINNER[int(now * 8) % len(SPINNER)], CYAN
+            text = job.stage
+            if job.detail:
+                text += f", {job.detail}"
+            text += f" [{format_duration(now - job.started)}]"
+        else:
+            symbol, color = "·", DIM
+            text = "queued"
+        line = f"{job.label:<{width}}  {text}"[: max(columns - 5, 0)]
+        if not job.ok:
+            line = f"{RED}{line}{RESET}"
+        return f"  {color}{symbol}{RESET} {line}"
+
+
 def run_parallel_jobs(action, jobs, worker, describe_job, max_workers=None):
+    # worker(job, report) runs one job. report(stage, detail="") updates the
+    # job's status line. The worker returns a short outcome text, or raises
+    # JobFailed to mark the job as failed. Any other exception is shown as a
+    # failure too, and re-raised once all jobs are done.
     if not jobs:
         return
 
-    with ThreadPoolExecutor(max_workers=max_workers or len(jobs)) as executor:
-        futures = {
-            executor.submit(worker, job): job
-            for job in jobs
-        }
-        for completed, future in enumerate(as_completed(futures), start=1):
-            outcome = future.result()
-            message = f"{action} [{completed}/{len(jobs)}]: {describe_job(futures[future])}"
-            if outcome:
-                message = f"{message} ({outcome})"
-            print_progress(message)
+    progress = Progress(action, [describe_job(job) for job in jobs])
+    errors = []
 
-    if sys.stdout.isatty():
-        print()
+    def run(index, job):
+        def report(stage, detail=""):
+            progress.update(index, stage, detail)
+
+        try:
+            outcome = worker(job, report)
+        except JobFailed as e:
+            progress.finish(index, False, str(e))
+        except Exception as e:
+            errors.append(e)
+            progress.finish(index, False, f"{type(e).__name__}: {e}")
+        else:
+            progress.finish(index, True, outcome or "done")
+
+    progress.start()
+    try:
+        with ThreadPoolExecutor(max_workers=max_workers or len(jobs)) as executor:
+            futures = [
+                executor.submit(run, index, job) for index, job in enumerate(jobs)
+            ]
+            for future in futures:
+                future.result()
+    finally:
+        progress.close()
+
+    if errors:
+        raise errors[0]
 
 
-def print_progress(message):
-    if sys.stdout.isatty():
-        print(f"\r\033[2K{message}", end="", flush=True)
-    else:
-        print(message, flush=True)
-
-
-def build_character_sheets(id, language, media):
+def build_character_sheets(id, language, media, report):
     # Build character sheets (two passes), standalone per language
-    character_sheet_jobname = f"charactersheet_{id}_{language}_{media}"
-    for run in range(2):
-        run_latex(
-            [
-                "lualatex",
-                "--interaction=nonstopmode",
-                "--output-directory=logs",
-                f"--jobname={character_sheet_jobname}",
-                "sheets/charactersheet.tex",
-                f"--identifier={id}",
-                f"--lang={language}",
-            ],
-            f"logs/{character_sheet_jobname}.lualatex-{run + 1}.log",
-        )
-    move_pdf(character_sheet_jobname)
+    jobname = f"charactersheet_{id}_{language}_{media}"
+    command = [
+        "lualatex",
+        "--interaction=nonstopmode",
+        "--output-directory=logs",
+        f"--jobname={jobname}",
+        "sheets/charactersheet.tex",
+        f"--identifier={id}",
+        f"--lang={language}",
+    ]
+    return run_latex_passes(jobname, command, 2, report)
 
 
-def build_rulebook(id, language, media):
+def build_rulebook(id, language, media, report):
     # Build main rulebook. The final pass updates the front TOC after the index
     # was generated and included in the previous pass.
     jobname = f"{id}_{language}_{media}"
-    for run in range(3):
-        run_latex(
-            [
-                "lualatex",
-                "--interaction=nonstopmode",
-                "--output-directory=logs",
-                f"--jobname={jobname}",
-                f"main-{media}.tex",
-                f"--identifier={id}",
-                f"--lang={language}",
-            ],
-            f"logs/{jobname}.lualatex-{run + 1}.log",
-        )
-        if run == 0:
+    command = [
+        "lualatex",
+        "--interaction=nonstopmode",
+        "--output-directory=logs",
+        f"--jobname={jobname}",
+        f"main-{media}.tex",
+        f"--identifier={id}",
+        f"--lang={language}",
+    ]
+
+    def after_pass(run):
+        if run == 1:
+            report("texindy")
             build_index(jobname, language)
-    move_pdf(jobname)
+
+    return run_latex_passes(jobname, command, 3, report, after_pass)
 
 
-def run_latex(command, log_path):
+def run_latex_passes(jobname, command, passes, report, after_pass=None):
+    def log_path(run):
+        return f"logs/{jobname}.lualatex-{run}.log"
+
+    # Page count of the previous build, as an estimate for the first pass.
+    total = output_page_count(log_path(passes))
+    for run in range(1, passes + 1):
+        stage = f"lualatex pass {run}/{passes}"
+        report(stage)
+
+        def on_page(page):
+            report(stage, f"page {page}/{total}" if total else f"page {page}")
+
+        run_latex(command, log_path(run), on_page)
+        total = output_page_count(log_path(run)) or total
+        if after_pass:
+            after_pass(run)
+
+    final_log = log_path(passes)
+    if not move_pdf(jobname):
+        raise JobFailed(f"no PDF written, see {final_log}")
+    errors = latex_error_count(final_log)
+    if errors:
+        raise JobFailed(f"{total} pages, {errors} LaTeX error(s), see {final_log}")
+    return f"{total} pages"
+
+
+# A page shipout shows up in the lualatex output as "[12", followed by "]",
+# "{", "<" or a line break. Counting them gives the physical page number, even
+# where the printed page numbers restart (roman front matter).
+PAGE_SHIPOUT = re.compile(r"\[\d+(?![\d.,/:])")
+
+
+def run_latex(command, log_path, on_page=None):
     with open(log_path, "w") as log_file:
-        subprocess.run(
-            command,
-            stdout=log_file,
-            stderr=subprocess.STDOUT,
-            check=False,
-        )
+        process = subprocess.Popen(command, stdout=log_file, stderr=subprocess.STDOUT)
+
+    pages = 0
+    pending = ""
+    with open(log_path, "r", errors="replace") as log_file:
+        while True:
+            try:
+                process.wait(timeout=0.5)
+                finished = True
+            except subprocess.TimeoutExpired:
+                finished = False
+            pending += log_file.read()
+            # Only scan complete lines, so a shipout is never split in two.
+            if finished:
+                complete, pending = pending, ""
+            else:
+                complete, _, pending = pending.rpartition("\n")
+            found = len(PAGE_SHIPOUT.findall(complete))
+            pages += found
+            if found and on_page:
+                on_page(pages)
+            if finished:
+                break
+
+
+def output_page_count(log_path):
+    try:
+        with open(log_path, "r", errors="replace") as f:
+            text = f.read().replace("\n", "")
+    except FileNotFoundError:
+        return None
+    match = re.search(r"Output written on .*?\((\d+) pages?", text)
+    return int(match.group(1)) if match else None
+
+
+def latex_error_count(log_path):
+    try:
+        with open(log_path, "r", errors="replace") as f:
+            return sum(line.startswith("! ") for line in f)
+    except FileNotFoundError:
+        return 0
 
 
 def move_pdf(jobname):
     pdf_path = f"logs/{jobname}.pdf"
-    if os.path.exists(pdf_path):
-        shutil.move(pdf_path, f"output/{jobname}.pdf")
+    if not os.path.exists(pdf_path):
+        return False
+    shutil.move(pdf_path, f"output/{jobname}.pdf")
+    return True
 
 
 def build_index(jobname, language):
@@ -280,9 +538,9 @@ def build_index(jobname, language):
 def update_appendix_json(debug=False):
     def get(obj, language, world):
         if debug:
-            url = f"http://localhost:8000/api/dump/{obj}?world={world}"
+            url = f"http://localhost:8000/api/dump/{obj}?world={API_WORLDS.get(world, world)}"
         else:
-            url = f"https://phasesix.org/api/dump/{obj}?world={world}"
+            url = f"https://phasesix.org/api/dump/{obj}?world={API_WORLDS.get(world, world)}"
 
         r = requests.get(
             url,
@@ -299,10 +557,10 @@ def update_appendix_json(debug=False):
         (obj, language, world)
         for obj in APPENDIX_OBJECTS
         for language in ["en", "de"]
-        for world in APPENDIX_WORLDS.get(obj, ["tirakan", "nexus", "phasesix"])
+        for world in APPENDIX_WORLDS.get(obj, ALL_WORLDS)
     ]
 
-    def update(job):
+    def update(job, report):
         obj, language, world = job
         with open(f"appendix/json/{obj}_{world}_{language}.json", "w") as f:
             f.write(get(obj, language, world))
@@ -333,6 +591,7 @@ def render_appendix():
             comment_end_string="#>",
         )
         environment.filters["markdown_to_latex"] = markdown_to_latex
+        environment.filters["fa_icon"] = fa_icon
         template = environment.get_template(template)
         return template.render(categories=data)
 
@@ -340,10 +599,10 @@ def render_appendix():
         (obj, language, world)
         for obj in APPENDIX_OBJECTS
         for language in ["en", "de"]
-        for world in APPENDIX_WORLDS.get(obj, ["tirakan", "nexus", "phasesix"])
+        for world in APPENDIX_WORLDS.get(obj, ALL_WORLDS)
     ]
 
-    def render_job(job):
+    def render_job(job, report):
         obj, language, world = job
         tex = render(f"appendix/templates/{obj}.tex", obj, language, world)
         with open(f"appendix/latex/{obj}_{world}_{language}.tex", "w") as f:
@@ -355,6 +614,16 @@ def render_appendix():
         render_job,
         lambda job: f"{job[0]} {job[2]} {job[1]}",
     )
+
+
+# Icon names from the API that fontawesome5 does not know, mapped to the fontawesome5 name.
+FA_ICON_ALIASES = {
+    "tower-broadcast": "broadcast-tower",  # Font Awesome 6 name
+}
+
+
+def fa_icon(name):
+    return FA_ICON_ALIASES.get(name, name)
 
 
 def markdown_to_latex(text):

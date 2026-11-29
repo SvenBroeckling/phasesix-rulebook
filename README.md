@@ -8,7 +8,7 @@ The documents are divided into three parts:
 * The character sheet
 * The appendix documents
 
-The rules are static LaTeX documents in the `chapters` directory. The character sheet is a separate LaTeX document in the `character-sheet` directory. The appendix documents are rendered with python jinja2 from the game data from the website `phasesix.org`.
+The rules are static LaTeX documents in the `chapters` directory. The character sheet is a separate LaTeX document in the `sheets` directory. The appendix documents are rendered with python jinja2 from the game data from the website `phasesix.org`.
 
 The rulebook documents are built with the `build` script in the root directory. To run the script and install the dependencies, `uv` is used.
 

@@ -41,13 +41,21 @@
 
 % Crop the painted frame (left bottom right top, in image pixels) so only the
 % inner texture of the world background fills the page.
+% Sternlos has its own sheet background whose frame stays visible, so the
+% sheet keeps the panels inside the frame instead of trimming it away.
 \newcommand{\sheetbackground}[1]{%
-    \includegraphics[trim=#1, clip, width=\paperwidth, height=\paperheight]{images/\wbidentifier-background}%
+    \includegraphics[trim=#1, clip, width=\paperwidth, height=\paperheight]{images/\sheetbgfile}%
 }
 % \wbif emits spaces, so pick the trim here rather than inside the picture.
 \wbif{phasesix}{\gdef\sheetbgtrim{100 140 120 90}}{}
 \wbif{nexus}{\gdef\sheetbgtrim{200 270 220 270}}{}
 \wbif{tirakan}{\gdef\sheetbgtrim{170 320 260 320}}{}
+\gdef\sheetbgfile{\wbidentifier-background}
+\wbif{sternlos}{%
+    \gdef\sheetbgtrim{70 40 70 40}%
+    \gdef\sheetbgfile{sternlos-sheet-background}%
+    \geometry{left=1.4cm, right=1.4cm, top=1.6cm, bottom=1.1cm}%
+}{}
 \AddToShipoutPictureBG{%
     \AtPageLowerLeft{%
         \expandafter\sheetbackground\expandafter{\sheetbgtrim}%
@@ -157,6 +165,61 @@
         \WriteLines<quirks>{14}
     \end{sheetpanel}
 }
+
+% \VehiclePanel{field prefix}{title}, e.g. \VehiclePanel{vehicle-1}{Vehicle}
+\newcommand{\VehiclePanel}[2]{%
+    \begin{sheetpanel}{car}{#2}
+        \vspace{3.5mm}
+        \LabelLine<#1-name>{0.46\linewidth}{\tr{Vehicle}{Fahrzeug}}\hfill
+        \LabelLine<#1-type>{0.23\linewidth}{\tr{Type}{Typ}}\hfill
+        \LabelLine<#1-drive>{0.23\linewidth}{\tr{Drive}{Antrieb}}
+        \par\vspace{3mm}
+        \BigValue<#1-handling>[12mm]{\tr{Handling}{Handling}}\hfill
+        \BigValue<#1-speed>[12mm]{\tr{Speed}{Tempo}}\hfill
+        \BigValue<#1-size>[12mm]{\tr{Size}{Größe}}\hfill
+        \BigValue<#1-sensors>[12mm]{\tr{Sensors}{Sensoren}}\hfill
+        \BigValue<#1-autopilot>[12mm]{\tr{Autopilot}{Autopilot}}\hfill
+        \BigValue<#1-seats>[12mm]{\tr{Seats}{Sitze}}\hfill
+        \BigValue<#1-cargo>[12mm]{\tr{Cargo (kg)}{Fracht (kg)}}\hfill
+        \BigValue<#1-structure>[12mm]{\tr{Structure}{Struktur}}\hfill
+        \BigValue<#1-structure-max>[12mm]{\tr{Max. structure}{Max. Struktur}}
+        \par\vspace{3mm}
+        {\scriptsize\titlefont\color{sheetmuted}\trans{protection_label}}\ \ShieldTrack<#1-protection>{12}\hfill
+        \BigValue<#1-shields>[12mm]{\tr{Shields}{Schilde}}
+        \par\vspace{2mm}
+        {\scriptsize\titlefont\color{sheetmuted}\tr{Fuel}{Treibstoff}}\hspace{2mm}%
+        \CheckItem<#1-fuel-full>{\tr{full}{voll}}\hspace{2mm}%
+        \CheckItem<#1-fuel-half>{\tr{half}{halb}}\hspace{2mm}%
+        \CheckItem<#1-fuel-reserve>{\tr{reserve}{Reserve}}\hspace{2mm}%
+        \CheckItem<#1-fuel-empty>{\tr{empty}{leer}}\hfill
+        {\scriptsize\titlefont\color{sheetmuted}\tr{Damage}{Schaden}}\ %
+        \LabelLine<#1-damage>{0.38\linewidth}{}
+        \par\medskip
+        \SheetTable<#1-mounts>{3}{0.3,0.15,0.15,0.4}{%
+            \tr{Mount / weapon}{Aufbau / Waffe},
+            \tr{Dice}{Würfel},
+            \trans{range_label},
+            \tr{Notes}{Notizen}}
+    \end{sheetpanel}
+}
+
+\newcommand{\DronesPanel}{%
+    \begin{sheetpanel}[height fill]{helicopter}{\tr{Drones}{Drohnen}}
+        \SheetTable<drones>{9}{0.22,0.09,0.09,0.09,0.1,0.13,0.09,0.09,0.1}{%
+            \tr{Drone}{Drohne},
+            \tr{Handl.}{Handl.},
+            \tr{Speed}{Tempo},
+            \tr{Size}{Größe},
+            \tr{Struct.}{Strukt.},
+            \trans{protection_label},
+            \tr{Sens.}{Sens.},
+            \tr{Autop.}{Autop.},
+            \tr{Notes}{Notizen}}
+    \end{sheetpanel}
+}
+
+% The Sternlos frame leaves less room, so the stat rows are a little tighter.
+\wbif{sternlos}{\setlength{\statrowht}{5.2mm}}{}
 
 \begin{document}
     \pagestyle{empty}
@@ -337,10 +400,15 @@
         \wbif{tirakan}{%
             \LabelLine<money>{0.3\linewidth}{Gulden}\hspace{4mm}%
             \LabelLine<currency>{0.3\linewidth}{Deut}%
-        }{%
+        }{}%
+        \wbif{sternlos}{%
+            \LabelLine<money>{0.3\linewidth}{Euro}\hspace{4mm}%
+            \LabelLine<currency>{0.3\linewidth}{Cent}%
+        }{}%
+        \wbif{phasesix,nexus}{%
             \LabelLine<money>{0.3\linewidth}{\tr{Money}{Geld}}\hspace{4mm}%
             \LabelLine<currency>{0.3\linewidth}{\tr{Currency}{Währung}}%
-        }\par\vspace{3mm}
+        }{}\par\vspace{3mm}
         \begin{minipage}[t]{0.48\linewidth}\WriteLines<items-left>{8}\end{minipage}\hfill
         \begin{minipage}[t]{0.48\linewidth}\WriteLines<items-right>{8}\end{minipage}
     \end{sheetpanel}
@@ -367,18 +435,33 @@
     % =========================================================================
     % Module pages (follow the chapters included in document-body.tex)
     % =========================================================================
-    \wbif{nexus}{}{
+    \wbif{phasesix,tirakan}{
         \newpage
         \SheetHeader{\tr{Magic \& Faith}{Magie \& Glaube}}
         \MagicPanel
         \PantheonPanel
-    }
+    }{}
 
-    \wbif{tirakan}{}{
+    \wbif{phasesix,nexus}{
         \newpage
         \SheetHeader{\tr{Body \& Mind}{Körper \& Geist}}
         \BodyModificationsPanel
         \HorrorPanel
+    }{}
+
+    \wbif{sternlos}{
+        \newpage
+        \SheetHeader{\tr{Magic \& Body}{Magie \& Körper}}
+        \MagicPanel
+        \BodyModificationsPanel
+    }{}
+
+    \wbif{tirakan}{}{
+        \newpage
+        \SheetHeader{\tr{Vehicles \& Drones}{Fahrzeuge \& Drohnen}}
+        \VehiclePanel{vehicle-1}{\tr{Vehicle}{Fahrzeug}}
+        \VehiclePanel{vehicle-2}{\tr{Vehicle}{Fahrzeug}}
+        \DronesPanel
     }
 
     \end{Form}

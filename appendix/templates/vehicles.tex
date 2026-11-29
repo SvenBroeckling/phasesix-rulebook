@@ -1,0 +1,64 @@
+\worldchapter{\trans{vehicles_title}}{appendix-vehicles}
+\label{ch:appendix-vehicles}
+
+<# One block per vehicle: description, values, mounts (with default machinery) and stations. The mountable machinery follows in vehicle_machinery.tex, in the same chapter. #>
+\begin{multicols}{2}
+
+<% for category in categories %>
+<% if category.objects %>
+
+\section{<< category.name|markdown_to_latex >>}
+
+<% if category.description %>
+<< category.description|markdown_to_latex >>
+<% endif %>
+
+<% for object in category.objects %>
+
+\subsection*{<< object.name|markdown_to_latex >>}
+
+<% if object.description %>
+\begin{pexample}
+<< object.description|markdown_to_latex >>
+\end{pexample}
+<% endif %>
+
+\begin{tabular}{@{}ll@{}}
+    \textbf{\trans{handling_label}:} & << "%+d"|format(object.handling) if object.handling else "0" >> \\
+    \textbf{\trans{speed_label}:} & << object.speed >> \\
+    \textbf{\trans{size_label}:} & << object.size >> \\
+    \textbf{\trans{structure_label}:} & << object.structure >> \\
+    \textbf{\trans{protection_label}:} & <% if object.protections %><% for protection in object.protections %><% for i in range(protection.value) %><< protection.letter >> <% endfor %><% endfor %><% else %>--<% endif %>\\
+<% if object.shields %>
+    \textbf{\trans{shields_label}:} & << object.shields >> \\
+<% endif %>
+    \textbf{\trans{sensors_label}:} & << object.sensors >> \\
+    \textbf{\trans{autopilot_label}:} & << object.autopilot >> \\
+    \textbf{\trans{seats_label}:} & << object.seats >> \\
+    \textbf{\trans{cargo_label}:} & << object.cargo >> kg \\
+    \textbf{\trans{drive_label}:} & << object.drive_label|markdown_to_latex >> \\
+    \textbf{\trans{concealment_label}:} & << object.concealment >> \\
+    \textbf{\trans{price_label}:} & << object.price >> \\
+    \textbf{\trans{rarity_label}:} & << object.rarity|markdown_to_latex >> \\
+\end{tabular}
+
+<% if object.mounts %>
+\par\smallskip\noindent\textbf{\trans{mounts_label}}\\
+<% for mount in object.mounts %>
+<< mount.name|markdown_to_latex >> (<< mount.kind_label|markdown_to_latex >>, << mount.size_label|markdown_to_latex >>)<% if mount.default_machinery %>: << mount.default_machinery|markdown_to_latex >><% endif %>\\
+<% endfor %>
+<% endif %>
+<% if object.stations %>
+\par\smallskip\noindent\textbf{\trans{stations_label}:} <% for station in object.stations %><< station.label|markdown_to_latex >><% if station.count > 1 %> (<< station.count >>)<% endif %><% if not loop.last %>, <% endif %><% endfor %>\par
+<% endif %>
+
+\wbif{phasesix}{
+    \vspace{3mm}
+    <% for ext in object.extensions %>\faIcon{<< ext.icon|fa_icon >>}\hspace{0.5em}<% endfor %>
+}{}
+
+<% endfor %>
+<% endif %>
+<% endfor %>
+
+\end{multicols}

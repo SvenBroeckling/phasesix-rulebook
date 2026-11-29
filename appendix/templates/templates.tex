@@ -18,8 +18,8 @@
 << object.rules|markdown_to_latex >>
 
 <% if object.quote %>
-\begin{pquote}{<< object.quote_author >>}
-<< object.quote >>
+\begin{pquote}{<< object.quote_author|markdown_to_latex >>}
+<< object.quote|markdown_to_latex >>
 \end{pquote}
 <% endif %>
 
@@ -34,7 +34,7 @@
 <% endif %>
 
 \wbif{phasesix}{
-    <% for ext in object.extensions %>\faIcon{<< ext.icon >>}\hspace{0.5em}<% endfor %>
+    <% for ext in object.extensions %>\faIcon{<< ext.icon|fa_icon >>}\hspace{0.5em}<% endfor %>
 }{}
 
 <% endfor %>

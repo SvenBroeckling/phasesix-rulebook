@@ -9,6 +9,9 @@ To create a character, you select character templates that reflect their life st
 \wbif{tirakan}{
 Additionally, character templates can unlock game mechanics, such as performing the actions of a priest or learning magic spells.
 }{}
+\wbif{sternlos}{
+Additionally, character templates can unlock game mechanics, such as learning the spells of a magic origin.
+}{}
 
 \section{Reputation}
 \index{Reputation}
@@ -45,7 +48,7 @@ Optional extensions include:
     \item Horror \faIcon{spider}
     \item Pantheon \faIcon{ankh}
     \item Body modifications \faIcon{syringe}
-%    \item Vehicles and drones
+    \item Vehicles and drones \faIcon{car}
 \end{itemize}
 
 The extensions and eras are listed for all templates, weapons and items, and equipment. 
@@ -91,14 +94,16 @@ All of a character's attributes, skills and other values start with a uniform ba
     \item Attributes: 1
     \item Skills: 0
     \item Innate protection: 0
-    \item Maximum wouds: 10
+    \item Maximum wounds: 10
     \wbif{nexus}{}{
     \item Arcana: 0
     \item Spell Points: 0
     }
-    \wbif{tirakan}{}{
+    \wbif{phasesix,nexus}{
     \item Maximum Stress: 10
     \item Base stress: 0
+    }{}
+    \wbif{tirakan}{}{
     \item Biostrain: 0
     }
 \end{itemize}
@@ -156,9 +161,13 @@ Once the character's stats have been determined using the templates, the charact
 
 \wbif{tirakan}{
 The starting capital is usually 2,000 Gulden.
-}{
+}{}
+\wbif{sternlos}{
+The starting capital is usually 2,000 euros.
+}{}
+\wbif{phasesix,nexus}{
 The starting capital is usually 2,000 units of the standard currency, for example, euros.
-}
+}{}
 
 This starting capital can be used to purchase equipment such as weapons, armor, and items. For more details, see the \cref{ch:equipment} chapter.
 
@@ -176,15 +185,15 @@ Any starting capital not spent on weapons, armor, and similar items becomes the 
 \section{Spells}
 \index{Spells}
 
-\wbif{tirakan}{}{
+\wbif{phasesix}{
 If the magic extension is used in the adventure or campaign, the character can also learn spells.
-}
+}{}
 
 Character templates offer \textit{spell points} and allow the character to learn spells of a certain \textit{origin}.
 
 If the character has obtained both through the choice of character templates, they can use the spell points to choose spells that they have mastered.
 
-Spells are acquired in a similar way to templates for points. Spell points are used for this purpose. Each spell has a specific cost for which it can be added to the character sheet (see \cref{ch:appendix-spells}). Only spells of origins that the character has unlocked through character templates can be selected. More details can be found in the chapter \cref{cha:chapter-magic}.
+Spells are acquired in a similar way to templates for points. Spell points are used for this purpose. Each spell has a specific cost for which it can be added to the character sheet (see \cref{ch:appendix-spells}). Only spells of origins that the character has unlocked through character templates can be selected. More details can be found in the chapter \cref{ch:magic}.
 }
 
 \wbif{tirakan}{}{
@@ -193,11 +202,15 @@ Spells are acquired in a similar way to templates for points. Spell points are u
 
 \wbif{nexus}{
 Unlike the general population, the NEXUS organisation has access to extraterrestrial body modifications. These are mechanical or electronic elements that characters can integrate into their bodies.
-}{
+}{}
+\wbif{sternlos}{
+\cref{ch:appendix-bodymodifications} can be purchased and installed for the starting capital.
+}{}
+\wbif{phasesix}{
 When playing with the \textit{Body Modifications} extension, \cref{ch:appendix-bodymodifications} can be purchased and installed for the starting capital.
-}
+}{}
 
-Body modifications can be purchased at the beginning using the starting capital. The rules for body modifications (see \cref{ch:bodymodifications}) must be taken into account here; for example, sufficient energy must be available to power them.
+Body modifications can be purchased at the beginning using the starting capital. The rules for body modifications (see \cref{ch:body_modifications}) must be taken into account here; for example, sufficient energy must be available to power them.
 
 The process of integration by a doctor is not necessary when creating a character; body modifications can simply be noted on the character sheet.
 }

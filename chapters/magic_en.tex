@@ -6,13 +6,21 @@
 
 \wbif{tirakan}{
 The magic of Tirakan is special in different ways. There is a \textbf{level} of magic in the world that affects the strength of spells. In addition, magic is always of a \textbf{origin}, and spells can cause \textbf{side effects}.
-}{
+}{}
+\wbif{sternlos}{
+Magic has been back for about thirty years. Nobody knows when or how it returned, because it happened during the Gap, whose archives are lost. Magic is rare. About one person in a thousand has a little talent, and there is about one true mage in a hundred thousand.
+
+Two traditions stand against each other. Corporate mages learn formulas at the academy of the MÜV, the Magical Inspection Association, and cast with a magic licence. Street shamans cast from feeling, from places and with spirits, and are almost never registered. Casting without a magic licence is a crime, and every spell leaves a trace that an MÜV inspector can still read days later.
+
+Magic has a \textbf{magic level} that affects the strength of spells. In addition, magic is always of an \textbf{origin}, and spells can cause \textbf{side effects}.
+}{}
+\wbif{phasesix}{
 Your campaign should contain magic? So don't get me wrong, don't confuse magic with divine work or even body modifications. Magic is a strange power, which can be represented quite differently depending on the universe.
 
-In ancient or medieval times, adding magic may make the campaign feel more like a fantasy world. In the modern era, magic may add to a cthulhuid story; in the future, it may lead to a setting like the Seattle of 2052 described in various stories.
+In ancient or medieval times, adding magic may make the campaign feel more like a fantasy world. In the modern era, magic may add to a cthulhuid story, and in the future it may lead to a world like Sternlos, set in the Europe of 2070. Magic returned there about thirty years ago, and licensed corporate mages compete with unlicensed street shamans for this rare power.
 
 The magic extension is independent of eras or other extensions. It can be added at any time to enable magic in the campaign.
-}
+}{}
 
 \section{Magic level}
 \index{Magic level}
@@ -32,9 +40,20 @@ where the magic level differs from the usual.
     \item 9th century: Magic level 1
     \item 10th century: Magic level 0
 \end{itemize}
-}{
+}{}
+\wbif{sternlos}{
+The magic level is a game value, in the world it has no number. Because magic is only just returning, it is usually low. The MÜV measures the strength of magic with stations on masts, church towers and forest edges and issues warnings in the Feed in three colours.
+\begin{itemize}
+    \item Magic level 1: corporate towers and data centres full of sensors
+    \item Magic level 2: ordinary places in towns and in the countryside, warning level green
+    \item Magic level 3: ley lines, dead zones and the Teutoburg Forest, warning level yellow
+    \item Magic level 4: places of power such as the Externsteine, warning level red
+    \item Magic level 5: places of power on special nights, such as the Externsteine at the solstice
+\end{itemize}
+}{}
+\wbif{phasesix}{
 There is a certain \textit{level of magic} in the world. This indicates the strength of the magic surrounding the characters. Usually this magic level is \textbf{3}. Special places may have a different magic level, for example a magic place by an old oak tree in an enchanted forest may have a higher magic level. It is also possible to play in a world where magic has a much higher influence.
-}
+}{}
 
 The current \textit{magic level} has an effect on the spell being cast. The spell description will usually give an indication of how the \textit{magic level} is taken into account.
 
@@ -48,21 +67,21 @@ The magic is based on two basic attributes, which characters have and which can 
 \subsection{Arcana}
 \index{Arcana}
 
-\textit{Arcana} reflects the amount of magic the character can combine and store. With \textit{Arcana}, the character casts spells and performs rituals. Templates, such as ``Arcane Tutor'' increase the maximum arcana a character can have.
+\textit{Arcana} reflects the amount of magic the character can combine and store. With \textit{Arcana}, the character casts spells and performs rituals. Templates such as ``Magically gifted'' increase the maximum arcana a character can have.
 
 \textit{Arkana} regenerates through a rest.
 
 \subsection{Spell Points}
 \index{Spell Points}
 
-\textit{Spell points} are used to learn spells. \textit{Spell points} can also be obtained by the character through templates. For example, the ``Arcane School'' template gives 10 spell points.
+\textit{Spell points} are used to learn spells. \textit{Spell points} can also be obtained by the character through templates. For example, the ``Arcane natural talent'' template gives 5 spell points.
 
 Once \textit{spell points} are spent on a spell, they are used up and cannot be used again. Unlike \textit{Arcana}, this is not a value that refreshes by resting.
 
 \section{Skills}
 \index{Skills}
 
-\wbif{tirakan}{
+\wbif{tirakan,sternlos}{
 Two special skills focus on practising and understanding magic.
 }{
 With the magic extension, each character gains two new skills that they can use to act in the magical world.
@@ -98,7 +117,7 @@ The value under \textit{Arcana} describes the cost of the spell when cast. To ca
 
 The \textit{strength} of the spell describes how effective the spell is. For newly learned spells, the strength is usually 1, but can be increased by spell templates. In addition, the strength is increased by the successes of the spell casting when the spell is cast.
 
-Each spell has a certain \textit{range}. This is the maximum distance from the caster at which a spell can be cast. This is not to be confused with a possible area where the spell will work. This is mentioned in the spell description. If the \textit{range} of a spell is 0, the spell only works at/on the caster himself.
+Each spell has a certain \textit{range}. This is the maximum distance from the caster at which a spell can be cast. This is not to be confused with a possible area where the spell will work. This is mentioned in the spell description. If the \textit{range} of a spell is 0, the spell only works at/on the caster himself. Distances in spell descriptions are often given in paces or steps, each of which corresponds to about one metre.
 
 The \textit{shape} of the spell determines the area of effect. It can be a geometric shape, such as a line or a sphere, or no specific shape. The latter is the case if the spell requires touch or works directly on the caster.
 
@@ -113,7 +132,7 @@ If a spell requires \textit{concentration}, the caster must concentrate on the s
 
 Spells in \trans{book_title} are assigned to different origins. In order to learn spells, the character must choose a character template that unlocks the corresponding origin.
 
-For instance, the Ranger template enables the character to cast shamanic spells.
+For instance, the ``Shamanism'' template enables the character to cast shamanic spells.
 
 The origins of magic are:
 \begin{itemize}
@@ -129,14 +148,15 @@ The origins of magic are:
     \item Necromancy
     \item Demonology
     \item Astral Magic
-    \item Lizard Folk Magic
+    \wbif{tirakan}{\item Lizard Folk Magic}{}
     \item Chimerology
     \item Curses
 \end{itemize}
 
 Magic academies usually devote themselves to one or more of the origins and clearly distinguish themselves from others.
-
+\wbif{tirakan}{
 Lizard magic is practiced exclusively by the lizard people and despised everywhere else.
+}{}
 
 \section{Spell templates}
 \index{Spell templates}
@@ -147,17 +167,21 @@ Spell templates change the values of a spell, and can also add effects or comple
     \begin{itemize}
         \item Powerful spell (3 spell points): The power of the spell is increased by one.
         \item Easy to Perform (5 spell points): The spell requires 1 arcana less, but at least 1 arcana.
-        \item Twin spell (5 spell points): The spell affects one additional target. The effect is applied to all targets.
+        \item Twin spell (5 spell points): The spell affects one additional target. The effect is applied to all targets, and the spell costs 1 more arcana.
         \item Long Range (2 spell points): The range of the spell is increased by 20 meters.
         \item Fast Execution (3 spell points): The spell requires one less action, but at least 1 action.
+        \item Duration of effect (3 spell points): The duration of the spell is doubled, and the spell costs 1 more arcana.
     \end{itemize}
     \item Affinity (1 spell point): The element of the spell is changed. This initially has no effect in the game mechanics, but it can turn an acid spell into a fire spell, for example.
     \item Shape (3 spell points): changes the shape of the spell, for example from a point to a sphere of certain diameter.
+    \item School (7 spell points): changes the school of the spell, for example to damage, control, transmutation or healing. In the appendix, a spell's school is listed under \textit{Type}.
 \end{itemize}
 
 Spell templates can be added to any learned spell. To do this, note on the character sheet at the spell that it contains the special template, e.g. ``Simple Healing (Powerful Spell)''.
 
-Each spell template can also be added to a spell more than once.
+The basic spell templates only change values and can be added to a spell more than once. Affinity, shape and school replace a property of the spell instead, so a spell has at most one template of each of these categories. If a new template of the same category is added, it replaces the previous one.
+
+With all its templates applied, a spell always requires at least 1 action and at least 1 arcana.
 
 \section{Forgetting spells}
 \index{Forgetting spells}
@@ -221,9 +245,15 @@ Armor of the \textbf{Heavy Armor} type increases the minimum casting roll when c
 \section{Magic artifacts}
 \index{Magic artifacts}
 
+\wbif{phasesix}{
 In addition to spells, the magic extension brings the possibility of magic items, weapons, armor or weapon modifications. In addition, artifacts can be created by the player.
+}{
+Besides spells, there are also magic items, weapons, armour and weapon modifications. In addition, artifacts can be created by the player.
+}
 
+\wbif{sternlos}{}{
 For example, a \textit{Simple Healing Potion} restores 1D3 wounds when used.
+}
 
 \subsection{Creating Artifacts}
 \index{Creating Artifacts}
@@ -275,7 +305,7 @@ When a storage explodes, it causes twice as many hits within 2D6 meters as \text
 \wbif{tirakan}{
 \section{The Aspects of Magic}\label{sec:die-aspekte-der-magie}
 
-Ever since magic has existed on Tirakan, aspects of magic have been used by the Gifted. Some of these aspects arose in the early ages and are still practiced in the centuries of play. Elementalism and Necronmancy are among the oldest aspects. Demonology arose in the Third Age, followed later by Hermeticism and wizardry.
+Ever since magic has existed on Tirakan, aspects of magic have been used by the Gifted. Some of these aspects arose in the early ages and are still practiced in the centuries of play. Elemental Magic and Necromancy are among the oldest aspects. Demonology arose in the Third Age, followed later by Hermeticism and wizardry.
 
 \subsection{Astral Magic}\label{subsec:astrale-magie}
 
@@ -285,7 +315,7 @@ Spells of this kind of magic always require elaborate preparation, but often pro
 
 \subsection{Chimerology}\label{subsec:chimarologie}
 
-Chimerology teaches the joining of living beings into new, cruel creatures. It is a discipline of magical practice entirely in its own right, which arose as an offshoot of Necrology and Elementalism in the late Fourth Age.
+Chimerology teaches the joining of living beings into new, cruel creatures. It is a discipline of magical practice entirely in its own right, which arose as an offshoot of Necrology and Elemental Magic in the late Fourth Age.
 
 Like necrologists, chimerologists are largely ostracized. Their spells are often lengthy and resemble rituals.
 

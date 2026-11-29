@@ -1,0 +1,338 @@
+\worldchapter[Foes and Encounters]{Foes and Encounters}{foes}
+\index{Foes}\index{Encounters}
+\label{ch:foes}
+
+% world-specific wording, set beforehand because \wbif adds spaces in running text
+\wbif{tirakan}{\gdef\foesoloexamples{a dragon or a giant}}{}
+\wbif{nexus}{\gdef\foesoloexamples{a shoggoth or a battle tank}}{}
+\wbif{phasesix}{\gdef\foesoloexamples{a dragon, a battle tank or a beast from the deep}}{}
+\wbif{sternlos}{\gdef\foesoloexamples{a combat walker or an armoured combine harvester}}{}
+\wbif{nexus}{\gdef\foesnpcspells{}}{\gdef\foesnpcspells{, spells}}
+
+\begin{multicols}{2}
+
+This chapter is for the GM. It explains how to read the stat blocks in the appendix (\cref{ch:appendix-foes}), how to run foes at the table and how to build an encounter that fits the group.
+
+In an adventure, the foes from the appendix provide most of the opposition. A stat block fits into one column and is enough for a fight, an interrogation or a chase. A full \textit{non-player character} with templates and a character sheet is only needed for a few figures (see \textit{\nameref{sec:foes-npc}}).
+
+\section{The stat block}
+\index{Foes!stat block}
+\label{sec:foes-stat-block}
+
+Every foe in the appendix has a block with its values. At the top are its name and, if set, its role, tier and group size. Below follow a short description, motives and tactics, the values, resistances and weaknesses, the features and finally the actions.
+
+\subsection{Values}
+\index{Foes!values}
+
+\textit{Wounds} is the number of wounds the foe can take. Once they are used up, it drops out of the fight. Whether it is dead, lies unconscious on the ground or flees is up to the GM. The \textit{Dying} condition is only needed for foes the group wants to take alive.
+
+\textit{Movement} is the distance in metres the foe covers with one action.
+
+\textit{Strength}, \textit{Dexterity} and \textit{Mind} are the dice for all rolls none of its actions cover: Strength for feats of strength and breaking free, Dexterity for initiative, dodging and climbing, Mind for perception and for resisting\wbif{nexus}{ alien powers}{ spells} and persuasion.
+
+A foe has 2 \textit{actions} per combat round, like a character, unless its block gives a different number. Actions, reactions and stealing actions with destiny dice follow the rules in \cref{ch:combat}.
+
+\wbif{phasesix,nexus}{
+\textit{Stress} shows, in the form ``1/2'', how much stress meeting the foe causes on a passed and on a failed stress test (see \cref{ch:horror}).\wbif{phasesix}{ When playing without the Horror extension, a foe's stress values and all of its effects that cause stress are ignored.}{}
+}{}
+
+\subsection{Opposed rolls}
+\index{Foes!opposed rolls}\index{Opposed roll}
+\label{subsec:foes-opposed}
+
+If an action calls for a roll on \textit{Strength}, \textit{Dexterity} or \textit{Mind}, these are the foe's own values, and it comes to an opposed roll. The foe rolls as many dice as its value, and the character rolls on the matching attribute: \textit{Strength} against Strength, \textit{Deftness} or \textit{Dodge} against Dexterity, and \textit{Willpower} against Mind. Whoever has more successes prevails, and on a tie the defender wins. The same applies when a character tries something against a foe that the foe resists with one of its values, such as holding it down or knocking it over.
+
+\subsection{Protection}
+\index{Foes!protection}\index{Protection!foes}
+\label{subsec:foes-protection}
+
+If the values list protection, such as ``N N N C'', the foe has a \textit{protection pool} like a character. It can consist of every type of protection that armour has (see \cref{ch:equipment}). The same rules apply as for characters: each unit of protection used prevents one hit, \textit{Piercing} and \textit{Force} work as usual, and the pool is full again after the fight.
+
+A foe without protection has no protection pool. Its armour, carapace or tough hide is then part of its wounds. \textit{Piercing} has no effect against it, but \textit{Force} pushes it back as usual.
+
+Only a few large foes have protection, such as a leader in heavy armour or an armoured solo. Minions, hordes and most standard foes have none. For every hit the GM decides which unit of protection to cross off, and with ten foes this noticeably slows the fight. Protection also costs points in the budget (see \textit{\nameref{subsec:foes-adjustments}}), and for an ordinary foe more wounds achieve the same with less bookkeeping. The table under \textit{\nameref{sec:foes-tiers}} shows how much protection a foe has at most.
+
+\subsection{Resistances and weaknesses}
+\index{Foes!resistances}\index{Foes!weaknesses}
+
+Resistances and weaknesses name a type of damage or an effect, such as ``Fire'', ``Cold'' or ``Steal actions''. Against a resistance, each hit of that type causes one wound less, and the foe gets no condition from that attack. For an effect such as ``Steal actions'', the effect does not work at all. Against a weakness, each hit of that type causes one wound more. A weakness like ``Cold'' can also mean that the foe slows down in the cold. If its description says so, the description applies.
+
+\subsection{Actions}
+\index{Foes!actions}
+
+Every action in the block has a number in a coloured box. It is the number of dice the foe rolls for that action, the weapon is already included. The minimum roll is 5+ as for characters, and in an attack every success is a \textit{hit}. The effect follows, for example ``Piercing 1'' or ``Bleeding 1''. An attack can be parried like any other attack, and it can be dodged where the rules in \cref{ch:combat} allow it.
+\wbif{tirakan}{}{
+If an action names the \textit{burst} attack mode, the two extra dice are already included in the number in the box.
+}
+\wbif{nexus}{}{
+Foes have no spell lists. A spellcasting foe has an action ``Cast spell: \textit{spell name}'' instead, with a number in the box like any other action. The successes of that roll are the spell's \textit{power}, the value the formulas in the spell description work with (see \cref{ch:magic}). A foe needs no arcana for it, and casting costs one action like any other action. If the foe may only cast a limited number of times, for example once per round, the action's text says so.
+}
+
+\subsection{Role and tier}
+\index{Foes!role}\index{Foes!tier}
+
+The \textit{role} says which job the foe has in an encounter (see \textit{\nameref{sec:foes-roles}}). The \textit{tier} says which group it is made for (see \textit{\nameref{sec:foes-tiers}}). For minions and hordes, the \textit{group} gives the number of creatures one entry describes.
+
+\subsection{Motives and tactics}
+\index{Foes!motives and tactics}
+
+One sentence says what the foe wants and how it fights, for example ``protects the nest, flees from fire''. From this follows whom it attacks first, when it retreats and how to get rid of it without a fight. Hardly any foe fights to the last wound. Mercenaries run when things look hopeless, a guard dog obeys its master, and whoever defends a nest will not follow the group far.
+
+\subsection{Features}
+\index{Foes!features}
+
+Features are abilities without a roll of their own, their text says what happens. There are three kinds:
+\begin{denseitemize}
+    \item \textit{Passive}: always applies and costs no action, such as ``Pack tactics'' or ``Crumbles in light''.
+    \item \textit{Action}: costs one action in the foe's own combat round, such as ``Calls for reinforcements''.
+    \item \textit{Reaction}: costs a saved action and follows the rules for reactions, such as ``Counterattack''.
+\end{denseitemize}
+
+\section{Roles}
+\index{Foes!roles}\index{Roles}
+\label{sec:foes-roles}
+
+An encounter gets more varied when the foes have different roles. Five standard foes hitting one after another make a slow fight. A leader with two ranged foes and a handful of minions gives the players something to decide.
+
+\subsection{Minion}
+\index{Roles!minion}
+
+Minions come in numbers and drop at the first wound (see \textit{\nameref{subsec:foes-minions}}). They make a gang look strong and tie up actions. Place them so they block the way to the leader or surround a character.
+
+\subsection{Horde}
+\index{Roles!horde}
+
+A horde is many creatures that count as a single foe, such as rats, wasps or an angry mob. It loses actions as it takes wounds (see \textit{\nameref{subsec:foes-swarms}}). A horde fills a space and pushes the characters to go around it or drive it off with fire.
+
+\subsection{Standard}
+\index{Roles!standard}
+
+Standard foes are the ordinary opponents, such as a guard, a robber or a wolf. They have no particular strengths or weaknesses and are the basis for the costs of all other roles.
+
+\subsection{Bruiser}
+\index{Roles!bruiser}
+
+Bruisers have many wounds and hit hard, often with \textit{Force}. They go for the best armoured character and wear down that armour. A bruiser draws the group's attention, and the foes around it should make use of exactly that.
+
+\subsection{Ranged}
+\index{Roles!ranged}
+
+Ranged foes attack from a distance and keep it. They have few wounds and look for cover. Put them behind a line of minions or on a roof, and the group has to decide whether to break through to them or take cover itself.
+
+\subsection{Skulk}
+\index{Roles!skulk}
+
+Skulks attack from ambush, pull back and strike again somewhere else. They use \textit{stealth}, darkness and terrain and prefer characters who stand alone. A skulk that flees after its first attack is often more dangerous at the table than one that stays.
+
+\subsection{Support}
+\index{Roles!support}
+
+Supports heal, strengthen their allies or hinder the characters. They are weak themselves. If the group leaves them alone, every other foe in the encounter gets stronger, and the players should notice that at the table.
+
+\subsection{Leader}
+\index{Roles!leader}
+
+Leaders direct the other foes, give them actions or call for reinforcements. When the leader falls, its people often flee or fight worse. The leader's motive is usually the motive of the whole encounter.
+
+\subsection{Solo}
+\index{Roles!solo}
+
+A solo is a foe for the whole group, such as \foesoloexamples. It has many wounds and more actions than other foes. Because destiny dice would otherwise take its round away too easily, it needs at least three actions or a resistance to ``Steal actions''. Many solos have a feature that takes effect once they have lost half their wounds, such as a frenzy or a call for reinforcements.
+
+\subsection{Social}
+\index{Roles!social}
+
+Social foes oppose the group in conversation, in an interrogation or in a negotiation, such as a tax farmer, an investigator or a con artist. They are weak in a fight. Their features say which rolls work on them and which do not, and their motive says what one has to offer them.
+
+\section{Tiers}
+\index{Foes!tiers}\index{Tiers}
+\label{sec:foes-tiers}
+
+A foe's tier shows which group it is a fair opponent for. The group's tier follows from the reputation its characters have gathered on average. There are four tiers:
+
+\begin{center}
+\small
+\begin{tabular}{@{}ccccc@{}}
+    \toprule
+    Tier & Reputation & Wounds & Dice & Protection \\
+    \midrule
+    1 & up to 50 & 6--8 & 6--7 & 4 \\
+    2 & 51--100 & 10--12 & 8--9 & 6 \\
+    3 & 101--200 & 15--18 & 10--11 & 8 \\
+    4 & 201 and more & 22--27 & 12--13 & 10 \\
+    \bottomrule
+\end{tabular}
+\end{center}
+
+Wounds and dice are guidelines for a standard foe and its main attack. Protection is the upper limit for the few foes that have any. New characters start with 20 reputation and gain 5 to 10 per session, so a group reaches tier 2 after about five to eight sessions. With each tier, wounds rise by half and the main attack gains two dice. The other roles differ from these values, as the table under \textit{\nameref{subsec:foes-costs}} shows.
+
+Most foes in the appendix are at tier 1 or 2.\wbif{nexus}{ A wolf with 7 dice for its bite is a tier 1 standard foe.}{}\wbif{sternlos}{ A security robot with 8 wounds and 7 dice for its stun gun is a tier 1 standard foe.}{}\wbif{phasesix,tirakan}{ A lizard warrior with 8 wounds and 6 dice for its spear is a tier 1 standard foe, and so is a wolf.}{}
+
+\section{Minions and hordes}
+\index{Minions}\index{Hordes}
+
+Minions and hordes have a few special rules, so the GM can run many creatures at once without counting wounds for each of them.
+
+\subsection{Minions}
+\index{Minions}
+\label{subsec:foes-minions}
+
+\begin{denseitemize}
+    \item A minion drops as soon as it takes a wound. Hits prevented by \textit{cover} or a parry do not count.
+    \item If an attack causes more wounds than needed, one more minion of the same group drops for each further wound. It must be within reach of the weapon, or for a ranged attack no more than two metres from the target.
+    \item A minion that gets a condition drops as well.
+    \item A group of minions rolls once for initiative and quick reaction and acts together. Each minion has one action unless its block says otherwise.
+    \item A destiny die steals the action of a single minion.
+\end{denseitemize}
+
+A minion that drops need not be dead. It can flee, surrender or lie dazed on the ground, whatever fits the foe and the scene.
+
+\begin{pexample}[Example]
+Five minions stand close together. A character strikes with an axe and scores three hits. The target parries one of them. The other two hits cause one wound each. The first drops the target, the second a minion next to it that is within reach of the axe.
+\end{pexample}
+
+\subsection{Hordes}
+\index{Hordes}
+\label{subsec:foes-swarms}
+
+\begin{denseitemize}
+    \item A horde is a single foe with one wounds value, one initiative and one figure on the map. It takes up as much space as fits the creatures, usually two to four metres across.
+    \item When it refreshes its actions at the start of its combat round, check its wounds. If it has lost half of its wounds or more, it only has half the actions from its block (rounded up).
+    \item Each attack of a horde hits one target within its space or right next to it.
+    \item Explosions and other attacks that hit an area cause one wound more per hit against a horde.
+    \item Knockout attack, disarming attack and coup de grâce do not work on a horde, nor do the conditions \textit{Unconscious}, \textit{Bleeding}, \textit{Shocked} and \textit{Dying}. \textit{Burning} and \textit{Poisoned} work as usual.
+    \item A horde cannot parry or dodge.
+\end{denseitemize}
+
+\wbif{phasesix,nexus}{
+A horde causes stress like a single foe. A particularly large horde can call for a stress test of its own, as described in \cref{ch:horror}.
+}{}
+
+\section{Building encounters}
+\index{Encounters}\index{Encounters!point budget}
+\label{sec:foes-encounters}
+
+An encounter is put together with a point budget. Every foe costs points according to its role, and the total should not exceed the budget.
+
+\subsection{The budget}
+\index{Encounters!budget}
+
+The budget is the number of player characters times a value for the difficulty:
+\begin{denseitemize}
+    \item easy: 1 point per character
+    \item normal: 2 points per character
+    \item hard: 3 points per character
+    \item deadly: 4 points per character
+\end{denseitemize}
+
+A normal encounter costs the group some wounds and destiny dice without anyone dying. A hard encounter puts one or two characters in danger. In a deadly encounter the group can lose, it belongs at the end of an adventure or in a scene the group can flee from.
+
+\subsection{Costs per role}
+\index{Encounters!costs}
+\label{subsec:foes-costs}
+
+The table gives the cost of each role and guideline values for a tier 1 foe. Whoever builds their own foes can use these values as a starting point.
+
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+    \toprule
+    Role & Wounds & Actions & Dice & Points \\
+    \midrule
+    Minion & (1) & 1 & 5--6 & \textonehalf \\
+    Horde & 12--15 & 3 & 5 & 3 \\
+    Standard & 6--8 & 2 & 6--7 & 2 \\
+    Bruiser & 18--20 & 2 & 8 & 4 \\
+    Ranged & 6 & 2 & 7 & 2 \\
+    Skulk & 6 & 2 & 7 & 2 \\
+    Support & 6--8 & 2 & 5 & 2 \\
+    Leader & 10 & 2 & 7 & 3 \\
+    Solo & 30 & 3--4 & 9 & 6 \\
+    Social & 6 & 2 & 4 & 1 \\
+    \bottomrule
+\end{tabular}
+\end{center}
+
+Two minions together cost one point.
+
+\subsection{Tier and adjustments}
+\index{Encounters!adjustments}
+\label{subsec:foes-adjustments}
+
+The costs apply to foes at the group's tier. A foe one tier above costs one and a half times as much (rounded up), one tier below costs half. Foes two tiers below the group are best run as minions, foes two tiers above should only be used if the group can flee or solve the fight another way.
+
+The GM should also adjust:
+\begin{denseitemize}
+    \item If the foes have set an ambush or have strong cover, the encounter is one step harder than the budget says.
+    \item If the group has already had a hard fight since the last rest, it lacks wounds and destiny dice. A normal encounter then plays like a hard one.
+    \item A foe with protection costs half a point more for every four units of protection or part thereof.
+    \item A support that strengthens more than two allies at once costs one point more.
+    \item More foes than characters mean more actions on the other side. With twice as many foes as characters, not counting minions, subtract one point per character.
+\end{denseitemize}
+
+\wbif{nexus}{
+\begin{pexample}[Example]
+Four tier 1 agents come across a swarm of the Ember Brood of Io in a factory hall. The GM plans a normal encounter, so the budget is 4 × 2 = 8 points.
+
+The Brain is the heart of the swarm and a support (2 points). The Medusa with 18 wounds, 2 actions and its fire beam is a bruiser (4 points). Four Nok are fragile scouts and join as minions (2 points). Together that makes 8 points.
+
+The Brain's aura gives all alien creatures in it two more dice. Since it strengthens more than two allies, it costs one point more after the adjustments, and the GM drops two Nok to make up for it. That leaves the Brain (3), the Medusa (4) and two Nok (1). Motives and tactics: the Nok circle above the hall and shoot at anything that comes close, the Medusa stays with the Brain and protects it. If the Brain falls, the Nok flee.
+\end{pexample}
+}{}
+
+\wbif{tirakan}{
+\begin{pexample}[Example]
+Four tier 1 characters are to hold a village at the edge of the steppe against a troop of lizards. It is the climax of the evening, so the GM plans a hard encounter with 4 × 3 = 12 points.
+
+A lizard priest leads the troop and directs the Matach, it is the leader (3 points). The Matach is a bruiser (4 points), a lizard warrior a standard foe (2 points). Six members of the lizard pack, with 5 dice each for claws and teeth, come over the palisade as minions (3 points). Together that makes 12 points.
+
+Motives and tactics: the priest stays behind its people and sends the Matach after the strongest fighter. If the priest falls, the Matach attacks whatever comes in front of its maw, the pack included. If the characters attack at night, the lizards can hardly move in the cold, and the encounter is one step easier.
+\end{pexample}
+}{}
+
+\wbif{phasesix}{
+\begin{pexample}[Example]
+Three tier 1 characters want to get a witness out of a gang's backyard. The GM plans a normal encounter with 3 × 2 = 6 points.
+
+The gang leader is a leader (3 points), and six henchmen are minions (3 points). Together that makes 6 points. If the GM also puts a hunter on the roof as a ranged foe (2 points), the encounter becomes a hard one with 8 points.
+
+Motives and tactics: the gang leader does not want to lose the witness, but does not want to lose people either. The henchmen fight as long as the leader stands and run when the leader falls or half of them are down. With a good offer, the leader might be willing to talk, and the encounter turns into a negotiation.
+\end{pexample}
+}{}
+
+\wbif{sternlos}{
+\begin{pexample}[Example]
+Three tier 1 runners break into an Immerda warehouse at night. The GM plans a normal encounter with 3 × 2 = 6 points.
+
+The incident commander of corporate security is a leader (3 points), and six security drones are minions (3 points). Together that makes 6 points. If the GM also puts a watchdog ICE on the warehouse network as a standard foe (2 points), it becomes a hard encounter with 8 points, and the group's hacker has something to do.
+
+Motives and tactics: the incident commander is to hold the warehouse until reinforcements arrive and sends the drones ahead. The drones follow his markings. If he falls, they return to their charging station.
+\end{pexample}
+}{}
+
+\wbif{tirakan}{}{
+\section{Programs and ICE}
+\index{Foes!programs}\index{ICE}\index{Programs}
+\label{sec:foes-programs}
+
+Networks, buildings and devices are protected by defence programs, \textit{ICE} for short. They belong to the foe type \textit{program} and appear in the same scene as the other foes. In augmented reality they look like glowing figures among the guards.
+
+The normal combat rules apply to ICE with two exceptions. Weapons do not hit ICE, and only someone connected to the network through a datajack or a similar device can attack it.\wbif{sternlos}{ The roll uses the knowledge \textit{Hacking} (see \cref{subsec:hacking}).}{} In return, ICE does not attack bodies but drones, networked body modifications and the nerves of those connected to it. If it hits someone with networked body modifications, it can switch off one of them until the next \textit{rest} instead of inflicting a wound (see \cref{subsec:networked-modifications}).
+}
+
+\section{Foes instead of non-player characters}
+\index{Foes!and non-player characters}\index{Non-player characters}
+\label{sec:foes-npc}
+
+For most opponents in a scene, a foe from the appendix is enough. A scene can simply say ``six legionaries and a centurion'' without the GM creating seven character sheets. Even someone who only talks to the group, such as a guard at the gate or a suspicious innkeeper, is quickly described as a social foe.
+
+A full non-player character is worth it if
+\begin{denseitemize}
+    \item the figure appears in many scenes and changes with the story, such as the antagonist of a whole campaign,
+    \item it has templates\foesnpcspells{} or equipment the group should know exactly or take as loot,
+    \item it might join the group and travel with it,
+    \item it needs many skills a stat block does not cover.
+\end{denseitemize}
+
+A foe can still become a non-player character later. If the gang leader survives and shows up in three more adventures, give it a character sheet.
+\end{multicols}

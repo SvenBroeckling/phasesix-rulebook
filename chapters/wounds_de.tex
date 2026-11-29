@@ -40,7 +40,7 @@ Ein Charakter der weder volle Herzen noch Boosts hat, wird ohnmächtig und gilt 
 \section{Heilung}
 \index{Heilung}
 
-Es gibt unterschiedliche Arten der Heilung. Charaktere können durch Anwendung von \textit{Erster Hilfe}, durch einen Zauber oder durch besondere Gegenstände mögliche Wunden zurückerhalten. \textit{Erste Hilfe} heilt, wenn es mit passenden Utensilien wie Bandagen ausgeführt wird, die Hälfte der Erfolge des Wurfes (aufgerundet).
+Es gibt unterschiedliche Arten der Heilung. Charaktere können durch Anwendung von \textit{Erster Hilfe}\wbif{nexus}{}{, durch einen Zauber} oder durch besondere Gegenstände mögliche Wunden zurückerhalten. \textit{Erste Hilfe} heilt, wenn es mit passenden Utensilien wie Bandagen ausgeführt wird, die Hälfte der Erfolge des Wurfes (aufgerundet).
 
 \section{Die Rast}
 \index{Rast}
@@ -53,19 +53,24 @@ Alle \textit{Bonuswürfel}, \textit{Schicksalswürfel} und \textit{Wiederholungs
 
 Boost verfällt bei der Rast, alle vorhandenen Boosts werden bei der Rast entfernt.
 
-\wbif{tirakan}{
+\wbif{tirakan,sternlos}{
 Der Charakter wirft zudem auf die Summe der Werte \textit{Charme}, \textit{Gewissenhaftigkeit} und \textit{Willenskraft}. Für jeden Erfolg wird ein \textit{Arkana} wiederhergestellt.
-}{
+}{}
+\wbif{phasesix}{
 Wird die Magie Erweiterung verwendet, wirft der Charakter auf die Summe der Werte \textit{Charme}, \textit{Gewissenhaftigkeit} und \textit{Willenskraft}. Für jeden Erfolg wird ein \textit{Arkana} wiederhergestellt.
-}
+}{}
 
-\wbif{tirakan}{}{
+\wbif{phasesix,nexus}{
+\wbif{phasesix}{
 Wenn die Horrorerweiterung verwendet wird, kann Stress abgebaut und mögliches Grauen aufgelöst werden.
+}{
+Zudem kann Stress abgebaut und mögliches Grauen aufgelöst werden.
+}
 
 Der Stresslevel des Charakters wird dabei auf das Minimum, also entweder 0 oder den Basisstress, gesetzt.
 
 Ist der Charakter \textit{Von Grauen erfasst}, wird dieser Zustand aufgelöst. Hierzu wird ein Stresstest geworfen. Gelingt der Wurf, wird der Zustand aufgehoben. Misslingt der Wurf, wird der Basisstress des Charakters um eins erhöht und der Charakter erhält eine Eigenart. In jedem Fall wird der aktuelle Stress reduziert.
-}
+}{}
 
 \section{Zustände}
 \index{Zustände}
@@ -123,6 +128,20 @@ Dieser Zustand endet, wenn der Charakter verbunden wurde (z.B. durch \textit{Ers
 Der Mindestwurf des Charakters ist für alle Würfe um den Wert dieses Zustands erhöht.
 
 Zu Beginn jeder Runde kann der Charakter auf seine \textit{Resistenz} werfen. Er kann den Wert des Zustands um die Anzahl der Erfolge verringern. Erreicht der Zustand dabei einen Wert von 0, so wird er entfernt.
+
+\subsection{Desorientiert}
+\index{Zustand!Desorientiert}\index{Desorientiert}
+
+Der Mindestwurf des Charakters ist für alle Würfe auf \textit{Wahrnehmung} und \textit{Orientierung} und für alle Angriffe mit Schuss- und Wurfwaffen um den Wert dieses Zustands erhöht.
+
+Zu Beginn jeder Runde kann der Charakter auf seine \textit{Willenskraft} werfen. Er kann den Wert des Zustands um die Anzahl der Erfolge verringern. Erreicht der Zustand dabei einen Wert von 0, so wird er entfernt.
+
+\subsection{Gelähmt}
+\index{Zustand!Gelähmt}\index{Gelähmt}
+
+Zu Beginn jeder Runde kann der Charakter auf seine \textit{Resistenz} werfen. Er kann den Wert des Zustands um die Anzahl der Erfolge verringern. Erreicht der Zustand dabei einen Wert von 0, so wird er entfernt.
+
+Danach verliert der Charakter so viele \textit{Aktionen} dieser Runde, wie der Wert des Zustands noch beträgt.
 
 \subsection{In der Hocke}
 \index{Zustand!In der Hocke}\index{In der Hocke}
