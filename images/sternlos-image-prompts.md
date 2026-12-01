@@ -1,18 +1,18 @@
 # Image prompts: Sternlos
 
-The world book `sternlos` (Europe in 2070, formerly "Projekt 2070") needs a title image, a page background and one full-page image per chapter. This file records how they were made, so any of them can be rendered again in the same look. The title and the 22 chapter images were rendered with FLUX; the page background was derived from the character sheet background (see "Page background" below). The world's image style is the one on PhaseSix (`/worlds/projekt-2070/image-prompt.md`, local copy `~/Nextcloud/RPG/PhaseSix/projekt-2070/prompt.md`). The notes below only add what the rulebook needs on top of it.
+The world book `sternlos` (Europe in 2070, formerly "Projekt 2070") needs a title image, a page background and one full-page image per chapter. This file records how they were made, so any of them can be rendered again in the same look. The title and the 22 chapter images were rendered with FLUX; the page background was derived from the character sheet background (see "Page background" below). The world's image style is the one on PhaseSix (`/worlds/projekt-2070/image-prompt.md`, local copy in `~/Nextcloud/RPG/PhaseSix/Sternlos/sternlos.md`, section "Bildstil"). The notes below only add what the rulebook needs on top of it.
 
 ## Model and settings
 
-- FLUX.3 klein (distilled, int8) through ComfyUI on gerion, `http://gerion:8188`, workflow `flux3_klein_t2i` (local copy `~/Nextcloud/RPG/PhaseSix/projekt-2070/werkzeuge/flux3_workflow.json`).
+- FLUX.3 klein (distilled, int8) through ComfyUI on gerion, `http://gerion:8188`, workflow `flux3_klein_t2i` (local copy `~/Nextcloud/RPG/PhaseSix/werkzeuge/flux3_workflow.json`).
 - 16 steps, cfg 1, sampler `euler`, scheduler `simple`, denoise 1, empty negative prompt.
-- Tooling: `werkzeuge/render.py <jobs.json> <ids.json>` queues jobs and builds the prompt from head, subject and tail. `werkzeuge/render_frei.py` takes a complete prompt without head and tail. `werkzeuge/fetch.py <ids.json> <dir>` waits for the queue, downloads the PNGs and makes contact sheets. Run them from `~/Nextcloud/RPG/PhaseSix/projekt-2070`. A job is `{"name": [width, height, [seeds], "subject"]}`.
+- Tooling: `werkzeuge/render.py <jobs.json> <ids.json>` queues jobs and builds the prompt from head, subject and tail. `werkzeuge/render_frei.py` takes a complete prompt without head and tail. `werkzeuge/fetch.py <ids.json> <dir>` waits for the queue, downloads the PNGs and makes contact sheets. They live in `~/Nextcloud/RPG/PhaseSix/werkzeuge/` and load the workflow and the head and tail from their own folder, so they run from any directory; `render.py` takes another head and tail file as an optional third argument. A job is `{"name": [width, height, [seeds], "subject"]}`.
 - Seeds: every image is rendered with two seeds per attempt (the title with three), and the better one is kept. Chapter images started at seed 7100 (two per key, in the order of the list below), the title at 7070. Re-renders use new seeds from 7300 upward. The seed used is noted with each subject, so the same image can be reproduced exactly.
 - Render time on gerion: 94 renders in about 28 minutes of GPU time, 17.5 seconds per image on average (1056x1424; the 1312x1760 title takes a little longer).
 
 ## How a prompt is assembled
 
-A prompt is the fixed head, one subject line and the fixed tail, joined with spaces (`werkzeuge/kopf_schwanz.json`, keys `HEAD` and `TAIL`). Head and tail are used verbatim:
+A prompt is the fixed head, one subject line and the fixed tail, joined with spaces (`~/Nextcloud/RPG/PhaseSix/werkzeuge/kopf_schwanz_sternlos.json`, keys `HEAD` and `TAIL`). Head and tail are used verbatim:
 
 Head:
 
@@ -64,15 +64,15 @@ Check: every final image was looked at in full size. An image is rejected when i
 
 The existing pictures of the world were checked first:
 
-- `~/Nextcloud/RPG/PhaseSix/projekt-2070/bilder/projekt2070_logo.png` (500x500, no lettering): too small and too flat for a full page. It can serve as a small emblem later, it is not used here.
-- `~/Nextcloud/RPG/PhaseSix/projekt-2070/bilder/epoche_runner_v2.png` (1536x864): landscape. A portrait crop at 0.743 keeps less than half the width and cuts the group of runners apart. Its look (runners in an old town street, the recruitment billboard) is carried over into the introduction and title subjects instead.
-- `bilder/*/final/` (foes, vehicles, items, weapons, riot gear): almost all are landscape (1152x864, 1152x768) or square, so a portrait crop would lose the subject and need strong upscaling. The few portrait foes (864x1152: Werber, Prüfer, Nullpunkt-Führerin, Hausgeist im Schutzmodus) are NPC portraits and do not work as chapter openers. Their motifs (wireframe ICE, order service, awakened rats, the Funklochgeist) went into the foes subjects.
+- `~/Nextcloud/RPG/PhaseSix/Sternlos/Bilder/projekt2070_logo.png` (500x500, no lettering): too small and too flat for a full page. It can serve as a small emblem later, it is not used here.
+- `~/Nextcloud/RPG/PhaseSix/Sternlos/Bilder/epoche_runner_v2.png` (1536x864): landscape. A portrait crop at 0.743 keeps less than half the width and cuts the group of runners apart. Its look (runners in an old town street, the recruitment billboard) is carried over into the introduction and title subjects instead.
+- `~/Nextcloud/RPG/PhaseSix/Sternlos/Bilder/*/final/` (foes, items, riot gear) and `~/Nextcloud/RPG/PhaseSix/Grundspiel/Bilder/fahrzeuge/final/` and `waffen/final/` (vehicles, weapons): almost all are landscape (1152x864, 1152x768) or square, so a portrait crop would lose the subject and need strong upscaling. The few portrait foes (864x1152: Werber, Prüfer, Nullpunkt-Führerin, Hausgeist im Schutzmodus) are NPC portraits and do not work as chapter openers. Their motifs (wireframe ICE, order service, awakened rats, the Funklochgeist) went into the foes subjects.
 
 The title and all 22 chapter images were therefore rendered fresh in portrait format.
 
 ## Page background
 
-`images/sternlos-background.png` is not a FLUX render of its own. It is derived from the character sheet background `images/sternlos-sheet-background.png` (1400x2100, from the session projekt-2070-02; original `~/Nextcloud/RPG/PhaseSix/projekt-2070/bilder/marke/final/`): dark metal frame, teal and magenta neon, five gold stars at the top, frosted glass in the middle. The sheet version has a cathedral and tower silhouettes in the bottom corners. Body text runs over those corners in the book, so they are removed:
+`images/sternlos-background.png` is not a FLUX render of its own. It is derived from the character sheet background `images/sternlos-sheet-background.png` (1400x2100, from the session projekt-2070-02; original `~/Nextcloud/RPG/PhaseSix/Sternlos/Bilder/marke/final/`): dark metal frame, teal and magenta neon, five gold stars at the top, frosted glass in the middle. The sheet version has a cathedral and tower silhouettes in the bottom corners. Body text runs over those corners in the book, so they are removed:
 
 1. The inner frame is close to mirror-symmetric top to bottom: the teal edge lies at rows 133 to 168 at the top and 1961 to 2000 at the bottom, so row `y` mirrors to row `2133 - y`.
 2. Rows 1420 to 2026 of the inner area (columns 82 to 1321, so the outer frame with its magenta neons stays as it is) are replaced by the mirrored top rows. Rows 1250 to 1420 blend smoothly from the original into the mirror; the left and right mask edges are feathered over 12 px. That brings back the teal lines and inner corners the silhouettes had covered, with the same frosted texture.
