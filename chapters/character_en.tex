@@ -150,6 +150,57 @@ In combat, a character acts with \textit{actions}. Every activity, such as an at
 \wbif{phasesix}{Attitude and grace only exist with the Pantheon extension. }{}\textit{Attitude} shows whether a character tends towards good or evil. It ranges from 0 (wholly evil) to 100 (wholly good), and every character starts at 50. \textit{Grace} is the balance between a priest's services and the favours of their deity. It starts at 0 and can become positive or negative (see \cref{ch:pantheon}).
 }{}
 
+\wbif{sternlos}{
+\section{Civic Score}
+\index{Civic Score}\index{Stars}
+\label{sec:civic-score}
+
+Every character has a \textit{Civic Score} between 0 and 100 (for the world, see \cref{subsec:sternlos-civic-score}). In the Net, everyone sees their \textit{stars}, one star for every twenty points or part thereof. With 0 points, the character is \textit{unrated} and has no star.
+
+\begin{center}
+\begin{tabular}{@{}lc@{}}
+    \toprule
+    \textbf{Civic Score} & \textbf{Stars}\\
+    \midrule
+    0 & unrated\\
+    1--20 & 1\\
+    21--40 & 2\\
+    41--60 & 3\\
+    61--80 & 4\\
+    81--100 & 5\\
+    \bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Starting score}
+\index{Civic Score!Starting score}
+\label{subsec:civic-score-start}
+
+The citizenship template sets the starting score. ``Basic Citizen'' starts with 40 points, which is two stars, ``Plus Citizen'' with 65 and four stars, ``Premium Citizen'' with 90 and five stars. Taking one of these templates is not required. A character who takes ``Unrated'' or no citizenship template at all starts with 0 and is unrated.
+
+\subsection{What stars open}
+\index{Civic Score!Access}
+\label{subsec:civic-score-access}
+
+Without a Civic Score, no security gate and no platform will open. Anyone with a score may ride the train, but only those with at least three stars get a seat in the trains of Pünktlich AG. Everyone else stands. Outside some clubs, bouncers only let in guests with four or five stars. Plus citizenship requires 60 points and Premium 85. A character who drops below the limit of their tier is downgraded at once.
+
+\subsection{Social checks}
+\index{Civic Score!Social checks}
+\label{subsec:civic-score-social}
+
+In social checks against a rated person, such as \textit{Persuasion} or \textit{Deception}, the difference in stars counts. The GM decides which checks are social. For each star the character has above their counterpart, one die is added, and for each star below, one die is removed, at most 2 either way. An unrated character counts as having 0 stars. If the counterpart is unrated, the Civic Score has no effect. In combat it never has any effect.
+
+\subsection{Gaining and losing}
+\index{Civic Score!Changing}
+\label{subsec:civic-score-change}
+
+The Civic Score changes with what happens in the story. The GM raises or lowers it when a character does what counts in the Union (see \cref{subsec:sternlos-civic-score}). Bills paid on time and good ratings raise it, while debt, complaints and keeping company with runners lower it. If it falls to 0, the character is unrated.
+
+\begin{pexample}[Example]
+Jamie has a Civic Score of 40 and thus two stars. He wants to talk a doorkeeper with four stars into letting him into an office building in Bielefeld-Mitte, and rolls \textit{Persuasion}. The difference is two stars, so he rolls two dice fewer. If the doorkeeper had five stars, it would still be two dice fewer, since no more than two count. If Jamie asks an unrated person for directions, on the other hand, the stars play no part.
+\end{pexample}
+}{}
+
 \section{Additional dice}
 \index{Additional dice}
 

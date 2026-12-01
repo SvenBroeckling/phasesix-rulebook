@@ -110,8 +110,14 @@
 }
 
 % Page header: the section heading plate, book title left, page name right.
-\newcommand{\SheetHeader}[1]{%
-    {\titlefont\Large\hd@section{\trans{book_title}\hfill{\large #1}}\par}%
+% \SheetHeader[extra]{page name} puts extra between the two, centred in the
+% free space and kept out of the uppercasing of the HUD headings.
+\NewDocumentCommand{\SheetHeader}{O{} m}{%
+    {\titlefont\Large
+        \ifstrempty{#1}%
+            {\hd@section{\trans{book_title}\hfill{\large #2}}}%
+            {\hd@section{\trans{book_title}\hfill\NoCaseChange{#1}\hfill{\large #2}}}%
+    \par}%
     \vspace{\sheetgap}%
 }
 \makeatother
@@ -226,6 +232,24 @@
             \draw[sheetaccent!80!black, fill=white, line width=0.5pt, rounded corners=0.8pt]
                 (\i*8.2-3.4,-3.4) rectangle (\i*8.2+3.4,3.4);
             \node[font=\tiny\titlefont, text=sheetline] at (\i*8.2,0) {\i};
+        }
+    \end{tikzpicture}%
+}
+
+% Civic Score (Sternlos only), drawn on the dark page header: a box for the
+% score (0 to 100) and five outlined stars. Each star carries a check field
+% that shows a filled star when checked. Fields: civic-score and
+% civic-star-1 ... civic-star-5.
+\newcommand{\CivicScore}{%
+    {\normalsize\MakeUppercase{\tr{Civic Score}{Bürgerwert}}}\hspace{2.5mm}%
+    \begin{tikzpicture}[baseline=0pt, x=1mm, y=1mm]
+        \draw[headingaccent, line width=0.6pt] (0,-1.2) rectangle (10,4.2);
+        \SheetFieldNode[align=1, charsize=10pt, color=white]{civic-score}{10mm}{5.4mm}{0,-1.2}
+        \foreach \i in {1,...,5} {
+            \node[inner sep=0pt, text=headingaccent] at (9+\i*6.2,0.4) {\Large\faIcon[regular]{star}};
+            \node[inner sep=0pt] at (9+\i*6.2,0.4) {\CheckBox[name=civic-star-\i, width=5mm, height=5mm,
+                charsize=15pt, color=headingaccent, checkboxsymbol=\ding{72},
+                borderwidth=0, bordercolor={}, backgroundcolor={}]{}};
         }
     \end{tikzpicture}%
 }

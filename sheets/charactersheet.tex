@@ -270,7 +270,10 @@
     % =========================================================================
     % Page 1: Character
     % =========================================================================
-    \SheetHeader{\tr{Character Sheet}{Charakterbogen}}
+    % Sternlos shows the Civic Score in the page header.
+    \wbif{sternlos}%
+        {\SheetHeader[\CivicScore]{\tr{Character Sheet}{Charakterbogen}}}%
+        {\SheetHeader{\tr{Character Sheet}{Charakterbogen}}}%
 
     \begin{tcbraster}[sheetrow, raster columns=4]
         \begin{sheetpanel}{image}{\tr{Portrait}{Porträt}}\end{sheetpanel}
