@@ -200,7 +200,7 @@ Die Antworten mit Fundstellen im Code stehen in `~/projects/programming/python/p
 
 Abgehakt heißt: Kapitel bzw. Daten sind geändert, der Build steht noch aus. Teile, die auf der Seite noch fehlen oder noch nicht deployt sind, stehen beim Punkt.
 
-Jeweils mit der Arbeit, die daraus folgt. Kapitel und Templates mache ich hier, Daten gehen an projekt-2070, Code und Erklärtexte der Seite an phasesix-orchestrator.
+Jeweils mit der Arbeit, die daraus folgt. Kapitel und Templates mache ich hier, Daten gehen an phasesix-coordinator, der sie an phasesix-data weitergibt, Code und Erklärtexte der Seite an phasesix-orchestrator.
 
 - [x] Ravenkind wird gelöscht (projekt-2070, geht nur im Admin, Sven bestätigt in der Session projekt-2070)
 - [x] Maximaler Stress gilt je Abstammung. Die Abstammungen von phasesix.org fehlen im Buch noch ganz, dafür einen Weg finden: Export der Lineage-Grundwerte (phasesix-orchestrator) und eine Darstellung im Anhang oder im Erschaffungskapitel (hier). create und horror sagen dann "laut Abstammung"
