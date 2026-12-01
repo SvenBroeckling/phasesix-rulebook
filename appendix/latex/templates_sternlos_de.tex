@@ -69,7 +69,7 @@ Mama hat für die Augen extra bezahlt. Die Lizenz für Geduld war ihr zu teuer.
 
 \subsection*{Android \hfill \small{0 \trans{reputation_label}}}
 
-Du bist eine künstliche Person, meist aus der Baureihe Hausgeist von Immerda. Du isst nicht, atmest nicht und gehst zur Rast in den Standby. Gifte und Krankheiten wirken nicht auf dich. Wunden werden mit einer Probe auf Mechanik statt Erster Hilfe versorgt. Zaubern kannst du nicht. Geht etwas schief, rechnest du nach und versuchst es noch einmal, daher hast du zwei Wiederholungswürfe. Über deinem Kopf zeigt die erweiterte Realität statt Sternen deine Seriennummer.
+Du bist eine künstliche Person, meist aus der Baureihe Hausgeist von Immerda. Du isst nicht, atmest nicht und gehst zur Rast in den Standby. Gifte und Krankheiten wirken nicht auf dich. Wunden werden mit einer Probe auf Mechanik statt Erster Hilfe versorgt. Zaubern kannst du nicht. Geht etwas schief, rechnest du nach und versuchst es noch einmal, daher hast du zwei Wiederholungswürfe. Über deinem Kopf zeigt die erweiterte Realität statt Sternen deine Seriennummer. Du hast keinen Bürgerwert und wählst keine Schablone der Bürgerschaft.
 
 \begin{pquote}{Anton, Hausgeist 7}
 Ich habe das Update elfmal verschoben. Ich wollte wissen, wie der Traum ausgeht.
@@ -5807,12 +5807,15 @@ Man gewöhnt sich an alles. Nur nicht an das Jucken, wo nichts mehr ist.
 
 \subsection*{Bürger Basis \hfill \small{0 \trans{reputation_label}}}
 
-Du bist Bürger der Stufe Basis wie die meisten Menschen in OWL. Du wohnst im Wohnturm, wartest auf Termine beim Amt und siehst das Netz mit voller Werbung, in der dich jede Hauswand und jeder Kühlschrank mit Namen anspricht. Die Stufe bringt dir keinen Vorteil und keinen Nachteil, sie ist der Normalfall.
+Du bist Bürger der Stufe Basis wie die meisten Menschen in OWL und beginnst mit einem Bürgerwert von 40, also zwei Sternen. Du wohnst im Wohnturm, wartest auf Termine beim Amt und siehst das Netz mit voller Werbung, in der dich jede Hauswand und jeder Kühlschrank mit Namen anspricht. In der Bahn stehst du, und was die Sterne bei sozialen Proben bewirken, regelt der Abschnitt Bürgerwert im Regelbuch. Basis ist der Normalfall.
 
 \begin{pquote}{Eine Basis-Bürgerin aus einem Wohnturm in Sieker}
 Meine Wand weiß, dass ich Geburtstag habe. Sie hat mir drei Torten angeboten, mit Ratenzahlung.
 \end{pquote}
 
+\begin{tabular}{@{}ll@{}}
+\textbf{Bürgerwert} & 40\\
+\end{tabular}
 
 
 \wbif{phasesix}{
@@ -5820,9 +5823,9 @@ Meine Wand weiß, dass ich Geburtstag habe. Sie hat mir drei Torten angeboten, m
 
 \subsection*{Bürger Plus \hfill \small{1 \trans{reputation_label}}}
 
-Dein Bürgerwert reicht für Plus, und du zahlst die Jahresgebühr. Du siehst das Netz ohne Werbung, bis auf Hinweise der Union und ausgewählte Partnerangebote. Du bekommst schnellere Termine und kennst Leute in den Plus-Vierteln, die dir einen Gefallen schulden (+1 Kontakt).
+Dein Bürgerwert reicht für Plus, und du zahlst die Jahresgebühr. Du beginnst mit einem Bürgerwert von 65, also vier Sternen, Plus setzt 60 Punkte voraus. Du siehst das Netz ohne Werbung, bis auf Hinweise der Union und ausgewählte Partnerangebote. Du bekommst schnellere Termine, sitzt in der Bahn, kommst in die besseren Clubs und kennst Leute in den Plus-Vierteln, die dir einen Gefallen schulden (+1 Kontakt).
 
-Dafür hast du etwas zu verlieren. Die Vorsorge AG und WeKnow sehen bei Plus-Bürgern genau hin. Wirst du bei etwas gesehen, das nicht zu deiner Stufe passt, etwa bei einer Schlägerei oder mit Runnern in einer Bar, kostet dich das Sterne, und die Spielleitung kann dich auf Basis herabstufen. Die Jahresgebühr für Plus zahlst du dann bis zum Jahresende weiter.
+Dafür hast du etwas zu verlieren. Die Vorsorge AG und WeKnow sehen bei Plus-Bürgern genau hin. Wirst du bei etwas gesehen, das nicht zu deiner Stufe passt, etwa bei einer Schlägerei oder mit Runnern in einer Bar, sinkt dein Bürgerwert. Fällt er unter 60, wirst du sofort auf Basis herabgestuft, und die Jahresgebühr für Plus zahlst du bis zum Jahresende weiter.
 
 \begin{pquote}{Ein Plus-Bürger aus Bielefeld-Mitte}
 Seit ich Plus habe, sehe ich die Fassaden am Jahnplatz zum ersten Mal. Sie sind grau.
@@ -5830,6 +5833,7 @@ Seit ich Plus habe, sehe ich die Fassaden am Jahnplatz zum ersten Mal. Sie sind 
 
 \begin{tabular}{@{}ll@{}}
 \textbf{Kontakte} & +1\\
+    \textbf{Bürgerwert} & 65\\
 \end{tabular}
 
 
@@ -5838,9 +5842,9 @@ Seit ich Plus habe, sehe ich die Fassaden am Jahnplatz zum ersten Mal. Sie sind 
 
 \subsection*{Bürger Premium \hfill \small{2 \trans{reputation_label}}}
 
-Du gehörst zu den wenigen Premium-Bürgern in OWL. Du wohnst hinter eigenen Schleusen, an denen niemand den Ausweis zeigen muss, lässt dich in privaten Kliniken behandeln und kennst Leute in Vorständen und Ämtern (+1 Kontakt). Wenn du mit einer Behörde, dem Ordnungsdienst oder einem Konzern verhandelst und man deine Stufe sieht, bekommst du einen Bonuswürfel auf Überzeugen.
+Du gehörst zu den wenigen Premium-Bürgern in OWL und beginnst mit einem Bürgerwert von 90, also fünf Sternen, Premium setzt 85 Punkte voraus. Du wohnst hinter eigenen Schleusen, an denen niemand den Ausweis zeigen muss, lässt dich in privaten Kliniken behandeln und kennst Leute in Vorständen und Ämtern (+1 Kontakt). Bei Behörden, beim Ordnungsdienst und bei Konzernen sprechen deine Sterne für dich, wie der Abschnitt Bürgerwert im Regelbuch es für soziale Proben beschreibt.
 
-Dafür bist du immer sichtbar. Kameras, Drohnen und die Nachbarschaft melden deinem Sicherheitsdienst, wo du bist, und wer einen Premium-Bürger im Basis-Viertel sieht, erzählt es weiter. Entführer, Erpresser und Runner wissen genau, was ein Premium-Bürger wert ist.
+Dafür bist du immer sichtbar. Kameras, Drohnen und die Nachbarschaft melden deinem Sicherheitsdienst, wo du bist, und wer einen Premium-Bürger im Basis-Viertel sieht, erzählt es weiter. Entführer, Erpresser und Runner wissen genau, was ein Premium-Bürger wert ist. Fällt dein Bürgerwert unter 85, wirst du sofort herabgestuft.
 
 \begin{pquote}{Ordnungsdienst an der Schleuse Johannisberg}
 Ihr Ausweis? Ich bitte Sie. Ihre Sterne sieht man doch.
@@ -5848,6 +5852,7 @@ Ihr Ausweis? Ich bitte Sie. Ihre Sterne sieht man doch.
 
 \begin{tabular}{@{}ll@{}}
 \textbf{Kontakte} & +1\\
+    \textbf{Bürgerwert} & 90\\
 \end{tabular}
 
 
@@ -5856,9 +5861,9 @@ Ihr Ausweis? Ich bitte Sie. Ihre Sterne sieht man doch.
 
 \subsection*{Unbewertet \hfill \small{1 \trans{reputation_label}}}
 
-Du hast keinen Bürgerwert mehr, weil du auf null gefallen oder bewusst ausgestiegen bist. Über deinem Kopf zeigt die erweiterte Realität nichts, und die meisten Systeme übersehen dich, weil Kameras und Drohnen dich keinem Profil zuordnen. Gegen automatische Überwachung wie Kameras, Drohnen, Sensoren und Gesichtserkennung bekommst du einen Bonuswürfel auf Heimlichkeit. Gegen Menschen, Hunde und Geister hilft dir das nicht.
+Du hast keinen Bürgerwert mehr, weil du auf null gefallen oder bewusst ausgestiegen bist. Dein Bürgerwert ist 0, du bist unbewertet und hast keinen Stern. Über deinem Kopf zeigt die erweiterte Realität nichts, und die meisten Systeme übersehen dich, weil Kameras und Drohnen dich keinem Profil zuordnen. Gegen automatische Überwachung wie Kameras, Drohnen, Sensoren und Gesichtserkennung bekommst du einen Bonuswürfel auf Heimlichkeit. Gegen Menschen, Hunde und Geister hilft dir das nicht.
 
-Dafür bist du draußen. Du kannst die Dienste im Netz nicht nutzen, hast kein Konto und keinen Mietvertrag, und die Schranken der Pünktlich AG öffnen sich für dich nicht. Die meisten Läden, Ämter und Kliniken weisen dich ab. Wer nicht in der Nachbarschaft ist, ist verdächtig, und der Ordnungsdienst hält dich öfter an als andere.
+Dafür bist du draußen. Du kannst die Dienste im Netz nicht nutzen, hast kein Konto und keinen Mietvertrag, und die Schranken der Pünktlich AG öffnen sich für dich nicht. Die meisten Läden, Ämter und Kliniken weisen dich ab. Bei sozialen Proben gegenüber Bewerteten zählst du mit 0 Sternen, unter Unbewerteten spielen Sterne keine Rolle. Wer nicht in der Nachbarschaft ist, ist verdächtig, und der Ordnungsdienst hält dich öfter an als andere.
 
 \begin{pquote}{Ein Unbewerteter aus dem Teutoburger Wald}
 Die Kamera am Bahnhof hat mich vier Jahre lang nicht gesehen. Der Hund vom Ordnungsdienst schon.

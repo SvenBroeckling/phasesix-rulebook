@@ -17,6 +17,9 @@
     \textbf{\trans{spell_origin_label}} & << modifier.0 >>\\
 <% elif cat.0 == "knowledge" and modifiers.knowledge_skills and modifiers.knowledge_skills[modifier.0] %>
     \textbf{<< modifier.0 >> (<< modifiers.knowledge_skills[modifier.0] >>)} & << modifier.1|value >>\\
+<% elif modifier.0|replace(" (Sternlos)", "") in ["Bürgerwert", "Civic Score"] %>
+<# The site names the aspect "... (Sternlos)", the book only has it in Sternlos. The template sets the starting score, so it prints without a sign. #>
+    \textbf{<< modifier.0|replace(" (Sternlos)", "") >>} & << modifier.1|replace("+", "") >>\\
 <% else %>
     \textbf{<< modifier.0 >>} & << modifier.1|value >>\\
 <% endif %>
