@@ -1178,7 +1178,7 @@
 
 \begin{foe}{Nullpunkt Activists}
 \foebadges{\foebadge{Minion}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 6}}
-{\small\itshape Masked young people in grey hoodies with a crossed-out zero on the back. Their pockets hold stones, paint bombs and small jammers that switch off cameras, drones and the stars above people's heads for a few minutes. They strike at transmitter masts and WeKnow branches and are gone before the public order service arrives.\par}
+{\small\itshape Masked young people in grey hoodies with a crossed-out zero on the back. Their pockets hold stones, paint bombs and small jammers that switch off cameras, drones and the stars above people's heads for a few minutes. They strike at transmitter masts and WeKnow branches and are gone before the Ordnungsdienst arrives.\par}
 \foetrait{\trans{motives_and_tactics_label}}{Want to bring down the Civic Score, attack from within the crowd, jam drones and cameras first and scatter as soon as their cell leader falls or half of them are down.}
 \foerule
 \foestats{1}{5}{1}{--}{2}{3}{2}
@@ -1203,6 +1203,21 @@
 \foerule
 \foeaction{Pistol}{9}{Piercing 1}
 \foeaction{Remote charge}{10}{Force 2. Hits everyone within five metres of a charge she laid before the fight. Once per fight.}
+\wbif{phasesix}{\par\faIcon{satellite-dish}\hspace{0.5em}}{}
+\end{foe}
+
+\begin{foe}{Ordnungsdienst Patrol}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Officers of the municipal Ordnungsdienst in dark blue uniforms with light plates on chest and shoulders and a screen on the forearm for checking IDs and Civic Scores. They walk in pairs, with a yellow and black taser and a shock baton on the belt. They hand out fines and complaints, and whoever argues with them loses stars.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants peace and order by the rules, checks IDs first, shocks anyone who resists and stays out of it as soon as a corporation is involved.}
+\foerule
+\foestats{7}{4}{2}{--}{3}{3}{3}
+\foerule
+\foefeature{ID check}{\trans{foe_feature_action}}{A glance at the forearm screen shows the name, Civic Score and outstanding fines of one person in sight. Anyone with a forged ID needs a Deception roll or is found out.}
+\foefeature{Not our department}{\trans{foe_feature_passive}}{If a corporation is involved, the patrol calls its security service and no longer steps in itself.}
+\foerule
+\foeaction{Taser Ruhe bitte}{6}{Shocked 2. Range eight metres, after two shots the cartridge has to be changed (one action).}
+\foeaction{Shock baton}{7}{Shocked 1}
 \wbif{phasesix}{\par\faIcon{satellite-dish}\hspace{0.5em}}{}
 \end{foe}
 
@@ -1245,21 +1260,6 @@
 \foeaction{Steal}{7}{The pickpocket takes an item from the pocket or belt of a target next to him. The target only notices with a Perception roll scoring more successes than this roll.}
 \foeaction{Melee weapon}{5}{Bleeding 1}
 \wbif{phasesix}{\par\faIcon{cube}\hspace{0.5em}}{}
-\end{foe}
-
-\begin{foe}{Public Order Patrol}
-\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
-{\small\itshape Officers of the municipal public order service in dark blue uniforms with light plates on chest and shoulders and a screen on the forearm for checking IDs and Civic Scores. They walk in pairs, with a yellow and black taser and a shock baton on the belt. They hand out fines and complaints, and whoever argues with them loses stars.\par}
-\foetrait{\trans{motives_and_tactics_label}}{Wants peace and order by the rules, checks IDs first, shocks anyone who resists and stays out of it as soon as a corporation is involved.}
-\foerule
-\foestats{7}{4}{2}{--}{3}{3}{3}
-\foerule
-\foefeature{ID check}{\trans{foe_feature_action}}{A glance at the forearm screen shows the name, Civic Score and outstanding fines of one person in sight. Anyone with a forged ID needs a Deception roll or is found out.}
-\foefeature{Not our department}{\trans{foe_feature_passive}}{If a corporation is involved, the patrol calls its security service and no longer steps in itself.}
-\foerule
-\foeaction{Taser Ruhe bitte}{6}{Shocked 2. Range eight metres, after two shots the cartridge has to be changed (one action).}
-\foeaction{Shock baton}{7}{Shocked 1}
-\wbif{phasesix}{\par\faIcon{satellite-dish}\hspace{0.5em}}{}
 \end{foe}
 
 \begin{foe}{Riot mob}
@@ -1362,7 +1362,7 @@
 \begin{foe}{Sternwacht Recruiter}
 \foebadges{\foebadge{Social}\enspace\foebadge{\trans{tier_label} 1}\enspace}
 {\small\itshape A friendly young man in a grey-blue uniform with the circle of stars on his collar and a tablet in his hand. He stands outside schools, job centres and stations and offers Civic Score bonuses, war bonds with a loyalty discount and a seat on the next transport from Paderborn/Lippstadt airport. He never hears a no, he takes it as a request for a better offer.\par}
-\foetrait{\trans{motives_and_tactics_label}}{Wants signatures for the Sternwacht, talks, smiles and moves closer with every no, calls the public order service at the first sign of violence and never fights himself.}
+\foetrait{\trans{motives_and_tactics_label}}{Wants signatures for the Sternwacht, talks, smiles and moves closer with every no, calls the Ordnungsdienst at the first sign of violence and never fights himself.}
 \foerule
 \foestats{6}{4}{2}{--}{2}{2}{3}
 \foerule

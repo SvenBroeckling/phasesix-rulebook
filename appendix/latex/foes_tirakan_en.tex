@@ -525,7 +525,7 @@
 \foerule
 \foefeature{Sure-Footed}{\trans{foe_feature_passive}}{Muddy ground, scree fields and steep rocky sections do not hinder the Klamm goat, it moves there without penalties.}
 \foerule
-\foeaction{Impact}{8}{Shocked 1
+\foeaction{Strike}{8}{Shocked 1
 
 The Klamm goat rams its target with its massive horns. Unless the target passes a Deftness test, it loses its footing and stumbles.}
 \wbif{phasesix}{\par\faIcon{dragon}\hspace{0.5em}}{}
@@ -1512,7 +1512,7 @@ What they guard is all the same to them as long as the pay is right. They fight 
 \foestats{45}{10}{3}{0\,/\,1}{5}{3}{3}
 \foetrait{\trans{protection_label}}{\foeshield{N}\,\foeshield{N}\,\foeshield{N}\,\foeshield{N}\,\foeshield{C}\,\foeshield{C}\,}
 \foerule
-\foefeature{Warhorse}{\trans{foe_feature_passive}}{Once the knight has lost half his wounds, his horse goes down. From then on he fights on foot with movement 3, without Lance charge and Hooves. If someone pulls him from the horse with a polearm, a hook or a rope (Strength roll with three successes), this applies earlier.}
+\foefeature{Warhorse}{\trans{foe_feature_passive}}{Once the knight has lost half his wounds, his horse goes down. From then on he fights on foot with movement 4, without Lance charge and Hooves, and his armour does not hinder him. If someone pulls him from the horse with a polearm, a hook or a rope (Strength roll with three successes), this applies earlier.}
 \foerule
 \foeaction{Lance charge}{11}{Piercing 2, Force 3. Only after a run-up of at least ten metres in a straight line. With three or more successes the lance breaks and he needs a new one.}
 \foeaction{Longsword}{9}{Piercing 1}
@@ -2001,7 +2001,7 @@ As long as someone is looking at it, it is nothing but stone. The spirit inside 
 \end{foe}
 
 \begin{foe}{Flesh Golem}
-\foebadges{\foebadge{Bruiser}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+\foebadges{\foebadge{Bruiser}\enspace\foebadge{\trans{tier_label} 2}\enspace}
 {\small\itshape A flesh golem is a body that a black magician has put together from the corpses of several people. It is a good two and a half paces tall, its limbs do not match, and crude seams and iron clamps hold skin and muscle together. Beneath the grey skin twitch muscles that belonged to different people in life, and it smells of vinegar and decay.
 
 The golem has no will of its own. It does what its creator commands and stands still when no one commands it, sometimes for years in a cellar or a crypt. The rituals that animate it also harden its body: blades barely penetrate, and spells slide off it. Whoever wants to prevail against it had better go after its creator.\par}
@@ -2010,8 +2010,10 @@ The golem has no will of its own. It does what its creator commands and stands s
 \foestats{18}{4}{2}{1\,/\,3}{5}{2}{2}
 \foerule
 \foetrait{\trans{resistances_label}}{Magic, Physical Damage}
+\foetrait{\trans{weaknesses_label}}{Fire}
 \foerule
 \foefeature{No Will of Its Own}{\trans{foe_feature_passive}}{If the golem's creator falls or loses consciousness, the flesh golem stands still and only defends itself when attacked.}
+\foefeature{Spells Slide Off}{\trans{foe_feature_passive}}{Spells that cause no damage but are meant to paralyse, banish, control or otherwise affect the golem have no effect on it. The spells of its creator are the exception.}
 \foerule
 \foeaction{Maul}{8}{Force 1, Bleeding 1, Poisoned 1. The golem strikes with hands whose nails have grown long and black, and the filth of the graves gets into the wound.}
 \wbif{phasesix}{\par\faIcon{dragon}\hspace{0.5em}}{}

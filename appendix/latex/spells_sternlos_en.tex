@@ -212,7 +212,6 @@ The greater the \textbf{power} of the spell and the \textbf{magic level}, the mo
 \end{tabular}
 
 
-Wirkungsweise
 Dieser Zauber legt ein komplexes Netz aus magischer Energie über das Sprachzentrum des Wirkenden. Anstatt jede Sprache einzeln zu lernen, zapft der Magier das Konzept der Sprache an sich an.
 
 Verständnis: Jede gehörte Sprache wird in Echtzeit im Bewusstsein in die Muttersprache übersetzt.
@@ -1483,13 +1482,13 @@ The arrow hits the victim with such force that they have to throw their resistan
 \end{tabular}
 
 
-The caster summons the essence of a thunderstorm in his hand and hurls it as lightning at a creature. The creature struck suffers \textit{Strength}\_ hits.
+The caster summons the essence of a thunderstorm in their hand and hurls it as lightning at a creature. The creature struck suffers \textbf{power} hits.
 
-The lightning bounces off it and moves to the creature closest to the one hit. This receives \textit{strength}-1 hit.
+The lightning jumps from it to the creature standing closest to it. This and every further creature suffers \textbf{power}-1 hits.
 
-This process is repeated \textbf{magic level}+2 times.
+This repeats \textbf{magic level}+2 times.
 
-The spell does not differentiate between friend and foe and only hits each victim once.
+The spell does not distinguish between friend and foe and hits each victim only once. Every creature hit is Shocked 1.
 
 \wbif{phasesix}{\par\faIcon{dragon}\hspace{0.5em}\faIcon{magic}\hspace{0.5em}}{}
 
@@ -1637,7 +1636,7 @@ The object remains (\textbf{power}+\textbf{magic level})*10 minutes.
 \end{tabular}
 
 
-The caster hurls a skull-sized flaming fireball at the target. On impact, the spell deals \textbf{Power} hits and sets anything flammable to \textbf{Burning} \textbf{magic level} status.
+The caster hurls a skull-sized blazing fireball at their target. On impact the target suffers \textbf{power} hits and is Burning 1. Anything flammable also gains the condition Burning \textbf{magic level}.
 
 \wbif{phasesix}{\par\faIcon{dragon}\hspace{0.5em}\faIcon{magic}\hspace{0.5em}}{}
 
@@ -1680,24 +1679,6 @@ Fires a bolt of pure energy at an enemy. The bolt deals \textbf{ Power}-3 hits a
 \wbif{phasesix}{\par\faIcon{dragon}\hspace{0.5em}\faIcon{magic}\hspace{0.5em}}{}
 
 
-\subsection*{Elementary Quiver of Transmutation}
-
-\begin{tabular}{@{}ll@{}}
-    \textbf{\trans{spell_points_label}:} & 5\\
-    \textbf{\trans{arcana_cost_label}:} & 1\\
-    \textbf{\trans{range_label}:} & 0\\
-    \textbf{\trans{actions_label}:} & 1\\
-    \textbf{\trans{concentration_label}:} & \trans{no_label} \\
-\textbf{\trans{type_label}:} & Conjuration\\
-\textbf{\trans{variant_label}:} & Nature\\
-\end{tabular}
-
-
-This magically enchanted quiver recognizes the wielder's active spell and transforms ordinary arrows or other projectiles into elemental projectiles that correspond to the spell being cast. The transformation occurs instantly when the arrow is drawn.
-
-\wbif{phasesix}{\par\faIcon{dragon}\hspace{0.5em}\faIcon{magic}\hspace{0.5em}}{}
-
-
 \subsection*{Short Circuit}
 
 \begin{tabular}{@{}ll@{}}
@@ -1717,7 +1698,7 @@ Ihr Arm ist nicht kaputt. Er hat nur kurz nachgedacht.
     \end{flushright}
 \end{quote}
 
-A lightning bolt jumps from the caster to a target and from there to every drone, implant and android within \textbf{magic level} metres. The first target suffers \textbf{power} hits with Piercing 1 and is Shocked 1. Against machines, androids and body modifications every hit counts twice.
+A lightning bolt jumps from the caster to a target and from there to every drone, implant and android within \textbf{magic level} metres. The first target suffers \textbf{power} hits with Piercing 1 and is Shocked 1. Against machines, androids and body modifications every hit counts twice. The further targets suffer no hits and are only Shocked 1.
 
 Magic licence: Class K
 
@@ -2419,7 +2400,7 @@ The whip lasts up to \textbf{Power}*3 combat rounds.
 \end{tabular}
 
 
-The caster throws bone splinters at enemies, summoning the wrath of the bones. The splinters deal \textbf{Power}+1 hits to all enemies in the cone, evenly distributed among \textbf{magic level} opponents.
+The caster throws bone splinters at their enemies and calls up the wrath of the bones. Every enemy in the cone suffers \textbf{power}+1 hits.
 
 \wbif{phasesix}{\par\faIcon{dragon}\hspace{0.5em}\faIcon{magic}\hspace{0.5em}}{}
 
@@ -2634,7 +2615,7 @@ Ihre PIN ist der Geburtstag Ihrer Mutter. Das sollten Sie ändern.
     \end{flushright}
 \end{quote}
 
-The caster reads the target's thoughts. The target rolls Willpower. For each success the caster has above the target, the target silently answers one question the caster asks in thought. The target notices that someone is in its head.
+The caster reads the target's thoughts. The target rolls Willpower. For each success the casting roll has above that roll, the target silently answers one question the caster asks in thought. The target notices that someone is in their head.
 
 Magic licence: Class K, only with a special MÜV permit
 
@@ -2953,7 +2934,7 @@ Keine Spuren, keine Hülsen, keine Versicherung, die zahlt.
     \end{flushright}
 \end{quote}
 
-The caster thrusts pure magic against the life in a target. The target suffers \textbf{power} hits that normal protection does not stop. Androids, drones and other machines are immune to the spell.
+The caster thrusts pure magic against the life in a target. The target suffers \textbf{power} hits that normal protection does not stop and is Disoriented 1. Androids, drones and other machines are immune to the spell.
 
 Magic licence: Class K
 
@@ -3524,7 +3505,7 @@ If a character ends his combat round inside the cloud, he receives Poisoned 2 an
 \end{tabular}
 
 
-At a point within reach, a barrier of grown crystals is formed, which is quite hard and therefore difficult to overcome. The crystals look like rock crystals, which grow out of the ground like normal crystals. The crystal barrier can have a maximum depth of \textbf{power} cm and a width of \textbf{power} meters. It takes about \textbf{magic level}*5 rounds to punch through the barrier.
+At a point within range, a barrier of hard crystals grows out of the ground. The crystals look like rock crystals and are hard to get past. The barrier is at most a hand's breadth deep and \textbf{power} metres wide. It takes about \textbf{magic level}*5 rounds to break through it.
 
 \wbif{phasesix}{\par\faIcon{dragon}\hspace{0.5em}\faIcon{magic}\hspace{0.5em}}{}
 

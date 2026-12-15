@@ -2001,9 +2001,11 @@ Ghouls are tough. A badly wounded ghoul keeps twitching and gets up again until 
 \foestats{8}{2}{1}{1\,/\,3}{4}{1}{0}
 \foerule
 \foetrait{\trans{resistances_label}}{Poison, Shock}
-\foetrait{\trans{weaknesses_label}}{Cold, Fire}
+\foetrait{\trans{weaknesses_label}}{Fire}
 \foerule
 \foefeature{Towards Warmth}{\trans{foe_feature_action}}{The corpse walks towards the nearest source of warmth and knocks over whatever is in its way. If that is a candle or lamp, it reaches into it and catches fire.}
+\foefeature{Burns Like Tinder}{\trans{foe_feature_passive}}{If the corpse gains the condition Burning, it falls at the start of its next turn, after it has taken the hits from the fire. Until then it keeps grabbing at anything warm.}
+\foefeature{Numb}{\trans{foe_feature_passive}}{If the corpse takes a wound from cold or stands in freezing cold, such as a cold store, ice water or a winter night, its movement drops to 1 until the end of the scene, and it rolls one die fewer for Grab and for Scratch and Bite.}
 \foerule
 \foeaction{Grab}{5}{On a success the target is Grappled. It cannot move until it breaks free with one action and a test of strength or acrobatics.}
 \foeaction{Scratch and Bite}{5}{Anyone injured is infested with nanites and gains Poisoned 1. The wound closes quickly, a silver-grey line spreads beneath it and the character runs a fever. Burning out the wound ends the infestation.}

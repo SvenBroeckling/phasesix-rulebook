@@ -804,7 +804,7 @@ Shots and blades do little, because its body closes again at once. Fire, and abo
 \foerule
 \foefeature{Sure-Footed}{\trans{foe_feature_passive}}{Muddy ground, scree fields and steep rocky sections do not hinder the Klamm goat, it moves there without penalties.}
 \foerule
-\foeaction{Impact}{8}{Shocked 1
+\foeaction{Strike}{8}{Shocked 1
 
 The Klamm goat rams its target with its massive horns. Unless the target passes a Deftness test, it loses its footing and stumbles.}
 \wbif{phasesix}{\par\faIcon{dragon}\hspace{0.5em}}{}
@@ -2295,7 +2295,7 @@ Under jacket or robe they carry a pistol or a submachine gun, and on their belt 
 
 \begin{foe}{Gangster}
 \foebadges{\foebadge{Minion}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 6}}
-{\small\itshape Gangsters in hats and coats who collect protection money for a boss, escort trucks full of liquor and wreck the bars of the competition. They arrive four or six to a big car and carry drum-fed submachine guns, coshes and knuckledusters.\par}
+{\small\itshape Gangsters in hats and coats who collect protection money for a boss, escort lorries full of liquor and wreck the bars of the competition. They arrive four or six to a big car and carry drum-fed submachine guns, coshes and knuckledusters.\par}
 \foetrait{\trans{motives_and_tactics_label}}{Do what the boss says, shoot from the car or through the door and run as soon as the police arrive or half of them are down.}
 \foerule
 \foestats{1}{4}{1}{--}{3}{3}{2}
@@ -2855,7 +2855,7 @@ What they guard is all the same to them as long as the pay is right. They fight 
 \foestats{45}{10}{3}{0\,/\,1}{5}{3}{3}
 \foetrait{\trans{protection_label}}{\foeshield{N}\,\foeshield{N}\,\foeshield{N}\,\foeshield{N}\,\foeshield{C}\,\foeshield{C}\,}
 \foerule
-\foefeature{Warhorse}{\trans{foe_feature_passive}}{Once the knight has lost half his wounds, his horse goes down. From then on he fights on foot with movement 3, without Lance charge and Hooves. If someone pulls him from the horse with a polearm, a hook or a rope (Strength roll with three successes), this applies earlier.}
+\foefeature{Warhorse}{\trans{foe_feature_passive}}{Once the knight has lost half his wounds, his horse goes down. From then on he fights on foot with movement 4, without Lance charge and Hooves, and his armour does not hinder him. If someone pulls him from the horse with a polearm, a hook or a rope (Strength roll with three successes), this applies earlier.}
 \foerule
 \foeaction{Lance charge}{11}{Piercing 2, Force 3. Only after a run-up of at least ten metres in a straight line. With three or more successes the lance breaks and he needs a new one.}
 \foeaction{Longsword}{9}{Piercing 1}
@@ -2936,7 +2936,7 @@ What they guard is all the same to them as long as the pay is right. They fight 
 
 \begin{foe}{Nullpunkt Activists}
 \foebadges{\foebadge{Minion}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 6}}
-{\small\itshape Masked young people in grey hoodies with a crossed-out zero on the back. Their pockets hold stones, paint bombs and small jammers that switch off cameras, drones and the stars above people's heads for a few minutes. They strike at transmitter masts and WeKnow branches and are gone before the public order service arrives.\par}
+{\small\itshape Masked young people in grey hoodies with a crossed-out zero on the back. Their pockets hold stones, paint bombs and small jammers that switch off cameras, drones and the stars above people's heads for a few minutes. They strike at transmitter masts and WeKnow branches and are gone before the Ordnungsdienst arrives.\par}
 \foetrait{\trans{motives_and_tactics_label}}{Want to bring down the Civic Score, attack from within the crowd, jam drones and cameras first and scatter as soon as their cell leader falls or half of them are down.}
 \foerule
 \foestats{1}{5}{1}{--}{2}{3}{2}
@@ -2961,6 +2961,21 @@ What they guard is all the same to them as long as the pay is right. They fight 
 \foerule
 \foeaction{Pistol}{9}{Piercing 1}
 \foeaction{Remote charge}{10}{Force 2. Hits everyone within five metres of a charge she laid before the fight. Once per fight.}
+\wbif{phasesix}{\par\faIcon{satellite-dish}\hspace{0.5em}}{}
+\end{foe}
+
+\begin{foe}{Ordnungsdienst Patrol}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Officers of the municipal Ordnungsdienst in dark blue uniforms with light plates on chest and shoulders and a screen on the forearm for checking IDs and Civic Scores. They walk in pairs, with a yellow and black taser and a shock baton on the belt. They hand out fines and complaints, and whoever argues with them loses stars.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants peace and order by the rules, checks IDs first, shocks anyone who resists and stays out of it as soon as a corporation is involved.}
+\foerule
+\foestats{7}{4}{2}{--}{3}{3}{3}
+\foerule
+\foefeature{ID check}{\trans{foe_feature_action}}{A glance at the forearm screen shows the name, Civic Score and outstanding fines of one person in sight. Anyone with a forged ID needs a Deception roll or is found out.}
+\foefeature{Not our department}{\trans{foe_feature_passive}}{If a corporation is involved, the patrol calls its security service and no longer steps in itself.}
+\foerule
+\foeaction{Taser Ruhe bitte}{6}{Shocked 2. Range eight metres, after two shots the cartridge has to be changed (one action).}
+\foeaction{Shock baton}{7}{Shocked 1}
 \wbif{phasesix}{\par\faIcon{satellite-dish}\hspace{0.5em}}{}
 \end{foe}
 
@@ -3174,21 +3189,6 @@ What they guard is all the same to them as long as the pay is right. They fight 
 \foeaction{Sabre}{9}{Bleeding 1}
 \foeaction{Brace of pistols}{8}{Piercing 1. Two shots, after that reloading takes a full round.}
 \wbif{phasesix}{\par\faIcon{umbrella}\hspace{0.5em}}{}
-\end{foe}
-
-\begin{foe}{Public Order Patrol}
-\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
-{\small\itshape Officers of the municipal public order service in dark blue uniforms with light plates on chest and shoulders and a screen on the forearm for checking IDs and Civic Scores. They walk in pairs, with a yellow and black taser and a shock baton on the belt. They hand out fines and complaints, and whoever argues with them loses stars.\par}
-\foetrait{\trans{motives_and_tactics_label}}{Wants peace and order by the rules, checks IDs first, shocks anyone who resists and stays out of it as soon as a corporation is involved.}
-\foerule
-\foestats{7}{4}{2}{--}{3}{3}{3}
-\foerule
-\foefeature{ID check}{\trans{foe_feature_action}}{A glance at the forearm screen shows the name, Civic Score and outstanding fines of one person in sight. Anyone with a forged ID needs a Deception roll or is found out.}
-\foefeature{Not our department}{\trans{foe_feature_passive}}{If a corporation is involved, the patrol calls its security service and no longer steps in itself.}
-\foerule
-\foeaction{Taser Ruhe bitte}{6}{Shocked 2. Range eight metres, after two shots the cartridge has to be changed (one action).}
-\foeaction{Shock baton}{7}{Shocked 1}
-\wbif{phasesix}{\par\faIcon{satellite-dish}\hspace{0.5em}}{}
 \end{foe}
 
 \begin{foe}{Qing Soldier}
@@ -3415,7 +3415,7 @@ What they guard is all the same to them as long as the pay is right. They fight 
 
 \begin{foe}{Signals intelligence officer}
 \foebadges{\foebadge{Support}\enspace\foebadge{\trans{tier_label} 1}\enspace}
-{\small\itshape A signals intelligence officer with headphones who listens in on enemy radio traffic and phone calls in a bunker or a truck full of receivers. He takes bearings on transmitters, jams connections and reports where the enemy is.\par}
+{\small\itshape A signals intelligence officer with headphones who listens in on enemy radio traffic and phone calls in a bunker or a lorry full of receivers. He takes bearings on transmitters, jams connections and reports where the enemy is.\par}
 \foetrait{\trans{motives_and_tactics_label}}{Wants to know what the enemy is planning, stays far behind the fighting and destroys his records before he surrenders.}
 \foerule
 \foestats{6}{4}{2}{--}{2}{2}{4}
@@ -3517,7 +3517,7 @@ What they guard is all the same to them as long as the pay is right. They fight 
 \begin{foe}{Sternwacht Recruiter}
 \foebadges{\foebadge{Social}\enspace\foebadge{\trans{tier_label} 1}\enspace}
 {\small\itshape A friendly young man in a grey-blue uniform with the circle of stars on his collar and a tablet in his hand. He stands outside schools, job centres and stations and offers Civic Score bonuses, war bonds with a loyalty discount and a seat on the next transport from Paderborn/Lippstadt airport. He never hears a no, he takes it as a request for a better offer.\par}
-\foetrait{\trans{motives_and_tactics_label}}{Wants signatures for the Sternwacht, talks, smiles and moves closer with every no, calls the public order service at the first sign of violence and never fights himself.}
+\foetrait{\trans{motives_and_tactics_label}}{Wants signatures for the Sternwacht, talks, smiles and moves closer with every no, calls the Ordnungsdienst at the first sign of violence and never fights himself.}
 \foerule
 \foestats{6}{4}{2}{--}{2}{2}{3}
 \foerule
@@ -4015,7 +4015,7 @@ As long as someone is looking at it, it is nothing but stone. The spirit inside 
 \end{foe}
 
 \begin{foe}{Flesh Golem}
-\foebadges{\foebadge{Bruiser}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+\foebadges{\foebadge{Bruiser}\enspace\foebadge{\trans{tier_label} 2}\enspace}
 {\small\itshape A flesh golem is a body that a black magician has put together from the corpses of several people. It is a good two and a half paces tall, its limbs do not match, and crude seams and iron clamps hold skin and muscle together. Beneath the grey skin twitch muscles that belonged to different people in life, and it smells of vinegar and decay.
 
 The golem has no will of its own. It does what its creator commands and stands still when no one commands it, sometimes for years in a cellar or a crypt. The rituals that animate it also harden its body: blades barely penetrate, and spells slide off it. Whoever wants to prevail against it had better go after its creator.\par}
@@ -4024,8 +4024,10 @@ The golem has no will of its own. It does what its creator commands and stands s
 \foestats{18}{4}{2}{1\,/\,3}{5}{2}{2}
 \foerule
 \foetrait{\trans{resistances_label}}{Magic, Physical Damage}
+\foetrait{\trans{weaknesses_label}}{Fire}
 \foerule
 \foefeature{No Will of Its Own}{\trans{foe_feature_passive}}{If the golem's creator falls or loses consciousness, the flesh golem stands still and only defends itself when attacked.}
+\foefeature{Spells Slide Off}{\trans{foe_feature_passive}}{Spells that cause no damage but are meant to paralyse, banish, control or otherwise affect the golem have no effect on it. The spells of its creator are the exception.}
 \foerule
 \foeaction{Maul}{8}{Force 1, Bleeding 1, Poisoned 1. The golem strikes with hands whose nails have grown long and black, and the filth of the graves gets into the wound.}
 \wbif{phasesix}{\par\faIcon{dragon}\hspace{0.5em}}{}
@@ -5625,9 +5627,11 @@ It does not speak, but it knows its tomb and tolerates no one inside. Whoever to
 \foestats{8}{2}{1}{1\,/\,3}{4}{1}{0}
 \foerule
 \foetrait{\trans{resistances_label}}{Poison, Shock}
-\foetrait{\trans{weaknesses_label}}{Cold, Fire}
+\foetrait{\trans{weaknesses_label}}{Fire}
 \foerule
 \foefeature{Towards Warmth}{\trans{foe_feature_action}}{The corpse walks towards the nearest source of warmth and knocks over whatever is in its way. If that is a candle or lamp, it reaches into it and catches fire.}
+\foefeature{Burns Like Tinder}{\trans{foe_feature_passive}}{If the corpse gains the condition Burning, it falls at the start of its next turn, after it has taken the hits from the fire. Until then it keeps grabbing at anything warm.}
+\foefeature{Numb}{\trans{foe_feature_passive}}{If the corpse takes a wound from cold or stands in freezing cold, such as a cold store, ice water or a winter night, its movement drops to 1 until the end of the scene, and it rolls one die fewer for Grab and for Scratch and Bite.}
 \foerule
 \foeaction{Grab}{5}{On a success the target is Grappled. It cannot move until it breaks free with one action and a test of strength or acrobatics.}
 \foeaction{Scratch and Bite}{5}{Anyone injured is infested with nanites and gains Poisoned 1. The wound closes quickly, a silver-grey line spreads beneath it and the character runs a fever. Burning out the wound ends the infestation.}
