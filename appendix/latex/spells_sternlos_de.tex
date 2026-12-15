@@ -770,7 +770,7 @@ Magieschein: Klasse K, nur mit Sondergenehmigung des MÜV
     \textbf{\trans{arcana_cost_label}:} & 1\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 1\\
-\textbf{\trans{duration_label}:} & Stärke Stunden\\    \textbf{\trans{concentration_label}:} & \trans{no_label} \\
+\textbf{\trans{duration_label}:} & Stärke+Magieniveau Stunden\\    \textbf{\trans{concentration_label}:} & \trans{no_label} \\
 \textbf{\trans{type_label}:} & Heilung\\
 \textbf{\trans{variant_label}:} & Licht\\
 \end{tabular}
@@ -796,7 +796,7 @@ Magieschein: Klasse G
     \textbf{\trans{arcana_cost_label}:} & 1\\
     \textbf{\trans{range_label}:} & 0\\
     \textbf{\trans{actions_label}:} & 1\\
-\textbf{\trans{duration_label}:} & Stärke Stunden\\    \textbf{\trans{concentration_label}:} & \trans{no_label} \\
+\textbf{\trans{duration_label}:} & Stärke+Magieniveau Stunden\\    \textbf{\trans{concentration_label}:} & \trans{no_label} \\
 \textbf{\trans{type_label}:} & Heilung\\
 \textbf{\trans{variant_label}:} & Natur\\
 \end{tabular}
@@ -2644,7 +2644,7 @@ Der Zauber verwandelt den Zaubernden nicht, er ist eine Massenhypnose. Deshalb f
 
 Wer gezielt nach dem Zaubernden sucht, darf eine Probe auf Wahrnehmung machen. Erreicht er dabei \textbf{Stärke} Erfolge, so fällt die Hypnose von ihm ab, und er sieht den Zaubernden wieder.
 
-Nach dem Zauber braucht der Zaubernde eine Probe auf Willenskraft gegen den Mindestwurf \textbf{Magieniveau}*2, sonst verfällt er in tiefe Schwermut.
+Nach dem Zauber würfelt der Zaubernde auf Willenskraft mit Mindestwurf +\textbf{Magieniveau}. Misslingt der Wurf, verfällt er in tiefe Schwermut.
 
 \wbif{phasesix}{\par\faIcon{dragon}\hspace{0.5em}\faIcon{magic}\hspace{0.5em}}{}
 
@@ -3715,7 +3715,7 @@ Die Chimäre darf maximal aus \textbf{Magieniveau} Tieren bestehen.
 
 Der Zaubernde muss den Fluch sprechen und das Opfer dabei berühren.
 
-Kurz nach dem Fluch zeigen sich beim Opfer die ersten Folgen. Es fühlt sich geschwächt, und seine Werte für Kraft, Willenskraft, Reaktion, Schnelligkeit und Wahrnehmung sinken um 1.
+Kurz nach dem Fluch zeigen sich beim Opfer die ersten Folgen. Es fühlt sich geschwächt, und seine Attribute Kraft, Willenskraft, Schnelligkeit und Auffassungsgabe sinken um 1.
 
 Solange der Fluch wirkt, sinken sie jeden Tag um einen weiteren Punkt. Erreicht eines der Attribute 0, wird das Opfer bettlägerig und kann nicht mehr allein aufstehen.
 
