@@ -1,6 +1,6 @@
 # Image prompts: Sternlos
 
-The world book `sternlos` (Europe in 2070, formerly "Projekt 2070") needs a title image, a page background and one full-page image per chapter. This file records how they were made, so any of them can be rendered again in the same look. The title and the 22 chapter images were rendered with FLUX; the page background was derived from the character sheet background (see "Page background" below). The world's image style is the one on PhaseSix (`/worlds/projekt-2070/image-prompt.md`, local copy in `~/Nextcloud/RPG/PhaseSix/Sternlos/sternlos.md`, section "Bildstil"). The notes below only add what the rulebook needs on top of it.
+The world book `sternlos` (Europe in 2070, formerly "Projekt 2070") needs a title image, a page background and one full-page image per chapter. This file records how they were made, so any of them can be rendered again in the same look. The title and the 22 chapter images were rendered with FLUX; the page background was derived from the character sheet background (see "Page background" below). The world's image style is the one on PhaseSix (`/worlds/sternlos/image-prompt.md`). The notes below only add what the rulebook needs on top of it.
 
 ## Model and settings
 
