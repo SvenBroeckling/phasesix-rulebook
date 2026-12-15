@@ -134,7 +134,7 @@ Data on phasesix.org → `./build -u` → `appendix/json/{obj}_{world}_{lang}.js
 
 - **`appendix/latex/*.tex` is generated. Edit `appendix/templates/` instead.** You need the JSON and an API key to regenerate the output.
 - The Jinja2 templates use custom delimiters so they do not clash with LaTeX braces: `<% %>` for blocks, `<< >>` for variables and `<# #>` for comments. The context variable is `categories`, a list of categories, each with its `objects`.
-- Free text from the API goes through the `markdown_to_latex` filter in `build`. It converts headings, bold/italic/strike/code to LaTeX, escapes LaTeX special characters and removes every `"`.
+- Free text from the API goes through the `markdown_to_latex` filter in `build`. It converts headings, bullet lists (`* ` or `- `, as `denseitemize`) and bold/italic/strike/code to LaTeX, escapes LaTeX special characters and removes every `"`.
 - The list of object types is `APPENDIX_OBJECTS` in `build`. `APPENDIX_WORLDS` limits some objects to certain worlds (e.g. `recipes` only for tirakan and phasesix). `API_WORLDS` maps a book id to the site's world filter (`sternlos` → `?world=project2070`); the filter returns every object that carries at least one of the world's extensions. Which appendices appear in each book is decided separately by the `\wbif` blocks in `document-body.tex`.
 - Each template starts with `\worldchapter{\trans{{obj}_title}}{appendix-{key}}` and `\label{ch:appendix-{key}}`. Exception: `vehicle_machinery` has no chapter page and continues the vehicles chapter as its last section. Two i18n keys do not follow the object name: `riotgear_title` and `spell_modifications_title` (for `spell_templates`).
 

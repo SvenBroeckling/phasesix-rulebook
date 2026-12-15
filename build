@@ -655,6 +655,39 @@ def latex_value(value):
     return value
 
 
+LIST_ITEM = re.compile(r"^ {0,3}[*-][ \t]+(\S.*)$")
+
+
+def convert_lists(text, begin, item, end):
+    """Replace Markdown bullet lists ("* " or "- ") with the given markers.
+
+    A list starts at the beginning of the text or after a blank line. Blank lines
+    between items are dropped, other lines after an item belong to it.
+    """
+    out = []
+    in_list = False
+    after_blank = True
+    for line in text.splitlines():
+        match = LIST_ITEM.match(line)
+        if match and (in_list or after_blank):
+            if not in_list:
+                out.append(begin)
+                in_list = True
+            elif after_blank:
+                out.pop()
+            out.append(f"{item} {match.group(1).rstrip()}")
+        elif in_list and after_blank and line.strip():
+            out.insert(len(out) - 1, end)
+            in_list = False
+            out.append(line)
+        else:
+            out.append(line)
+        after_blank = not line.strip()
+    if in_list:
+        out.append(end)
+    return "\n".join(out)
+
+
 def markdown_to_latex(text):
     # Unique placeholders to protect LaTeX commands during escaping
     if text is None:
@@ -663,6 +696,16 @@ def markdown_to_latex(text):
     P_SLASH = "LATEXCMDSLASH"
     P_LBRACE = "LATEXCMDLBRACE"
     P_RBRACE = "LATEXCMDRBRACE"
+
+    # Lists first, so that an escaped "\\*" or "\\-" at the start of a line stays text.
+    # Text without a list is left alone.
+    if any(LIST_ITEM.match(line) for line in text.splitlines()):
+        text = convert_lists(
+            text,
+            f"{P_SLASH}begin{P_LBRACE}denseitemize{P_RBRACE}",
+            f"{P_SLASH}item",
+            f"{P_SLASH}end{P_LBRACE}denseitemize{P_RBRACE}",
+        )
 
     # 0) Normalize Markdown escapes: turn \\X (where X is a Markdown special) into literal X
     # so that e.g. 10\\* becomes 10* and doesn't render a visible backslash.
