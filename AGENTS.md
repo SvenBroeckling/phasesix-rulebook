@@ -35,7 +35,7 @@ Repository language: code, comments, commit messages and these docs are English.
 
 ## Commands
 
-The build is driven by the Python script `./build`, run with `uv` (Python 3.12). It needs `lualatex` (TeX Live) and `texindy` on the PATH. There are no tests and no linter. `black` is a dependency and is the formatter for `build`.
+The build is driven by the Python script `./build`, run with `uv` (Python 3.12). The script itself runs on the host and starts `lualatex` and `texindy` in a podman or docker container, so TeX Live does not have to be installed. There are no tests and no linter. `black` is a dependency and is the formatter for `build`.
 
 ```shell
 uv sync                                          # install deps
@@ -44,6 +44,7 @@ uv run ./build -i phasesix -l de -m online       # quickest full build (rulebook
 uv run ./build -i "phasesix tirakan" -l de       # multiple values are space-separated in ONE quoted arg
 uv run ./build -c -i tirakan -l de -m online     # character sheet only
 uv run ./build -p ...                            # open results in firefox afterwards
+uv run ./build -e docker ...                     # TeX engine: podman, docker or local (default: the first one available)
 uv run ./build -u                                # fetch appendix JSON from phasesix.org API → appendix/json/
 uv run ./build -a                                # re-render appendix/latex/*.tex from JSON via Jinja2
 uv run ./build -u -a -d                          # -d: use http://localhost:8000 instead of phasesix.org (also for --publish)
@@ -57,10 +58,10 @@ uv run ./build --publish -i phasesix -l de       # upload the existing online ru
 - LaTeX runs in `nonstopmode`, so a broken document still runs to the end. `./build` shows one status line per job (stage, current page, elapsed time; one printed line per change when stdout is not a terminal). A job is marked failed when no PDF was written or the last pass's log contains LaTeX errors (`! ` lines), but the exit code stays 0. Two builds running at the same time overwrite each other's files in `logs/` and `output/`. To dig into a failure, check `logs/{jobname}.lualatex-N.log` (and `logs/{jobname}.texindy.log` for the index). `grep -l '^! ' logs/*.log` lists the logs with LaTeX errors.
 - All variants are compiled in parallel (one `lualatex` process per variant). Use `-i/-l/-m` to limit this while iterating.
 - Job workers in `build` take `(job, report)`. `report(stage, detail)` updates the status line, and raising `JobFailed(message)` marks the job as failed. Any other exception is shown as a failure and re-raised after all jobs have finished.
-- To run LaTeX by hand, pass the variant after the file name, in the same form the build script uses:
+- The container uses the image `TEX_IMAGE` in `build` (`docker.io/texlive/texlive:latest`), which is pulled on the first build (several GB) and not updated after that. For a newer TeX Live run `podman pull docker.io/texlive/texlive:latest`. One container named `phasesix-rulebook-{pid}` runs per build, without network access and with the project mounted under its host path. It ends with the script, also when the script is killed. `-e local` uses the `lualatex` and `texindy` on the PATH instead.
+- To run LaTeX by hand, pass the variant after the file name, in the same form the build script uses. Without a local TeX Live, put `podman run --rm --security-opt label=disable -v "$PWD:$PWD" -w "$PWD" docker.io/texlive/texlive` in front:
   `lualatex --output-directory=logs --jobname=nexus_en_online main-online.tex --identifier=nexus --lang=en`
 - Rulebook pipeline: `lualatex` pass 1 → `texindy` (`german-duden`/`english`) → passes 2 and 3 (the final pass puts the index into the front TOC). The character sheet takes 2 passes.
-- The `Dockerfile` (texlive base image) runs `build` as its entrypoint. It installs the Python dependencies with `pip` from a list written into the file, not from `pyproject.toml`, so a new dependency has to be added in both places. Example usage is in the comments at the bottom of that file.
 
 ## Layout
 

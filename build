@@ -2,6 +2,7 @@
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
 from dataclasses import dataclass
 import glob
 import json
@@ -50,6 +51,10 @@ API_WORLDS = {
     "sternlos": "project2070",
 }
 
+# lualatex and texindy run in a container from this image, the rest of this
+# script runs on the host.
+TEX_IMAGE = "docker.io/texlive/texlive:latest"
+
 dotenv.load_dotenv()
 
 api_key_present = True
@@ -97,20 +102,21 @@ def main():
         )
         return
 
-    run_parallel_jobs(
-        "Building character sheet",
-        variants,
-        lambda variant, report: build_character_sheets(*variant, report),
-        lambda variant: " ".join(variant),
-    )
-
-    if not args.character_sheets_only:
+    with tex_environment(args.engine) as tex:
         run_parallel_jobs(
-            "Building main document",
+            "Building character sheet",
             variants,
-            lambda variant, report: build_rulebook(*variant, report),
+            lambda variant, report: build_character_sheets(tex, *variant, report),
             lambda variant: " ".join(variant),
         )
+
+        if not args.character_sheets_only:
+            run_parallel_jobs(
+                "Building main document",
+                variants,
+                lambda variant, report: build_rulebook(tex, *variant, report),
+                lambda variant: " ".join(variant),
+            )
 
     if args.preview:
         for id, language, media in variants:
@@ -120,6 +126,68 @@ def main():
 
     if preview_files:
         preview(preview_files)
+
+
+def find_engine():
+    for engine in ("podman", "docker"):
+        if shutil.which(engine):
+            return engine
+    if shutil.which("lualatex") and shutil.which("texindy"):
+        return "local"
+    sys.exit("Neither podman nor docker found, and no local lualatex and texindy")
+
+
+@contextmanager
+def tex_environment(engine=None):
+    """Yield the command prefix that runs a TeX program.
+
+    One container runs for the whole build and every TeX program is started in
+    it with "exec". The project is mounted under its host path, so paths in the
+    logs are valid on the host. With the engine "local" the prefix is empty and
+    the programs come from the PATH.
+    """
+    engine = engine or find_engine()
+    if engine == "local":
+        yield []
+        return
+    if not shutil.which(engine):
+        sys.exit(f"{engine} not found")
+
+    inspect = subprocess.run(
+        [engine, "image", "inspect", TEX_IMAGE],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+    if inspect.returncode != 0:
+        print(f"Pulling {TEX_IMAGE} (several GB, only needed once)", flush=True)
+        if subprocess.run([engine, "pull", TEX_IMAGE]).returncode != 0:
+            sys.exit(f"Could not pull {TEX_IMAGE} with {engine}")
+
+    project = os.getcwd()
+    name = f"phasesix-rulebook-{os.getpid()}"
+    command = [engine, "run", "--rm", "--interactive", "--name", name]
+    command += ["--network", "none"]
+    # Access to the mounted project on SELinux systems, without relabelling it.
+    command += ["--security-opt", "label=disable"]
+    command += ["--volume", f"{project}:{project}", "--workdir", project]
+    if engine == "docker":
+        # Rootless podman maps root to the calling user, docker does not.
+        # That user has no home in the image, lualatex needs one for its cache.
+        command += ["--user", f"{os.getuid()}:{os.getgid()}", "--env", "HOME=/tmp"]
+    # cat ends when its stdin closes, so the container also goes away when this
+    # script is killed.
+    command += ["--entrypoint", "sh", TEX_IMAGE, "-c", "echo ready && exec cat"]
+
+    container = subprocess.Popen(
+        command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True
+    )
+    try:
+        if container.stdout.readline().strip() != "ready":
+            sys.exit(f"Could not start the TeX container with {engine}")
+        yield [engine, "exec", name]
+    finally:
+        container.stdin.close()
+        container.wait()
 
 
 def publish(id, language, report, debug=False):
@@ -389,10 +457,11 @@ def run_parallel_jobs(action, jobs, worker, describe_job, max_workers=None):
         raise errors[0]
 
 
-def build_character_sheets(id, language, media, report):
+def build_character_sheets(tex, id, language, media, report):
     # Build character sheets (two passes), standalone per language
     jobname = f"charactersheet_{id}_{language}_{media}"
     command = [
+        *tex,
         "lualatex",
         "--interaction=nonstopmode",
         "--output-directory=logs",
@@ -404,11 +473,12 @@ def build_character_sheets(id, language, media, report):
     return run_latex_passes(jobname, command, 2, report)
 
 
-def build_rulebook(id, language, media, report):
+def build_rulebook(tex, id, language, media, report):
     # Build main rulebook. The final pass updates the front TOC after the index
     # was generated and included in the previous pass.
     jobname = f"{id}_{language}_{media}"
     command = [
+        *tex,
         "lualatex",
         "--interaction=nonstopmode",
         "--output-directory=logs",
@@ -421,7 +491,7 @@ def build_rulebook(id, language, media, report):
     def after_pass(run):
         if run == 1:
             report("texindy")
-            build_index(jobname, language)
+            build_index(tex, jobname, language)
 
     return run_latex_passes(jobname, command, 3, report, after_pass)
 
@@ -512,12 +582,13 @@ def move_pdf(jobname):
     return True
 
 
-def build_index(jobname, language):
+def build_index(tex, jobname, language):
     idx_path = f"logs/{jobname}.idx"
     if not os.path.exists(idx_path):
         return
     texindy_language = {"de": "german-duden", "en": "english"}.get(language, "english")
     command = [
+        *tex,
         "texindy",
         "-L",
         texindy_language,
@@ -819,6 +890,13 @@ def parse_arguments():
         help=f"Open generated files in firefox",
         action="store_true",
         default=False,
+    )
+    parser.add_argument(
+        "-e",
+        "--engine",
+        help="Where lualatex and texindy run: in a podman or docker container, "
+        "or local from the PATH (default: the first one available)",
+        choices=["podman", "docker", "local"],
     )
     return parser.parse_args()
 

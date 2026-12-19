@@ -33,6 +33,9 @@ To build the documents, you need to install the following:
 
 * Python 3
 * uv
+* podman or docker
+
+LaTeX runs in a container from the image `docker.io/texlive/texlive`. The first build downloads it, which takes several GB of disk space. To use a local TeX Live installation instead, run the script with `-e local`.
 
 #### Installing dependencies
 
@@ -43,7 +46,7 @@ To install the project dependencies, run `uv sync` in the project root directory
 To build the documents, the `build` script is invoked.
 
 ```shell
-usage: build [-h] [-i IDS] [-d] [-o] [-l LANGUAGES] [-m MEDIA] [-u] [-a] [-c] [-p]
+usage: build [-h] [-i IDS] [-d] [-o] [-l LANGUAGES] [-m MEDIA] [-u] [-a] [-c] [-p] [-e {podman,docker,local}]
 
 Build the project
 
@@ -62,6 +65,10 @@ options:
   -c, --character-sheets-only
                         Only build character sheets
   -p, --preview         Open generated files in firefox
+  -e {podman,docker,local}, --engine {podman,docker,local}
+                        Where lualatex and texindy run: in a podman or docker
+                        container, or local from the PATH (default: the first
+                        one available)
 ```
 #### Variants, Languages and WorldBooks
 
