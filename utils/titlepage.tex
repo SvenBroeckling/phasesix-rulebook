@@ -8,7 +8,7 @@
         \fill[black, opacity=0.4] (current page.south west) rectangle (current page.north east);
 
         % Title position (slightly higher for better balance)
-        \coordinate (titlepos) at ([yshift=-5.2cm]current page.north);
+        \coordinate (titlepos) at ([yshift=-5.2cm-\pagebleed]current page.north);
 
         % Soft shadow for the title (discrete offsets)
         \foreach \xshift/\yshift in {-1pt/-1pt, -1pt/1pt, 1pt/-1pt, 1pt/1pt} {

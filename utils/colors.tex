@@ -1,6 +1,6 @@
 \usepackage{xcolor}
 \wbif{tirakan}{%\
-    \definecolor{primarytext}{RGB}{0,0,0}
+    \definecolor{primarytext}{gray}{0}
     \definecolor{examplecolor}{RGB}{34,94,56}
     \definecolor{quotecolor}{RGB}{140,52,28}
     \definecolor{linkcolor}{RGB}{204,85,0}
@@ -9,7 +9,7 @@
     \definecolor{headingaccent}{RGB}{214,172,92}
 }{}
 \wbif{phasesix}{%\
-    \definecolor{primarytext}{RGB}{0,0,0}
+    \definecolor{primarytext}{gray}{0}
     \definecolor{examplecolor}{RGB}{30,85,100}
     \definecolor{quotecolor}{RGB}{25,40,50}
     \definecolor{linkcolor}{RGB}{60,120,190}
@@ -18,7 +18,7 @@
     \definecolor{headingaccent}{RGB}{30,85,100}
 }{}
 \wbif{nexus}{%\
-    \definecolor{primarytext}{RGB}{0,0,0}
+    \definecolor{primarytext}{gray}{0}
     \definecolor{examplecolor}{RGB}{45,115,95}
     \definecolor{quotecolor}{RGB}{20,55,50}
     \definecolor{linkcolor}{RGB}{45,115,95}
@@ -27,7 +27,7 @@
     \definecolor{headingaccent}{RGB}{110,220,180}
 }{}
 \wbif{sternlos}{%\
-    \definecolor{primarytext}{RGB}{0,0,0}
+    \definecolor{primarytext}{gray}{0}
     \definecolor{examplecolor}{RGB}{40,80,130}
     \definecolor{quotecolor}{RGB}{110,40,80}
     \definecolor{linkcolor}{RGB}{190,110,0}
@@ -35,8 +35,8 @@
     \definecolor{headingcolor}{RGB}{28,30,46}
     \definecolor{headingaccent}{RGB}{240,180,30}
 }{}
-% Page number in the top outer corner: white on the dark frame of most
-% backgrounds, dark on the light glass of the Sternlos background.
-\colorlet{pagenumbercolor}{white}
-\wbif{sternlos}{\colorlet{pagenumbercolor}{headingcolor}}{}
+% Page number in the top outer corner: dark on the light panel of most
+% backgrounds, white on the dark frame of the NEXUS background.
+\colorlet{pagenumbercolor}{primarytext}
+\wbif{nexus}{\colorlet{pagenumbercolor}{white}}{}
 \color{primarytext}

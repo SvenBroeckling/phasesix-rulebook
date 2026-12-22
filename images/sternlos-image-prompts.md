@@ -7,7 +7,7 @@ The world book `sternlos` (Europe in 2070, formerly "Projekt 2070") needs a titl
 - FLUX.3 klein (distilled, int8) through ComfyUI on gerion, `http://gerion:8188`, workflow `flux3_klein_t2i` (local copy `~/Nextcloud/RPG/PhaseSix/werkzeuge/flux3_workflow.json`).
 - 16 steps, cfg 1, sampler `euler`, scheduler `simple`, denoise 1, empty negative prompt.
 - Tooling: `werkzeuge/render.py <jobs.json> <ids.json>` queues jobs and builds the prompt from head, subject and tail. `werkzeuge/render_frei.py` takes a complete prompt without head and tail. `werkzeuge/fetch.py <ids.json> <dir>` waits for the queue, downloads the PNGs and makes contact sheets. They live in `~/Nextcloud/RPG/PhaseSix/werkzeuge/` and load the workflow and the head and tail from their own folder, so they run from any directory; `render.py` takes another head and tail file as an optional third argument. A job is `{"name": [width, height, [seeds], "subject"]}`.
-- Seeds: every image is rendered with at least two seeds per attempt (the title with three), and the best one is kept. Chapter images started at seed 7100 (two per key, in the order of the list below), the title at 7070. Re-renders use new seeds from 7300 upward, those of December 2026 from 7600 upward. The seed used is noted with each subject, so the same image can be reproduced exactly.
+- Seeds: every image is rendered with at least two seeds per attempt (the title with three), and the best one is kept. Chapter images started at seed 7100 (two per key, in the order of the list below), the title at 7070. Re-renders use new seeds from 7300 upward, those of December 2026 from 7600 upward. The seed used is noted with each subject. It leads back to the same motif, but not to the exact file, because the images were upscaled afterwards.
 - Render time on gerion: 94 renders in about 28 minutes of GPU time, 17.5 seconds per image on average (1056x1424; the 1312x1760 title takes a little longer).
 
 ## How a prompt is assembled
@@ -34,9 +34,9 @@ The build stretches each image to the full page, so the aspect ratio has to matc
 |---|---|---|
 | Chapter images `images/chapters/sternlos-{key}.jpg` | 1056x1424 | 2592x3488, JPEG with quality 92 |
 | Title `images/sternlos-title.jpg` | 1312x1760 | 2592x3488, JPEG with quality 92 |
-| Background `images/sternlos-background.png` | not rendered, derived from the 1400x2100 sheet background | 1496x2208, PNG |
+| Background `images/sternlos-background.jpg` | not rendered, derived from the 1400x2100 sheet background | 1496x2208, enlarged to 2244x3312, JPEG with 108 dpi |
 
-2592x3488 is about 300 dpi on A4 and the largest size at which FLUX.3 klein rendered cleanly in a reasonable time (135 seconds per image). Images that are still PNG files (880x1184, title 1760x2368) have not been upscaled yet.
+2592x3488 is about 300 dpi on A4 and the largest size at which FLUX.3 klein rendered cleanly in a reasonable time (135 seconds per image). All chapter images and titles are stored in this size.
 
 Look for a good image at 1056x1424 first, which takes 12 seconds per render. Then upscale it:
 
@@ -48,6 +48,10 @@ Look for a good image at 1056x1424 first, which takes 12 seconds per render. The
 ```shell
 magick upscaled.png -strip -alpha off -sampling-factor 4:4:4 -quality 92 images/chapters/sternlos-combat.jpg
 ```
+
+## Jacket image
+
+`images/sternlos-cover.jpg` continues the title image to the left for the hardcover jacket (see "Print files" in `AGENTS.md`). The title was placed on a canvas of 1936x1328 at the position of the front cover, everything around it was masked and rendered with the title as reference image (16 steps, seed 8101). The left part was then upscaled to 2624x3360 as described above, and the title was put back at full resolution. The jackets of the other books were made the same way: phasesix with seed 8101, nexus with 8102, tirakan with 8101.
 
 ## Layout on the page
 
@@ -78,7 +82,7 @@ The title and all 22 chapter images were therefore rendered fresh in portrait fo
 
 ## Page background
 
-`images/sternlos-background.png` is not a FLUX render of its own. It is derived from the character sheet background `images/sternlos-sheet-background.png` (1400x2100, from the session projekt-2070-02; original `~/Nextcloud/RPG/PhaseSix/Sternlos/Bilder/marke/final/`): dark metal frame, teal and magenta neon, five gold stars at the top, frosted glass in the middle. The sheet version has a cathedral and tower silhouettes in the bottom corners. Body text runs over those corners in the book, so they are removed:
+`images/sternlos-background.jpg` is not a FLUX render of its own. It is derived from the character sheet background `images/sternlos-sheet-background.jpg` (made at 1400x2100, from the session projekt-2070-02; original `~/Nextcloud/RPG/PhaseSix/Sternlos/Bilder/marke/final/`): dark metal frame, teal and magenta neon, five gold stars at the top, frosted glass in the middle. The sheet version has a cathedral and tower silhouettes in the bottom corners. Body text runs over those corners in the book, so they are removed:
 
 1. The inner frame is close to mirror-symmetric top to bottom: the teal edge lies at rows 133 to 168 at the top and 1961 to 2000 at the bottom, so row `y` mirrors to row `2133 - y`.
 2. Rows 1420 to 2026 of the inner area (columns 82 to 1321, so the outer frame with its magenta neons stays as it is) are replaced by the mirrored top rows. Rows 1250 to 1420 blend smoothly from the original into the mirror; the left and right mask edges are feathered over 12 px. That brings back the teal lines and inner corners the silhouettes had covered, with the same frosted texture.
@@ -109,7 +113,7 @@ The type area has a mean grey of 204 of 255 with a standard deviation of 3.7, ca
 
 Each entry gives the target file, the render size, the seeds tried (in the order of the attempts) and the seed used, then the subject line of the used render. The subject goes between head and tail. Where an earlier attempt had a different subject, only the final subject is listed; earlier attempts failed on garbled text in signs, posters, number plates and labels, and the final subjects avoid those things.
 
-### `images/sternlos-title.png`
+### `images/sternlos-title.jpg`
 
 Render 1312x1760, final 1760x2368. Seeds tried: 7070, 7071, 7340, 7341, 7342, 7380, 7381, 7382. Used: 7381.
 
@@ -119,7 +123,7 @@ A rain-soaked lane of crooked half-timbered houses in a German old town at night
 
 Two small signs with garbled lettering (a green panel on the right house, a vertical sign in the middle distance) were blurred out with `magick -region 66x205+1168+1172 -blur 0x9 +region -region 50x155+698+1042 -blur 0x9 +region` on the raw render. The blurred patches are visible as soft light blocks if you look for them.
 
-### `images/chapters/sternlos-introduction.png`
+### `images/chapters/sternlos-introduction.jpg`
 
 Render 1056x1424, final 880x1184. Seeds tried: 7100, 7101. Used: 7101.
 
@@ -127,7 +131,7 @@ Render 1056x1424, final 880x1184. Seeds tried: 7100, 7101. Used: 7101.
 A narrow street of crooked half-timbered houses in an old German town at dusk in the rain, seen from street level. Above the street runs a maglev track on grey concrete pillars, and beneath it a street market with food stalls under plastic awnings. Two runners walk toward the viewer through the crowd: a woman of about thirty with a chrome cybernetic arm, its pistons and cable bundles visible, and a lanky older man in a long coat with a thin data cable plugged into a port at his temple. Above the rooftops hangs a huge advertising screen showing a beaming family hugging a glowing refrigerator in golden heavenly light, a pure painting without lettering. Behind the old houses rise smooth glass corporate towers and a gothic church spire. Small floating holographic five-star icons hang above a few passers-by. Delivery drones the size of suitcases cross the deep blue evening sky.
 ```
 
-### `images/chapters/sternlos-character.png`
+### `images/chapters/sternlos-character.jpg`
 
 Render 1056x1424, final 880x1184. Seeds tried: 7102, 7103, 7320, 7321. Used: 7321.
 
@@ -170,7 +174,7 @@ Close-up of a scratched wet steel table in a cellar bar. Three large black six-s
 
 Count the pips again after the last step.
 
-### `images/chapters/sternlos-combat.png`
+### `images/chapters/sternlos-combat.jpg`
 
 Render 1056x1424, final 880x1184. Seeds tried: 7108, 7109, 7300, 7301, 7360, 7361. Used: 7360.
 
@@ -180,7 +184,7 @@ A firefight in a narrow old town street of half-timbered houses at night in the 
 
 Garbled lettering on the drone's side was blurred out with `magick -region 44x26+722+193 -blur 0x8 +region` on the raw render.
 
-### `images/chapters/sternlos-foes.png`
+### `images/chapters/sternlos-foes.jpg`
 
 Render 1056x1424, final 880x1184. Seeds tried: 7110, 7111, 7302, 7303. Used: 7303.
 
@@ -188,7 +192,7 @@ Render 1056x1424, final 880x1184. Seeds tried: 7110, 7111, 7302, 7303. Used: 730
 Seen from low down in a wet concrete underpass at night: three officers of a municipal order service in bulky dark grey armour with round riot shields and stun batons step out of the haze toward the viewer, their helmet lamps glowing white. Above them hovers a black combat drone with four rotors, a small gun turret under its belly and a red sensor light that glows softly like a calm, watching lens. Broken glass and a burning rubbish bin lie on the ground. The walls on both sides are clean white tiles, plain and bare, with a row of caged lamps. At the far end of the underpass the haze glows orange from the street lamps outside.
 ```
 
-### `images/chapters/sternlos-equipment.png`
+### `images/chapters/sternlos-equipment.jpg`
 
 Render 1056x1424, final 880x1184. Seeds tried: 7112, 7113. Used: 7113.
 
@@ -196,7 +200,7 @@ Render 1056x1424, final 880x1184. Seeds tried: 7112, 7113. Used: 7113.
 Gear laid out on a stainless steel workshop table seen from above at a slight angle: a compact pistol, two spare magazines, a short stun baton, a small hacking deck with coiled cables, a pair of glasses with cyan lenses, a first aid pouch, a folded armoured jacket, a small quadcopter drone the size of a book and a plain cup of pudding without lettering. A gloved hand places a knife beside them, no face is in the picture. Behind, out of focus, a cluttered garage workshop in an old brick building with tools on the wall and a neon pictogram of a wrench.
 ```
 
-### `images/chapters/sternlos-wounds.png`
+### `images/chapters/sternlos-wounds.jpg`
 
 Render 1056x1424, final 880x1184. Seeds tried: 7114, 7115, 7304, 7305. Used: 7305.
 
@@ -204,7 +208,7 @@ Render 1056x1424, final 880x1184. Seeds tried: 7114, 7115, 7304, 7305. Used: 730
 A backroom clinic in a vaulted cellar at night. A runner lies on a steel table, a young man with a pale sweating face and his eyes half closed, his torn jacket open and a bleeding wound on his shoulder. A street doctor of about sixty with grey stubble and a large cybernetic eye with a ring of cyan light in the iris bends over him and stitches the wound. He wears a plain grey coat without badges and blue gloves. On a tray beside them lie rolled bandages and a pen-shaped injector. A plain monitor shows only a glowing green heartbeat line. Bare bulbs and a teal neon tube light the bare old brick walls, with no pictures or posters on them.
 ```
 
-### `images/chapters/sternlos-advancement.png`
+### `images/chapters/sternlos-advancement.jpg`
 
 Render 1056x1424, final 880x1184. Seeds tried: 7116, 7117, 7306, 7307. Used: 7306.
 
@@ -212,7 +216,7 @@ Render 1056x1424, final 880x1184. Seeds tried: 7116, 7117, 7306, 7307. Used: 730
 At dawn after rain on the flat roof of an old nineteenth-century apartment block, a young woman with a chrome cybernetic arm, its pistons and cable bundles visible, practises a fighting stance against a small hovering training drone with a soft blue light. An older man with grey hair and a scarred face sits on a crate nearby with a thermos and watches her with a calm expression. Puddles on the roof mirror the pale pink and blue morning sky. Behind them the skyline of a German city lies in soft morning mist: old church towers, cranes and smooth glass towers with plain dark facades and only a few lit windows, and a maglev track curving between the buildings.
 ```
 
-### `images/chapters/sternlos-magic.png`
+### `images/chapters/sternlos-magic.jpg`
 
 Render 1056x1424, final 880x1184. Seeds tried: 7118, 7119. Used: 7119.
 
@@ -236,7 +240,7 @@ Remove the floating cyan hologram arm in front of the window. Behind it the wall
 
 Only the area of the outline was taken from the edit, the rest is the original image. After the upscale, the colours were matched to the original (difference of both images blurred with a radius of 24 pixels), because the skin had turned redder.
 
-### `images/chapters/sternlos-vehicles.png`
+### `images/chapters/sternlos-vehicles.jpg`
 
 Render 1056x1424, final 880x1184. Seeds tried: 7122, 7123, 7322, 7323. Used: 7323.
 
@@ -244,7 +248,7 @@ Render 1056x1424, final 880x1184. Seeds tried: 7122, 7123, 7322, 7323. Used: 732
 A chase at night on a wet elevated road that winds between old church towers and glass corporate towers. In front a battered dark compact car without badges races toward the viewer with its headlights blazing and spray rising from its tyres, its number plate plain and blank. Right behind it a plain white police car without markings, with a blue light bar on its roof, and a motorcycle whose rider wears a black helmet. Above them a plain grey police drone with four rotors and a white searchlight follows the car. Below the road a maglev train glides along its track, and the lights of the city stretch into the haze.
 ```
 
-### `images/chapters/sternlos-license.png`
+### `images/chapters/sternlos-license.jpg`
 
 Render 1056x1424, final 880x1184. Seeds tried: 7124, 7125, 7324, 7325, 7370, 7371. Used: 7371.
 
@@ -252,7 +256,7 @@ Render 1056x1424, final 880x1184. Seeds tried: 7124, 7125, 7324, 7325, 7370, 737
 A long windowless waiting room in a public office at night, with rows of orange plastic chairs bolted to the floor. The walls are bare pale grey concrete without posters, screens or signs, and cold white ceiling panels light the room. A few tired people wait: an old woman with a shopping bag, a young father holding a sleeping child, a man in a rain-soaked coat holding a small blank paper ticket. Behind a long glass counter floats a translucent hologram of a smiling clerk made entirely of soft cyan light, the wall visible through her body, looking to the side with a calm expression. A small cleaning robot rolls over the wet grey linoleum floor, and a potted plastic plant stands in the corner. A teal neon tube along the ceiling and a magenta glow from a corridor at the far end tint the grey room.
 ```
 
-### `images/chapters/sternlos-appendix-templates.png`
+### `images/chapters/sternlos-appendix-templates.jpg`
 
 Render 1056x1424, final 880x1184. Seeds tried: 7126, 7127, 7308, 7309. Used: 7308.
 
@@ -260,7 +264,7 @@ Render 1056x1424, final 880x1184. Seeds tried: 7126, 7127, 7308, 7309. Used: 730
 A wet cobblestone square under the arches of an old red brick railway viaduct at night in the rain, lit by old iron street lamps. Six very different people wait there, each clearly recognisable by clothes and gear: a courier with a large insulated backpack, a nurse in a pale blue uniform under her open coat, a corporate employee in a sharp suit with glasses with cyan lenses, a young soldier in a grey-blue uniform with a light exoskeleton on his legs, a street mage in a hooded jacket with faint amber sigils of light around her fingers, and a mechanic in an oil-stained overall with a chrome cybernetic hand. Small floating holographic five-star icons hang above some of their heads. Above them a maglev train crosses the viaduct, its windows glowing.
 ```
 
-### `images/chapters/sternlos-appendix-weapons.png`
+### `images/chapters/sternlos-appendix-weapons.jpg`
 
 Render 1056x1424, final 880x1184. Seeds tried: 7128, 7129, 7326, 7327. Used: 7327.
 
@@ -268,7 +272,7 @@ Render 1056x1424, final 880x1184. Seeds tried: 7128, 7129, 7326, 7327. Used: 732
 A wall rack of weapons in a cellar armoury at night, seen from the front. On the rack hang a compact pistol, a heavier black handgun, a pump shotgun, a compact submachine gun, a sleek experimental rifle with a glowing cyan barrel, a combat knife and a stun baton with a blue tip. A bald man of about fifty in a leather apron stands beside the rack and checks a pistol, looking down at it with a calm expression. Old brick walls, a workbench with plain unlabelled metal oil cans and cleaning rags, a single caged bulb and a teal neon tube on the wall.
 ```
 
-### `images/chapters/sternlos-appendix-weaponmodifications.png`
+### `images/chapters/sternlos-appendix-weaponmodifications.jpg`
 
 Render 1056x1424, final 880x1184. Seeds tried: 7130, 7131, 7328, 7329. Used: 7329.
 
@@ -276,7 +280,7 @@ Render 1056x1424, final 880x1184. Seeds tried: 7130, 7131, 7328, 7329. Used: 732
 Close-up of a gunsmith's workbench at night. Two gloved hands mount a long black suppressor and a compact scope onto a smooth matte black assault rifle that lies in a padded cradle, no face is in the picture. Around it lie small parts: a laser sight that throws a thin red beam across the table, a folding stock, spare springs, screws in a magnetic tray and a small precision screwdriver. A magnifying lamp with a ring of white light hangs over the work. Behind, out of focus, bare old brick walls, a rack of tools and a teal neon tube.
 ```
 
-### `images/chapters/sternlos-appendix-riotgear.png`
+### `images/chapters/sternlos-appendix-riotgear.jpg`
 
 Render 1056x1424, final 880x1184. Seeds tried: 7132, 7133, 7310, 7311, 7362, 7363. Used: 7363.
 
@@ -292,7 +296,7 @@ Render 1056x1424, upscaled to 2592x3488 with denoise 0.3. Seeds tried: 7640 to 7
 Seen at an angle from above, a few clearly separate items five in all, lie side by side with space between them on a steel table in a cramped flat: a compact black portable computer with a small keyboard and one neatly coiled cable, a thick roll of silver duct tape, one chemical light stick, a straight plastic tube glowing green, one medical syringe with clear blue liquid, and a small glass cup of pale yellow vanilla pudding with a steel spoon beside it. Every item is whole, undamaged and has a simple, familiar shape. Behind the table, out of focus, the cramped flat with an unmade bed and a rain-streaked window, teal and magenta light from outside, a warm table lamp at the edge.
 ```
 
-### `images/chapters/sternlos-appendix-spells.png`
+### `images/chapters/sternlos-appendix-spells.jpg`
 
 Render 1056x1424, final 880x1184. Seeds tried: 7136, 7137. Used: 7137.
 
@@ -300,7 +304,7 @@ Render 1056x1424, final 880x1184. Seeds tried: 7136, 7137. Used: 7137.
 Close-up of the hands of a street mage above a wet wooden table in a squat at night, no face is in the picture. Between her hands hovers a small sphere of amber flame, and faint amber sigils of light drift in the air around it. On the table lie a stub of chalk, a circle of runes drawn in chalk, three burning candles in jars, a pigeon feather and a cheap tablet with a dark screen. Her sleeves are the cuffs of a dark hooded jacket. Behind, out of focus, mattresses, a graffiti-free brick wall and a window with rain.
 ```
 
-### `images/chapters/sternlos-appendix-spellmodifications.png`
+### `images/chapters/sternlos-appendix-spellmodifications.jpg`
 
 Render 1056x1424, final 880x1184. Seeds tried: 7138, 7139, 7350, 7351, 7384, 7385. Used: 7385.
 
@@ -308,7 +312,7 @@ Render 1056x1424, final 880x1184. Seeds tried: 7138, 7139, 7350, 7351, 7384, 738
 A young street mage with dark curly hair and a nose ring sits cross-legged on a flat wet rooftop at night in the rain and shapes a ball of amber light between her hands. The light splits into three thin glowing spirals that wind around her arms, and a thin ring of plain amber light with small glowing dots turns slowly on the wet roof around her. She looks at the light with a calm, focused expression. Behind her, softened by rain and haze, the dark skyline of an old European city with a gothic church spire between smooth glass towers, lit only by many small windows and a teal and magenta glow from the streets below, without billboards or signs.
 ```
 
-### `images/chapters/sternlos-appendix-bodymodifications.png`
+### `images/chapters/sternlos-appendix-bodymodifications.jpg`
 
 Render 1056x1424, final 880x1184. Seeds tried: 7140, 7141. Used: 7141.
 
@@ -316,7 +320,7 @@ Render 1056x1424, final 880x1184. Seeds tried: 7140, 7141. Used: 7141.
 Close-up of cyberware laid out on a stainless steel table: a complete chrome cybernetic arm with visible pistons and cable bundles, a cybernetic eye with a ring of cyan light in the iris lying in a small dish, a slim black implant battery, a small socket with gold contacts and a prosthetic hand with matte black fingers. Surgical tools lie beside them on a blue cloth. Behind, out of focus, a clinic room with a surgical lamp and glass jars on shelves, lit by a teal neon tube.
 ```
 
-### `images/chapters/sternlos-appendix-foes.png`
+### `images/chapters/sternlos-appendix-foes.jpg`
 
 Render 1056x1424, final 880x1184. Seeds tried: 7142, 7143, 7352, 7353. Used: 7352.
 
@@ -327,7 +331,7 @@ An abandoned subway station at night with cracked, bare white tiled walls and fl
 A wall sign with garbled script was blurred out with `magick -region 50x72+232+348 -blur 0x10 +region` on the raw render.
 
 
-### `images/chapters/sternlos-appendix-vehicles.png`
+### `images/chapters/sternlos-appendix-vehicles.jpg`
 
 Render 1056x1424, final 880x1184. Seeds tried: 7500, 7501, 7502. Used: 7501.
 

@@ -1,0 +1,88 @@
+% Hardcover jacket (back cover, spine, front cover) as one page, laid out for
+% the A4 hardcover of online-druck.biz: 216x303 mm per cover board, the spine
+% in between and 19 mm to fold in on every side.
+% The spine width in mm depends on page count, paper and binding and comes
+% from the command line: --spine=24.9
+\documentclass[11pt]{scrartcl}
+\input{utils/i18n}
+\input{utils/worldbook}
+\input{utils/fonts}
+\input{utils/colors}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{qrcode}
+\usepackage{parskip}
+
+\begin{luacode*}
+    SPINE = nil
+    for _, a in ipairs(arg) do
+        SPINE = SPINE or a:match("^%-%-spine=([%d.]+)$")
+    end
+    if not SPINE then tex.error("cover.tex needs --spine=<width in mm>") end
+\end{luacode*}
+\newlength{\spinewidth}\setlength{\spinewidth}{\directlua{tex.sprint(SPINE or "20")}mm}
+% Web address without https://
+\newcommand{\websitename}{\directlua{tex.sprint((i18n_data[world_book.identifier].book_website[LANG]:gsub("^https://", "")))}}
+\newlength{\foldin}\setlength{\foldin}{19mm}
+\newlength{\boardwidth}\setlength{\boardwidth}{216mm}
+\newlength{\boardheight}\setlength{\boardheight}{303mm}
+\usepackage[
+  paperwidth=\dimexpr2\dimexpr\foldin+\boardwidth\relax+\spinewidth\relax,
+  paperheight=\dimexpr\boardheight+2\dimexpr\foldin\relax\relax,
+  margin=0mm
+]{geometry}
+\newcommand{\spineangle}{\directlua{tex.sprint(LANG == 'de' and 90 or -90)}}
+\pagestyle{empty}
+
+\begin{document}
+\frenchspacing
+\edef\spinerotation{\spineangle}%
+\begin{tikzpicture}[remember picture, overlay]
+    \coordinate (back) at ([xshift=\foldin+0.5\boardwidth]current page.west);
+    \coordinate (front) at ([xshift=-\foldin-0.5\boardwidth]current page.east);
+    \coordinate (spine) at (current page.center);
+
+    % The picture is anchored on the right, so that the front stays in place
+    % when the spine width changes.
+    \node[anchor=east, inner sep=0pt] at (current page.east) {%
+        \includegraphics[height=\paperheight]{images/\wbidentifier-cover}};
+    \fill[black, opacity=0.4] (current page.south west) rectangle (current page.north east);
+
+    % Front cover, same design as utils/titlepage.tex
+    \coordinate (titlepos) at ([yshift=148.5mm-5.2cm]front);
+    \foreach \x/\y in {-1pt/-1pt, -1pt/1pt, 1pt/-1pt, 1pt/1pt} {
+        \node[text=black!80, opacity=0.5, font=\titlefont\bfseries\fontsize{60}{66}\selectfont,
+            text width=142mm, align=center] (titletext) at ([xshift=\x, yshift=\y]titlepos) {\trans{book_title}};
+    }
+    \node[text=white, font=\titlefont\bfseries\fontsize{60}{66}\selectfont,
+        text width=142mm, align=center] at (titlepos) {\trans{book_title}};
+    \coordinate (linecenter) at ([yshift=-1.3cm]titletext.south);
+    \begin{scope}[white, line width=0.8pt]
+        \draw ($(linecenter) + (-12em,0)$) -- ($(linecenter) + (-1.5em,0)$);
+        \draw ($(linecenter) + (12em,0)$) -- ($(linecenter) + (1.5em,0)$);
+        \node[rotate=45, draw, inner sep=2.5pt] at (linecenter) {};
+    \end{scope}
+    \node[text=white, font=\titlefont\fontsize{22}{28}\selectfont\itshape,
+        text width=165mm, align=center] at ([yshift=-2.2cm]linecenter) {\trans{book_subtitle}};
+
+    % Spine: German books read from bottom to top, English ones from top to bottom
+    \node[text=white, rotate=\spinerotation, font=\titlefont\bfseries\fontsize{26}{30}\selectfont]
+        at (spine) {\trans{book_title}};
+
+    % Back cover
+    \coordinate (backtop) at ([yshift=0.5\boardheight-45mm]back);
+    \node[text=white, font=\titlefont\fontsize{22}{28}\selectfont, text width=150mm, align=left, anchor=north, inner sep=0pt]
+        (claim) at (backtop) {\trans{book_subtitle}};
+    \node[text=white, font=\fontsize{14}{20}\selectfont, text width=150mm, anchor=north, inner sep=0pt]
+        at ([yshift=-10mm]claim.south) {\raggedright\setlength{\parskip}{9pt}\input{chapters/blurb_\lang}};
+
+    \coordinate (backbottom) at ([yshift=-0.5\boardheight+25mm]back);
+    \node[fill=white, inner sep=3mm, anchor=south west] (qr) at ([xshift=-75mm]backbottom)
+        {\color{black}\qrcode[height=24mm, level=M]{\trans{book_website}}};
+    \node[text=white, anchor=north west, inner sep=0pt, font=\titlefont\fontsize{12}{15}\selectfont, text width=62mm, align=left]
+        at ([xshift=5mm]qr.north east) {\websitename\\[2.5mm]
+        {\normalfont\fontsize{9}{12}\selectfont \trans{cover_license}\par}};
+    % Room for the ISBN bar code
+    \fill[white] ([xshift=25mm]backbottom) rectangle ++(50mm,30mm);
+\end{tikzpicture}
+\end{document}

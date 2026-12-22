@@ -15,6 +15,7 @@ import sys
 import threading
 import time
 from urllib.parse import unquote, urlparse
+import zipfile
 
 import dotenv
 import requests
@@ -53,6 +54,11 @@ ALL_WORLDS = ["tirakan", "nexus", "phasesix", "sternlos"]
 API_WORLDS = {
     "sternlos": "project2070",
 }
+
+# Colour profile that online-druck.biz asks for (ISO Coated v2, FOGRA39). It is
+# downloaded from the ECI once and not committed.
+PRESS_PROFILE = "icc/ISOcoated_v2_eci.icc"
+PRESS_PROFILE_URL = "https://eci.org/lib/exe/eci_offset_2009.zip"
 
 # Credits of images we made ourselves. They are not listed in the license chapter.
 OWN_IMAGE_CREDITS = ["FLUX.3 klein"]
@@ -133,6 +139,20 @@ def main():
                 variants,
                 lambda variant, report: build_rulebook(tex, *variant, report),
                 lambda variant: " ".join(variant),
+            )
+
+        if args.press:
+            get_press_profile()
+            run_parallel_jobs(
+                "Preparing press files",
+                [
+                    (id, language)
+                    for id, language, media in variants
+                    if media == "print"
+                ],
+                lambda variant, report: build_press_files(tex, *variant, report),
+                lambda variant: " ".join(variant),
+                max_workers=8,
             )
 
     if args.preview:
@@ -538,6 +558,101 @@ def run_latex_passes(jobname, command, passes, report, after_pass=None):
     if errors:
         raise JobFailed(f"{total} pages, {errors} LaTeX error(s), see {final_log}")
     return f"{total} pages"
+
+
+def spine_width(pages):
+    """Spine width in mm of the A4 hardcover of online-druck.biz.
+
+    Fitted to the widths their configurator gives for 292 to 696 pages, sewn
+    binding and 115 g/m² coated matt paper (off by less than 0.1 mm). Check the
+    width against the specification sheet of the actual order.
+    """
+    return round(0.0533 * pages + 4.64, 1)
+
+
+def get_press_profile():
+    if os.path.exists(PRESS_PROFILE):
+        return
+    response = requests.get(PRESS_PROFILE_URL, timeout=120)
+    response.raise_for_status()
+    os.makedirs(os.path.dirname(PRESS_PROFILE), exist_ok=True)
+    with zipfile.ZipFile(io.BytesIO(response.content)) as archive:
+        profile = archive.read(f"ECI_Offset_2009/{os.path.basename(PRESS_PROFILE)}")
+    with open(PRESS_PROFILE, "wb") as f:
+        f.write(profile)
+
+
+def build_press_files(tex, id, language, report):
+    rulebook = f"output/{id}_{language}_print.pdf"
+    pages = output_page_count(f"logs/{id}_{language}_print.lualatex-3.log")
+    if not pages or not os.path.exists(rulebook):
+        raise JobFailed(f"{rulebook} missing, build it first")
+    spine = spine_width(pages)
+
+    os.makedirs("output/press", exist_ok=True)
+    jobname = f"cover_{id}_{language}"
+    command = [
+        *tex,
+        "lualatex",
+        "--interaction=nonstopmode",
+        "--output-directory=logs",
+        f"--jobname={jobname}",
+        "cover.tex",
+        f"--identifier={id}",
+        f"--lang={language}",
+        f"--spine={spine}",
+    ]
+    run_latex_passes(jobname, command, 2, report)
+
+    report("jacket to CMYK")
+    convert_for_press(
+        tex, f"output/{jobname}.pdf", f"output/press/{id}_{language}_cover.pdf"
+    )
+    report("book block to CMYK")
+    convert_for_press(tex, rulebook, f"output/press/{id}_{language}_content.pdf")
+    return f"{pages} pages, spine {spine} mm"
+
+
+def convert_for_press(tex, source, target):
+    """Convert a PDF to PDF/X-4 in CMYK (ISO Coated v2) with Ghostscript."""
+    quality = (
+        "<< /ColorImageDict << /QFactor 0.15 /Blend 1 "
+        "/HSamples [1 1 1 1] /VSamples [1 1 1 1] >> >> setdistillerparams "
+        f"/ICCProfile ({PRESS_PROFILE}) def"
+    )
+    command = [
+        *tex,
+        "gs",
+        "-q",
+        "-dBATCH",
+        "-dNOPAUSE",
+        "-dPDFX=4",
+        "-sDEVICE=pdfwrite",
+        "-dCompatibilityLevel=1.6",
+        "-sColorConversionStrategy=CMYK",
+        "-sProcessColorModel=DeviceCMYK",
+        f"-sOutputICCProfile={PRESS_PROFILE}",
+        f"--permit-file-read={PRESS_PROFILE}",
+        # PDF/X does not allow links on the page
+        "-dPreserveAnnots=false",
+        "-dDownsampleColorImages=false",
+        "-dDownsampleGrayImages=false",
+        "-dAutoFilterColorImages=false",
+        "-dColorImageFilter=/DCTEncode",
+        f"-sOutputFile={target}",
+        "-c",
+        quality,
+        "-f",
+        "utils/pdfx.ps",
+        source,
+    ]
+    log_path = f"logs/{os.path.basename(target)}.gs.log"
+    with open(log_path, "w") as log_file:
+        result = subprocess.run(command, stdout=log_file, stderr=subprocess.STDOUT)
+    with open(target, "rb") if os.path.exists(target) else io.BytesIO() as f:
+        is_pdfx = b"GTS_PDFXVersion='PDF/X-4'" in f.read()
+    if result.returncode != 0 or not is_pdfx:
+        raise JobFailed(f"{target} is not PDF/X, see {log_path}")
 
 
 # A page shipout shows up in the lualatex output as "[12", followed by "]",
@@ -998,6 +1113,14 @@ def parse_arguments():
         "-c",
         "--character-sheets-only",
         help=f"Only build character sheets",
+        action="store_true",
+        default=False,
+    )
+    parser.add_argument(
+        "-r",
+        "--press",
+        help="Also build the files for the printing company (output/press): "
+        "book block and hardcover jacket as PDF/X-4 in CMYK. Needs the medium print",
         action="store_true",
         default=False,
     )

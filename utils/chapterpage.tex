@@ -16,7 +16,7 @@
         inner sep=10pt,
         align=center,
         minimum width=0.15\paperwidth
-      ] at ([xshift=1.5cm, yshift=-1.5cm]current page.north west) {
+      ] at ([xshift=1.5cm+\pagebleed, yshift=-1.5cm-\pagebleed]current page.north west) {
         \thechapter
       };
     \node[
@@ -25,7 +25,7 @@
         align=right,
         font=\titlefont\fontsize{52pt}{66pt}\selectfont,
         text width=0.9\paperwidth
-    ] at ([xshift=-1.5cm,yshift=1.5cm]current page.south east) {#1};
+    ] at ([xshift=-1.5cm-\pagebleed,yshift=1.5cm+\pagebleed]current page.south east) {#1};
     \end{tikzpicture}
 }
 

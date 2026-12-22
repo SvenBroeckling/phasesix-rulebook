@@ -43,6 +43,7 @@ uv run ./build                                   # build everything (3 worlds ×
 uv run ./build -i phasesix -l de -m online       # quickest full build (rulebook + character sheet) — use this to verify changes
 uv run ./build -i "phasesix tirakan" -l de       # multiple values are space-separated in ONE quoted arg
 uv run ./build -c -i tirakan -l de -m online     # character sheet only
+uv run ./build --press -i sternlos -l de -m print   # files for the printing company → output/press/
 uv run ./build -p ...                            # open results in firefox afterwards
 uv run ./build -e docker ...                     # TeX engine: podman, docker or local (default: the first one available)
 uv run ./build -u                                # fetch appendix JSON from phasesix.org API → appendix/json/
@@ -54,6 +55,7 @@ uv run ./build --publish -i phasesix -l de       # upload the existing online ru
 - `-u`, `-a` and `--publish` (short `-o`) do nothing unless `API_KEY` is set in `.env` (see `.env.example`). `-a` also needs `appendix/json/`, which is gitignored and only created by `-u`.
 - `--publish` uploads whatever is in `output/` to `/api/upload_rulebook`. It goes to the live site and is visible to players, so run it only when asked, and build first if the PDFs might be stale.
 - Outputs are `output/{id}_{lang}_{media}.pdf` and `output/charactersheet_{id}_{lang}_{media}.pdf`. `output/` and `logs/` are gitignored.
+- `--press` (short `-r`) needs the medium `print`. After the rulebook it writes two PDF/X-4 files in CMYK (ISO Coated v2) per variant: `output/press/{id}_{lang}_content.pdf`, the book block, and `output/press/{id}_{lang}_cover.pdf`, the hardcover jacket from `cover.tex`. See "Print files" below.
 - A wrong separator in `-i/-l/-m` is not rejected. `-l de,en` builds a bogus variant named `…_de,en_…`.
 - LaTeX runs in `nonstopmode`, so a broken document still runs to the end. `./build` shows one status line per job (stage, current page, elapsed time; one printed line per change when stdout is not a terminal). A job is marked failed when no PDF was written or the last pass's log contains LaTeX errors (`! ` lines), but the exit code stays 0. Two builds running at the same time overwrite each other's files in `logs/` and `output/`. To dig into a failure, check `logs/{jobname}.lualatex-N.log` (and `logs/{jobname}.texindy.log` for the index). `grep -l '^! ' logs/*.log` lists the logs with LaTeX errors.
 - All variants are compiled in parallel (one `lualatex` process per variant). Use `-i/-l/-m` to limit this while iterating.
@@ -70,7 +72,8 @@ uv run ./build --publish -i phasesix -l de       # upload the existing online ru
 ```
 build                   build script (Python, run with uv)
 main-online.tex         entry point, one-sided, chapters start on any page
-main-print.tex          entry point, two-sided, chapters start on right-hand pages
+main-print.tex          entry point, two-sided, chapters start on right-hand pages, 3 mm bleed
+cover.tex               hardcover jacket: back cover, spine and front cover on one page
 document-body.tex       preamble, title page, ordered list of chapters and appendices
 chapters/               {name}_{de,en}.tex, hand-written rule text
 sheets/                 charactersheet.tex and its building blocks (sheet-components.tex)
@@ -78,9 +81,10 @@ utils/                  i18n, world book switch, fonts, colours, headings, chapt
 appendix/templates/     Jinja2 templates, one per object type
 appendix/json/          API dumps (gitignored)
 appendix/latex/         rendered appendices (generated, committed)
-images/                 {world}-title.jpg, {world}-background.png, chapters/{world}-{key}.jpg
+images/                 {world}-title.jpg, {world}-cover.jpg, {world}-background.jpg, chapters/{world}-{key}.jpg
                         appendix/{obj}/{name}.png, downloaded by ./build -u
 fonts/                  bundled TTF fonts, loaded by path
+icc/                    colour profile for --press (gitignored, downloaded on first use)
 ```
 
 ## Architecture
@@ -102,16 +106,27 @@ LuaLaTeX reads `--lang=` and `--identifier=` from the process `arg` table inside
 
 - `main-online.tex` sets `open=any, oneside` and `main-print.tex` sets `open=right` (two-sided). Both set `MEDIA` in Lua and `\input{document-body.tex}`, which holds the preamble, title page and the ordered list of `\includecontent{...}` chapters and appendices.
 - Order in the book: title page, credits (`chapters/credits_\lang`, a plain `\input` without chapter page), TOC, chapters, appendices, license chapter, index.
-- `\mediaonline{online only}{print only}` picks content by media. Both entry points define it before they include `document-body.tex`. It is not used anywhere yet.
+- `\mediaonline{online only}{print only}` picks content by media. Both entry points define it before they include `document-body.tex`. It is used at the end of the book, where the print version is filled up with empty pages to a multiple of four.
 - The rulebook embeds the finished sheet PDF (`output/charactersheet_{id}_{lang}_{media}.pdf`) as full pages at the end of the Character chapter, through `\charactersheetpages` (`utils/charactersheetpages.tex`). `./build` builds the sheets first. If you run `lualatex` by hand, build the sheet first, or the book will show a "not found" note instead.
+
+### Print files
+
+The target is the A4 hardcover of [online-druck.biz](https://www.online-druck.biz/buecher-hardcover-din-a4.html): sewn binding, 115 g/m² coated matt paper, printed in colour throughout.
+
+- `\pagebleed` is 3 mm in `main-print.tex` and 0 mm in `main-online.tex`. It enlarges the page on every side. Full-page images fill the whole page, so size them with `\paperwidth` and `\paperheight`. Anything placed at a fixed distance from the page edge has to add `\pagebleed`. The trimmed A4 page is stored as TrimBox.
+- The page count has to be a multiple of four, otherwise the printer's configurator rejects it.
+- `cover.tex` is 470 mm plus the spine wide and 341 mm high: two boards of 216x303 mm, the spine between them and 19 mm to fold in on every side. `spine_width()` in `build` calculates the spine from the page count. It only holds for the paper and binding above, so compare it with the specification sheet of the actual order.
+- The back cover shows the subtitle, the text from `chapters/blurb_{lang}.tex`, a QR code, the web address, the licence and a white field for the ISBN bar code. A new world book needs a text there and an image `images/{world}-cover.jpg`.
+- `images/{world}-cover.jpg` (341 mm high at 300 dpi, 500 mm wide, 515 mm for phasesix with its thicker spine) continues the title image to the left across spine and back cover. `cover.tex` anchors it on the right, so the front stays in place when the spine changes. The back is already darkened in the file, and the 40 % black layer is added on top.
+- Body text (`primarytext`) is defined as gray, so that it is printed with black ink only. Colours in RGB become four-colour mixes, which is wrong for small text.
 
 ### Look and feel (`utils/`)
 
 - `colors.tex` defines the same colour names for every world: `primarytext`, `examplecolor`, `quotecolor`, `linkcolor`, `urlcolor`, `headingcolor`, `headingaccent`. A new colour has to be defined in all three `\wbif` blocks.
 - `fonts.tex` loads the fonts from `fonts/` by path. `\titlefont` is Oxanium, or Metamorphous in tirakan. Metamorphous has no bold face.
 - `headings.tex` draws a world-specific plate behind `\section`, `\subsection` and `\subsubsection` by redefining KOMA's `\sectionlinesformat` (`\hd@section` etc. per world). Content files just use the normal sectioning commands. The character sheet reuses the `\hd@...` shapes for its panel titles.
-- Full-page book images (chapter images and titles) are stored in the largest size FLUX renders cleanly, 2592x3488 (about 300 dpi on A4), as JPEG with quality 92. Images with transparency, such as cut-out figures, stay PNG. The file name is given without an extension in LaTeX. If both exist, the `.png` wins, so delete it when you add the `.jpg`. `images/{world}-image-prompts.md` records how the images were made.
-- `chapterpage.tex` defines `\worldchapter`, `titlepage.tex` the title page. `document-body.tex` puts `images/{world}-background.png` behind every page and the page number in white at the top outer corner.
+- Full-page book images (chapter images and titles) are stored in the largest size FLUX renders cleanly, 2592x3488 (about 300 dpi on A4), as JPEG with quality 92. The page backgrounds are enlarged to about 270 dpi on A4 and carry a matching density (108 or 126 dpi), because the character sheet crops them in units of the original pixels. Images with transparency, such as cut-out figures, stay PNG. The file name is given without an extension in LaTeX. If both exist, the `.png` wins, so delete it when you add the `.jpg`. `images/{world}-image-prompts.md` records how the images were made.
+- `chapterpage.tex` defines `\worldchapter`, `titlepage.tex` the title page. `document-body.tex` puts `images/{world}-background.jpg` behind every page and the page number at the top outer corner, dark in most books and white in nexus (`pagenumbercolor`).
 
 ### Chapters
 

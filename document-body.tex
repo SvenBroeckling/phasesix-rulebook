@@ -4,7 +4,26 @@
 \input{utils/colors}
 \input{utils/chapterpage}
 
-\usepackage[left=3cm, right=3cm, top=3.5cm, bottom=3.5cm]{geometry}
+% \pagebleed (set in main-online.tex and main-print.tex) enlarges the page on
+% every side. Full-page images fill it, everything else keeps its distance to
+% the trimmed A4 page.
+\usepackage[
+  paperwidth=\dimexpr210mm+2\dimexpr\pagebleed\relax\relax,
+  paperheight=\dimexpr297mm+2\dimexpr\pagebleed\relax\relax,
+  left=\dimexpr3cm+\pagebleed\relax,
+  right=\dimexpr3cm+\pagebleed\relax,
+  top=\dimexpr3.5cm+\pagebleed\relax,
+  bottom=\dimexpr3.5cm+\pagebleed\relax
+]{geometry}
+\directlua{
+  local bleed = tex.sp("\pagebleed") / 65781.76
+  if bleed > 0 then
+    local w, h = tex.sp("210mm") / 65781.76, tex.sp("297mm") / 65781.76
+    pdf.setpageattributes(
+      "/TrimBox [" .. bleed .. " " .. bleed .. " " .. bleed + w .. " " .. bleed + h .. "]" ..
+      " /BleedBox [0 0 " .. w + 2 * bleed .. " " .. h + 2 * bleed .. "]")
+  end
+}
 \usepackage{microtype}
 \usepackage{graphicx}
 \usepackage{eso-pic}
@@ -49,12 +68,12 @@
   foreground,
   oddpage,
   % Position the layer box itself
-  hoffset=\dimexpr\paperwidth-50pt\relax,
-  voffset=70pt,
+  hoffset=\dimexpr\paperwidth-50pt-\pagebleed\relax,
+  voffset=\dimexpr70pt+\pagebleed\relax,
   width=0pt, % Set width to 0, so content aligns to the right
   contents={%
     \makebox[0pt][r]{% Position content flush right within the layer box
-      \color{pagenumbercolor}{\titlefont\Huge\pagemark}%
+      \normalfont\Huge\color{pagenumbercolor}\thepage%
     }%
   }
 ]{pagenumber.odd}
@@ -63,10 +82,10 @@
   foreground,
   evenpage,
   % Position the layer box itself
-  hoffset=50pt,
-  voffset=70pt,
+  hoffset=\dimexpr50pt+\pagebleed\relax,
+  voffset=\dimexpr70pt+\pagebleed\relax,
   contents={%
-    \color{pagenumbercolor}{\titlefont\Huge\pagemark}%
+    \normalfont\Huge\color{pagenumbercolor}\thepage%
   }
 ]{pagenumber.even}
 
@@ -177,5 +196,13 @@
 \includecontent{chapters/license_\lang}
 
 \printindex
+
+% The printer binds sheets of four pages, so fill up the last one.
+\mediaonline{}{%
+    \clearpage
+    \loop\ifnum\directlua{tex.sprint(math.fmod(\the\ReadonlyShipoutCounter, 4))}>0
+        \thispagestyle{empty}\null\clearpage
+    \repeat
+}
 
 \end{document}
