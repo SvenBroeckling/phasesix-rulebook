@@ -1,34 +1,54 @@
-<% from "appendix/templates/_macros.tex" import modifier_rows, lineage_rows %>
+<% from "appendix/templates/_macros.tex" import lineage_rows %>
+<# The values of a template: group label on the left, name and value on the right. #>
+<% macro template_values(modifiers) %>
+<% set groups = [] %>
+<% for key in ["attributes", "skills", "knowledge", "aspects", "spell_origins"] %>
+<% if modifiers[key] %><% set _ = groups.append(key) %><% endif %>
+<% endfor %>
+<% for key in modifiers.keys() %>
+<% if key not in groups and key != "knowledge_skills" and modifiers[key] %><% set _ = groups.append(key) %><% endif %>
+<% endfor %>
+<% if groups %>
+\begin{templatevalues}
+<% for group in groups %>
+<% for name, value in modifiers[group].items() %>
+<% if loop.first %>\valuelabel{<% if group == "spell_origins" %>\trans{spell_origin_label}<% else %>\trans{modifier_group_<< group >>}<% endif %>}<% endif %> &
+<% if group == "spell_origins" %>
+    << name >> & \\
+<% elif group == "knowledge" and modifiers.knowledge_skills and modifiers.knowledge_skills[name] %>
+    << name >> (<< modifiers.knowledge_skills[name] >>) & \textbf{<< value|value >>}\\
+<% elif name|replace(" (Sternlos)", "") in ["Bürgerwert", "Civic Score"] %>
+<# The site names the aspect "... (Sternlos)", the book only has it in Sternlos. The template sets the starting score, so it prints without a sign. #>
+    << name|replace(" (Sternlos)", "") >> & \textbf{<< value|replace("+", "") >>}\\
+<% else %>
+    << name >> & \textbf{<< value|value >>}\\
+<% endif %>
+<% endfor %>
+<% if not loop.last %>
+    \noalign{\vskip 0.4ex}
+<% endif %>
+<% endfor %>
+\end{templatevalues}
+<% endif %>
+<% endmacro %>
+<# Fixed order: image, marker, quote, rules, values, base values. The credit of an image is printed in the license chapter. #>
 <% macro template_body(object, group) %>
 <% set image = object|image_path %>
 <% if image %>
-\begin{center}
-    \includegraphics[width=45mm]{<< image >>}
-<% if object.image_copyright %>
-
-    {\footnotesize <% if object.image_copyright_url %>\href{<< object.image_copyright_url|replace("%", "\\%")|replace("#", "\\#") >>}{<< object.image_copyright|markdown_to_latex >>}<% else %><< object.image_copyright|markdown_to_latex >><% endif %>\par}
-<% endif %>
-\end{center}
+{\centering\includegraphics[width=45mm]{<< image >>}\par}\nobreak
 
 <% endif %>
 <% if object.is_mastery or object.npc_only %>
-\textit{<% if object.is_mastery %>\faIcon{crown}\hspace{0.3em}\trans{mastery_label}<% endif %><% if object.is_mastery and object.npc_only %>, <% endif %><% if object.npc_only %>\trans{npc_only_label}<% endif %>}
+\textit{<% if object.is_mastery %>\faIcon{crown}\hspace{0.3em}\trans{mastery_label}<% endif %><% if object.is_mastery and object.npc_only %>, <% endif %><% if object.npc_only %>\trans{npc_only_label}<% endif %>}\par\nobreak
+
+<% endif %>
+<% if object.quote %>
+\templatequote{<< (object.quote|markdown_to_latex).rsplit(" ", 1)|join("~") >>}{<< (object.quote_author or "")|markdown_to_latex >>}
 
 <% endif %>
 << object.rules|markdown_to_latex >>
 
-<% if object.quote %>
-\begin{pquote}{<< object.quote_author|markdown_to_latex >>}
-<< object.quote|markdown_to_latex >>
-\end{pquote}
-<% endif %>
-
-<% if object.modifiers.items() %>
-\begin{tabular}{@{}ll@{}}
-<< modifier_rows(object.modifiers)|trim >>
-\end{tabular}
-<% endif %>
-
+<< template_values(object.modifiers) >>
 <% if object.lineage and not group.lineage %>
 <% if object.lineage.rules %>
 << object.lineage.rules|markdown_to_latex >>
@@ -40,7 +60,7 @@
 \end{tabular}
 <% endif %>
 
-\wbif{phasesix}{
+\wbif{phasesix}{\par\nobreak
     <% for ext in object.extensions %>\faIcon{<< ext.icon|fa_icon >>}\hspace{0.5em}<% endfor %>
 }{}
 <% endmacro %>
@@ -65,7 +85,7 @@
 <% for group in category.objects|lineage_groups %>
 <% if group.lineage %>
 <# A lineage with several variants: its base values once, then the variants. #>
-\subsection*{<< group.name|markdown_to_latex >> \hfill \small{0 \trans{reputation_label}}}
+\subsection*{<< group.name|markdown_to_latex >> \hspace*{\fill}\small{0~\trans{reputation_label}}}
 
 <% if group.lineage.rules %>
 << group.lineage.rules|markdown_to_latex >>
@@ -80,7 +100,7 @@
 <% if group.lineage %>
 \subsubsection*{<< object.name|markdown_to_latex >>}
 <% else %>
-\subsection*{<< object.name|markdown_to_latex >> \hfill \small{<< object.cost >> \trans{reputation_label}}}
+\subsection*{<< object.name|markdown_to_latex >> \hspace*{\fill}\small{<< object.cost >>~\trans{reputation_label}}}
 <% endif %>
 << template_body(object, group) >>
 
@@ -89,3 +109,15 @@
 <% endfor %>
 \end{multicols}
 \endgroup
+<% set credits = categories|image_credits %>
+<% if credits %>
+<# Printed by \imagecredits in the license chapter. #>
+\gdef\imagecredits{%
+\section*{\trans{image_credits_title}}
+\begin{denseitemize}
+<% for credit in credits %>
+    \item << credit.name|markdown_to_latex >>: <% if credit.url %>\href{<< credit.url|replace("%", "\\%")|replace("#", "\\#") >>}{<< credit.copyright|markdown_to_latex >>}<% else %><< credit.copyright|markdown_to_latex >><% endif %>
+
+<% endfor %>
+\end{denseitemize}}
+<% endif %>

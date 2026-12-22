@@ -52,3 +52,51 @@
 %        \end{tabularx}
 \usepackage{tabularx}
 \newcolumntype{V}{>{\raggedright\arraybackslash\hspace{0pt}}X}
+
+% Quote of a character template: a small aside below the title. The author
+% stands at the right end of the last line, or on a line of its own if there
+% is no room. No column break before, inside or after it.
+% Usage: \templatequote{text}{author} (the author can be empty)
+\newcommand{\templatequote}[2]{{%
+    \par\nobreak\addvspace{0.4ex}%
+    \footnotesize\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}%
+    \noindent\color{quotecolor}\interlinepenalty=10000
+    \rightskip=0pt plus 3em\relax
+    \itshape #1%
+    \ifx\relax#2\relax\else
+        \unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfil\mbox{\upshape #2}%
+        \parfillskip=0pt\finalhyphendemerits=0
+    \fi
+    \par}\nobreak\addvspace{1ex}}
+
+% Values of a character template: group label, name and value. The value
+% column ends at the right edge of the text column. The label column is just
+% wide enough for "Weitere Werte", so that common names fit on one line. A
+% longer label is scaled down.
+% Usage: \begin{templatevalues} \valuelabel{Skills} & Shooting & +1\\ ... \end{templatevalues}
+\newlength{\valuelabelwidth}
+\setlength{\valuelabelwidth}{60pt}
+\newlength{\valuewidth}
+\newcommand{\valuelabel}[1]{%
+    \leavevmode
+    \sbox0{\footnotesize\color{headingcolor}\textsc{\MakeLowercase{#1}}}%
+    \ifdim\wd0>\valuelabelwidth
+        \resizebox{\valuelabelwidth}{!}{\usebox0}%
+    \else
+        \usebox0%
+    \fi
+}
+\newenvironment{templatevalues}{%
+    \par\addvspace{0.8ex}%
+    \settowidth{\valuewidth}{\textbf{+15}}%
+    \noindent
+    \begin{tabular}{@{}p{\valuelabelwidth}@{\hspace{4pt}}%
+        >{\raggedright\arraybackslash}p{\dimexpr\columnwidth-\valuelabelwidth-\valuewidth-6.4pt\relax}@{\hspace{2.4pt}}%
+        >{\raggedleft\arraybackslash}p{\valuewidth}@{}}%
+}{%
+    \end{tabular}\par
+}
+
+% Credits of the images in the appendix, printed in the license chapter. The
+% templates appendix redefines it if an image needs a credit.
+\newcommand{\imagecredits}{}

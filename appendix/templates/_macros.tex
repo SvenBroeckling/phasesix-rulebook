@@ -34,32 +34,32 @@
 
 <% macro lineage_rows(lineage, world) %>
 <% set s = lineage.sockets %>
-    \textbf{\trans{max_wounds_label}} & << lineage.max_health >>\\
+    \trans{max_wounds_label} & << lineage.max_health >>\\
 <% if world in ["phasesix", "nexus"] %>
-    \textbf{\trans{max_stress_label}} & << lineage.max_stress >>\\
+    \trans{max_stress_label} & << lineage.max_stress >>\\
 <% if lineage.base_stress %>
-    \textbf{\trans{base_stress_label}} & << lineage.base_stress >>\\
+    \trans{base_stress_label} & << lineage.base_stress >>\\
 <% endif %>
 <% endif %>
-    \textbf{\trans{evasion_label}} & << lineage.evasion >>\\
+    \trans{evasion_label} & << lineage.evasion >>\\
 <% if world != "nexus" and lineage.max_arcana %>
-    \textbf{\trans{max_arcana_label}} & << lineage.max_arcana >>\\
+    \trans{max_arcana_label} & << lineage.max_arcana >>\\
 <% endif %>
 <% if lineage.protection %>
-    \textbf{\trans{innate_protection_label}} & << lineage.protection >>\\
+    \trans{innate_protection_label} & << lineage.protection >>\\
 <% endif %>
 <% if lineage.minimum_roll and lineage.minimum_roll != 5 %>
-    \textbf{\trans{minimum_roll_label}} & << lineage.minimum_roll >>+\\
+    \trans{minimum_roll_label} & << lineage.minimum_roll >>+\\
 <% endif %>
 <% if lineage.actions and lineage.actions != 2 %>
-    \textbf{\trans{actions_label}} & << lineage.actions >>\\
+    \trans{actions_label} & << lineage.actions >>\\
 <% endif %>
-    \textbf{\trans{languages_label}} & << lineage.languages >>\\
-    \textbf{\trans{contacts_label}} & << lineage.contacts >>\\
-    \textbf{\trans{template_points_label}} & << lineage.template_points >>\\
+    \trans{languages_label} & << lineage.languages >>\\
+    \trans{contacts_label} & << lineage.contacts >>\\
+    \trans{template_points_label} & << lineage.template_points >>\\
 <% if world != "tirakan" and s %>
 <# Split over several rows, one row would be wider than the column. #>
-    \textbf{\trans{socket_label}} & \trans{head_label} << s.head >>, \trans{torso_label} << s.torso >>\\
+    \trans{socket_label} & \trans{head_label} << s.head >>, \trans{torso_label} << s.torso >>\\
 <% if s.left_arm == s.right_arm and s.left_leg == s.right_leg %>
     & \trans{arms_label} << s.left_arm >>, \trans{legs_label} << s.left_leg >>\\
 <% else %>
@@ -69,7 +69,7 @@
     & \trans{right_leg_label} << s.right_leg >>\\
 <% endif %>
 <% if lineage.energy %>
-    \textbf{\trans{energy_supply_label}} & << lineage.energy >> mA\\
+    \trans{energy_supply_label} & << lineage.energy >> mA\\
 <% endif %>
 <% endif %>
 <% endmacro %>

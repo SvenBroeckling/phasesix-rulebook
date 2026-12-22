@@ -54,6 +54,9 @@ API_WORLDS = {
     "sternlos": "project2070",
 }
 
+# Credits of images we made ourselves. They are not listed in the license chapter.
+OWN_IMAGE_CREDITS = ["FLUX.3 klein"]
+
 # Object types whose images are printed in the appendix, and the books that show
 # them. "./build -u" downloads the images, shrinks them and stores them in the
 # repository, because LaTeX runs without network access.
@@ -734,6 +737,9 @@ def render_appendix():
             return path if os.path.exists(path) else None
 
         environment.filters["image_path"] = image_path
+        environment.filters["image_credits"] = lambda categories: image_credits(
+            categories, image_path
+        )
         template = environment.get_template(template)
         return template.render(
             categories=data, world=world, language=language, ext_icons=ext_icons
@@ -815,6 +821,23 @@ def lineage_groups(objects):
         if len(group["objects"]) > 1 or first["name"] != group["name"]:
             group["lineage"] = first.get("lineage")
     return list(groups.values())
+
+
+def image_credits(categories, image_path):
+    """The credits for the license chapter: printed images made by someone else."""
+    credits = [
+        {
+            "name": item["name"],
+            "copyright": item["image_copyright"],
+            "url": item.get("image_copyright_url"),
+        }
+        for category in categories
+        for item in category["objects"]
+        if image_path(item)
+        and item.get("image_copyright")
+        and item["image_copyright"] not in OWN_IMAGE_CREDITS
+    ]
+    return sorted(credits, key=lambda credit: credit["name"].casefold())
 
 
 LIST_ITEM = re.compile(r"^ {0,3}[*-][ \t]+(\S.*)$")
