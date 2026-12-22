@@ -32,3 +32,15 @@
     \upshape\textit{\pquoteauthor}
     \end{flushright}
 }
+
+% Bold label in the first column of a two-column value table in the appendix.
+% A label that would push the values out of the text column is wrapped.
+% Usage: \fitlabel{Label} & +1\\
+\newcommand{\fitlabel}[1]{%
+    \sbox0{\textbf{#1}}%
+    \ifdim\wd0>\dimexpr\columnwidth-2\tabcolsep-2.5em\relax
+        \parbox[t]{\dimexpr\columnwidth-2\tabcolsep-2.5em\relax}{\raggedright\textbf{#1}\strut}%
+    \else
+        \usebox0%
+    \fi
+}
