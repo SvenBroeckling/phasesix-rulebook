@@ -7,7 +7,7 @@ The world book `sternlos` (Europe in 2070, formerly "Projekt 2070") needs a titl
 - FLUX.3 klein (distilled, int8) through ComfyUI on gerion, `http://gerion:8188`, workflow `flux3_klein_t2i` (local copy `~/Nextcloud/RPG/PhaseSix/werkzeuge/flux3_workflow.json`).
 - 16 steps, cfg 1, sampler `euler`, scheduler `simple`, denoise 1, empty negative prompt.
 - Tooling: `werkzeuge/render.py <jobs.json> <ids.json>` queues jobs and builds the prompt from head, subject and tail. `werkzeuge/render_frei.py` takes a complete prompt without head and tail. `werkzeuge/fetch.py <ids.json> <dir>` waits for the queue, downloads the PNGs and makes contact sheets. They live in `~/Nextcloud/RPG/PhaseSix/werkzeuge/` and load the workflow and the head and tail from their own folder, so they run from any directory; `render.py` takes another head and tail file as an optional third argument. A job is `{"name": [width, height, [seeds], "subject"]}`.
-- Seeds: every image is rendered with two seeds per attempt (the title with three), and the better one is kept. Chapter images started at seed 7100 (two per key, in the order of the list below), the title at 7070. Re-renders use new seeds from 7300 upward. The seed used is noted with each subject, so the same image can be reproduced exactly.
+- Seeds: every image is rendered with at least two seeds per attempt (the title with three), and the best one is kept. Chapter images started at seed 7100 (two per key, in the order of the list below), the title at 7070. Re-renders use new seeds from 7300 upward, those of December 2026 from 7600 upward. The seed used is noted with each subject, so the same image can be reproduced exactly.
 - Render time on gerion: 94 renders in about 28 minutes of GPU time, 17.5 seconds per image on average (1056x1424; the 1312x1760 title takes a little longer).
 
 ## How a prompt is assembled
@@ -30,17 +30,23 @@ Moody volumetric light with visible light sources that glow softly, wet surfaces
 
 The build stretches each image to the full page, so the aspect ratio has to match (`utils/chapterpage.tex`, `utils/titlepage.tex`, `document-body.tex`).
 
-| Image | Render size | Final size (what the build expects) |
+| Image | Render size | Final size |
 |---|---|---|
-| Chapter images `images/chapters/sternlos-{key}.png` | 1056x1424 | 880x1184 |
-| Title `images/sternlos-title.png` | 1312x1760 | 1760x2368 |
-| Background `images/sternlos-background.png` | not rendered, derived from the 1400x2100 sheet background | 1496x2208 |
+| Chapter images `images/chapters/sternlos-{key}.jpg` | 1056x1424 | 2592x3488, JPEG with quality 92 |
+| Title `images/sternlos-title.jpg` | 1312x1760 | 2592x3488, JPEG with quality 92 |
+| Background `images/sternlos-background.png` | not rendered, derived from the 1400x2100 sheet background | 1496x2208, PNG |
 
-The render sizes are multiples of 16 with nearly the same aspect ratio as the final size. Scaling uses ImageMagick, filling the target and cropping the small rest from the centre, then writing 8-bit RGB PNG without alpha:
+2592x3488 is about 300 dpi on A4 and the largest size at which FLUX.3 klein rendered cleanly in a reasonable time (135 seconds per image). Images that are still PNG files (880x1184, title 1760x2368) have not been upscaled yet.
+
+Look for a good image at 1056x1424 first, which takes 12 seconds per render. Then upscale it:
+
+1. Scale the chosen render to 2592x3488 with a Lanczos filter.
+2. Run it through FLUX as img2img with the same prompt and seed and a denoise of 0.2 to 0.3. This adds fine detail and keeps the picture. A denoise of 0.55 already changes it.
+3. Compare the result with the original, above all faces, hands and patterns.
+4. Write the JPEG:
 
 ```shell
-magick raw.png -resize 880x1184^ -gravity center -extent 880x1184 -alpha off -depth 8 PNG24:images/chapters/sternlos-combat.png
-magick raw.png -filter Lanczos -resize 1760x2368^ -gravity center -extent 1760x2368 -alpha off -depth 8 PNG24:images/sternlos-title.png
+magick upscaled.png -strip -alpha off -sampling-factor 4:4:4 -quality 92 images/chapters/sternlos-combat.jpg
 ```
 
 ## Layout on the page
@@ -129,21 +135,40 @@ Render 1056x1424, final 880x1184. Seeds tried: 7102, 7103, 7320, 7321. Used: 732
 Three very different people stand side by side on a wet railway platform under a concrete canopy at night, seen from the knees up, each looking in a different direction. On the left an elderly man with grey mottled skin like weathered stone and pale eyes, otherwise human, in a long wool coat. In the middle a young woman who is a humanoid android with smooth matte synthetic skin, short black hair and a faintly glowing seam along her jaw and temple, wearing a plain yellow rain jacket. On the right a stocky bearded man of about forty with a smooth chrome cybernetic arm, its pistons and cable bundles visible, in a worn work jacket. Behind them, out of focus, a maglev train glides into the dark station, lit only by plain round lamps, and high above the tracks a giant screen shows a smiling woman offering a bowl of pudding, a pure painting without lettering.
 ```
 
-### `images/chapters/sternlos-create.png`
+### `images/chapters/sternlos-create.jpg`
 
-Render 1056x1424, final 880x1184. Seeds tried: 7104, 7105. Used: 7105.
-
-```
-A young woman of about twenty-five stands in her cramped flat at night in front of a tall mirror and tries on an armoured hoodie, her mouth closed and her face serious. On the unmade bed beside her lie her choices: a compact pistol, a small hacking deck with coiled cables, a cybernetic eye in an open padded case, a pair of glasses with cyan lenses and a folded street map. Around her reflection in the mirror float a few abstract glowing shapes of an augmented reality overlay, plain circles and bars of cyan light. Through the rain-streaked window behind her the neon of an old European street and the windows of a nineteenth-century apartment block opposite.
-```
-
-### `images/chapters/sternlos-rolls.png`
-
-Render 1056x1424, final 880x1184. Seeds tried: 7106, 7107. Used: 7107.
+Render 1056x1424, upscaled to 2592x3488 with denoise 0.3. Seeds tried: 7660 to 7671. Used: 7669.
 
 ```
-Close-up of a man's hand throwing five black six-sided dice with glowing cyan pips onto a wet, scratched steel table in a cellar bar, the dice tumbling in mid-air, no face is in the picture. Beside the dice stand a half-empty glass of beer and a candle in a jar. Behind, out of focus, the vaulted red brick ceiling of an old European cellar with warm hanging lamps and two card players at another table.
+A young woman of about twenty-five with dark shoulder-length hair in jeans and boots stands in her cramped flat at night on the left of the picture, seen in full figure from behind and slightly from the side, and tries on a grey armoured hoodie, a soft fabric hoodie with a hood and matt steel plates on both shoulders. She closes the zip at her chest with both hands. Both boots stand flat on the bare wooden floor, with a clear gap of floor between her and the bed. She faces a tall mirror leaning against the wall in front of her and looks into it. The mirror shows her from the front in the same pose, both hands at the zip, the same grey hoodie with the same steel plates on both shoulders, the same jeans, both boots on the floor, her face serious, her eyes on herself, and behind her the dim room with a door and a warm lamp. On the unmade bed on the right in the foreground lie her choices: a compact pistol, a small hacking deck with coiled cables, a cybernetic eye in an open padded case, a pair of glasses with cyan lenses and a folded street map without lettering. Around her reflection in the mirror float a few abstract glowing shapes of an augmented reality overlay, plain circles and bars of cyan light. Through a rain-streaked window on the right beside the mirror the plain magenta and teal glow of an old European street, without any signs, and the windows of a nineteenth-century apartment block opposite.
 ```
+
+### `images/chapters/sternlos-rolls.jpg`
+
+Render 1056x1424, upscaled to 2592x3488. Seeds tried: 7600 to 7627. Used: 7612.
+
+FLUX never got every die right, even with each face described: in every render at least one die showed the same number twice or a face without a valid pattern. The image was made in four steps:
+
+1. Render three dice at rest and describe each visible face:
+
+```
+Close-up of a scratched wet steel table in a cellar bar. Three large black six-sided dice with glowing cyan pips have just come to rest on it, clearly apart from each other, sharp and in full focus, seen from slightly above. Left die: one pip on the top face, two pips on the left side face, three pips on the right side face. Middle die: six pips on the top face, five pips on the left side face, three pips on the right side face. Right die: two pips on the top face, three pips on the left side face, one pip on the right side face. No die shows the same number twice. A man's hand is still open above them after the throw, no face is in the picture. Beside the dice stand a half-empty glass of beer and, apart from it, a white candle in a small plain glass. Behind, out of focus, the vaulted red brick ceiling of an old European cellar with warm hanging lamps, bare brick walls and two card players at another table.
+```
+
+2. Count every visible face. Cover wrong pips with the dark surface next to them and copy correct pips from a face with the same perspective. No number may appear twice on a die, and two faces that touch must not add up to 7. The result reads (top, left, right): 1, 3, 5 on the left die, 5, 4, 6 on the middle die and 4, 5, 1 on the right die.
+3. Remove the guests in the background with an edit, seed 7691. The corrected image is the reference (`ReferenceLatent`):
+
+```
+Remove both men in the background. The table behind is empty, with two empty wooden chairs and the candle. No people in the background. Keep the hand, the three dice with exactly the same dots, the beer glass, the candle in front, the light and the framing unchanged.
+```
+
+4. Upscale with denoise 0.25 and seed 7612. The prompt names the corrected numbers, so that it does not contradict the picture:
+
+```
+Close-up of a scratched wet steel table in a cellar bar. Three large black six-sided dice with glowing cyan pips have just come to rest on it, clearly apart from each other, sharp and in full focus, seen from slightly above. Left die: one pip on the top face, three pips on the left side face, five pips on the right side face. Middle die: five pips on the top face, four pips on the left side face, six pips on the right side face. Right die: four pips on the top face, five pips on the left side face, one pip on the right side face. No die shows the same number twice. A man's hand is still open above them after the throw, no face is in the picture. Beside the dice stand a half-empty glass of beer and, apart from it, a white candle in a small plain glass. Behind, out of focus, the vaulted red brick ceiling of an old European cellar with warm hanging lamps, bare brick walls and an empty table with two chairs and a candle.
+```
+
+Count the pips again after the last step.
 
 ### `images/chapters/sternlos-combat.png`
 
@@ -195,13 +220,21 @@ Render 1056x1424, final 880x1184. Seeds tried: 7118, 7119. Used: 7119.
 A street mage, a young woman with short dyed hair in a dark hooded jacket, stands in a ring of glowing amber runes on the wet floor of a disused railway underpass at night. Faint amber sigils of light trail from her raised fingers, and in the haze in front of her a translucent shape of pale light takes the form of a large stag. Her friend, a broad man in a rain jacket, watches from behind her with a torch in his hand. A faint line of golden light runs along the ground through the underpass like a glowing vein. Rusty pipes, old brickwork and dripping water surround them.
 ```
 
-### `images/chapters/sternlos-bodymodifications.png`
+### `images/chapters/sternlos-bodymodifications.jpg`
 
-Render 1056x1424, final 880x1184. Seeds tried: 7120, 7121. Used: 7121.
+Render 1056x1424, upscaled to 2592x3488 with denoise 0.2. Seeds tried: 7120, 7121. Used: 7121.
 
 ```
-A clean but cramped back-street clinic at night. A man of about thirty-five sits shirtless in a reclined surgical chair while a cyber surgeon in a green scrub cap and magnifying goggles attaches a chrome cybernetic arm with visible pistons and cable bundles to his shoulder, a small robotic arm with a fine tool helps her. On shelves behind them stand glass jars with spare cybernetic eyes and coiled cables. A glowing translucent outline of an arm floats in the air as an augmented reality projection, abstract cyan lines only. Through a window the rain and neon of an old European street.
+A clean but cramped back-street clinic at night. A man of about thirty-five sits shirtless in a reclined surgical chair while a cyber surgeon in a green scrub cap and magnifying goggles attaches a chrome cybernetic arm with visible pistons and cable bundles to his shoulder, a small robotic arm with a fine tool helps her. On shelves behind them stand glass jars with spare cybernetic eyes and coiled cables. Through a window the rain and neon of an old European street.
 ```
+
+The first version had a sentence about a glowing outline of an arm floating in the air, and FLUX drew that arm with two hands. The outline was removed with an edit of the finished image, seed 7680:
+
+```
+Remove the floating cyan hologram arm in front of the window. Behind it the wall, the window frame, the rain-streaked glass and the blurred neon street continue. Everything else stays exactly the same.
+```
+
+Only the area of the outline was taken from the edit, the rest is the original image. After the upscale, the colours were matched to the original (difference of both images blurred with a radius of 24 pixels), because the skin had turned redder.
 
 ### `images/chapters/sternlos-vehicles.png`
 
@@ -251,12 +284,12 @@ Render 1056x1424, final 880x1184. Seeds tried: 7132, 7133, 7310, 7311, 7362, 736
 A changing room of a private security company at night. A woman of about thirty with a tight braid pulls the straps of a black armoured vest tight over a grey hoodie, her face serious and her mouth closed. On the bench beside her lie a helmet with a tinted visor, armoured gloves and shin guards. In the open locker behind her hangs a long coat with a lining of armour plates and a heavy grey-blue combat helmet. A row of plain grey metal lockers without labels, bare concrete walls, cold white ceiling lights, and a teal neon tube on the wall that tints the concrete.
 ```
 
-### `images/chapters/sternlos-appendix-items.png`
+### `images/chapters/sternlos-appendix-items.jpg`
 
-Render 1056x1424, final 880x1184. Seeds tried: 7134, 7135, 7312, 7313, 7364, 7365. Used: 7365.
+Render 1056x1424, upscaled to 2592x3488 with denoise 0.3. Seeds tried: 7640 to 7657. Used: 7653.
 
 ```
-Close-up of everyday gear on a stainless steel table seen from above at a slight angle, nothing else on the table: a cheap burner phone with a dark screen, a glowing green chem light, a pen-shaped injector, a roll of white trauma tape, a small electronic lock pick with thin probes, a pair of simple round glasses with cyan lenses, a field ration in a plain grey pouch without lettering and a plain cup of pudding without lettering. Behind, out of focus, a dark cramped flat with a rainy window, a lamp and teal and magenta light falling in from the street.
+Seen at an angle from above, a few clearly separate items five in all, lie side by side with space between them on a steel table in a cramped flat: a compact black portable computer with a small keyboard and one neatly coiled cable, a thick roll of silver duct tape, one chemical light stick, a straight plastic tube glowing green, one medical syringe with clear blue liquid, and a small glass cup of pale yellow vanilla pudding with a steel spoon beside it. Every item is whole, undamaged and has a simple, familiar shape. Behind the table, out of focus, the cramped flat with an unmade bed and a rain-streaked window, teal and magenta light from outside, a warm table lamp at the edge.
 ```
 
 ### `images/chapters/sternlos-appendix-spells.png`

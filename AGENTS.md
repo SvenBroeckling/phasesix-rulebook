@@ -78,7 +78,7 @@ utils/                  i18n, world book switch, fonts, colours, headings, chapt
 appendix/templates/     Jinja2 templates, one per object type
 appendix/json/          API dumps (gitignored)
 appendix/latex/         rendered appendices (generated, committed)
-images/                 {world}-title.png, {world}-background.png, chapters/{world}-{key}.png
+images/                 {world}-title.jpg, {world}-background.png, chapters/{world}-{key}.jpg
                         appendix/{obj}/{name}.png, downloaded by ./build -u
 fonts/                  bundled TTF fonts, loaded by path
 ```
@@ -110,13 +110,14 @@ LuaLaTeX reads `--lang=` and `--identifier=` from the process `arg` table inside
 - `colors.tex` defines the same colour names for every world: `primarytext`, `examplecolor`, `quotecolor`, `linkcolor`, `urlcolor`, `headingcolor`, `headingaccent`. A new colour has to be defined in all three `\wbif` blocks.
 - `fonts.tex` loads the fonts from `fonts/` by path. `\titlefont` is Oxanium, or Metamorphous in tirakan. Metamorphous has no bold face.
 - `headings.tex` draws a world-specific plate behind `\section`, `\subsection` and `\subsubsection` by redefining KOMA's `\sectionlinesformat` (`\hd@section` etc. per world). Content files just use the normal sectioning commands. The character sheet reuses the `\hd@...` shapes for its panel titles.
+- Full-page book images (chapter images and titles) are stored in the largest size FLUX renders cleanly, 2592x3488 (about 300 dpi on A4), as JPEG with quality 92. Images with transparency, such as cut-out figures, stay PNG. The file name is given without an extension in LaTeX. If both exist, the `.png` wins, so delete it when you add the `.jpg`. `images/{world}-image-prompts.md` records how the images were made.
 - `chapterpage.tex` defines `\worldchapter`, `titlepage.tex` the title page. `document-body.tex` puts `images/{world}-background.png` behind every page and the page number in white at the top outer corner.
 
 ### Chapters
 
 Chapters live in `chapters/{name}_{de,en}.tex`. They always come in pairs with the same structure, and a content change should normally be made in both languages. The conventions, as used throughout:
 
-- A chapter starts with `\worldchapter[short]{Title}{imagekey}`, followed by `\index{...}` and `\label{ch:...}`. `\worldchapter` renders a full-page image from `images/chapters/{world}-{imagekey}.png`. That image must exist for every world that includes the chapter.
+- A chapter starts with `\worldchapter[short]{Title}{imagekey}`, followed by `\index{...}` and `\label{ch:...}`. `\worldchapter` renders a full-page image from `images/chapters/{world}-{imagekey}`, a `.jpg` or, for images not yet converted, a `.png`. That image must exist for every world that includes the chapter.
 - The image key is not always the file name: `gear_*` uses `equipment`, `body_modifications_*` uses `bodymodifications`. Appendix keys are `appendix-{name}`, written without underscores. The recipes appendix reuses `brewing`.
 - The body is wrapped in `\begin{multicols}{2}`.
 - Every `\section` and `\subsection` gets an `\index{...}` entry (sub-entries as `\index{Kampfrunde!Ablauf}`) and, if it is referenced, a label. Label prefixes are `ch:`, `sec:`, `subsec:` and `fig:`, the names are English in both languages, and references use `\cref`.
@@ -155,7 +156,7 @@ Use the packages that are already loaded wherever you can, rather than adding ne
 Several places have to change together:
 - chapter file pair
 - `\includecontent` (inside `\wbif` if needed) in `document-body.tex`
-- `images/chapters/{world}-{key}.png` for every world that includes the chapter
+- `images/chapters/{world}-{key}.jpg` for every world that includes the chapter
 - `i18n_data` keys for any new `\trans` labels
 - for a new appendix type: the template, `APPENDIX_OBJECTS`, and possibly `APPENDIX_WORLDS`
 - for a new rules module: the matching panel on the character sheet, with stable field names
