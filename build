@@ -5,6 +5,7 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from dataclasses import dataclass
 import glob
+import io
 import json
 import os
 import re
@@ -13,10 +14,12 @@ import subprocess
 import sys
 import threading
 import time
+from urllib.parse import unquote, urlparse
 
 import dotenv
 import requests
 from jinja2 import Environment, FileSystemLoader
+from PIL import Image
 
 LANGUAGES = ["de en"]
 MEDIA = ["online print"]
@@ -51,6 +54,16 @@ API_WORLDS = {
     "sternlos": "project2070",
 }
 
+# Object types whose images are printed in the appendix, and the books that show
+# them. "./build -u" downloads the images, shrinks them and stores them in the
+# repository, because LaTeX runs without network access.
+APPENDIX_IMAGES = {
+    "templates": ["sternlos"],
+}
+APPENDIX_IMAGE_DIR = "images/appendix"
+# Printed 45 mm wide, this is 300 dpi.
+APPENDIX_IMAGE_WIDTH = 532
+
 # lualatex and texindy run in a container from this image, the rest of this
 # script runs on the host.
 TEX_IMAGE = "docker.io/texlive/texlive:latest"
@@ -75,6 +88,7 @@ def main():
 
     if api_key_present and args.update_appendix:
         update_appendix_json(args.debug)
+        update_appendix_images()
     if api_key_present and args.appendix:
         render_appendix()
 
@@ -645,6 +659,50 @@ def update_appendix_json(debug=False):
     )
 
 
+def appendix_image_path(url, obj):
+    """The local file for an image URL from the site."""
+    stem = os.path.splitext(os.path.basename(unquote(urlparse(url).path)))[0]
+    # LaTeX reads the path, so keep to characters that need no escaping.
+    stem = re.sub(r"[^A-Za-z0-9-]+", "-", stem)
+    return f"{APPENDIX_IMAGE_DIR}/{obj}/{stem}.png"
+
+
+def update_appendix_images():
+    """Download the images named in the JSON dumps and shrink them for print."""
+    images = {}
+    for obj, worlds in APPENDIX_IMAGES.items():
+        for world in worlds:
+            for path in glob.glob(f"appendix/json/{obj}_{world}_*.json"):
+                with open(path) as f:
+                    categories = json.load(f)
+                for category in categories:
+                    for item in category["objects"]:
+                        if item.get("image"):
+                            url = item["image"]
+                            images[appendix_image_path(url, obj)] = url
+
+    def update(job, report):
+        path, url = job
+        response = requests.get(url, timeout=60)
+        if not response.ok:
+            raise JobFailed(f"HTTP {response.status_code} for {url}")
+        image = Image.open(io.BytesIO(response.content)).convert("RGBA")
+        if image.width > APPENDIX_IMAGE_WIDTH:
+            height = round(image.height * APPENDIX_IMAGE_WIDTH / image.width)
+            image = image.resize((APPENDIX_IMAGE_WIDTH, height), Image.LANCZOS)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        image.save(path, optimize=True)
+
+    if images:
+        run_parallel_jobs(
+            "Updating appendix images",
+            sorted(images.items()),
+            update,
+            lambda job: job[0],
+            max_workers=4,
+        )
+
+
 def render_appendix():
     def render(template, obj, language, world):
         with open(f"appendix/json/{obj}_{world}_{language}.json", "r") as f:
@@ -666,6 +724,16 @@ def render_appendix():
         environment.filters["fa_icon"] = fa_icon
         environment.filters["value"] = latex_value
         environment.filters["lineage_groups"] = lineage_groups
+
+        def image_path(item):
+            # None if this book shows no images here or "./build -u" has not
+            # fetched the file.
+            if world not in APPENDIX_IMAGES.get(obj, []) or not item.get("image"):
+                return None
+            path = appendix_image_path(item["image"], obj)
+            return path if os.path.exists(path) else None
+
+        environment.filters["image_path"] = image_path
         template = environment.get_template(template)
         return template.render(
             categories=data, world=world, language=language, ext_icons=ext_icons

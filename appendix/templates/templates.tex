@@ -1,5 +1,16 @@
 <% from "appendix/templates/_macros.tex" import modifier_rows, lineage_rows %>
 <% macro template_body(object, group) %>
+<% set image = object|image_path %>
+<% if image %>
+\begin{center}
+    \includegraphics[width=45mm]{<< image >>}
+<% if object.image_copyright %>
+
+    {\footnotesize <% if object.image_copyright_url %>\href{<< object.image_copyright_url|replace("%", "\\%")|replace("#", "\\#") >>}{<< object.image_copyright|markdown_to_latex >>}<% else %><< object.image_copyright|markdown_to_latex >><% endif %>\par}
+<% endif %>
+\end{center}
+
+<% endif %>
 <% if object.is_mastery or object.npc_only %>
 \textit{<% if object.is_mastery %>\faIcon{crown}\hspace{0.3em}\trans{mastery_label}<% endif %><% if object.is_mastery and object.npc_only %>, <% endif %><% if object.npc_only %>\trans{npc_only_label}<% endif %>}
 

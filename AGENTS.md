@@ -77,6 +77,7 @@ appendix/templates/     Jinja2 templates, one per object type
 appendix/json/          API dumps (gitignored)
 appendix/latex/         rendered appendices (generated, committed)
 images/                 {world}-title.png, {world}-background.png, chapters/{world}-{key}.png
+                        appendix/{obj}/{name}.png, downloaded by ./build -u
 fonts/                  bundled TTF fonts, loaded by path
 ```
 
@@ -138,6 +139,7 @@ Data on phasesix.org → `./build -u` → `appendix/json/{obj}_{world}_{lang}.js
 - Free text from the API goes through the `markdown_to_latex` filter in `build`. It converts headings, bullet lists (`* ` or `- `, as `denseitemize`) and bold/italic/strike/code to LaTeX, escapes LaTeX special characters and removes every `"`.
 - The list of object types is `APPENDIX_OBJECTS` in `build`. `APPENDIX_WORLDS` limits some objects to certain worlds (e.g. `recipes` only for tirakan and phasesix). `API_WORLDS` maps a book id to the site's world filter (`sternlos` → `?world=project2070`); the filter returns every object that carries at least one of the world's extensions. Which appendices appear in each book is decided separately by the `\wbif` blocks in `document-body.tex`.
 - Lineage variants: a template carries `variant_of` (`{"id", "name"}` of its lineage, or null) and the lineage's base values under `lineage`. The `lineage_groups` filter in `build` groups the variants of a lineage, and `templates.tex` prints the lineage once with its base values and the variants below it as `\subsubsection*`. A lineage whose only variant has the same name is printed as a single template.
+- Appendix images: `APPENDIX_IMAGES` in `build` lists which object types show images in which books (templates in sternlos). `./build -u` downloads them, shrinks them to 532 pixels wide (45 mm at 300 dpi) and writes `images/appendix/{obj}/{name}.png`, which is committed. The `image_path` filter returns the file, or nothing if the book shows no images or the file is missing. Images that are gone from the site are not deleted.
 - Each template starts with `\worldchapter{\trans{{obj}_title}}{appendix-{key}}` and `\label{ch:appendix-{key}}`. Exception: `vehicle_machinery` has no chapter page and continues the vehicles chapter as its last section. Two i18n keys do not follow the object name: `riotgear_title` and `spell_modifications_title` (for `spell_templates`).
 
 ### LaTeX packages
