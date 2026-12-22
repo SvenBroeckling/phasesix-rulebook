@@ -1,21 +1,5 @@
 <% from "appendix/templates/_macros.tex" import modifier_rows, lineage_rows %>
-\worldchapter{\trans{templates_title}}{appendix-templates}
-\label{ch:appendix-templates}
-
-\begingroup
-\raggedcolumns
-\begin{multicols}{2}
-
-<% for category in categories %>
-\section{<< category.name|markdown_to_latex >>}
-
-<% if category.description %>
-<< category.description|markdown_to_latex >>
-<% endif %>
-
-<% for object in category.objects %>
-\subsection*{<< object.name|markdown_to_latex >> \hfill \small{<< object.cost >> \trans{reputation_label}}}
-
+<% macro template_body(object, group) %>
 <% if object.is_mastery or object.npc_only %>
 \textit{<% if object.is_mastery %>\faIcon{crown}\hspace{0.3em}\trans{mastery_label}<% endif %><% if object.is_mastery and object.npc_only %>, <% endif %><% if object.npc_only %>\trans{npc_only_label}<% endif %>}
 
@@ -34,7 +18,7 @@
 \end{tabular}
 <% endif %>
 
-<% if object.lineage %>
+<% if object.lineage and not group.lineage %>
 \smallskip
 \begin{tabular}{@{}ll@{}}
 << lineage_rows(object.lineage, world)|trim >>
@@ -44,7 +28,44 @@
 \wbif{phasesix}{
     <% for ext in object.extensions %>\faIcon{<< ext.icon|fa_icon >>}\hspace{0.5em}<% endfor %>
 }{}
+<% endmacro %>
+\worldchapter{\trans{templates_title}}{appendix-templates}
+\label{ch:appendix-templates}
 
+\begingroup
+\raggedcolumns
+\begin{multicols}{2}
+
+<% for category in categories %>
+\section{<< category.name|markdown_to_latex >>}
+
+<% if category.description %>
+<< category.description|markdown_to_latex >>
+<% endif %>
+
+<% if category.objects|selectattr("lineage")|list %>
+\trans{lineage_variants_text} \cref{sec:lineage}).
+
+<% endif %>
+<% for group in category.objects|lineage_groups %>
+<% if group.lineage %>
+<# A lineage with several variants: its base values once, then the variants. #>
+\subsection*{<< group.name|markdown_to_latex >> \hfill \small{0 \trans{reputation_label}}}
+
+\begin{tabular}{@{}ll@{}}
+<< lineage_rows(group.lineage, world)|trim >>
+\end{tabular}
+
+<% endif %>
+<% for object in group.objects %>
+<% if group.lineage %>
+\subsubsection*{<< object.name|markdown_to_latex >>}
+<% else %>
+\subsection*{<< object.name|markdown_to_latex >> \hfill \small{<< object.cost >> \trans{reputation_label}}}
+<% endif %>
+<< template_body(object, group) >>
+
+<% endfor %>
 <% endfor %>
 <% endfor %>
 \end{multicols}

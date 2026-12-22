@@ -665,6 +665,7 @@ def render_appendix():
         environment.filters["markdown_to_latex"] = markdown_to_latex
         environment.filters["fa_icon"] = fa_icon
         environment.filters["value"] = latex_value
+        environment.filters["lineage_groups"] = lineage_groups
         template = environment.get_template(template)
         return template.render(
             categories=data, world=world, language=language, ext_icons=ext_icons
@@ -724,6 +725,28 @@ def latex_value(value):
     if isinstance(value, bool):
         return r"\trans{yes_label}" if value else r"\trans{no_label}"
     return value
+
+
+def lineage_groups(objects):
+    """Group the templates of a category by the lineage they are a variant of.
+
+    Returns dicts with "name", "lineage" and "objects", in the order of the first
+    variant. "lineage" holds the shared base values and is only set if the lineage
+    has several variants, or one that is not named like the lineage. All other
+    templates form a group of their own.
+    """
+    groups = {}
+    for index, obj in enumerate(objects):
+        variant_of = obj.get("variant_of")
+        key = ("lineage", variant_of["id"]) if variant_of else ("template", index)
+        name = variant_of["name"] if variant_of else obj["name"]
+        group = groups.setdefault(key, {"name": name, "lineage": None, "objects": []})
+        group["objects"].append(obj)
+    for group in groups.values():
+        first = group["objects"][0]
+        if len(group["objects"]) > 1 or first["name"] != group["name"]:
+            group["lineage"] = first.get("lineage")
+    return list(groups.values())
 
 
 LIST_ITEM = re.compile(r"^ {0,3}[*-][ \t]+(\S.*)$")
