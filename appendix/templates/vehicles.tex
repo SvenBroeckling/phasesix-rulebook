@@ -23,7 +23,7 @@
 \end{pexample}
 <% endif %>
 
-\begin{tabular}{@{}ll@{}}
+\begin{tabularx}{\columnwidth}{@{}lV@{}}
     \textbf{\trans{handling_label}:} & << "%+d"|format(object.handling) if object.handling else "0" >> \\
     \textbf{\trans{speed_label}:} & << object.speed >> \\
     \textbf{\trans{size_label}:} & << object.size >> \\
@@ -40,7 +40,7 @@
     \textbf{\trans{concealment_label}:} & << object.concealment >> \\
     \textbf{\trans{price_label}:} & << object.price >> \\
     \textbf{\trans{rarity_label}:} & << object.rarity|markdown_to_latex >> \\
-\end{tabular}
+\end{tabularx}
 
 <% if object.mounts %>
 \par\smallskip\noindent\textbf{\trans{mounts_label}}\\

@@ -920,6 +920,9 @@ def markdown_to_latex(text):
     text = text.replace(P_RBRACE, "}")
     text = text.replace(P_SLASH, "\\")
 
+    # Formulas such as **power**+**magic level** have no space to break at.
+    text = text.replace(r"}+\textbf{", r"}+\allowbreak\textbf{")
+
     return str(text)
 
 

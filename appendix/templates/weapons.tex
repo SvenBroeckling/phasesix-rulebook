@@ -26,7 +26,7 @@
     {\small << mode >>}\\
 <% endfor %>
 
-\begin{tabular}{@{}ll@{}}
+\begin{tabularx}{\columnwidth}{@{}lV@{}}
     \textbf{\trans{weight_label}:} & << object.weight >> kg \\
     \textbf{\trans{price_label}:} & << object.price >> \\
 <% if object.rarity %>
@@ -35,7 +35,7 @@
 <% for keyword in object.keywords %>
     \textbf{<< keyword.name >>} & << keyword.value >>\\
 <% endfor %>
-\end{tabular}
+\end{tabularx}
 
 \wbif{phasesix}{
     \vspace{3mm}

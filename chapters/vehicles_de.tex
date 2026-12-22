@@ -354,7 +354,8 @@ Die folgenden Werte dienen als Anhalt für eigene Fahrzeuge. Sie zeigen vor alle
 
 \begin{center}
 \small
-\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}lcccccccc@{}}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}Vlccc>{\centering\arraybackslash}p{6em}ccc@{}}
     \toprule
     Fahrzeug & Typ & Handling & Höchsttempo & Struktur & Schutz & Sensoren & Autopilot & Sitze \\
     \midrule
@@ -366,5 +367,5 @@ Die folgenden Werte dienen als Anhalt für eigene Fahrzeuge. Sie zeigen vor alle
     Kampfdrohne & Drohne & $+1$ & 5 & 10 & N N N K & 4 & 4 & 0 \\
     \vehextrarows
     \bottomrule
-\end{tabular*}
+\end{tabularx}
 \end{center}

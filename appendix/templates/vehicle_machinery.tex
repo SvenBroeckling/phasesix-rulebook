@@ -19,7 +19,7 @@
 \end{pexample}
 <% endif %>
 
-\begin{tabular}{@{}ll@{}}
+\begin{tabularx}{\columnwidth}{@{}lV@{}}
     \textbf{\trans{size_label}:} & << object.size_label|markdown_to_latex >> \\
 <% if object.weapon %>
     \textbf{\trans{weapon_label}:} & << object.weapon|markdown_to_latex >> \\
@@ -37,7 +37,7 @@
 <% endif %>
     \textbf{\trans{price_label}:} & << object.price >> \\
     \textbf{\trans{rarity_label}:} & << object.rarity|markdown_to_latex >> \\
-\end{tabular}
+\end{tabularx}
 
 \wbif{phasesix}{
     \vspace{3mm}

@@ -23,7 +23,7 @@
 \end{pexample}
 <% endif %>
 
-\begin{tabular}{@{}ll@{}}
+\begin{tabularx}{\columnwidth}{@{}lV@{}}
     \textbf{\trans{weight_label}:} & << object.weight >> kg \\
     \textbf{\trans{price_label}:} & << object.price >> \\
     <% if object.shield_cover %>
@@ -40,7 +40,7 @@
     <% for l in range(protection.value) %><< protection.letter >> <% endfor %>
     <% endfor %>
     <% if loop.first %>\footnote{<< category.protection_footnote >>}<% endif %>\\
-\end{tabular}
+\end{tabularx}
 
 
 

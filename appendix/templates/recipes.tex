@@ -17,14 +17,14 @@
 
     \subsection*{<< object.name|markdown_to_latex >>}
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         <% if object.difficulty %>
         \textbf{\trans{difficulty_label}:} & << object.difficulty|markdown_to_latex >> \\
         <% endif %>
         <% if object.expected_amount %>
         \textbf{\trans{yield_label}:} & << object.expected_amount >> \\
         <% endif %>
-    \end{tabular}
+    \end{tabularx}
 
     <% if object.description %>
     << object.description|markdown_to_latex >>

@@ -354,7 +354,8 @@ The following values serve as a guide for your own vehicles. Above all, they sho
 
 \begin{center}
 \small
-\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}lcccccccc@{}}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}Vlccc>{\centering\arraybackslash}p{6em}ccc@{}}
     \toprule
     Vehicle & Type & Handling & Top speed & Structure & Protection & Sensors & Autopilot & Seats \\
     \midrule
@@ -366,5 +367,5 @@ The following values serve as a guide for your own vehicles. Above all, they sho
     Combat drone & drone & $+1$ & 5 & 10 & N N N C & 4 & 4 & 0 \\
     \vehextrarows
     \bottomrule
-\end{tabular*}
+\end{tabularx}
 \end{center}

@@ -44,3 +44,11 @@
         \usebox0%
     \fi
 }
+
+% Value tables in the appendix: the label keeps its width, the value takes the
+% rest of the column and wraps if it is too long.
+% Usage: \begin{tabularx}{\columnwidth}{@{}lV@{}}
+%        \textbf{Label:} & Value\\
+%        \end{tabularx}
+\usepackage{tabularx}
+\newcolumntype{V}{>{\raggedright\arraybackslash\hspace{0pt}}X}

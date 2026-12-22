@@ -40,6 +40,11 @@
 \setcounter{tocdepth}{1}
 \KOMAoptions{index=totoc}
 
+% Three-digit page numbers in Metamorphous need more room in the table of contents.
+\makeatletter
+\wbif{tirakan}{\renewcommand{\@pnumwidth}{2.2em}}{}
+\makeatother
+
 \DeclareNewLayer[
   foreground,
   oddpage,

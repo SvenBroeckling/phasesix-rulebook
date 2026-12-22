@@ -23,7 +23,7 @@
 \end{quote}
 <% endif %>
 
-\begin{tabular}{@{}ll@{}}
+\begin{tabularx}{\columnwidth}{@{}lV@{}}
 \textbf{\trans{activation_label}:} & << object.activation >>\\
 \textbf{\trans{price_label}:} & << object.price >>\\
 \textbf{\trans{rarity_label}:} & << object.rarity >>\\
@@ -31,7 +31,7 @@
 \textbf{\trans{energy_label}:} & << object.energy_consumption_ma >> mA \\
 <% if object.charges %>\textbf{\trans{charges_label}:} & << object.charges >>\\<% endif %>
 <% if object.allows_wire_piloting %>\textbf{\trans{wire_piloting_label}:} & \trans{yes_label}\\<% endif %>
-\end{tabular}
+\end{tabularx}
 
 \textbf{\trans{socket_label}}\\
 <% for location in object.socket_locations %>

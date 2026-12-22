@@ -20,7 +20,7 @@
     << object.description|markdown_to_latex >>
     <% endif %>
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & << object.weight >> kg \\
         \textbf{\trans{price_label}:} & << object.price >> \\
         \textbf{\trans{rarity_label}:} & << object.rarity >> \\
@@ -40,7 +40,7 @@
         <% if object.brewing_effects and world in ["phasesix", "tirakan"] %>
         \textbf{\trans{brewing_effects_label}:} & << object.brewing_effects|join(", ") >>\\
         <% endif %>
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}

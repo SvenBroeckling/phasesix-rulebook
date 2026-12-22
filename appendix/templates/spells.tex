@@ -12,17 +12,17 @@
 
 \subsection*{<< object.name|markdown_to_latex >><% if object.is_ritual %> \hfill \small{\trans{ritual_label}}<% endif %>}
 
-\begin{tabular}{@{}ll@{}}
+\begin{tabularx}{\columnwidth}{@{}lV@{}}
     \textbf{\trans{spell_points_label}:} & << object.spell_point_cost >>\\
     \textbf{\trans{arcana_cost_label}:} & << object.arcana_cost >>\\
     \textbf{\trans{range_label}:} & << object.range >>\\
     \textbf{\trans{actions_label}:} & << object.actions >>\\
-    <% if object.duration %>\textbf{\trans{duration_label}:} & << object.duration >> << object.duration_unit >>\\<% endif %>
+    <% if object.duration %>\textbf{\trans{duration_label}:} & << object.duration|string|replace("+", "+\\allowbreak ")|replace("*", "*\\allowbreak ") >> << object.duration_unit >>\\<% endif %>
     \textbf{\trans{concentration_label}:} & << object.needs_concentration|value >> \\
     <% if object.shape %>\textbf{\trans{shape_label}:} & << object.shape.name >>\\<% endif %>
     <% if object.type %>\textbf{\trans{type_label}:} & <<object.type.name >><% endif %>\\
     <% if object.variant %>\textbf{\trans{variant_label}:} & << object.variant.name >><% endif %>\\
-\end{tabular}
+\end{tabularx}
 
 <% if object.quote %>
 \begin{quote}

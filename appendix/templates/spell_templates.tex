@@ -20,9 +20,9 @@
     << object.rules|markdown_to_latex >>
     <% endif %>
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{spell_points_label}:} & << object.spell_point_cost >> \\
-    \end{tabular}
+    \end{tabularx}
 
     <% if object.quote %>
     \begin{quote}
