@@ -30,6 +30,10 @@
 <% endif %>
 
 <% if object.lineage and not group.lineage %>
+<% if object.lineage.rules %>
+<< object.lineage.rules|markdown_to_latex >>
+
+<% endif %>
 \smallskip
 \begin{tabular}{@{}ll@{}}
 << lineage_rows(object.lineage, world)|trim >>
@@ -63,6 +67,10 @@
 <# A lineage with several variants: its base values once, then the variants. #>
 \subsection*{<< group.name|markdown_to_latex >> \hfill \small{0 \trans{reputation_label}}}
 
+<% if group.lineage.rules %>
+<< group.lineage.rules|markdown_to_latex >>
+
+<% endif %>
 \begin{tabular}{@{}ll@{}}
 << lineage_rows(group.lineage, world)|trim >>
 \end{tabular}
