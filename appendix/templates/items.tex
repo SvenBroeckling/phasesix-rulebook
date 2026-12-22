@@ -21,10 +21,14 @@
     <% endif %>
 
     \begin{tabularx}{\columnwidth}{@{}lV@{}}
+        <% if object.weight|float %>
         \textbf{\trans{weight_label}:} & << object.weight >> kg \\
+        <% endif %>
         \textbf{\trans{price_label}:} & << object.price >> \\
         \textbf{\trans{rarity_label}:} & << object.rarity >> \\
+        <% if object.concealment|float %>
         \textbf{\trans{concealment_label}:} & << object.concealment >> \\
+        <% endif %>
         <% if object.charges %>
         \textbf{\trans{charges_label}:} & << object.charges >>\\
         <% endif %>
