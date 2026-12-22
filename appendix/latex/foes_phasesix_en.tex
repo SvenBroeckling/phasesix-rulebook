@@ -269,7 +269,7 @@ Nightgaunts usually live in the Dreamlands. Where the boundary to the waking wor
 \foerule
 \foefeature{What Works}{\trans{foe_feature_passive}}{Anyone who pays in silence or accepts at once is a fool in its eyes, and the price goes up. Persuasion and Deception get one more die while haggling if the character talks at length and with grand gestures. Intimidation does not work, unless the character can prove that the trader deals behind the back of the Port Authority of Maal.}
 \foerule
-\foeaction{Haggle}{4}{Causes no hits. Anyone who deals with it and fails a Willpower test pays more than planned or promises something they did not mean to promise.}
+\foeaction{Haggle}{6}{Causes no hits. Opposed roll: the foe rolls this action against the Willpower of the target dealing with it. If the target loses, they pay more than planned or promise something they did not mean to promise.}
 \foeaction{Tentacle Slap}{4}{Force 1.}
 \wbif{phasesix}{\par\faIcon{fire}\hspace{0.5em}}{}
 \end{foe}
@@ -658,14 +658,14 @@ Shots and blades do little, because its body closes again at once. Fire, and abo
 
 \begin{foe}{Goat}
 \foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
-{\small\itshape This animal, which the scholars have classified in the family of the so-called hoofed animals (first mention in the old Codex Bestiarius in the first millennium before the new age), is related to the sheep, which is better known in the north. Recent research shows that the goat seems to have evolved from these sheep in the south of Tirakan (a thesis that is highly controversial, especially among the religious scholars).\par}
+{\small\itshape Goats are undemanding farm animals with horns and a chin beard, kept for milk, meat and hide. They climb well and eat almost anything, so they also get by where too little grows for sheep and cattle. A goat is peaceful as long as it is left alone. If pressed, it bites and kicks.\par}
 \foetrait{\trans{motives_and_tactics_label}}{Is peaceful until pressed, then bites and kicks and runs off as soon as it can.}
 \foerule
 \foestats{6}{4}{2}{--}{3}{2}{2}
 \foerule
 \foeaction{Bite}{8}{}
 \foeaction{Kick}{6}{}
-\wbif{phasesix}{\par\faIcon{dragon}\hspace{0.5em}}{}
+\wbif{phasesix}{\par\faIcon{cube}\hspace{0.5em}}{}
 \end{foe}
 
 \begin{foe}{Goose}
@@ -787,6 +787,8 @@ Shots and blades do little, because its body closes again at once. Fire, and abo
 \foetrait{\trans{motives_and_tactics_label}}{Roams remote woodland in herds, flees from hunters and only fights back when cornered.}
 \foerule
 \foestats{6}{3}{2}{--}{2}{1}{2}
+\foerule
+\foefeature{Herd}{\trans{foe_feature_passive}}{If two or more Kinstarchel attack the same target in the same round, each of them rolls one more die.}
 \foerule
 \foeaction{Horn Thrust}{6}{Force 1}
 \wbif{phasesix}{\par\faIcon{dragon}\hspace{0.5em}}{}
@@ -1122,9 +1124,10 @@ The Klamm goat rams its target with its massive horns. Unless the target passes 
 \foerule
 \foestats{2}{11}{2}{--}{1}{4}{7}
 \foerule
-\foefeature{Passed Along}{\trans{foe_feature_passive}}{If someone whispers a word to a relay chatterer, every relay chatterer nearby repeats the word at once.}
+\foefeature{Passed Along}{\trans{foe_feature_passive}}{If someone whispers a word to a relay chatterer, every relay chatterer up to half a mile away repeats the word at once.}
 \foerule
 \foeaction{Warning Call}{5}{Causes no hits. The bird chatters a warning, and every relay chatterer nearby repeats it. If the roll succeeds, nobody can surprise the allies within earshot until the end of the combat round, and one of them may move at once.}
+\foeaction{Parrot}{5}{Causes no hits. The bird repeats aloud what was last spoken or whispered near it. If the roll succeeds, anyone hiding or sneaking up within earshot is given away.}
 \wbif{phasesix}{\par\faIcon{dragon}\hspace{0.5em}}{}
 \end{foe}
 
@@ -1204,7 +1207,7 @@ The Klamm goat rams its target with its massive horns. Unless the target passes 
 
 \begin{foe}{Sheep}
 \foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
-{\small\itshape Sheep are woolly farm animals, just under a pace tall and white, grey, brown or black. They are kept for wool, milk and meat, and where there is one, there are usually many. A single sheep is shy and runs away. A flock, however, pushes and shoves, and whoever gets caught between the animals does not get out again quickly. If you corner a sheep, it kicks and bites, and a frightened ewe is stronger than you would think.\par}
+{\small\itshape Sheep are woolly farm animals, just under a metre tall and white, grey, brown or black. They are kept for wool, milk and meat, and where there is one, there are usually many. A single sheep is shy and runs away. A flock, however, pushes and shoves, and whoever gets caught between the animals does not get out again quickly. If you corner a sheep, it kicks and bites, and a frightened ewe is stronger than you would think.\par}
 \foetrait{\trans{motives_and_tactics_label}}{Flees with the flock and only fights back when cornered.}
 \foerule
 \foestats{5}{4}{2}{--}{2}{1}{2}
@@ -1212,7 +1215,7 @@ The Klamm goat rams its target with its massive horns. Unless the target passes 
 \foeaction{Bleat}{6}{Causes no hits. The bleating of the whole flock confuses anyone standing in it. If the roll succeeds, everyone in the middle of the flock faces an opposed roll: the foe rolls Mind against the target's Willpower. Whoever loses loses their next action.}
 \foeaction{Kick}{6}{}
 \foeaction{Bite}{5}{}
-\wbif{phasesix}{\par\faIcon{dragon}\hspace{0.5em}}{}
+\wbif{phasesix}{\par\faIcon{cube}\hspace{0.5em}}{}
 \end{foe}
 
 \begin{foe}{Silver Moonfish}
@@ -1220,7 +1223,10 @@ The Klamm goat rams its target with its massive horns. Unless the target passes 
 {\small\itshape The silver moonfish is very rare and lives alone, only on the high seas. Its body is strangely disc-shaped and measures up to two paces across, and its fins are round. Its scales are light blue and almost transparent.\par}
 \foetrait{\trans{motives_and_tactics_label}}{Avoids ships and swimmers and dives at the first sign of danger.}
 \foerule
-\foestats{6}{7}{2}{--}{1}{5}{1}
+\foestats{6}{3}{2}{--}{1}{2}{1}
+\foerule
+\foefeature{Night Glow}{\trans{foe_feature_passive}}{At night the fish gives off a faint glow. Anyone who looks for it near the surface then finds it without a test.}
+\foefeature{Incorruptible}{\trans{foe_feature_passive}}{The flesh of the silver moonfish never rots and stops the decay of anything it touches. Anyone who eats it is Poisoned 2.}
 \foerule
 \foeaction{Fin Slap}{6}{Force 1. The fish strikes a swimmer with its disc-shaped body and then dives away.}
 \wbif{phasesix}{\par\faIcon{dragon}\hspace{0.5em}}{}
@@ -1326,7 +1332,7 @@ In alchemy, various parts of the swamp lizard are highly valued. Its scales can 
 \foerule
 \foestats{1}{6}{1}{--}{2}{3}{1}
 \foerule
-\foeaction{Bite}{5}{Bleeding 1}
+\foeaction{Bite}{5}{}
 \wbif{phasesix}{\par\faIcon{dragon}\hspace{0.5em}}{}
 \end{foe}
 
@@ -1464,6 +1470,7 @@ In alchemy, various parts of the swamp lizard are highly valued. Its scales can 
 \foefeature{Pack Tactics}{\trans{foe_feature_passive}}{If another ally of the wolf stands next to its target, it rolls one more die.}
 \foerule
 \foeaction{Bite}{7}{Bleeding 1}
+\foeaction{Call to the Pack}{4}{The wolf howls loudly. After 1D3 combat rounds, additional wolves arrive equal to the number of successes on this roll, if any are nearby.}
 \wbif{phasesix}{\par\faIcon{cube}\hspace{0.5em}}{}
 \end{foe}
 
@@ -1497,16 +1504,50 @@ In alchemy, various parts of the swamp lizard are highly valued. Its scales can 
 
 \begin{foe}{Able Seaman}
 \foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
-{\small\itshape An able seaman has years at sea behind them, on merchant ships and warships, through storms and sea fights. They wear canvas trousers and a short jacket, go barefoot and have tar on their hands. On board they know every rope and climb into the rigging faster than a landsman climbs a ladder. The young sailors listen to them, and when it comes to a fight they stand at the front, with a cutlass or with whatever lies about on deck.\par}
+{\small\itshape An able seaman has years at sea behind them, on merchant ships and warships, through storms and sea fights. They wear canvas trousers and a short jacket, go barefoot and have tar on their hands. On board they know every rope and climb into the rigging faster than a landsman climbs a ladder. The young sailors listen to them, and when it comes to a fight they stand at the front, with a belaying pin, a ship's knife or whatever lies about on deck.\par}
 \foetrait{\trans{motives_and_tactics_label}}{Defends ship and shipmates, prefers to fight several against one and gives up when the captain or the boatswain orders it.}
 \foerule
 \foestats{7}{4}{2}{--}{3}{3}{2}
 \foerule
 \foefeature{Sea Legs}{\trans{foe_feature_passive}}{On board the able seaman suffers no penalties from a rolling deck and climbs the rigging at full movement.}
+\foefeature{Hand in Hand}{\trans{foe_feature_passive}}{If another able seaman or seaman stands next to their target, the able seaman rolls one more die.}
 \foerule
-\foeaction{Cutlass}{7}{Bleeding 1}
-\foeaction{Belaying Pin}{6}{Force 1}
+\foeaction{Ship's Knife}{6}{Bleeding 1}
+\foeaction{Belaying Pin}{7}{Force 1}
 \wbif{phasesix}{\par\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}}{}
+\end{foe}
+
+\begin{foe}{Akut Escort Guard}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape An escort guard from Vorsorge Akut in dark green armour with a tinted visor, a short submachine gun and a neon-yellow A on the chest. The light strip on the shoulder shows which contract the patient has. Every van carries two of them and two paramedics. Escort guards leave the talking to the paramedics, plant themselves in front of the stretcher and wait to see whether the request has worked.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Covers the paramedics and the patient, waits for the paramedic's polite request, then shoots at everyone still in the way, pursues nobody and pulls out with the stretcher.}
+\foerule
+\foestats{12}{4}{2}{--}{4}{3}{3}
+\foetrait{\trans{protection_label}}{\foeshield{N}\,\foeshield{N}\,\foeshield{N}\,\foeshield{N}\,}
+\foerule
+\foefeature{After the Request}{\trans{foe_feature_passive}}{As long as nobody attacks the team, they only shoot after the combat round in which a paramedic has asked for room. Against everyone who is still standing between the team and the patient then, they get two bonus dice on the submachine gun.}
+\foefeature{In Front of the Stretcher}{\trans{foe_feature_reaction}}{Once per combat round. When a paramedic or the patient is attacked within two metres of them, they step in between and take the attack themselves.}
+\foerule
+\foeaction{Submachine Gun}{8}{Piercing 1}
+\foeaction{Shove Aside}{7}{Force 1. With at least one hit the target is Prone.}
+\wbif{phasesix}{\par\faIcon{satellite-dish}\hspace{0.5em}}{}
+\end{foe}
+
+\begin{foe}{Akut Paramedic}
+\foebadges{\foebadge{Support}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape A paramedic from Vorsorge Akut in a white armoured jacket over a dark green suit, with an open visor, a medical case and a white pistol. The light strip on the shoulder shows which contract the patient has. Every van carries two of them and two escort guards. They work calmly and briskly even while people are shooting around them, and they expect the same of anyone in the way.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants to get their patient to the van alive, asks politely for room once and then shoots, treats the patient behind the escort guards and pulls out as soon as the stretcher is in the van.}
+\foerule
+\foestats{10}{4}{2}{--}{3}{3}{4}
+\foetrait{\trans{protection_label}}{\foeshield{N}\,\foeshield{N}\,\foeshield{N}\,}
+\foerule
+\foefeature{Politely, Once}{\trans{foe_feature_action}}{Once per fight. They ask everyone standing between them and their patient to make way. The team does not attack anyone who steps aside by the end of the combat round and attacks nobody on the team.}
+\foefeature{Stretcher Drone}{\trans{foe_feature_action}}{If they are next to their patient, the patient is on the stretcher. From now on the stretcher hovers up to ten metres towards the van in every combat round. Once it is in the van, the team pulls out.}
+\foefeature{Contract Only}{\trans{foe_feature_passive}}{They only treat other injured people with a contract or on credit. For credit a thumb on the tablet is enough, even in the middle of a fight. They do not treat the unrated.}
+\foerule
+\foeaction{Pistol}{7}{Piercing 1}
+\foeaction{Emergency Care}{7}{Causes no hits. For each success their patient or an ally next to them heals one wound. The Bleeding condition ends.}
+\wbif{phasesix}{\par\faIcon{satellite-dish}\hspace{0.5em}}{}
 \end{foe}
 
 \begin{foe}{Alley Gang}
@@ -1599,7 +1640,7 @@ In alchemy, various parts of the swamp lizard are highly valued. Its scales can 
 \foerule
 \foefeature{In the Lord's Name}{\trans{foe_feature_passive}}{Politics tests work on the bailiff if they are offered money, a share or a favour, and Persuasion tests work with a letter or seal from their lord. Intimidation only works when no men-at-arms are within call.}
 \foerule
-\foeaction{Call the Men-at-Arms}{4}{Causes no hits. For every success a man-at-arms arrives in 1D3 combat rounds.}
+\foeaction{Call the Men-at-Arms}{6}{Causes no hits. For every success a man-at-arms arrives in 1D3 combat rounds.}
 \foeaction{Staff of Office}{4}{Force 1}
 \wbif{phasesix}{\par\faIcon{chess-rook}\hspace{0.5em}}{}
 \end{foe}
@@ -1676,7 +1717,7 @@ In alchemy, various parts of the swamp lizard are highly valued. Its scales can 
 
 \begin{foe}{Boarder}
 \foebadges{\foebadge{Bruiser}\enspace\foebadge{\trans{tier_label} 1}\enspace}
-{\small\itshape Boarders are the most experienced and strongest sailors of a crew, veterans of many sea fights, who are the first to cross onto an enemy ship. They carry a boarding axe in the belt and a loaded pistol in hand. They swing across on ropes or jump over the rail as soon as the ships lie side by side, and the ordinary pirates and sailors follow behind them. With the axe they cut nets and ropes and smash doors.\par}
+{\small\itshape Boarders are the most experienced and strongest sailors of a crew, veterans of many sea fights, who are the first to cross onto an enemy ship. They carry a boarding axe in the belt and a loaded pistol or crossbow in hand. They swing across on ropes or jump over the rail as soon as the ships lie side by side, and the ordinary pirates and sailors follow behind them. With the axe they cut nets and ropes and smash doors.\par}
 \foetrait{\trans{motives_and_tactics_label}}{Wants to clear the deck and take the ship, fires first and then fights with the axe, and surrenders when their own crew falls back.}
 \foerule
 \foestats{18}{4}{2}{0\,/\,1}{4}{3}{2}
@@ -1684,8 +1725,8 @@ In alchemy, various parts of the swamp lizard are highly valued. Its scales can 
 \foefeature{Swing Across}{\trans{foe_feature_action}}{The boarder swings up to 10 metres on a rope, even across the gap between two ships, and attacks with the boarding axe at the end. Both together cost one action.}
 \foerule
 \foeaction{Boarding Axe}{8}{Force 2}
-\foeaction{Pistol}{6}{Piercing 1. One shot, reloading takes a full round.}
-\wbif{phasesix}{\par\faIcon{umbrella}\hspace{0.5em}}{}
+\foeaction{Pistol or Crossbow}{6}{Piercing 1. One shot, reloading takes a full round.}
+\wbif{phasesix}{\par\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}}{}
 \end{foe}
 
 \begin{foe}{Boatswain}
@@ -1961,6 +2002,7 @@ In alchemy, various parts of the swamp lizard are highly valued. Its scales can 
 \foefeature{Spread a Rumour}{\trans{foe_feature_action}}{Once per scene the courtier spreads a rumour about a character. At court all of that character's Politics and Persuasion rolls have one die fewer until they have disproved the rumour.}
 \foerule
 \foeaction{Court Sword}{6}{Piercing 1}
+\foeaction{Sound Out}{8}{Causes no hits. Opposed roll: the foe rolls this action against the target's Empathy. If the target loses, the courtier learns what they want at court or whom they serve.}
 \wbif{phasesix}{\par\faIcon{umbrella}\hspace{0.5em}}{}
 \end{foe}
 
@@ -2020,7 +2062,7 @@ Under jacket or robe they carry a pistol or a submachine gun, and on their belt 
 \foerule
 \foeaction{Pistol}{6}{Piercing 1}
 \foeaction{Ritual Dagger}{6}{Bleeding 1}
-\foeaction{Uzi}{7}{Piercing 1, Burst fire. The hits can be split between two targets standing next to each other.}
+\foeaction{Uzi}{7}{Piercing 1, Burst. The hits can be split between two targets standing next to each other.}
 \wbif{phasesix}{\par\faIcon{fire}\hspace{0.5em}}{}
 \end{foe}
 
@@ -2031,9 +2073,10 @@ Under jacket or robe they carry a pistol or a submachine gun, and on their belt 
 \foerule
 \foestats{6}{4}{2}{--}{2}{2}{3}
 \foerule
-\foefeature{By the Book}{\trans{foe_feature_passive}}{The customs officer checks forged papers with 5 dice against the Deception roll of whoever presents them. A bribe works with a Persuasion roll if nobody is watching, otherwise not at all. Intimidation only makes them stubborn.}
+\foefeature{By the Book}{\trans{foe_feature_passive}}{A bribe works with a Persuasion roll if nobody is watching, otherwise not at all. Intimidation only makes them stubborn.}
 \foerule
 \foeaction{Pistol}{4}{Piercing 1. One shot per fight.}
+\foeaction{Check the Papers}{6}{Causes no hits. Opposed roll: the foe rolls this action against the Deception of a target who presents papers or conceals goods. If the target loses, the customs officer finds the forgery or the contraband.}
 \wbif{phasesix}{\par\faIcon{umbrella}\hspace{0.5em}}{}
 \end{foe}
 
@@ -2060,7 +2103,7 @@ Under jacket or robe they carry a pistol or a submachine gun, and on their belt 
 \foefeature{Rank and Name}{\trans{foe_feature_passive}}{Intimidation does not work on them, every threat brings the guard. Politics and Persuasion work normally, and a fitting gift or favour gives two extra dice. Deception only works with forged papers or an advocate they know.}
 \foefeature{Guards!}{\trans{foe_feature_action}}{The dignitary calls for their people. Two guards arrive in 1D3 combat rounds.}
 \foerule
-\foeaction{Word of Authority}{8}{The dignitary invokes rank and law. Anyone who contradicts them needs a Politics or Persuasion test scoring more successes than this roll.}
+\foeaction{Word of Authority}{6}{Causes no hits. The dignitary invokes rank and law. Opposed roll: the foe rolls this action against the Politics or Persuasion of a target who contradicts them. If the target loses, their objection gets nowhere.}
 \foeaction{Melee Weapon}{4}{Piercing 1}
 \wbif{phasesix}{\par\faIcon{cube}\hspace{0.5em}}{}
 \end{foe}
@@ -2074,7 +2117,7 @@ Under jacket or robe they carry a pistol or a submachine gun, and on their belt 
 \foerule
 \foefeature{Noncommittal}{\trans{foe_feature_passive}}{Intimidation is useless and causes a diplomatic incident. Persuasion and Communication only work if one offers the diplomat something their government wants. Politics reveals what that is, and Empathy with three successes what they want for themselves.}
 \foerule
-\foeaction{Evasive Answer}{6}{Causes no hits. For every two successes the next Persuasion test against the diplomat in this scene needs one more success.}
+\foeaction{Evasive Answer}{8}{Causes no hits. For every two successes the next Persuasion test against the diplomat in this scene needs one more success.}
 \foeaction{Pocket Pistol}{4}{Piercing 1}
 \wbif{phasesix}{\par\faIcon{flag}\hspace{0.5em}}{}
 \end{foe}
@@ -2100,7 +2143,7 @@ Under jacket or robe they carry a pistol or a submachine gun, and on their belt 
 \foerule
 \foefeature{Two Masters}{\trans{foe_feature_passive}}{Persuasion and money work if one offers him protection or a way out. Intimidation only works with evidence that would expose him to one side, but then with two extra dice. He almost always sees through Deception, because he practises it himself every day.}
 \foerule
-\foeaction{Half-Truth}{4}{Causes no hits. Anyone questioning him needs more successes on Empathy than he scored, or they take the half-truth for the whole truth.}
+\foeaction{Half-Truth}{6}{Causes no hits. Opposed roll: the foe rolls this action against the Empathy of the target questioning him. If the target loses, they take the half-truth for the whole truth.}
 \foeaction{Pocket Pistol}{4}{Piercing 1}
 \wbif{phasesix}{\par\faIcon{plane}\hspace{0.5em}}{}
 \end{foe}
@@ -2170,7 +2213,7 @@ Under jacket or robe they carry a pistol or a submachine gun, and on their belt 
 \foerule
 \foefeature{Unshakeable}{\trans{foe_feature_passive}}{Persuasion, Deception and Intimidation do not work on them. Anyone who uses Religion or History to prove a contradiction in the fanatic's own teaching (three successes) makes the fanatic falter in front of their listeners. Empathy reveals what they truly fear.}
 \foerule
-\foeaction{Incite}{8}{The fanatic turns their listeners against a target. If enough people are listening and the fanatic scores three or more successes, the listeners become an Angry Mob.}
+\foeaction{Incite}{6}{The fanatic turns their listeners against a target. If enough people are listening and the fanatic scores three or more successes, the listeners become an Angry Mob.}
 \foeaction{Melee Weapon}{4}{Bleeding 1}
 \wbif{phasesix}{\par\faIcon{cube}\hspace{0.5em}}{}
 \end{foe}
@@ -2201,6 +2244,7 @@ Under jacket or robe they carry a pistol or a submachine gun, and on their belt 
 \foefeature{Riposte}{\trans{foe_feature_reaction}}{After a successful parry the fencing master attacks with their sword without spending another action.}
 \foerule
 \foeaction{Smallsword}{6}{Piercing 1, Bleeding 1}
+\foeaction{Take the Measure}{8}{Causes no hits. The fencing master studies the stance and hands of the person facing them. Opposed roll: the foe rolls this action against the target's Deception. If the target loses, the fencing master knows how well they handle a blade and rolls one more die against them in a duel.}
 \wbif{phasesix}{\par\faIcon{umbrella}\hspace{0.5em}}{}
 \end{foe}
 
@@ -2512,7 +2556,7 @@ Under jacket or robe they carry a pistol or a submachine gun, and on their belt 
 \foerule
 \foefeature{Slippery}{\trans{foe_feature_passive}}{Persuasion and Intimidation against them are rolled with two fewer dice, they have played this game longer than the characters. Investigation of their papers and Empathy against their stories work normally. Anyone who proves a contradiction in the impostor's story rolls Intimidation with two extra dice afterwards.}
 \foerule
-\foeaction{Tall Tale}{8}{The impostor tells a convincing story. Anyone who wants to see through it needs an Empathy test scoring more successes than this roll.}
+\foeaction{Tall Tale}{6}{Causes no hits. The impostor tells a convincing story. Opposed roll: the foe rolls this action against the target's Empathy. If the target loses, they believe the story.}
 \foeaction{Melee Weapon}{4}{Bleeding 1}
 \wbif{phasesix}{\par\faIcon{cube}\hspace{0.5em}}{}
 \end{foe}
@@ -2542,6 +2586,7 @@ Under jacket or robe they carry a pistol or a submachine gun, and on their belt 
 \foefeature{Call the Factory Guards}{\trans{foe_feature_action}}{The industrialist rings or sends a messenger. Four factory guards arrive in 1D3 combat rounds, with roughly the values of henchmen.}
 \foerule
 \foeaction{Pocket Pistol}{6}{Piercing 1. Two shots per fight.}
+\foeaction{Buy Off}{8}{Causes no hits. The industrialist offers money, a position or a favour so that a matter is dropped. Opposed roll: the foe rolls this action against the target's Willpower. If the target loses, they accept, or they have one die fewer on all tests against the industrialist until the end of the scene. For a character, the player decides which.}
 \wbif{phasesix}{\par\faIcon{umbrella}\hspace{0.5em}}{}
 \end{foe}
 
@@ -2596,7 +2641,7 @@ Under jacket or robe they carry a pistol or a submachine gun, and on their belt 
 \foerule
 \foefeature{Interrogation}{\trans{foe_feature_passive}}{Deception rolls against them have 2 dice fewer. Intimidation and bribes do not work, and whoever tries them makes themselves a suspect. Evidence found with Investigation and shown to the inspector counts as a successful Persuasion roll.}
 \foerule
-\foeaction{Cross-Examination}{8}{Causes no hits. Opposed roll against the Stealth of the person questioned. If the inspector wins, they learn a fact the person wanted to hide.}
+\foeaction{Cross-Examination}{8}{Causes no hits. Opposed roll: the foe rolls this action against the target's Stealth. If the inspector wins, they learn a fact the target wanted to hide.}
 \foeaction{Service Revolver}{6}{Piercing 1}
 \wbif{phasesix}{\par\faIcon{umbrella}\hspace{0.5em}}{}
 \end{foe}
@@ -2610,7 +2655,7 @@ Under jacket or robe they carry a pistol or a submachine gun, and on their belt 
 \foerule
 \foefeature{Patience}{\trans{foe_feature_passive}}{Intimidation and Persuasion do not work on him. Deception only helps if the lie fits his files. Empathy with three successes reveals what he really wants to know, and whoever gives him that can bargain with him.}
 \foerule
-\foeaction{Interrogation}{6}{Causes no hits. The person being questioned rolls Stealth. With fewer successes than the interrogator, they answer one question truthfully. After every hour of interrogation they have one die fewer until they have slept.}
+\foeaction{Interrogation}{8}{Causes no hits. Opposed roll: the foe rolls this action against the target's Stealth. If the target loses, they answer one question truthfully. After every hour of interrogation they have one die fewer until they have slept.}
 \foeaction{Rubber Truncheon}{4}{Force 1}
 \wbif{phasesix}{\par\faIcon{plane}\hspace{0.5em}}{}
 \end{foe}
@@ -2624,8 +2669,8 @@ Under jacket or robe they carry a pistol or a submachine gun, and on their belt 
 \foerule
 \foefeature{A Good Story}{\trans{foe_feature_passive}}{Anyone who offers her a better story or evidence gets far with Persuasion or Politics. Intimidation does not work, a threat becomes a story in its own right for her.}
 \foerule
-\foeaction{Camera}{4}{Causes no hits. For each success she captures a face, a number plate or a deed on camera.}
-\foeaction{Confront}{4}{Causes no hits. She confronts the target with the camera running. The target rolls Politics against her successes, and if they get fewer, they say something that will be in the paper the next day.}
+\foeaction{Camera}{6}{Causes no hits. For each success she captures a face, a number plate or a deed on camera.}
+\foeaction{Confront}{6}{Causes no hits. She confronts the target with the camera running. Opposed roll: the foe rolls this action against the target's Politics. If the target loses, they say something that will be in the paper the next day.}
 \wbif{phasesix}{\par\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}}{}
 \end{foe}
 
@@ -2638,9 +2683,23 @@ Under jacket or robe they carry a pistol or a submachine gun, and on their belt 
 \foerule
 \foefeature{Persistent}{\trans{foe_feature_passive}}{Persuasion and Politics rolls work on her when backed by real clues or evidence. Intimidation does not work, and an attempted bribe ends up in her file.}
 \foerule
-\foeaction{Press the Point}{4}{Causes no hits. The target rolls Deception against her successes. If they get fewer, they let something slip and she learns one thing they wanted to hide.}
+\foeaction{Press the Point}{6}{Causes no hits. Opposed roll: the foe rolls this action against the target's Deception. If the target loses, they let something slip and she learns one thing they wanted to hide.}
 \foeaction{Service Pistol}{4}{Piercing 1}
 \wbif{phasesix}{\par\faIcon{microchip}\hspace{0.5em}}{}
+\end{foe}
+
+\begin{foe}{Kommission Wiedenbrück Investigator}
+\foebadges{\foebadge{Social}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape Two people in plain clothes ring the bell, an older woman with a briefcase and a tall man with wet hair. Their ID says Kommission Wiedenbrück. They wear no checkerboard band and no swap plate, carry no weapon, ask about times of day and take notes in pencil. The values are for one person.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants to know what really happened, asks politely until the times of day are right, leaves without resisting if there is violence and comes back the next day. They don't say who pays for it all.}
+\foerule
+\foestats{9}{4}{2}{--}{2}{2}{5}
+\foerule
+\foefeature{No Offers}{\trans{foe_feature_passive}}{Money, threats and stars do not work, and neither do Intimidation and Attractiveness. In return for a true piece of information they don't have yet, they name one detail from their file.}
+\foefeature{To the Minute}{\trans{foe_feature_reaction}}{When a character makes a test in their presence in order to lie, they leaf back and name a time that doesn't fit. As a reaction they cancel one of its successes.}
+\foerule
+\foeaction{Questioning}{8}{Causes no hits. Opposed roll: the foe rolls this action against the target's Empathy. If the target loses, a true detail slips out that they wanted to keep to themselves. For a character, the player decides which.}
+\wbif{phasesix}{\par\faIcon{satellite-dish}\hspace{0.5em}}{}
 \end{foe}
 
 \begin{foe}{Landsknecht}
@@ -2667,7 +2726,7 @@ Under jacket or robe they carry a pistol or a submachine gun, and on their belt 
 \foefeature{Knows the Law}{\trans{foe_feature_passive}}{Persuasion and Politics only work on them with evidence or a legal position that hurts them. Intimidation and Attractiveness do not work. Money works if it is more than their client pays.}
 \foefeature{Objection}{\trans{foe_feature_reaction}}{When a character makes a Persuasion, Politics or Intimidation test in the lawyer's presence, the lawyer cancels one of its successes as a reaction.}
 \foerule
-\foeaction{Cross-Examination}{6}{Causes no hits. The target rolls Empathy against the lawyer's successes. If they get fewer, they get tangled in a contradiction that the lawyer later uses against them.}
+\foeaction{Cross-Examination}{8}{Causes no hits. Opposed roll: the foe rolls this action against the target's Empathy. If the target loses, they get tangled in a contradiction that the lawyer later uses against them.}
 \wbif{phasesix}{\par\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}}{}
 \end{foe}
 
@@ -2770,7 +2829,7 @@ In a fight they keep the line closed and cover each other with their shields. Mo
 \foerule
 \foefeature{Dignity of Office}{\trans{foe_feature_passive}}{Politics and Persuasion tests work on the magistrate if they are offered standing, votes or a favour with those above them. Intimidation does not work, and anyone who openly offers them money has one die fewer on all social tests with them afterwards.}
 \foerule
-\foeaction{Summon Lictors}{6}{Causes no hits. For every success a lictor joins in 1D3 combat rounds (stats as a legionary).}
+\foeaction{Summon Lictors}{8}{Causes no hits. For every success a lictor joins in 1D3 combat rounds (stats as a legionary).}
 \wbif{phasesix}{\par\faIcon{eye}\hspace{0.5em}}{}
 \end{foe}
 
@@ -2933,7 +2992,7 @@ What they guard is all the same to them as long as the pay is right. They fight 
 \foerule
 \foefeature{Exclusive}{\trans{foe_feature_passive}}{If someone offers them a story or an exclusive statement, Persuasion rolls gain 2 dice. Intimidation only stops them until they are back at their desk, after that the threat is in the paper.}
 \foerule
-\foeaction{Dig Deeper}{5}{Causes no hits. Opposed roll against the Stealth of the person questioned. If the reporter wins, they learn a fact the person wanted to hide.}
+\foeaction{Dig Deeper}{6}{Causes no hits. Opposed roll: the foe rolls this action against the target's Stealth. If the reporter wins, they learn a fact the target wanted to hide.}
 \wbif{phasesix}{\par\faIcon{umbrella}\hspace{0.5em}}{}
 \end{foe}
 
@@ -3067,17 +3126,17 @@ What they guard is all the same to them as long as the pay is right. They fight 
 
 \begin{foe}{Pirate Captain}
 \foebadges{\foebadge{Leader}\enspace\foebadge{\trans{tier_label} 2}\enspace}
-{\small\itshape Pirate captains wear the long coat of a gentleman, a tricorne and two or three pistols on a sash across the chest. Their crew elected them and can vote them out again if the plunder fails to come. In a fight they stand on the quarterdeck until the ships are alongside and then cross over with the first wave.\par}
+{\small\itshape Pirate captains wear the long coat of a gentleman, a tricorne and two or three pistols on a sash across the chest. Where there is no gunpowder yet, it is a good doublet and a crossbow. Their crew elected them and can vote them out again if the plunder fails to come. In a fight they stand on the quarterdeck until the ships are alongside and then cross over with the first wave.\par}
 \foetrait{\trans{motives_and_tactics_label}}{Wants plunder without needless losses, offers quarter if the enemy surrenders quickly and is open to a bargain as soon as their crew starts to grumble.}
 \foerule
 \foestats{15}{4}{2}{0\,/\,1}{3}{3}{3}
 \foerule
-\foefeature{No Quarter!}{\trans{foe_feature_action}}{Until the end of the round, all allied pirates and able seamen within earshot gain one extra die on melee attacks.}
+\foefeature{No Quarter!}{\trans{foe_feature_action}}{Until the end of the round, all allied pirates and boarders within earshot gain one extra die on melee attacks.}
 \foefeature{Elected Captain}{\trans{foe_feature_passive}}{If the captain falls, or if someone offers more plunder than the fight would bring, the crew stops fighting and takes counsel.}
 \foerule
 \foeaction{Cutlass}{9}{Bleeding 1}
-\foeaction{Pistol Sash}{8}{Piercing 1. Three shots, after that reloading takes a full round.}
-\wbif{phasesix}{\par\faIcon{umbrella}\hspace{0.5em}}{}
+\foeaction{Pistol Sash or Crossbow}{8}{Piercing 1. Three shots, after that reloading takes a full round. With the crossbow: Piercing 2, one shot, reloading costs two actions.}
+\wbif{phasesix}{\par\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}}{}
 \end{foe}
 
 \begin{foe}{Pirate of Gas'Danir}
@@ -3133,6 +3192,7 @@ What they guard is all the same to them as long as the pay is right. They fight 
 \foefeature{For Sale}{\trans{foe_feature_passive}}{Money and useful rumours win them over, Persuasion rolls with an offer gain 2 dice. Intimidation only works while the group is nearby, afterwards the spy reports them all the sooner.}
 \foerule
 \foeaction{Knife}{4}{Bleeding 1}
+\foeaction{Sound Out}{6}{Causes no hits. Opposed roll: the foe rolls this action against the target's Empathy. If the target loses, they mention a name, a place or a plan in conversation without noticing, and the spy reports it to the police.}
 \wbif{phasesix}{\par\faIcon{umbrella}\hspace{0.5em}}{}
 \end{foe}
 
@@ -3161,6 +3221,7 @@ What they guard is all the same to them as long as the pay is right. They fight 
 \foerule
 \foeaction{Cutlass}{4}{Bleeding 1}
 \foeaction{Throw Lantern}{4}{Burning 1}
+\foeaction{Praise the Goods}{6}{Causes no hits. Opposed roll: the foe rolls this action against the target's Empathy. If the target loses, they take cut poppy for pure goods and pay the full price.}
 \wbif{phasesix}{\par\faIcon{dragon}\hspace{0.5em}}{}
 \end{foe}
 
@@ -3175,7 +3236,7 @@ What they guard is all the same to them as long as the pay is right. They fight 
 \foefeature{Borrowed Body}{\trans{foe_feature_passive}}{Every wound on the possessed hurts the person underneath. If they fall, the thing leaves them and enters another person nearby who fails a Willpower test.}
 \foerule
 \foeaction{Unnatural Strength}{4}{Force 2. The possessed grabs and hurls the target, stronger than their body looks.}
-\foeaction{Secret}{4}{Causes no hits. They speak a character's secret aloud that they cannot know. The character must pass a Willpower test or gains two points of stress.}
+\foeaction{Secret}{6}{Causes no hits. They speak a character's secret aloud that they cannot know. Opposed roll: the foe rolls this action against the target's Willpower. If the target loses, they gain two points of stress.}
 \wbif{phasesix}{\par\faIcon{spider}\hspace{0.5em}}{}
 \end{foe}
 
@@ -3190,6 +3251,7 @@ What they guard is all the same to them as long as the pay is right. They fight 
 \foerule
 \foeaction{Walking Stick}{4}{Force 1}
 \foeaction{Pocket Revolver}{4}{Piercing 1}
+\foeaction{Deduce}{6}{Causes no hits. Opposed roll: the foe rolls this action against the target's Stealth. If the detective wins, they know where the target has been in the last few hours or what they carry on them.}
 \wbif{phasesix}{\par\faIcon{umbrella}\hspace{0.5em}}{}
 \end{foe}
 
@@ -3261,6 +3323,56 @@ What they guard is all the same to them as long as the pay is right. They fight 
 \foeaction{Lever-Action Rifle}{7}{Piercing 1. The hits can be split between two targets standing no more than 3 metres apart.}
 \foeaction{Revolver}{6}{Piercing 1}
 \wbif{phasesix}{\par\faIcon{umbrella}\hspace{0.5em}}{}
+\end{foe}
+
+\begin{foe}{Rheda Assault Team}
+\foebadges{\foebadge{Bruiser}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape Two people from Landfrieden AG in heavy black armour who always work together. One carries a shield as tall as a man with a viewing window, and behind it comes the battering ram. Every door is listed separately on the deployment invoice. In play the two are a single foe with one figure.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants to get through the door and bring the target to the ground alive, advances slowly behind the shield, knocks over whoever wears the best armour and pulls out as soon as the cost limit is at zero.}
+\foerule
+\foestats{28}{3}{2}{--}{5}{2}{3}
+\foetrait{\trans{protection_label}}{\foeshield{N}\,\foeshield{N}\,\foeshield{N}\,\foeshield{N}\,}
+\foerule
+\foefeature{Small Job}{\trans{foe_feature_passive}}{If no commander is on site, the game master openly places a D6 showing 4 at the start of the fight. It drops by one at the end of every combat round, and by one more for every door broken open and every tactical drone destroyed. At zero all of Rheda's people pull out, and nobody can extend it. If a commander is there, their cost limit applies.}
+\foefeature{Large Shield}{\trans{foe_feature_passive}}{Against attacks from the front the team has 5+ cover. Anyone walking directly behind them has 6+ cover against the same attacks.}
+\foefeature{Two of Them}{\trans{foe_feature_passive}}{When the team has taken 14 wounds, the person with the ram is out of action. After that the team can no longer break doors open or attack with the ram.}
+\foefeature{Open Up}{\trans{foe_feature_action}}{The team breaks open a locked door it is standing next to. An armoured door or a gate takes two actions. Every door counts as one point in the cost limit.}
+\foerule
+\foeaction{Battering Ram}{10}{Force 2. With at least one hit the target is Prone.}
+\foeaction{Pistol}{8}{Piercing 1}
+\wbif{phasesix}{\par\faIcon{satellite-dish}\hspace{0.5em}}{}
+\end{foe}
+
+\begin{foe}{Rheda Commander}
+\foebadges{\foebadge{Leader}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape An experienced employee of Landfrieden AG with a headset and a tablet who stands by the car and keeps an eye on two things, her people and what is left of the budget. She talks to the client while shots are being fired, and sounds like someone rescheduling an appointment.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants to complete the job within the cost limit, leads by radio from the car, calls the client in good time and orders her people to pull out when nobody is paying any more.}
+\foerule
+\foestats{15}{4}{2}{--}{3}{3}{5}
+\foetrait{\trans{protection_label}}{\foeshield{N}\,\foeshield{N}\,\foeshield{N}\,\foeshield{N}\,}
+\foerule
+\foefeature{Cost Limit}{\trans{foe_feature_passive}}{At the start of the fight the game master openly places a D6 showing 6. It drops by one at the end of every combat round, and by one more for every door Rheda breaks open and every tactical drone destroyed. At zero all of Rheda's people pull out, even in the middle of a firefight. They take their wounded and everyone already in handcuffs with them and only shoot at people who try to stop them. If the commander is out of action, the die keeps running and nobody can reset it.}
+\foefeature{Checking with the Customer}{\trans{foe_feature_action}}{Once per fight. The cost limit goes back to 6. This only works if the client can be reached, so not in a dead zone and not while someone is keeping them off the Net.}
+\foefeature{Instruction}{\trans{foe_feature_action}}{Someone from Rheda or a tactical drone that can hear her over the radio immediately takes one action.}
+\foerule
+\foeaction{Pistol}{9}{Piercing 1}
+\wbif{phasesix}{\par\faIcon{satellite-dish}\hspace{0.5em}}{}
+\end{foe}
+
+\begin{foe}{Rheda Patrol Officer}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape An employee of Landfrieden AG in black armour with a white checkerboard band, with an assault rifle and a display on the forearm that shows the running costs of the deployment. The customer's logo glows on their chest. Patrols drive in pairs in a black car. If the plate is white, they have no job and plenty of time for a talk about prices.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants to finish the job before the money is used up, calls on people to surrender once, shoots from the cover of the car and pulls out as soon as the cost limit is at zero.}
+\foerule
+\foestats{12}{4}{2}{--}{3}{3}{3}
+\foetrait{\trans{protection_label}}{\foeshield{N}\,\foeshield{N}\,\foeshield{N}\,}
+\foerule
+\foefeature{Small Job}{\trans{foe_feature_passive}}{If no commander is on site, the game master openly places a D6 showing 4 at the start of the fight. It drops by one at the end of every combat round, and by one more for every door broken open and every tactical drone destroyed. At zero all of Rheda's people pull out, and nobody can extend it. If a commander is there, their cost limit applies.}
+\foefeature{Well-Rehearsed}{\trans{foe_feature_passive}}{If someone else from Rheda has already attacked the same target in this combat round, the patrol officer gets one bonus die on their attack.}
+\foerule
+\foeaction{Assault Rifle}{9}{Piercing 2}
+\foeaction{Arrest}{7}{Causes no wounds. If the target does not prevent all hits, it is Grappled. If it is still Grappled at the start of the officer's next turn, they handcuff it with one action.}
+\wbif{phasesix}{\par\faIcon{satellite-dish}\hspace{0.5em}}{}
 \end{foe}
 
 \begin{foe}{Rifleman}
@@ -3350,7 +3462,7 @@ What they guard is all the same to them as long as the pay is right. They fight 
 \begin{foe}{Seaman}
 \foebadges{\foebadge{Minion}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 6}}
 {\small\itshape Sailors from the crew of a sailing ship, in striped shirts and often barefoot, with belaying pins, knives and handspikes as weapons. They are at home in the rigging and brawl in ports, in mutinies or when strangers come aboard.\par}
-\foetrait{\trans{motives_and_tactics_label}}{Fights for their own ship and their share of the loot, closes in as a crowd and lays down their weapons as soon as the boatswain or the captain gives the order.}
+\foetrait{\trans{motives_and_tactics_label}}{Fights for their own ship and their shipmates, closes in as a crowd and lays down their weapons as soon as the boatswain or the captain gives the order.}
 \foerule
 \foestats{1}{4}{1}{0\,/\,1}{3}{3}{2}
 \foerule
@@ -3383,7 +3495,7 @@ What they guard is all the same to them as long as the pay is right. They fight 
 \foerule
 \foefeature{Man of Files}{\trans{foe_feature_passive}}{Intimidation does not work on him, and he takes money only when he has nothing to fear. Deception helps if the papers are in order and the story fits his files. Persuasion works if one offers him another suspect or an advantage over a colleague.}
 \foerule
-\foeaction{Questioning}{4}{Causes no hits. Anyone hiding something from him must score more successes on Stealth than he did, or they give themselves away with a hesitation or a contradiction.}
+\foeaction{Questioning}{6}{Causes no hits. Opposed roll: the foe rolls this action against the Stealth of a target hiding something from him. If the target loses, they give themselves away with a hesitation or a contradiction.}
 \foeaction{Pistol}{4}{Piercing 1}
 \wbif{phasesix}{\par\faIcon{flag}\hspace{0.5em}}{}
 \end{foe}
@@ -3541,8 +3653,8 @@ What they guard is all the same to them as long as the pay is right. They fight 
 \foefeature{Never Hears No}{\trans{foe_feature_passive}}{Intimidation and Persuasion do not work on him, he smiles and makes a new offer. You can get rid of him with Deception, such as a recruitment appointment that will never happen, or an ID that shows an exemption.}
 \foefeature{Live on the Feed}{\trans{foe_feature_passive}}{His glasses stream every conversation to Heldmetall. Whoever attacks him can be seen on the WeKnow Feed the next morning as a disruptor of recruitment.}
 \foerule
-\foeaction{Offer}{4}{Causes no hits. The target rolls Willpower against his successes. If they get fewer, they sign something: a war bond, a recruitment appointment or consent for Heldmetall to use their data.}
-\foeaction{Roll of Honour}{4}{Causes no hits. For each success he names someone from the target's family or neighbourhood who has already signed up. The target has one die fewer per success on their next test against his offer.}
+\foeaction{Offer}{6}{Causes no hits. Opposed roll: the foe rolls this action against the target's Willpower. If the target loses, they sign something: a war bond, a recruitment appointment or consent for Heldmetall to use their data.}
+\foeaction{Roll of Honour}{6}{Causes no hits. For each success he names someone from the target's family or neighbourhood who has already signed up. The target has one die fewer per success on their next test against his offer.}
 \wbif{phasesix}{\par\faIcon{satellite-dish}\hspace{0.5em}}{}
 \end{foe}
 
@@ -3644,7 +3756,7 @@ What they guard is all the same to them as long as the pay is right. They fight 
 \foerule
 \foefeature{Everything Has Its Price}{\trans{foe_feature_passive}}{Politics tests work on him if he is offered a deal that brings in more than the tax, and Investigation tests work to find mistakes in his wax tablets. Intimidation does not work as long as his armed men stand beside him.}
 \foerule
-\foeaction{Send in the Guards}{4}{Causes no hits. His armed men (stats as a legionary) act at once, one for each success, and push themselves between him and the attackers.}
+\foeaction{Send in the Guards}{6}{Causes no hits. His armed men (stats as a legionary) act at once, one for each success, and push themselves between him and the attackers.}
 \foeaction{Dagger}{4}{Bleeding 1}
 \wbif{phasesix}{\par\faIcon{eye}\hspace{0.5em}}{}
 \end{foe}
@@ -3717,8 +3829,8 @@ The unfeeling obey their rules literally. Money, threats and pity mean nothing t
 \foerule
 \foefeature{Everything Is a Sign}{\trans{foe_feature_passive}}{Religion and History tests work on the commissioner if one argues against them with sacred law, holy scriptures or their own witch hunter's handbook. Intimidation and Deception do not work, and anyone who tries them becomes a suspect in the commissioner's eyes. They accept bribes and have them written down.}
 \foerule
-\foeaction{Accusation}{6}{Causes no hits. They accuse a target of witchcraft in front of witnesses. Until the accusation is refuted, the target has one die fewer per success on social tests against local people, at most three.}
-\foeaction{Interrogation}{6}{Causes no hits. A target they question must pass a Willpower test or give away something it meant to keep quiet, or be Shocked 1.}
+\foeaction{Accusation}{8}{Causes no hits. They accuse a target of witchcraft in front of witnesses. Until the accusation is refuted, the target has one die fewer per success on social tests against local people, at most three.}
+\foeaction{Interrogation}{8}{Causes no hits. Opposed roll: the foe rolls this action against the target's Willpower. If the target loses, they give away something they meant to keep quiet, or are Shocked 1.}
 \wbif{phasesix}{\par\faIcon{chess-rook}\hspace{0.5em}}{}
 \end{foe}
 
@@ -3890,6 +4002,7 @@ From his dead eyes black tears sometimes drip, which turn into sorores on the gr
 \foestats{1}{2}{2}{--}{1}{2}{4}
 \foerule
 \foefeature{Blessing of the Moth}{\trans{foe_feature_passive}}{If the moth lands on a badly wounded person at night, they heal 1D6 wounds by morning, or they die without pain. The GM decides which.}
+\foefeature{Sacrilege}{\trans{foe_feature_passive}}{Killing the moth counts as blasphemy under church law. Anyone who does it in front of witnesses has one die fewer on all social tests with believers in the area until they have done penance.}
 \foerule
 \foeaction{Blue Glow}{5}{Causes no hits. The moth lands on a wounded creature nearby and glows blue. The creature heals as many wounds as the roll has successes. Then the moth flies away.}
 \wbif{phasesix}{\par\faIcon{dragon}\hspace{0.5em}}{}
@@ -3983,7 +4096,7 @@ From his dead eyes black tears sometimes drip, which turn into sorores on the gr
 {\small\itshape An ensouled statue is a stone figure into which a spirit has been bound, usually that of the person whose likeness it was carved in. It stands in graveyards, chapels, gardens and old halls and looks like any other statue, with weathered features and moss in the folds of its robe. But whoever turns their back on it and looks again finds it a little closer, with raised hands and a different expression on its face.
 
 As long as someone is looking at it, it is nothing but stone. The spirit inside guards the place where it was set up and tolerates no one there. It barely remembers its life, only the cold and the feeling of being shut in.\par}
-\foetrait{\trans{motives_and_tactics_label}}{Guards its place, moves only when nobody is looking and reaches with cold stone hands for whoever last looked away.}
+\foetrait{\trans{motives_and_tactics_label}}{Guards its place, moves only when nobody is looking and reaches with cold stone hands for whoever last looked away. It uses the Temporal Grip only once, against whoever is left behind alone.}
 \foerule
 \foestats{9}{2}{2}{1\,/\,2}{5}{1}{2}
 \foerule
@@ -3993,6 +4106,7 @@ As long as someone is looking at it, it is nothing but stone. The spirit inside 
 \foerule
 \foeaction{Stone Hands}{9}{Piercing 1, Shocked 1. The statue closes its cold hands around the victim's throat, and the chill of the stone creeps into their limbs.}
 \foeaction{In the Blink of an Eye}{8}{The next moment the ensouled statue stands somewhere up to 10 metres away, without anyone seeing it move. The action is only possible if no one is looking at the statue.}
+\foeaction{Temporal Grip}{5}{Causes no hits. Only against a target that has its back to the statue. If the target does not prevent all successes, the statue's cold hands lie on their shoulders, and they vanish with everything they carry. They stand in the same place, but in the time the spirit in the statue comes from. Time passes there as fast as in the present. After every hour the victim rolls Willpower. If the test succeeds, they stand again where they vanished. They also return if the statue is destroyed. As long as a victim is gone, the statue cannot use the grip again.}
 \wbif{phasesix}{\par\faIcon{dragon}\hspace{0.5em}}{}
 \end{foe}
 
@@ -4057,8 +4171,8 @@ The golem has no will of its own. It does what its creator commands and stands s
 \foerule
 \foetrait{\trans{resistances_label}}{Magic, Steal Actions}
 \foerule
-\foeaction{Confuse}{5}{For 1D3 combat rounds, the minimum roll of all the victim's rolls is increased by the number of successes Ganark achieves on this roll.}
-\foeaction{Scratch}{4}{Ganark scratches the victim (Piercing 1)}
+\foeaction{Confuse}{5}{Causes no hits. If the roll succeeds, the minimum roll of all the victim's rolls is increased by 1 for 1D3 combat rounds, and by 2 with three or more successes.}
+\foeaction{Scratch}{4}{Piercing 1}
 \foeaction{Blur}{6}{Ganark refracts the light around him and blurs his form. For 1D3 rounds, attacks against him are harder (minimum roll +1).}
 \wbif{phasesix}{\par\faIcon{dragon}\hspace{0.5em}}{}
 \end{foe}
@@ -4336,30 +4450,28 @@ A scarecrow guards whatever its master has charged it with, usually a field, a f
 \foetrait{\trans{resistances_label}}{Light, Magic}
 \foerule
 \foeaction{Claws}{6}{Piercing 1}
-\foeaction{Shadow Cloud}{8}{The Shadow Crawler spits a cloud of pure shadow that engulfs all light in a sphere with a radius equal to the successes of the roll. This total darkness increases the minimum roll of all characters except the Shadow Crawler by 2.
-
-The sphere remains in place for 2 combat rounds and does no damage. Night vision does not prevent the penalty to the minimum roll.}
+\foeaction{Shadow Cloud}{8}{Causes no hits. The Shadow Crawler spits a cloud of pure shadow in which all light goes out. Its radius is as many paces as the roll has successes. Anyone standing in the cloud is Blind 2 for as long as they stay in it, except the Shadow Crawler. Night vision does not help. The cloud lasts 2 combat rounds.}
 \wbif{phasesix}{\par\faIcon{dragon}\hspace{0.5em}}{}
 \end{foe}
 
 \begin{foe}{Shimmer Whale}
 \foebadges{\foebadge{Solo}\enspace\foebadge{\trans{tier_label} 2}\enspace}
-{\small\itshape The shimmer whale resembles an earthly blue whale in shape, but is slimmer and has longer, almost wing-like side fins. What makes it special is its skin: it is not grey, but has a pearlescent, semi-transparent surface.
+{\small\itshape The shimmer whale resembles an ordinary whale in shape, but is slimmer and has longer, almost wing-like side fins. What makes it special is its skin: it is not grey, but has a pearlescent, semi-transparent surface.
 
-Depending on the incidence of light and the magical saturation of the environment, its skin refracts light into all colours of the spectrum. Hence the name. When a shimmer whale breaks the surface, it looks like a living rainbow rising out of the water.
+Depending on the incidence of light and the magical saturation of the environment, its skin refracts light into all colours of the rainbow. Hence the name. When a shimmer whale breaks the surface, it looks like a living rainbow rising out of the water.
 Scholars believe that these whales not only feed on krill, but also absorb the light of the moon and stars when they come to the surface at night.
 
 Shimmer whales avoid shallow coastal waters. They travel through the deep oceans, far away from the routes of merchant ships.
 
 They are most often sighted in the Southern Ocean, in the cold currents far from the heat of the jungle, or in the mystical waters around abandoned island archives.
 
-They travel in small family groups (pods). It is said that their song can calm storms or drive those who listen to it for too long mad.
+They travel in small family groups. It is said that their song can calm storms or drive those who listen to it for too long mad.
 
 Since hunting them is extremely dangerous (shimmer whales rarely defend themselves, but are often protected by sea elementals or mermaids) and the animals are rare, the price is enormous.
 
 The Ancatir consider hunting shimmer whales a sacrilege. They only use oil that comes from naturally stranded whales (gift of the tides). Alchemists who use bloody oil are often expelled from the city in elven enclaves.
 
-The shimmer whale is one of the most fascinating and peaceful giants of the seas around Tirakan. It is not just an animal, but a living anomaly closely connected to the magical currents of the oceans.
+The shimmer whale is one of the most fascinating and peaceful giants of the seas around Tirakan. It is not just an animal, but a living wonder closely connected to the magical currents of the oceans.
 
 Shimmer whales never attack first. If killed, all involved suffer a curse of the sea (at sea they roll all tests with one die fewer).
 
@@ -4373,10 +4485,12 @@ From the logbook of the whaler 'Haken-Ulf'\par}
 \foerule
 \foefeature{Deep Dive}{\trans{foe_feature_action}}{The whale dives into the depths and leaves the fight until the end of the round. Until then all attacks against it roll two dice fewer. This costs one action.}
 \foefeature{Shimmer}{\trans{foe_feature_passive}}{In the water the whale matches its skin to its surroundings. Ranged attacks and spells against it roll two dice fewer.}
+\foefeature{Curse of the Sea}{\trans{foe_feature_passive}}{If the shimmer whale dies by violence, the curse of the sea falls on everyone who wounded it or helped in the hunt. At sea and in the water a cursed person rolls all tests with one die fewer. The curse does not end by itself. If anyone knows how to break it, it is the Ancatir.}
 \foerule
 \foeaction{Sonar Pulse}{11}{The whale emits an extremely loud, directional sound pulse. All targets in front of it are Shocked 2 unless they succeed at a Resistance test.}
 \foeaction{Powerful Fin Stroke}{11}{Force 3. A blow with its massive tail fin that whips the water. Hits all targets within 5 paces behind the whale.}
 \foeaction{Iridescent Glow}{9}{The whale flashes its skin in a dazzling spectrum of colours. All attackers close to it lose their next action unless they succeed at a Perception test.}
+\foeaction{Ram}{10}{Piercing 2. The whale rams a swimmer, a boat or a ship. Against a boat or ship the hits go against its structure, and each hit counts twice. Anyone standing on deck needs an Acrobatics test or is Prone. A rowing boat capsizes on a single hit. If the whale scores six or more successes against a target up to the size of a horse, it devours the target: the target is Grappled and takes 2 wounds at the start of each of their combat rounds. Breaking free costs the target one action. Opposed roll: the foe rolls Strength against the target's Strength. Once the whale has lost 10 more wounds, it spits the target out. It does not devour ships.}
 \wbif{phasesix}{\par\faIcon{dragon}\hspace{0.5em}}{}
 \end{foe}
 
@@ -4418,7 +4532,7 @@ In battle they entice their opponents, lull them to sleep and flee as soon as th
 \foerule
 \foeaction{Rockfall}{10}{Piercing 1. The stone elemental hurls parts of its own substance at its enemies. The roll hits all enemies in a 45-degree cone up to 6 paces away.}
 \foeaction{Rock Strike}{6}{Force 2. The stone elemental hurls a large boulder from its own substance at a target up to 20 paces away.}
-\foeaction{Rock Growth}{6}{The stone elemental makes sharp rocks grow out of the ground in a circle 6 paces across, up to 20 paces away. Anyone who ends their combat round on the spikes takes three hits. Anyone moving through the spikes must pass a Deftness test or take three hits.}
+\foeaction{Rock Growth}{6}{Causes no hits. If the roll succeeds, sharp rocks grow out of the ground in a circle 6 paces across, up to 20 paces from the stone elemental. They stay until the end of the fight. Anyone who ends their combat round on the spikes takes three hits. Anyone moving through the spikes needs a Deftness test or takes three hits.}
 \wbif{phasesix}{\par\faIcon{dragon}\hspace{0.5em}}{}
 \end{foe}
 
@@ -4463,9 +4577,9 @@ Tree plagues grow where the earth is sick, on old battlefields or in places wher
 \foefeature{Jump}{\trans{foe_feature_action}}{The ventriculum jumps to any visible spot within 10 paces. This costs one action.}
 \foerule
 \foeaction{Telekinesis}{8}{Force 2. With the power of its mind the ventriculum hurls objects or living beings weighing up to 50 stone within 10 paces at a target.}
-\foeaction{Mind Control}{6}{The ventriculum controls the mind of an intelligent being. It can control the victim's actions completely, but must spend one of its actions each combat round to keep control.}
-\foeaction{Dyspnoea}{6}{The ventriculum can strangle a victim by magic. Keeping up the strangling costs one action each combat round. The strangled victim takes one wound in the first combat round. The damage doubles every combat round.}
-\foeaction{Lightning Storm}{9}{Lightning streams from the ventriculum's nerve endings. In a 90-degree cone with a range of 10 paces it deals every living being in it as many hits as this roll has successes, each combat round. To keep the lightning storm going, the ventriculum must spend one action per round.}
+\foeaction{Mind Control}{6}{Causes no hits. Opposed roll: the foe rolls Mind against the target's Willpower. If the target loses, the ventriculum decides what they do in their next combat round. To keep control, the ventriculum spends one of its actions each combat round, and the victim repeats the test at the start of their turn.}
+\foeaction{Dyspnoea}{6}{The ventriculum strangles a victim by magic. If the roll succeeds, the victim takes one wound in the first combat round and two in every further one. To keep up the strangling, the ventriculum spends one action each combat round. At the start of their turn the victim may roll Resistance, and if the test succeeds, they are free.}
+\foeaction{Lightning Storm}{9}{Lightning streams from the ventriculum's nerve endings in a 90-degree cone, 10 paces long. Every living being in it takes as many hits as the roll has successes. If the ventriculum keeps the lightning storm going with one action per round, it rolls again each round.}
 \wbif{phasesix}{\par\faIcon{dragon}\hspace{0.5em}}{}
 \end{foe}
 
@@ -4478,8 +4592,8 @@ Tree plagues grow where the earth is sick, on old battlefields or in places wher
 \foerule
 \foetrait{\trans{resistances_label}}{Fire, Magic, Physical Damage, Water}
 \foerule
-\foeaction{Mirror Image}{8}{Once per fight. The water elemental creates a clone of itself with the same values but only half its wounds.}
-\foeaction{Growth}{6}{Once per fight. The water elemental grows, its maximum and its current wounds rise by 7.}
+\foeaction{Mirror Image}{8}{Causes no hits. Once per fight. If the roll succeeds, the water elemental creates a clone of itself with the same values but only half its wounds.}
+\foeaction{Growth}{6}{Causes no hits. Once per fight. If the roll succeeds, the water elemental grows, and its maximum and its current wounds rise by 7.}
 \foeaction{Grip}{8}{If the water elemental grabs a victim, it pulls them into its body. The victim is Grappled and takes two wounds of suffocation damage in each of their combat rounds, but can free themselves after the damage with a Strength or Acrobatics test.}
 \foeaction{Blow}{8}{Piercing 1}
 \wbif{phasesix}{\par\faIcon{dragon}\hspace{0.5em}}{}
@@ -4487,7 +4601,7 @@ Tree plagues grow where the earth is sick, on old battlefields or in places wher
 
 \begin{foe}{Werewolf}
 \foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 2}\enspace}
-{\small\itshape The werewolf is half wolf, half human. At full moon the otherwise ordinary person turns into an extremely aggressive wolf that can grow up to two paces tall. Anyone wounded by its bite becomes a werewolf themselves at the next full moon.\par}
+{\small\itshape The werewolf is half wolf, half human. At full moon the otherwise ordinary person turns into an extremely aggressive wolf that can grow up to two metres tall. Anyone wounded by its bite becomes a werewolf themselves at the next full moon.\par}
 \foetrait{\trans{motives_and_tactics_label}}{Hunts at full moon, falls upon anything it meets and flees only when badly wounded.}
 \foerule
 \foestats{12}{8}{2}{1\,/\,2}{5}{3}{3}
@@ -4555,8 +4669,8 @@ A fight against him can hardly be won. It is better to avoid him.\par}
 \foefeature{Strictly by the Rules}{\trans{foe_feature_passive}}{Persuasion, Intimidation and Empathy do not work on it. Politics and a fitting regulation, Deception and forged data, or Mechanics on the projector get you further.}
 \foefeature{Hologram}{\trans{foe_feature_passive}}{Attacks pass through it and hit the projector. Once the projector is destroyed, the AI falls silent until it reappears at another projector in the building.}
 \foerule
-\foeaction{Ruling}{4}{Causes no hits. The target rolls Politics against the AI's successes. If they get fewer, their application is rejected, their ID blocked or their door locked until someone with higher access changes it.}
-\foeaction{Records Check}{4}{Causes no hits. For each success it learns one thing about the target from its files, such as name, address, debts or criminal record.}
+\foeaction{Ruling}{6}{Causes no hits. Opposed roll: the foe rolls this action against the target's Politics. If the target loses, their application is rejected, their ID blocked or their door locked until someone with higher access changes it.}
+\foeaction{Records Check}{6}{Causes no hits. For each success it learns one thing about the target from its files, such as name, address, debts or criminal record.}
 \wbif{phasesix}{\par\faIcon{broadcast-tower}\hspace{0.5em}\faIcon{space-shuttle}\hspace{0.5em}}{}
 \end{foe}
 
@@ -4890,6 +5004,24 @@ A fight against him can hardly be won. It is better to avoid him.\par}
 \wbif{phasesix}{\par\faIcon{broadcast-tower}\hspace{0.5em}\faIcon{space-shuttle}\hspace{0.5em}}{}
 \end{foe}
 
+\begin{foe}{Rheda Tactical Drone}
+\foebadges{\foebadge{Support}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape A black drone as large as a washing machine, with four rotors, a light bar, a round loudspeaker and a white checkerboard band around its body. The customer's logo glows on its side. A woman's voice asks the residents to step back from the window and names the client.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Hovers behind the cover of the people on the ground, keeps anyone fleeing in its light, drowns out every conversation and flies off as soon as the cost limit is at zero.}
+\foerule
+\foestats{8}{8}{2}{--}{3}{3}{2}
+\foerule
+\foetrait{\trans{resistances_label}}{Poison}
+\foetrait{\trans{weaknesses_label}}{Shock}
+\foerule
+\foefeature{Expensive Equipment}{\trans{foe_feature_passive}}{A destroyed drone counts as one point in Rheda's cost limit.}
+\foefeature{Airborne}{\trans{foe_feature_passive}}{The drone hovers up to twenty metres up. Melee attacks only reach it when it flies low or someone stands at the same height, for example on a balcony.}
+\foerule
+\foeaction{Light Bar}{5}{Causes no hits. With at least one success the target stands in the light until the end of the next combat round. During that time it cannot hide, and attacks against it get one bonus die.}
+\foeaction{Loudspeaker}{5}{Causes no hits. The target is at most ten metres away and rolls Willpower against the drone's successes. If it gets fewer, it is Shocked 1.}
+\wbif{phasesix}{\par\faIcon{satellite-dish}\hspace{0.5em}}{}
+\end{foe}
+
 \begin{foe}{Security Drone}
 \foebadges{\foebadge{Minion}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 6}}
 {\small\itshape A flat, armed drone with four rotors and short landing legs, hardly bigger than a suitcase. Security drones guard company grounds and blocks of streets, take off in numbers when an alarm goes off and circle intruders at head height.\par}
@@ -5006,7 +5138,7 @@ A fight against him can hardly be won. It is better to avoid him.\par}
 \foefeature{What Works}{\trans{foe_feature_passive}}{Deception does not work on it, it lies better itself. Persuasion and Intimidation work as they would on a person. Questions about shared memories put it on the spot, and a successful Empathy or Investigation test then shows that something is wrong.}
 \foerule
 \foeaction{Knife at Close Range}{6}{Bleeding 1. A stab at someone who takes it for a friend. If the target suspects nothing, it is a surprise attack.}
-\foeaction{False Witness}{4}{Causes no hits. It turns others against a character, usually in the voice of the person it plays. Anyone who believes it distrusts the character until the end of the scene.}
+\foeaction{False Witness}{8}{Causes no hits. It turns others against a character, usually in the voice of the person it plays. Opposed roll: the foe rolls this action against each listener's Empathy. Anyone who loses distrusts the character until the end of the scene.}
 \wbif{phasesix}{\par\faIcon{spider}\hspace{0.5em}}{}
 \end{foe}
 

@@ -7,7 +7,7 @@
 
 \section{Abstammung}
 
-Die Charakterschablonen der Kategorie Abstammung beschreiben die Herkunft des Charakters. Bei der Charaktererschaffung kann eine Schablone dieser Kategorie kostenlos notiert werden. Die Schablonen dieser Kategorie können jedoch nicht im weiteren Verlauf der Charakterentwicklung gegen Reputation erworben werden.
+Die Charakterschablonen der Kategorie Abstammung beschreiben die Herkunft des Charakters. Jede ist eine Variante einer Abstammung, und jeder Charakter bekommt bei der Erschaffung genau eine Variante seiner Abstammung, ohne dafür Reputation zu zahlen. Später lassen sich Schablonen dieser Kategorie nicht mehr gegen Reputation erwerben.
 
 \trans{lineage_variants_text} \cref{sec:lineage}).
 
@@ -42,7 +42,9 @@ Die Charakterschablonen der Kategorie Abstammung beschreiben die Herkunft des Ch
 \subsection*{Ssoruun \hspace*{\fill}\small{0~\trans{reputation_label}}}
 \templatequote{Ihr Menschen habt nur zwei Hände? Wie macht ihr damit~Geschäfte?}{KWARG}
 
+Du stammst von Maal, einer Welt aus endlosem Watt unter einer roten Sonne und zwei Monden. Du bist etwa drei Meter groß und fast so breit wie hoch, mit einem Körper wie eine riesige Schnecke aus dunkler, gerippter Haut auf einem breiten, feuchten Fuß. Aus Kopf und Oberkörper wachsen dir Dutzende dicker Tentakel, mit denen du feiner arbeitest als ein Mensch mit seinen Fingern, und zwischen ihnen schauen zwei runde Augen auf kurzen Stielen heraus.
 
+Dein Volk lebt vom Handel und hält das Feilschen für eine Kunst. Deinen Namen können Menschen nur ungefähr aussprechen.
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -55,6 +57,21 @@ Die Charakterschablonen der Kategorie Abstammung beschreiben die Herkunft des Ch
     Alientechnologie (Kommunikation) & \textbf{+1}\\
 \end{templatevalues}
 
+Deine Tentakel halten bis zu vier Dinge zugleich, etwa zwei Waffen und zwei Werkzeuge, und du wechselst zwischen ihnen, ohne eine Aktion auszugeben. Auf deinem breiten Fuß kommst du beim Gehen und Rennen nur halb so weit wie ein Mensch, dafür gilt der Zustand Am Boden für dich nicht. Rüstung, Kleidung und Fahrzeuge für Menschen passen dir nicht. Für einen Menschen hält dich niemand.
+
+Die Abteilung V kennt bisher nur einen einzigen Ssoruun. Du bist die Ausnahme, kläre mit der Spielleitung, woher du kommst.
+
+\smallskip
+\begin{tabular}{@{}ll@{}}
+\trans{max_wounds_label} & 12\\
+    \trans{max_stress_label} & 6\\
+    \trans{evasion_label} & 0\\
+    \trans{languages_label} & 1\\
+    \trans{contacts_label} & 0\\
+    \trans{template_points_label} & 20\\
+    \trans{socket_label} & \trans{head_label} 3, \trans{torso_label} 6\\
+    & \trans{arms_label} 5, \trans{legs_label} 0\\
+\end{tabular}
 
 \wbif{phasesix}{\par\nobreak
 \faIcon{fire}\hspace{0.5em}}{}

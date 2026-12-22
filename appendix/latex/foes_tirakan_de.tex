@@ -176,7 +176,7 @@ Baumplagen wachsen dort, wo die Erde krank ist, auf alten Schlachtfeldern oder a
 {\small\itshape Eine beseelte Statue ist eine Figur aus Stein, in die man einen Geist gebannt hat, meist den eines Menschen, nach dessen Bild sie gemeißelt ist. Sie steht auf Friedhöfen, in Kapellen, Gärten und alten Hallen und sieht aus wie jede andere Statue, mit verwitterten Zügen und Moos in den Falten des Gewandes. Wer ihr aber den Rücken kehrt und sich wieder umdreht, findet sie ein Stück näher, mit erhobenen Händen und einem anderen Ausdruck im Gesicht.
 
 Solange jemand sie ansieht, ist sie nichts als Stein. Der Geist in ihr bewacht den Ort, an den man sie gestellt hat, und duldet dort niemanden. An sein Leben erinnert er sich kaum noch, nur an Kälte und an das Gefühl, eingeschlossen zu sein.\par}
-\foetrait{\trans{motives_and_tactics_label}}{Bewacht ihren Ort, rückt nur vor, wenn niemand hinsieht, und greift mit kalten Steinhänden nach dem, der sich zuletzt abgewandt hat.}
+\foetrait{\trans{motives_and_tactics_label}}{Bewacht ihren Ort, rückt nur vor, wenn niemand hinsieht, und greift mit kalten Steinhänden nach dem, der sich zuletzt abgewandt hat. Den Temporalen Griff setzt sie nur einmal ein, gegen den, der allein zurückbleibt.}
 \foerule
 \foestats{9}{2}{2}{1\,/\,2}{5}{1}{2}
 \foerule
@@ -186,6 +186,7 @@ Solange jemand sie ansieht, ist sie nichts als Stein. Der Geist in ihr bewacht d
 \foerule
 \foeaction{Steinerne Hände}{9}{Durchschlag 1, Geschockt 1. Die Statue legt ihre kalten Hände um den Hals des Opfers, und die Kälte des Steins kriecht ihm in die Glieder.}
 \foeaction{Im Augenblick}{8}{Die beseelte Statue steht im nächsten Augenblick an einem Ort bis zu 10 Meter entfernt, ohne dass jemand sie gehen sah. Die Aktion ist nur möglich, wenn niemand auf die Statue schaut.}
+\foeaction{Temporaler Griff}{5}{Macht keine Treffer. Nur gegen ein Ziel, das der Statue den Rücken kehrt. Verhindert das Ziel nicht alle Erfolge, so liegen ihre kalten Hände auf seinen Schultern, und es verschwindet mit allem, was es trägt. Es steht am selben Ort, aber in der Zeit, aus der der Geist in der Statue stammt. Dort vergeht die Zeit so schnell wie in der Gegenwart. Nach jeder Stunde würfelt das Opfer auf Willenskraft. Gelingt die Probe, so steht es wieder dort, wo es verschwand. Es kehrt auch zurück, wenn die Statue zerstört wird. Solange ein Opfer fort ist, kann die Statue den Griff nicht noch einmal einsetzen.}
 \wbif{phasesix}{\par\faIcon{dragon}\hspace{0.5em}}{}
 \end{foe}
 
@@ -230,7 +231,7 @@ Aus seinen toten Augen tropfen bisweilen schwarze Tränen, die sich am Boden in 
 \foerule
 \foeaction{Magisches Rammen}{7}{Das Bork stürmt auf sein Opfer zu und verbindet Bewegung mit Angriff. Durchschlag 2}
 \foeaction{Rammen}{6}{Durchschlag 1}
-\foeaction{Beissen}{5}{Durchschlag 1}
+\foeaction{Beißen}{5}{Durchschlag 1}
 \wbif{phasesix}{\par\faIcon{dragon}\hspace{0.5em}}{}
 \end{foe}
 
@@ -242,6 +243,7 @@ Aus seinen toten Augen tropfen bisweilen schwarze Tränen, die sich am Boden in 
 \foestats{1}{2}{2}{--}{1}{2}{4}
 \foerule
 \foefeature{Segen des Falters}{\trans{foe_feature_passive}}{Landet der Falter nachts auf einem schwer Verwundeten, so heilt dieser bis zum Morgen 1W6 Wunden, oder er stirbt ohne Schmerzen. Was davon geschieht, entscheidet die Spielleiterin.}
+\foefeature{Frevel}{\trans{foe_feature_passive}}{Den Falter zu erschlagen gilt nach Kirchenrecht als Blasphemie. Wer es vor Zeugen tut, hat bei Gläubigen der Gegend einen Würfel weniger auf alle sozialen Proben, bis er gebüßt hat.}
 \foerule
 \foeaction{Blaues Leuchten}{5}{Macht keine Treffer. Der Falter landet auf einem verwundeten Wesen in seiner Nähe und leuchtet blau auf. Das Wesen heilt so viele Wunden, wie der Wurf Erfolge hat. Danach fliegt der Falter davon.}
 \wbif{phasesix}{\par\faIcon{dragon}\hspace{0.5em}}{}
@@ -291,7 +293,7 @@ Aus seinen toten Augen tropfen bisweilen schwarze Tränen, die sich am Boden in 
 \foerule
 \foeaction{Krallen}{6}{Blutend 1}
 \foeaction{Schnabel}{5}{Blutend 1}
-\foeaction{Luftstoss}{5}{Wucht 2, Geschockt 1. Ein magischer Schwall Luft stößt das Opfer zurück.}
+\foeaction{Luftstoß}{5}{Wucht 2, Geschockt 1. Ein magischer Schwall Luft stößt das Opfer zurück.}
 \wbif{phasesix}{\par\faIcon{dragon}\hspace{0.5em}}{}
 \end{foe}
 
@@ -341,8 +343,8 @@ Der Golem hat keinen eigenen Willen. Er tut, was sein Schöpfer ihm befiehlt, un
 \foerule
 \foetrait{\trans{resistances_label}}{Aktionen stehlen, Magie}
 \foerule
-\foeaction{Verwirren}{5}{Für 1W3 Kampfrunden ist der Mindestwurf aller Würfe des Opfers um die Anzahl der Erfolge angehoben, die Ganark bei diesem Wurf erzielt.}
-\foeaction{Kratzen}{4}{Ganark kratzt das Opfer (Durchschlag 1)}
+\foeaction{Verwirren}{5}{Macht keine Treffer. Gelingt der Wurf, so ist der Mindestwurf aller Würfe des Opfers für 1W3 Kampfrunden um 1 erhöht, bei drei oder mehr Erfolgen um 2.}
+\foeaction{Kratzen}{4}{Durchschlag 1}
 \foeaction{Verschwimmen}{6}{Ganark bricht das Licht um sich und lässt seine Form verschwimmen. Für 1W3 Runden sind Angriffe gegen ihn erschwert (Mindestwurf +1).}
 \wbif{phasesix}{\par\faIcon{dragon}\hspace{0.5em}}{}
 \end{foe}
@@ -634,30 +636,28 @@ Ein Kampf gegen ihn ist für gewöhnliche Helden nicht zu gewinnen und sollte di
 \foetrait{\trans{resistances_label}}{Licht, Magie}
 \foerule
 \foeaction{Krallen}{6}{Durchschlag 1}
-\foeaction{Schattenwolke}{8}{Der Schattenkriecher spuckt eine Wolke aus reinem Schatten, die alles Licht in einer Sphäre mit einem Radius entsprechend der Erfolge des Wurfs verschlingt. Diese vollkommene Finsternis erhöht den Mindestwurf aller Charaktere außer dem Schattenkriecher um 2.
-
-Die Sphäre bleibt für 2 Kampfrunden bestehen und richtet keinen Schaden an. Nachtsicht verhindert den Malus auf den Mindestwurf nicht.}
+\foeaction{Schattenwolke}{8}{Macht keine Treffer. Der Schattenkriecher spuckt eine Wolke aus reinem Schatten, in der alles Licht erlischt. Ihr Radius beträgt so viele Schritt, wie der Wurf Erfolge hat. Wer in der Wolke steht, ist Blind 2, solange er darin bleibt, den Schattenkriecher ausgenommen. Nachtsicht hilft nicht. Die Wolke bleibt 2 Kampfrunden bestehen.}
 \wbif{phasesix}{\par\faIcon{dragon}\hspace{0.5em}}{}
 \end{foe}
 
 \begin{foe}{Schillerwal}
 \foebadges{\foebadge{Solo}\enspace\foebadge{\trans{tier_label} 2}\enspace}
-{\small\itshape Der Schillerwal ähnelt in seiner Form einem irdischen Blauwal, ist jedoch schlanker und besitzt längere, fast flügelartige Seitenflossen. Das Besondere ist seine Haut: Sie ist nicht grau, sondern besitzt eine perlmuttartige, semitransparente Oberfläche.
+{\small\itshape Der Schillerwal ähnelt in seiner Form einem gewöhnlichen Wal, ist jedoch schlanker und besitzt längere, fast flügelartige Seitenflossen. Das Besondere ist seine Haut: Sie ist nicht grau, sondern besitzt eine perlmuttartige, semitransparente Oberfläche.
 
-Je nach Lichteinfall und magischer Sättigung der Umgebung bricht seine Haut das Licht in alle Farben des Spektrums. Daher der Name. Wenn ein Schillerwal an der Oberfläche bricht, sieht es aus, als würde ein lebender Regenbogen aus dem Wasser steigen.
+Je nach Lichteinfall und magischer Sättigung der Umgebung bricht seine Haut das Licht in alle Farben des Regenbogens. Daher der Name. Wenn ein Schillerwal an der Oberfläche bricht, sieht es aus, als würde ein lebender Regenbogen aus dem Wasser steigen.
 Gelehrte glauben, dass diese Wale sich nicht nur von Krill ernähren, sondern auch das Licht des Mondes und der Sterne absorbieren, wenn sie nachts an die Oberfläche kommen.
 
 Schillerwale meiden die flachen Küstengewässer. Sie ziehen durch die tiefen Ozeane, weit abseits der Routen der Handelsschiffe.
 
 Man sichtet sie am häufigsten im Südmeer, in den kalten Strömungen fernab der Hitze des Dschungels, oder in den mystischen Gewässern rund um verlassene Inselarchive.
 
-Sie reisen in kleinen Familienverbänden (Pods). Es heißt, ihr Gesang kann Stürme beruhigen oder Wahnsinn bei jenen auslösen, die ihn zu lange hören.
+Sie reisen in kleinen Familienverbänden. Es heißt, ihr Gesang kann Stürme beruhigen oder Wahnsinn bei jenen auslösen, die ihn zu lange hören.
 
 Da die Jagd extrem gefährlich ist (Schillerwale wehren sich selten, werden aber oft von See-Elementaren oder Meerjungfrauen beschützt) und die Tiere selten sind, ist der Preis enorm.
 
 Die Ancatir betrachten die Jagd auf Schillerwale als Frevel. Sie nutzen nur Tran, der von natürlich gestrandeten Walen stammt (Geschenk der Gezeiten). Alchemisten, die blutigen Tran verwenden, werden in elfischen Enklaven oft der Stadt verwiesen.
 
-Der Schillerwal gehört zu den faszinierendsten und friedliebendsten Giganten der Meere um Tirakan. Er ist nicht nur ein Tier, sondern eine lebende Anomalie, die eng mit den magischen Strömungen der Ozeane verbunden ist.
+Der Schillerwal gehört zu den faszinierendsten und friedliebendsten Giganten der Meere um Tirakan. Er ist nicht nur ein Tier, sondern ein lebendes Wunder, die eng mit den magischen Strömungen der Ozeane verbunden ist.
 
 Schillerwale greifen niemals zuerst an. Wird er getötet, erleiden alle Beteiligten einen Fluch des Meeres (auf See würfeln sie alle Proben mit einem Würfel weniger).
 
@@ -671,10 +671,12 @@ Aus dem Logbuch des Walfängers 'Haken-Ulf'\par}
 \foerule
 \foefeature{Abtauchen}{\trans{foe_feature_action}}{Der Wal taucht in die Tiefe ab und verlässt bis zum Ende der Runde den Kampf. Bis dahin würfeln alle Angriffe gegen ihn zwei Würfel weniger. Das kostet eine Aktion.}
 \foefeature{Schillern}{\trans{foe_feature_passive}}{Im Wasser passt der Wal seine Haut der Umgebung an. Fernkampfangriffe und Zauber gegen ihn würfeln zwei Würfel weniger.}
+\foefeature{Fluch des Meeres}{\trans{foe_feature_passive}}{Stirbt der Schillerwal durch Gewalt, so trifft der Fluch des Meeres jeden, der ihn verwundet oder bei der Jagd geholfen hat. Auf See und im Wasser würfelt ein Verfluchter alle Proben mit einem Würfel weniger. Der Fluch endet nicht von selbst. Wie man ihn bricht, wissen allenfalls die Ancatir.}
 \foerule
 \foeaction{Sonarstoß}{11}{Der Wal stößt einen extrem lauten, gerichteten Schallimpuls aus. Alle Ziele vor ihm sind Geschockt 2, wenn ihnen keine Probe auf Resistenz gelingt.}
 \foeaction{Gewaltiger Flossenschlag}{11}{Wucht 3. Ein Schlag mit der massiven Schwanzflosse, der das Wasser peitscht. Trifft alle Ziele bis 5 Schritt hinter dem Wal.}
 \foeaction{Irisierendes Leuchten}{9}{Der Wal lässt seine Haut in einem blendenden Farbspektrum aufblitzen. Alle Angreifer in seiner Nähe verlieren ihre nächste Aktion, wenn ihnen keine Probe auf Wahrnehmung gelingt.}
+\foeaction{Rammen}{10}{Durchschlag 2. Der Wal rammt einen Schwimmer, ein Boot oder ein Schiff. Bei einem Boot oder Schiff gehen die Treffer auf die Struktur, und jeder Treffer zählt doppelt. Wer an Deck steht, braucht eine Probe auf Akrobatik oder ist Am Boden. Ein Ruderboot kentert schon bei einem Treffer. Erzielt der Wal sechs oder mehr Erfolge gegen ein Ziel bis zur Größe eines Pferdes, so verschlingt er es: Das Ziel ist Gepackt und erleidet zu Beginn jeder seiner Kampfrunden 2 Wunden. Sich zu befreien kostet das Ziel eine Aktion. Vergleichende Probe: Der Gegner würfelt Stärke gegen Kraft des Ziels. Hat der Wal 10 weitere Wunden verloren, so speit er das Ziel aus. Schiffe verschlingt er nicht.}
 \wbif{phasesix}{\par\faIcon{dragon}\hspace{0.5em}}{}
 \end{foe}
 
@@ -730,7 +732,7 @@ Im Kampf verlocken sie ihre Gegner, schläfern sie ein und fliehen, sobald sie u
 \foerule
 \foeaction{Steinschlag}{10}{Durchschlag 1. Das Steinelementar schleudert Teile seiner eigenen Substanz auf seine Gegner. Der Wurf trifft alle Gegner in einem Kegel von 45 Grad bis 6 Schritt weit.}
 \foeaction{Felsschlag}{6}{Wucht 2. Das Steinelementar wirft einen großen Felsbrocken aus seiner eigenen Substanz auf ein Ziel in bis zu 20 Schritt Entfernung.}
-\foeaction{Felswuchs}{6}{Das Steinelementar lässt in einem Kreis von 6 Schritt Durchmesser spitze Felsen aus dem Boden wachsen, bis zu 20 Schritt von sich entfernt. Wer seine Kampfrunde auf den Spitzen beendet, erleidet drei Treffer. Wer sich durch die Spitzen bewegen will, muss eine Probe auf Geschick schaffen, sonst erleidet er drei Treffer.}
+\foeaction{Felswuchs}{6}{Macht keine Treffer. Gelingt der Wurf, so wachsen in einem Kreis von 6 Schritt Durchmesser spitze Felsen aus dem Boden, bis zu 20 Schritt vom Steinelementar entfernt. Sie bleiben bis zum Ende des Kampfes stehen. Wer seine Kampfrunde auf den Spitzen beendet, erleidet drei Treffer. Wer sich durch die Spitzen bewegt, braucht eine Probe auf Geschick, sonst erleidet er drei Treffer.}
 \wbif{phasesix}{\par\faIcon{dragon}\hspace{0.5em}}{}
 \end{foe}
 
@@ -746,9 +748,9 @@ Im Kampf verlocken sie ihre Gegner, schläfern sie ein und fliehen, sobald sie u
 \foefeature{Sprung}{\trans{foe_feature_action}}{Das Ventrikulum springt zu einer beliebigen sichtbaren Stelle im Umkreis von 10 Schritt. Das kostet eine Aktion.}
 \foerule
 \foeaction{Telekinese}{8}{Wucht 2. Mit der Kraft seines Geistes schleudert das Ventrikulum Gegenstände oder Lebewesen bis zu 50 Stein Gewicht im Umkreis von 10 Schritt gegen ein Ziel.}
-\foeaction{Geistkontrolle}{6}{Das Ventrikulum kontrolliert den Geist eines intelligenten Wesens. Hierbei kann das Ventrikulum die Handlungen des Opfers komplett kontrollieren, muss jedoch jede Kampfrunde eine seiner Aktionen dafür aufwenden die Kontrolle aufrecht zu erhalten.}
-\foeaction{Dyspnoe}{6}{Das Ventrikulum vermag es ein Opfer magisch zu würgen. Um das Würgen aufrecht zu erhalten muss jede Kampfrunde eine Aktion aufgewendet werden. Das gewürgte Opfer nimmt in der ersten Kampfrunde eine Wunde. Der Schaden verdoppelt sich jede Kampfrunde.}
-\foeaction{Blitzgewitter}{9}{Aus den Nervenenden des Ventrikulums strömen Blitze, welche in einem Kegel von 90 Grad bei einer Reichweite von 10 Schritt an allen darin befindlichen Lebewesen Treffer entsprechend der Erfolge dieses Wurfs pro Kampfrunde macht. Um das Blitzgewitter aufrecht zu erhalten muss das Ventrikulum eine Aktion pro Runde aufwenden.}
+\foeaction{Geistkontrolle}{6}{Macht keine Treffer. Vergleichende Probe: Der Gegner würfelt Geist gegen Willenskraft des Ziels. Verliert das Ziel, so bestimmt das Ventrikulum, was es in seiner nächsten Kampfrunde tut. Um die Kontrolle zu halten, wendet das Ventrikulum in jeder Kampfrunde eine seiner Aktionen auf, und das Opfer wiederholt die Probe zu Beginn seines Zuges.}
+\foeaction{Dyspnoe}{6}{Das Ventrikulum würgt ein Opfer mit Magie. Gelingt der Wurf, so erleidet das Opfer in der ersten Kampfrunde eine Wunde und in jeder weiteren zwei. Um das Würgen zu halten, wendet das Ventrikulum in jeder Kampfrunde eine Aktion auf. Zu Beginn seines Zuges darf das Opfer auf Resistenz würfeln, gelingt die Probe, so ist es frei.}
+\foeaction{Blitzgewitter}{9}{Aus den Nervenenden des Ventrikulums strömen Blitze in einem Kegel von 90 Grad, 10 Schritt weit. Jedes Lebewesen darin erleidet so viele Treffer, wie der Wurf Erfolge hat. Hält das Ventrikulum das Blitzgewitter mit einer Aktion je Runde aufrecht, so würfelt es in jeder Runde neu.}
 \wbif{phasesix}{\par\faIcon{dragon}\hspace{0.5em}}{}
 \end{foe}
 
@@ -778,8 +780,8 @@ Eine Vogelscheuche bewacht, was ihr Herr ihr aufgetragen hat, meist ein Feld, ei
 \foerule
 \foetrait{\trans{resistances_label}}{Feuer, Magie, Physikalischer Schaden, Wasser}
 \foerule
-\foeaction{Spiegelbild}{8}{Einmal pro Kampf. Das Wasserelementar erzeugt einen Klon von sich, der dieselben Werte, aber nur die Hälfte seiner Wunden hat.}
-\foeaction{Wuchs}{6}{Einmal pro Kampf. Das Wasserelementar wächst, seine maximalen und seine aktuellen Wunden steigen um 7.}
+\foeaction{Spiegelbild}{8}{Macht keine Treffer. Einmal pro Kampf. Gelingt der Wurf, so erzeugt das Wasserelementar einen Klon von sich, der dieselben Werte, aber nur die Hälfte seiner Wunden hat.}
+\foeaction{Wuchs}{6}{Macht keine Treffer. Einmal pro Kampf. Gelingt der Wurf, so wächst das Wasserelementar, seine maximalen und seine aktuellen Wunden steigen um 7.}
 \foeaction{Greifen}{8}{Greift das Wasserelementar ein Opfer, so zieht es dieses in seinen Körper. Das Opfer ist Gepackt und bekommt in jeder seiner Kampfrunden zwei Wunden Erstickungsschaden, kann sich jedoch nach dem Schaden mit einer Probe auf Kraft oder Akrobatik befreien.}
 \foeaction{Schlag}{8}{Durchschlag 1}
 \wbif{phasesix}{\par\faIcon{dragon}\hspace{0.5em}}{}
@@ -787,7 +789,7 @@ Eine Vogelscheuche bewacht, was ihr Herr ihr aufgetragen hat, meist ein Feld, ei
 
 \begin{foe}{Werwolf}
 \foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 2}\enspace}
-{\small\itshape Der Werwolf ist halb Wolf, halb Mensch. Bei Vollmond verwandelt sich der sonst gewöhnliche Mensch in einen äußerst aggressiven Wolf, der bis zu zwei Schritt groß werden kann. Jeder, den sein Biss verwundet, wird beim nächsten Vollmond selbst zum Werwolf.\par}
+{\small\itshape Der Werwolf ist halb Wolf, halb Mensch. Bei Vollmond verwandelt sich der sonst gewöhnliche Mensch in einen äußerst aggressiven Wolf, der bis zu zwei Meter groß werden kann. Jeder, den sein Biss verwundet, wird beim nächsten Vollmond selbst zum Werwolf.\par}
 \foetrait{\trans{motives_and_tactics_label}}{Jagt bei Vollmond, fällt über alles her, was ihm begegnet, und flieht erst, wenn er schwer verwundet ist.}
 \foerule
 \foestats{12}{8}{2}{1\,/\,2}{5}{3}{3}
@@ -940,6 +942,20 @@ Ein Kampf gegen ihn ist kaum zu gewinnen. Besser ist es, ihm auszuweichen.\par}
 \wbif{phasesix}{\par\faIcon{dragon}\hspace{0.5em}}{}
 \end{foe}
 
+\begin{foe}{Enterer}
+\foebadges{\foebadge{Brecher}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Enterer sind die erfahrensten und kräftigsten Seeleute einer Mannschaft, Veteranen vieler Gefechte, die als Erste auf ein feindliches Schiff übersetzen. Sie tragen eine Enteraxt im Gürtel und eine geladene Pistole oder Armbrust in der Hand. Sobald die Schiffe Bord an Bord liegen, schwingen sie an Tauen hinüber oder springen über die Reling, und hinter ihnen folgen die einfachen Piraten und Seeleute. Mit der Axt kappen sie Netze und Taue und schlagen Türen ein.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will das Deck räumen und das Schiff nehmen, schießt zuerst und kämpft dann mit der Axt, und ergibt sich, wenn die eigene Mannschaft zurückweicht.}
+\foerule
+\foestats{18}{4}{2}{0\,/\,1}{4}{3}{2}
+\foerule
+\foefeature{Am Tau hinüber}{\trans{foe_feature_action}}{Der Enterer schwingt an einem Tau bis zu 10 Meter weit, auch über die Lücke zwischen zwei Schiffen, und greift am Ende mit der Enteraxt an. Beides zusammen kostet eine Aktion.}
+\foerule
+\foeaction{Enteraxt}{8}{Wucht 2}
+\foeaction{Pistole oder Armbrust}{6}{Durchschlag 1. Ein Schuss, Nachladen dauert eine ganze Runde.}
+\wbif{phasesix}{\par\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}}{}
+\end{foe}
+
 \begin{foe}{Fanatiker}
 \foebadges{\foebadge{Sozial}\enspace\foebadge{\trans{tier_label} 1}\enspace}
 {\small\itshape Fanatiker glauben so fest an ihre Sache, sei es ein Gott, ein Prophet oder eine Idee, dass sie dafür alles tun würden. Sie predigen auf Plätzen, an Straßenecken und in Hinterzimmern und finden immer ein paar Leute, die zuhören. Wer ihnen widerspricht, ist für sie ein Feind der Sache.\par}
@@ -949,7 +965,7 @@ Ein Kampf gegen ihn ist kaum zu gewinnen. Besser ist es, ihm auszuweichen.\par}
 \foerule
 \foefeature{Unbeirrbar}{\trans{foe_feature_passive}}{Überzeugen, Täuschen und Betrügen sowie Einschüchtern wirken bei ihm nicht. Wer ihm mit Religion oder Historie einen Widerspruch in seiner eigenen Lehre nachweist (drei Erfolge), bringt ihn vor seinen Zuhörern ins Stocken. Empathie verrät, was er wirklich fürchtet.}
 \foerule
-\foeaction{Aufwiegeln}{8}{Der Fanatiker hetzt seine Zuhörer gegen ein Ziel auf. Hören ihm genug Leute zu und erzielt er drei oder mehr Erfolge, so wird aus ihnen eine Aufgebrachte Menge.}
+\foeaction{Aufwiegeln}{6}{Der Fanatiker hetzt seine Zuhörer gegen ein Ziel auf. Hören ihm genug Leute zu und erzielt er drei oder mehr Erfolge, so wird aus ihnen eine Aufgebrachte Menge.}
 \foeaction{Nahkampfwaffe}{4}{Blutend 1}
 \wbif{phasesix}{\par\faIcon{cube}\hspace{0.5em}}{}
 \end{foe}
@@ -1019,8 +1035,8 @@ Gefühllose befolgen ihre Regeln wörtlich. Geld, Drohungen und Mitleid bedeuten
 \foerule
 \foefeature{Alles ist ein Zeichen}{\trans{foe_feature_passive}}{Bei ihm wirken Proben auf Religion und Historie, wenn man mit geistlichem Recht, heiligen Schriften oder seinem Handbuch der Hexenjagd selbst gegen ihn argumentiert. Einschüchtern und Täuschen und Betrügen wirken nicht, wer es versucht, macht sich in seinen Augen verdächtig. Bestechung nimmt er an und lässt sie aufschreiben.}
 \foerule
-\foeaction{Anklage}{6}{Macht keine Treffer. Er bezichtigt ein Ziel vor Zeugen der Hexerei. Bis die Anklage entkräftet ist, hat das Ziel bei sozialen Proben gegen Leute aus der Gegend je Erfolg einen Würfel weniger, höchstens drei.}
-\foeaction{Verhör}{6}{Macht keine Treffer. Ein Ziel, das er befragt, muss eine Probe auf Willenskraft bestehen, sonst verrät es etwas, das es verschweigen wollte, oder ist Geschockt 1.}
+\foeaction{Anklage}{8}{Macht keine Treffer. Er bezichtigt ein Ziel vor Zeugen der Hexerei. Bis die Anklage entkräftet ist, hat das Ziel bei sozialen Proben gegen Leute aus der Gegend je Erfolg einen Würfel weniger, höchstens drei.}
+\foeaction{Verhör}{8}{Macht keine Treffer. Vergleichende Probe: Der Gegner würfelt diese Aktion gegen Willenskraft des Ziels. Verliert das Ziel, so verrät es etwas, das es verschweigen wollte, oder ist Geschockt 1.}
 \wbif{phasesix}{\par\faIcon{chess-rook}\hspace{0.5em}}{}
 \end{foe}
 
@@ -1033,7 +1049,7 @@ Gefühllose befolgen ihre Regeln wörtlich. Geld, Drohungen und Mitleid bedeuten
 \foerule
 \foefeature{Glatt wie ein Aal}{\trans{foe_feature_passive}}{Überzeugen und Einschüchtern würfelt man bei ihm mit zwei Würfeln weniger, er spielt dieses Spiel länger als die Charaktere. Untersuchen an seinen Papieren und Empathie gegen seine Geschichten wirken normal. Wer ihm einen Widerspruch nachweist, würfelt danach Einschüchtern mit zwei Würfeln mehr.}
 \foerule
-\foeaction{Lügengeschichte}{8}{Der Hochstapler erzählt eine glaubhafte Geschichte. Wer sie durchschauen will, braucht eine Probe auf Empathie mit mehr Erfolgen als dieser Wurf.}
+\foeaction{Lügengeschichte}{6}{Macht keine Treffer. Der Hochstapler erzählt eine glaubhafte Geschichte. Vergleichende Probe: Der Gegner würfelt diese Aktion gegen Empathie des Ziels. Verliert das Ziel, so glaubt es die Geschichte.}
 \foeaction{Nahkampfwaffe}{4}{Blutend 1}
 \wbif{phasesix}{\par\faIcon{cube}\hspace{0.5em}}{}
 \end{foe}
@@ -1084,15 +1100,16 @@ Im Kampf halten sie die Reihe geschlossen und decken sich gegenseitig mit den Sc
 
 \begin{foe}{Matrose}
 \foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
-{\small\itshape Ein Matrose hat Jahre auf See hinter sich, auf Handels- und Kriegsschiffen, durch Stürme und Gefechte. Er trägt Leinenhose und kurze Jacke, ist barfuß und hat Teer an den Händen. An Bord kennt er jedes Tau und klettert schneller in die Takelage, als ein Landmensch eine Leiter hinaufsteigt. Die jungen Seeleute hören auf ihn, und wenn es zum Kampf kommt, steht er vorn, mit dem Entermesser oder mit dem, was an Deck herumliegt.\par}
+{\small\itshape Ein Matrose hat Jahre auf See hinter sich, auf Handels- und Kriegsschiffen, durch Stürme und Gefechte. Er trägt Leinenhose und kurze Jacke, ist barfuß und hat Teer an den Händen. An Bord kennt er jedes Tau und klettert schneller in die Takelage, als ein Landmensch eine Leiter hinaufsteigt. Die jungen Seeleute hören auf ihn, und wenn es zum Kampf kommt, steht er vorn, mit dem Belegnagel, dem Bordmesser oder dem, was an Deck herumliegt.\par}
 \foetrait{\trans{motives_and_tactics_label}}{Verteidigt Schiff und Kameraden, kämpft am liebsten zu mehreren gegen einen und gibt auf, wenn der Kapitän oder der Bootsmann es befiehlt.}
 \foerule
 \foestats{7}{4}{2}{--}{3}{3}{2}
 \foerule
 \foefeature{Seebeine}{\trans{foe_feature_passive}}{An Bord hat der Matrose keine Nachteile durch ein schwankendes Deck, und in der Takelage klettert er mit voller Bewegung.}
+\foefeature{Hand in Hand}{\trans{foe_feature_passive}}{Steht ein weiterer Matrose oder Seemann neben seinem Ziel, so würfelt der Matrose einen Würfel mehr.}
 \foerule
-\foeaction{Entermesser}{7}{Blutend 1}
-\foeaction{Belegnagel}{6}{Wucht 1}
+\foeaction{Bordmesser}{6}{Blutend 1}
+\foeaction{Belegnagel}{7}{Wucht 1}
 \wbif{phasesix}{\par\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}}{}
 \end{foe}
 
@@ -1122,6 +1139,7 @@ Im Kampf halten sie die Reihe geschlossen und decken sich gegenseitig mit den Sc
 \foerule
 \foeaction{Entermesser}{4}{Blutend 1}
 \foeaction{Laterne werfen}{4}{Brennend 1}
+\foeaction{Ware loben}{6}{Macht keine Treffer. Vergleichende Probe: Der Gegner würfelt diese Aktion gegen Empathie des Ziels. Verliert das Ziel, so hält es gestreckten Mohn für reine Ware und zahlt den vollen Preis.}
 \wbif{phasesix}{\par\faIcon{dragon}\hspace{0.5em}}{}
 \end{foe}
 
@@ -1152,6 +1170,21 @@ Im Kampf halten sie die Reihe geschlossen und decken sich gegenseitig mit den Sc
 \foeaction{Entermesser}{7}{Blutend 1}
 \foeaction{Wurfmesser}{6}{Durchschlag 1}
 \wbif{phasesix}{\par\faIcon{dragon}\hspace{0.5em}}{}
+\end{foe}
+
+\begin{foe}{Piratenkapitän}
+\foebadges{\foebadge{Anführer}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape Kapitäne von Piratenschiffen tragen den langen Rock eines Gentleman, einen Dreispitz und zwei oder drei Pistolen an einem Band über der Brust. Wo es noch kein Schießpulver gibt, sind es ein gutes Wams und eine Armbrust. Ihre Mannschaft hat sie gewählt und kann sie wieder absetzen, wenn die Beute ausbleibt. Im Gefecht stehen sie auf dem Achterdeck, bis die Schiffe aneinanderliegen, und gehen dann mit der ersten Welle hinüber.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will Beute ohne unnötige Verluste, bietet Pardon an, wenn sich die Gegner schnell ergeben, und lässt mit sich handeln, sobald seine Mannschaft zu murren beginnt.}
+\foerule
+\foestats{15}{4}{2}{0\,/\,1}{3}{3}{3}
+\foerule
+\foefeature{Kein Pardon!}{\trans{foe_feature_action}}{Bis zum Ende der Runde erhalten alle verbündeten Piraten und Enterer in Rufweite einen Würfel mehr auf Nahkampfangriffe.}
+\foefeature{Gewählter Kapitän}{\trans{foe_feature_passive}}{Fällt der Kapitän oder bietet ihm jemand mehr Beute, als der Kampf einbringt, so hört die Mannschaft auf zu kämpfen und berät sich.}
+\foerule
+\foeaction{Entermesser}{9}{Blutend 1}
+\foeaction{Pistolenband oder Armbrust}{8}{Durchschlag 1. Drei Schüsse, danach dauert das Nachladen eine ganze Runde. Mit der Armbrust: Durchschlag 2, ein Schuss, das Nachladen kostet zwei Aktionen.}
+\wbif{phasesix}{\par\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}}{}
 \end{foe}
 
 \begin{foe}{Räuber}
@@ -1232,7 +1265,7 @@ Im Kampf halten sie die Reihe geschlossen und decken sich gegenseitig mit den Sc
 \begin{foe}{Seemann}
 \foebadges{\foebadge{Scherge}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 6}}
 {\small\itshape Seeleute aus der Mannschaft eines Segelschiffs, in gestreiften Hemden und oft barfuß, mit Belegnägeln, Messern und Spaken als Waffen. In der Takelage sind sie zu Hause, und sie prügeln sich in Häfen, bei Meutereien oder wenn Fremde an Bord kommen.\par}
-\foetrait{\trans{motives_and_tactics_label}}{Kämpft für das eigene Schiff und den Anteil an der Beute, drängt in Mengen heran und legt die Waffen nieder, sobald Bootsmann oder Kapitän den Befehl dazu geben.}
+\foetrait{\trans{motives_and_tactics_label}}{Kämpft für das eigene Schiff und die Kameraden, drängt in Mengen heran und legt die Waffen nieder, sobald Bootsmann oder Kapitän den Befehl dazu geben.}
 \foerule
 \foestats{1}{4}{1}{0\,/\,1}{3}{3}{2}
 \foerule
@@ -1348,7 +1381,7 @@ Was sie bewachen, ist ihnen gleich, solange der Sold stimmt. Im Kampf gehen sie 
 \foerule
 \foefeature{Im Namen des Herrn}{\trans{foe_feature_passive}}{Bei ihm wirken Proben auf Politik, wenn man ihm Geld, einen Anteil oder einen Gefallen bietet, und Proben auf Überzeugen mit einem Brief oder Siegel seines Herrn. Einschüchtern wirkt nur, wenn keine Waffenknechte in Rufweite sind.}
 \foerule
-\foeaction{Waffenknechte rufen}{4}{Macht keine Treffer. Für jeden Erfolg trifft in 1W3 Kampfrunden ein Waffenknecht ein.}
+\foeaction{Waffenknechte rufen}{6}{Macht keine Treffer. Für jeden Erfolg trifft in 1W3 Kampfrunden ein Waffenknecht ein.}
 \foeaction{Amtsstab}{4}{Wucht 1}
 \wbif{phasesix}{\par\faIcon{chess-rook}\hspace{0.5em}}{}
 \end{foe}
@@ -1419,7 +1452,7 @@ Was sie bewachen, ist ihnen gleich, solange der Sold stimmt. Im Kampf gehen sie 
 \foefeature{Rang und Namen}{\trans{foe_feature_passive}}{Einschüchtern wirkt bei ihm nicht, jede Drohung ruft die Wache. Politik und Überzeugen wirken normal, ein passendes Geschenk oder ein Gefallen gibt zwei Würfel mehr. Täuschen und Betrügen wirkt nur mit gefälschten Papieren oder einem Fürsprecher, den er kennt.}
 \foefeature{Wache!}{\trans{foe_feature_action}}{Der Würdenträger ruft nach seinen Leuten. In 1W3 Kampfrunden treffen zwei Wachen ein.}
 \foerule
-\foeaction{Machtwort}{8}{Der Würdenträger beruft sich auf Rang und Gesetz. Wer ihm widerspricht, braucht eine Probe auf Politik oder Überzeugen mit mehr Erfolgen als dieser Wurf.}
+\foeaction{Machtwort}{6}{Macht keine Treffer. Der Würdenträger beruft sich auf Rang und Gesetz. Vergleichende Probe: Der Gegner würfelt diese Aktion gegen Politik oder Überzeugen des Ziels, das ihm widerspricht. Verliert das Ziel, so kommt es mit seinem Widerspruch nicht durch.}
 \foeaction{Nahkampfwaffe}{4}{Durchschlag 1}
 \wbif{phasesix}{\par\faIcon{cube}\hspace{0.5em}}{}
 \end{foe}
@@ -1622,15 +1655,15 @@ Man sagt, ihr einziges Ziel sei das Horten von Gold. Es muss aber aus Plünderun
 \wbif{phasesix}{\par\faIcon{cube}\hspace{0.5em}}{}
 \end{foe}
 
-\begin{foe}{Baumreisser}
+\begin{foe}{Baumreißer}
 \foebadges{\foebadge{Lauerer}\enspace\foebadge{\trans{tier_label} 2}\enspace}
-{\small\itshape Ein ausgewachsenes Tier misst etwa drei Schritt Länge und wiegt etwa fünf Zentner. Seine kräftigen Beine machen es zu einem hervorragenden Kletterer und schnellen Läufer. Der Baumreisser ernährt sich hauptsächlich von Kleintieren und Aas, schreckt in schlechten Zeiten aber auch nicht vor Angriffen auf andere Kreaturen zurück. Grundsätzlich ist jedes Wesen, das kleiner ist als es selbst, eine mögliche Erweiterung des Speiseplans.\par}
+{\small\itshape Ein ausgewachsenes Tier misst etwa drei Schritt Länge und wiegt etwa fünf Zentner. Seine kräftigen Beine machen es zu einem hervorragenden Kletterer und schnellen Läufer. Der Baumreißer ernährt sich hauptsächlich von Kleintieren und Aas, schreckt in schlechten Zeiten aber auch nicht vor Angriffen auf andere Kreaturen zurück. Grundsätzlich ist jedes Wesen, das kleiner ist als es selbst, eine mögliche Erweiterung des Speiseplans.\par}
 \foetrait{\trans{motives_and_tactics_label}}{Lauert in den Bäumen auf alles, was kleiner ist als er, würgt es und zieht sich mit der Beute ins Geäst zurück, vor Größeren flieht er.}
 \foerule
 \foestats{10}{6}{2}{--}{4}{2}{2}
 \foerule
 \foeaction{Krallen}{5}{Durchschlag 1}
-\foeaction{Würgen}{10}{Mit seinen starken Armen ist der Baumreisser in der Lage, sein Opfer zu würgen und sich zudem noch zu bewegen. Aus dem Griff befreit man sich nur mit einer Probe auf Kraft mit Mindestwurf +1.}
+\foeaction{Würgen}{10}{Mit seinen starken Armen ist der Baumreißer in der Lage, sein Opfer zu würgen und sich zudem noch zu bewegen. Aus dem Griff befreit man sich nur mit einer Probe auf Kraft mit Mindestwurf +1.}
 \wbif{phasesix}{\par\faIcon{dragon}\hspace{0.5em}}{}
 \end{foe}
 
@@ -1657,7 +1690,7 @@ Man sagt, ihr einziges Ziel sei das Horten von Gold. Es muss aber aus Plünderun
 \foerule
 \foetrait{\trans{resistances_label}}{Kälte}
 \foerule
-\foeaction{Beissen}{10}{Durchschlag 1, Blutend 1}
+\foeaction{Beißen}{10}{Durchschlag 1, Blutend 1}
 \foeaction{Krallen}{10}{Durchschlag 1}
 \wbif{phasesix}{\par\faIcon{dragon}\hspace{0.5em}}{}
 \end{foe}
@@ -1672,7 +1705,7 @@ Man sagt, ihr einziges Ziel sei das Horten von Gold. Es muss aber aus Plünderun
 \foetrait{\trans{resistances_label}}{Feuer, Schock}
 \foerule
 \foeaction{Kratzen}{5}{Blutend 1. Die Krallen des Scheunenteufels sind sehr unangenehm, bekommt man sie durch das Gesicht gezogen.}
-\foeaction{Beissen}{5}{}
+\foeaction{Beißen}{5}{}
 \wbif{phasesix}{\par\faIcon{dragon}\hspace{0.5em}}{}
 \end{foe}
 
@@ -1973,6 +2006,8 @@ Man sagt, ihr einziges Ziel sei das Horten von Gold. Es muss aber aus Plünderun
 \foetrait{\trans{motives_and_tactics_label}}{Zieht im Rudel durch abgelegene Waldstücke, flieht vor Jägern und wehrt sich nur, wenn man es in die Enge treibt.}
 \foerule
 \foestats{6}{3}{2}{--}{2}{1}{2}
+\foerule
+\foefeature{Rudel}{\trans{foe_feature_passive}}{Greifen zwei oder mehr Kinstarchel in derselben Runde dasselbe Ziel an, so würfelt jedes von ihnen einen Würfel mehr.}
 \foerule
 \foeaction{Hornstoß}{6}{Wucht 1}
 \wbif{phasesix}{\par\faIcon{dragon}\hspace{0.5em}}{}
@@ -2282,7 +2317,7 @@ Die Klamm-Ziege rammt ihr Ziel mit ihren massiven Hörnern. Gelingt dem Ziel kei
 
 \begin{foe}{Schaf}
 \foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
-{\small\itshape Schafe sind wollige Nutztiere, knapp einen Schritt hoch und weiß, grau, braun oder schwarz. Man hält sie für Wolle, Milch und Fleisch, und wo eins ist, sind meist viele. Ein einzelnes Schaf ist scheu und läuft davon. Eine Herde dagegen drängt und schiebt, und wer zwischen die Tiere gerät, kommt so schnell nicht wieder heraus. Treibt man ein Schaf in die Enge, so tritt und beißt es, und ein verängstigtes Mutterschaf ist kräftiger, als man denkt.\par}
+{\small\itshape Schafe sind wollige Nutztiere, knapp einen Meter hoch und weiß, grau, braun oder schwarz. Man hält sie für Wolle, Milch und Fleisch, und wo eins ist, sind meist viele. Ein einzelnes Schaf ist scheu und läuft davon. Eine Herde dagegen drängt und schiebt, und wer zwischen die Tiere gerät, kommt so schnell nicht wieder heraus. Treibt man ein Schaf in die Enge, so tritt und beißt es, und ein verängstigtes Mutterschaf ist kräftiger, als man denkt.\par}
 \foetrait{\trans{motives_and_tactics_label}}{Flieht mit der Herde und wehrt sich nur, wenn man es in die Enge treibt.}
 \foerule
 \foestats{5}{4}{2}{--}{2}{1}{2}
@@ -2290,7 +2325,7 @@ Die Klamm-Ziege rammt ihr Ziel mit ihren massiven Hörnern. Gelingt dem Ziel kei
 \foeaction{Blöken}{6}{Macht keine Treffer. Das Blöken der ganzen Herde verwirrt jeden, der darin steht. Gelingt der Wurf, so folgt für jeden inmitten der Herde eine vergleichende Probe: Der Gegner würfelt Geist gegen Willenskraft des Ziels. Wer verliert, verliert seine nächste Aktion.}
 \foeaction{Treten}{6}{}
 \foeaction{Biss}{5}{}
-\wbif{phasesix}{\par\faIcon{dragon}\hspace{0.5em}}{}
+\wbif{phasesix}{\par\faIcon{cube}\hspace{0.5em}}{}
 \end{foe}
 
 \begin{foe}{Schlange}
@@ -2311,7 +2346,7 @@ Die Klamm-Ziege rammt ihr Ziel mit ihren massiven Hörnern. Gelingt dem Ziel kei
 \foerule
 \foestats{1}{6}{1}{--}{2}{3}{1}
 \foerule
-\foeaction{Biss}{5}{Blutend 1}
+\foeaction{Biss}{5}{}
 \wbif{phasesix}{\par\faIcon{dragon}\hspace{0.5em}}{}
 \end{foe}
 
@@ -2320,7 +2355,10 @@ Die Klamm-Ziege rammt ihr Ziel mit ihren massiven Hörnern. Gelingt dem Ziel kei
 {\small\itshape Der Silbermondfisch ist sehr selten und lebt als Einzelgänger nur auf hoher See. Sein Leib ist seltsam scheibenförmig und misst bis zu zwei Schritt im Durchmesser, die Flossen sind rund. Seine Schuppen sind hellblau und fast durchsichtig.\par}
 \foetrait{\trans{motives_and_tactics_label}}{Weicht Schiffen und Schwimmern aus und taucht beim kleinsten Anzeichen von Gefahr ab.}
 \foerule
-\foestats{6}{7}{2}{--}{1}{5}{1}
+\foestats{6}{3}{2}{--}{1}{2}{1}
+\foerule
+\foefeature{Nachtleuchten}{\trans{foe_feature_passive}}{Nachts leuchtet der Fisch schwach. Wer ihn dann nahe der Wasseroberfläche sucht, findet ihn ohne Probe.}
+\foefeature{Unverweslich}{\trans{foe_feature_passive}}{Das Fleisch des Silbermondfischs verwest nie und hält die Verwesung von allem auf, was es berührt. Wer davon isst, ist Vergiftet 2.}
 \foerule
 \foeaction{Flossenschlag}{6}{Wucht 1. Der Fisch schlägt mit seinem scheibenförmigen Leib nach einem Schwimmer und taucht danach ab.}
 \wbif{phasesix}{\par\faIcon{dragon}\hspace{0.5em}}{}
@@ -2488,9 +2526,10 @@ In der Alchemie werden verschiedene Teile der Sumpfechse geschätzt. Ihre Schupp
 \foerule
 \foestats{2}{11}{2}{--}{1}{4}{7}
 \foerule
-\foefeature{Weitergesagt}{\trans{foe_feature_passive}}{Flüstert man einem Weiterschnatterer ein Wort zu, so wiederholen alle Weiterschnatterer in seiner Nähe das Wort sofort.}
+\foefeature{Weitergesagt}{\trans{foe_feature_passive}}{Flüstert man einem Weiterschnatterer ein Wort zu, so wiederholen es sofort alle Weiterschnatterer, die bis zu einer halben Meile entfernt sind.}
 \foerule
 \foeaction{Warnruf}{5}{Macht keine Treffer. Der Vogel schnattert eine Warnung, und alle Weiterschnatterer in der Nähe wiederholen sie. Gelingt der Wurf, so kann bis zum Ende der Kampfrunde niemand die Verbündeten in Hörweite überraschen, und einer von ihnen darf sofort eine Bewegung machen.}
+\foeaction{Nachplappern}{5}{Macht keine Treffer. Der Vogel wiederholt laut, was in seiner Nähe zuletzt gesprochen oder geflüstert wurde. Gelingt der Wurf, so ist jeder verraten, der sich in Hörweite versteckt oder anschleicht.}
 \wbif{phasesix}{\par\faIcon{dragon}\hspace{0.5em}}{}
 \end{foe}
 
@@ -2570,6 +2609,7 @@ In der Alchemie werden verschiedene Teile der Sumpfechse geschätzt. Ihre Schupp
 \foefeature{Rudeltaktik}{\trans{foe_feature_passive}}{Steht ein weiterer Verbündeter des Wolfs neben seinem Ziel, so wirft er einen Würfel mehr.}
 \foerule
 \foeaction{Biss}{7}{Blutend 1}
+\foeaction{Ruf nach dem Rudel}{4}{Der Wolf heult laut auf. Nach 1W3 Kampfrunden erscheinen weitere Wölfe entsprechend der Erfolge dieses Wurfs, falls welche in der Nähe sind.}
 \wbif{phasesix}{\par\faIcon{cube}\hspace{0.5em}}{}
 \end{foe}
 
@@ -2589,14 +2629,14 @@ In der Alchemie werden verschiedene Teile der Sumpfechse geschätzt. Ihre Schupp
 
 \begin{foe}{Ziege}
 \foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
-{\small\itshape Dieses Tier, das die Scholaren in die Familie der sogenannten Huftiere eingeordnet haben (erste Erwähnung im alten Codex Bestiarius im ersten Jahrtausend vor dem neuen Zeitalter), ist verwandt mit dem im Norden bekannteren Schaf. Forschungen neuester Zeit zeigen, dass sich die Ziege im Süden Tirakans wohl aus eben jenen Schafen entwickelt hat (eine These, die besonders unter den religiösen Scholaren heftig umstritten ist).\par}
+{\small\itshape Ziegen sind genügsame Nutztiere mit Hörnern und Kinnbart, die man für Milch, Fleisch und Fell hält. Sie klettern gut und fressen fast alles, deshalb kommen sie auch dort zurecht, wo für Schafe und Rinder zu wenig wächst. Eine Ziege ist friedlich, solange man sie in Ruhe lässt. Bedrängt man sie, so beißt und tritt sie.\par}
 \foetrait{\trans{motives_and_tactics_label}}{Ist friedlich, bis man sie bedrängt, beißt und tritt dann und läuft davon, sobald sie kann.}
 \foerule
 \foestats{6}{4}{2}{--}{3}{2}{2}
 \foerule
 \foeaction{Biss}{8}{}
 \foeaction{Treten}{6}{}
-\wbif{phasesix}{\par\faIcon{dragon}\hspace{0.5em}}{}
+\wbif{phasesix}{\par\faIcon{cube}\hspace{0.5em}}{}
 \end{foe}
 
 \begin{foe}{Zwarl}

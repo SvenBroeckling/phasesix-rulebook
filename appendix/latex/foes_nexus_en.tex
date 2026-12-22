@@ -269,7 +269,7 @@ Nightgaunts usually live in the Dreamlands. Where the boundary to the waking wor
 \foerule
 \foefeature{What Works}{\trans{foe_feature_passive}}{Anyone who pays in silence or accepts at once is a fool in its eyes, and the price goes up. Persuasion and Deception get one more die while haggling if the character talks at length and with grand gestures. Intimidation does not work, unless the character can prove that the trader deals behind the back of the Port Authority of Maal.}
 \foerule
-\foeaction{Haggle}{4}{Causes no hits. Anyone who deals with it and fails a Willpower test pays more than planned or promises something they did not mean to promise.}
+\foeaction{Haggle}{6}{Causes no hits. Opposed roll: the foe rolls this action against the Willpower of the target dealing with it. If the target loses, they pay more than planned or promise something they did not mean to promise.}
 \foeaction{Tentacle Slap}{4}{Force 1.}
 \wbif{phasesix}{\par\faIcon{fire}\hspace{0.5em}}{}
 \end{foe}
@@ -599,6 +599,18 @@ Shots and blades do little, because its body closes again at once. Fire, and abo
 \foeaction{Latch On}{5}{Bleeding 1. Anyone who was bitten is Grappled and must spend an action to get free.}
 \foeaction{Cling}{5}{Causes no hits. Several gillings cling to the target's legs, and it can only move half as far in its next round.}
 \wbif{phasesix}{\par\faIcon{fire}\hspace{0.5em}}{}
+\end{foe}
+
+\begin{foe}{Goat}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Goats are undemanding farm animals with horns and a chin beard, kept for milk, meat and hide. They climb well and eat almost anything, so they also get by where too little grows for sheep and cattle. A goat is peaceful as long as it is left alone. If pressed, it bites and kicks.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Is peaceful until pressed, then bites and kicks and runs off as soon as it can.}
+\foerule
+\foestats{6}{4}{2}{--}{3}{2}{2}
+\foerule
+\foeaction{Bite}{8}{}
+\foeaction{Kick}{6}{}
+\wbif{phasesix}{\par\faIcon{cube}\hspace{0.5em}}{}
 \end{foe}
 
 \begin{foe}{Goose}
@@ -933,6 +945,19 @@ Shots and blades do little, because its body closes again at once. Fire, and abo
 \wbif{phasesix}{\par\faIcon{cube}\hspace{0.5em}}{}
 \end{foe}
 
+\begin{foe}{Sheep}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Sheep are woolly farm animals, just under a metre tall and white, grey, brown or black. They are kept for wool, milk and meat, and where there is one, there are usually many. A single sheep is shy and runs away. A flock, however, pushes and shoves, and whoever gets caught between the animals does not get out again quickly. If you corner a sheep, it kicks and bites, and a frightened ewe is stronger than you would think.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Flees with the flock and only fights back when cornered.}
+\foerule
+\foestats{5}{4}{2}{--}{2}{1}{2}
+\foerule
+\foeaction{Bleat}{6}{Causes no hits. The bleating of the whole flock confuses anyone standing in it. If the roll succeeds, everyone in the middle of the flock faces an opposed roll: the foe rolls Mind against the target's Willpower. Whoever loses loses their next action.}
+\foeaction{Kick}{6}{}
+\foeaction{Bite}{5}{}
+\wbif{phasesix}{\par\faIcon{cube}\hspace{0.5em}}{}
+\end{foe}
+
 \begin{foe}{Snake}
 \foebadges{\foebadge{Skulk}\enspace\foebadge{\trans{tier_label} 1}\enspace}
 {\small\itshape The venomous snake lies motionless and well camouflaged and strikes like lightning as soon as prey comes near. Its venom weakens the victim, paralyses it or slowly destroys it from within. It avoids open fights, retreats after the bite and is hard to catch. A mistake near it can be fatal.\par}
@@ -1063,6 +1088,7 @@ Shots and blades do little, because its body closes again at once. Fire, and abo
 \foefeature{Pack Tactics}{\trans{foe_feature_passive}}{If another ally of the wolf stands next to its target, it rolls one more die.}
 \foerule
 \foeaction{Bite}{7}{Bleeding 1}
+\foeaction{Call to the Pack}{4}{The wolf howls loudly. After 1D3 combat rounds, additional wolves arrive equal to the number of successes on this roll, if any are nearby.}
 \wbif{phasesix}{\par\faIcon{cube}\hspace{0.5em}}{}
 \end{foe}
 
@@ -1198,7 +1224,7 @@ Under jacket or robe they carry a pistol or a submachine gun, and on their belt 
 \foerule
 \foeaction{Pistol}{6}{Piercing 1}
 \foeaction{Ritual Dagger}{6}{Bleeding 1}
-\foeaction{Uzi}{7}{Piercing 1, Burst fire. The hits can be split between two targets standing next to each other.}
+\foeaction{Uzi}{7}{Piercing 1, Burst. The hits can be split between two targets standing next to each other.}
 \wbif{phasesix}{\par\faIcon{fire}\hspace{0.5em}}{}
 \end{foe}
 
@@ -1212,7 +1238,7 @@ Under jacket or robe they carry a pistol or a submachine gun, and on their belt 
 \foefeature{Rank and Name}{\trans{foe_feature_passive}}{Intimidation does not work on them, every threat brings the guard. Politics and Persuasion work normally, and a fitting gift or favour gives two extra dice. Deception only works with forged papers or an advocate they know.}
 \foefeature{Guards!}{\trans{foe_feature_action}}{The dignitary calls for their people. Two guards arrive in 1D3 combat rounds.}
 \foerule
-\foeaction{Word of Authority}{8}{The dignitary invokes rank and law. Anyone who contradicts them needs a Politics or Persuasion test scoring more successes than this roll.}
+\foeaction{Word of Authority}{6}{Causes no hits. The dignitary invokes rank and law. Opposed roll: the foe rolls this action against the Politics or Persuasion of a target who contradicts them. If the target loses, their objection gets nowhere.}
 \foeaction{Melee Weapon}{4}{Piercing 1}
 \wbif{phasesix}{\par\faIcon{cube}\hspace{0.5em}}{}
 \end{foe}
@@ -1226,7 +1252,7 @@ Under jacket or robe they carry a pistol or a submachine gun, and on their belt 
 \foerule
 \foefeature{Unshakeable}{\trans{foe_feature_passive}}{Persuasion, Deception and Intimidation do not work on them. Anyone who uses Religion or History to prove a contradiction in the fanatic's own teaching (three successes) makes the fanatic falter in front of their listeners. Empathy reveals what they truly fear.}
 \foerule
-\foeaction{Incite}{8}{The fanatic turns their listeners against a target. If enough people are listening and the fanatic scores three or more successes, the listeners become an Angry Mob.}
+\foeaction{Incite}{6}{The fanatic turns their listeners against a target. If enough people are listening and the fanatic scores three or more successes, the listeners become an Angry Mob.}
 \foeaction{Melee Weapon}{4}{Bleeding 1}
 \wbif{phasesix}{\par\faIcon{cube}\hspace{0.5em}}{}
 \end{foe}
@@ -1380,7 +1406,7 @@ Under jacket or robe they carry a pistol or a submachine gun, and on their belt 
 \foerule
 \foefeature{Slippery}{\trans{foe_feature_passive}}{Persuasion and Intimidation against them are rolled with two fewer dice, they have played this game longer than the characters. Investigation of their papers and Empathy against their stories work normally. Anyone who proves a contradiction in the impostor's story rolls Intimidation with two extra dice afterwards.}
 \foerule
-\foeaction{Tall Tale}{8}{The impostor tells a convincing story. Anyone who wants to see through it needs an Empathy test scoring more successes than this roll.}
+\foeaction{Tall Tale}{6}{Causes no hits. The impostor tells a convincing story. Opposed roll: the foe rolls this action against the target's Empathy. If the target loses, they believe the story.}
 \foeaction{Melee Weapon}{4}{Bleeding 1}
 \wbif{phasesix}{\par\faIcon{cube}\hspace{0.5em}}{}
 \end{foe}
@@ -1422,8 +1448,8 @@ Under jacket or robe they carry a pistol or a submachine gun, and on their belt 
 \foerule
 \foefeature{A Good Story}{\trans{foe_feature_passive}}{Anyone who offers her a better story or evidence gets far with Persuasion or Politics. Intimidation does not work, a threat becomes a story in its own right for her.}
 \foerule
-\foeaction{Camera}{4}{Causes no hits. For each success she captures a face, a number plate or a deed on camera.}
-\foeaction{Confront}{4}{Causes no hits. She confronts the target with the camera running. The target rolls Politics against her successes, and if they get fewer, they say something that will be in the paper the next day.}
+\foeaction{Camera}{6}{Causes no hits. For each success she captures a face, a number plate or a deed on camera.}
+\foeaction{Confront}{6}{Causes no hits. She confronts the target with the camera running. Opposed roll: the foe rolls this action against the target's Politics. If the target loses, they say something that will be in the paper the next day.}
 \wbif{phasesix}{\par\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}}{}
 \end{foe}
 
@@ -1436,7 +1462,7 @@ Under jacket or robe they carry a pistol or a submachine gun, and on their belt 
 \foerule
 \foefeature{Persistent}{\trans{foe_feature_passive}}{Persuasion and Politics rolls work on her when backed by real clues or evidence. Intimidation does not work, and an attempted bribe ends up in her file.}
 \foerule
-\foeaction{Press the Point}{4}{Causes no hits. The target rolls Deception against her successes. If they get fewer, they let something slip and she learns one thing they wanted to hide.}
+\foeaction{Press the Point}{6}{Causes no hits. Opposed roll: the foe rolls this action against the target's Deception. If the target loses, they let something slip and she learns one thing they wanted to hide.}
 \foeaction{Service Pistol}{4}{Piercing 1}
 \wbif{phasesix}{\par\faIcon{microchip}\hspace{0.5em}}{}
 \end{foe}
@@ -1451,7 +1477,7 @@ Under jacket or robe they carry a pistol or a submachine gun, and on their belt 
 \foefeature{Knows the Law}{\trans{foe_feature_passive}}{Persuasion and Politics only work on them with evidence or a legal position that hurts them. Intimidation and Attractiveness do not work. Money works if it is more than their client pays.}
 \foefeature{Objection}{\trans{foe_feature_reaction}}{When a character makes a Persuasion, Politics or Intimidation test in the lawyer's presence, the lawyer cancels one of its successes as a reaction.}
 \foerule
-\foeaction{Cross-Examination}{6}{Causes no hits. The target rolls Empathy against the lawyer's successes. If they get fewer, they get tangled in a contradiction that the lawyer later uses against them.}
+\foeaction{Cross-Examination}{8}{Causes no hits. Opposed roll: the foe rolls this action against the target's Empathy. If the target loses, they get tangled in a contradiction that the lawyer later uses against them.}
 \wbif{phasesix}{\par\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}}{}
 \end{foe}
 
@@ -1552,7 +1578,7 @@ Under jacket or robe they carry a pistol or a submachine gun, and on their belt 
 \foefeature{Borrowed Body}{\trans{foe_feature_passive}}{Every wound on the possessed hurts the person underneath. If they fall, the thing leaves them and enters another person nearby who fails a Willpower test.}
 \foerule
 \foeaction{Unnatural Strength}{4}{Force 2. The possessed grabs and hurls the target, stronger than their body looks.}
-\foeaction{Secret}{4}{Causes no hits. They speak a character's secret aloud that they cannot know. The character must pass a Willpower test or gains two points of stress.}
+\foeaction{Secret}{6}{Causes no hits. They speak a character's secret aloud that they cannot know. Opposed roll: the foe rolls this action against the target's Willpower. If the target loses, they gain two points of stress.}
 \wbif{phasesix}{\par\faIcon{spider}\hspace{0.5em}}{}
 \end{foe}
 
@@ -1710,7 +1736,7 @@ A scarecrow guards whatever its master has charged it with, usually a field, a f
 
 \begin{foe}{Werewolf}
 \foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 2}\enspace}
-{\small\itshape The werewolf is half wolf, half human. At full moon the otherwise ordinary person turns into an extremely aggressive wolf that can grow up to two paces tall. Anyone wounded by its bite becomes a werewolf themselves at the next full moon.\par}
+{\small\itshape The werewolf is half wolf, half human. At full moon the otherwise ordinary person turns into an extremely aggressive wolf that can grow up to two metres tall. Anyone wounded by its bite becomes a werewolf themselves at the next full moon.\par}
 \foetrait{\trans{motives_and_tactics_label}}{Hunts at full moon, falls upon anything it meets and flees only when badly wounded.}
 \foerule
 \foestats{12}{8}{2}{1\,/\,2}{5}{3}{3}
@@ -1856,7 +1882,7 @@ A scarecrow guards whatever its master has charged it with, usually a field, a f
 \foefeature{What Works}{\trans{foe_feature_passive}}{Deception does not work on it, it lies better itself. Persuasion and Intimidation work as they would on a person. Questions about shared memories put it on the spot, and a successful Empathy or Investigation test then shows that something is wrong.}
 \foerule
 \foeaction{Knife at Close Range}{6}{Bleeding 1. A stab at someone who takes it for a friend. If the target suspects nothing, it is a surprise attack.}
-\foeaction{False Witness}{4}{Causes no hits. It turns others against a character, usually in the voice of the person it plays. Anyone who believes it distrusts the character until the end of the scene.}
+\foeaction{False Witness}{8}{Causes no hits. It turns others against a character, usually in the voice of the person it plays. Opposed roll: the foe rolls this action against each listener's Empathy. Anyone who loses distrusts the character until the end of the scene.}
 \wbif{phasesix}{\par\faIcon{spider}\hspace{0.5em}}{}
 \end{foe}
 

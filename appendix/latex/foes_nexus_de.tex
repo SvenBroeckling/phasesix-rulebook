@@ -164,7 +164,7 @@ Gewöhnlich leben Dürre Nachtgestalten in den Traumlanden. Wo die Grenze zur wa
 \foestats{18}{10}{2}{1\,/\,3}{4}{3}{2}
 \foerule
 \foeaction{Ansturm}{8}{Der Berserker stürmt auf ein Opfer zu und rammt es. Beim Aufprall verursacht er Wucht 1 und stößt das Opfer 1W6 Meter zurück.}
-\foeaction{Beissen}{6}{Durchschlag 1, Blutend 1}
+\foeaction{Beißen}{6}{Durchschlag 1, Blutend 1}
 \wbif{phasesix}{\par\faIcon{fire}\hspace{0.5em}}{}
 \end{foe}
 
@@ -274,7 +274,7 @@ Schüsse und Klingen richten wenig aus, weil sich sein Körper sofort wieder sch
 \foerule
 \foefeature{Was bei ihm wirkt}{\trans{foe_feature_passive}}{Wer schweigend zahlt oder sofort annimmt, gilt ihm als dumm, und der Preis steigt. Überzeugen und Täuschen und Betrügen wirken beim Feilschen mit einem Würfel mehr, wenn der Charakter lange und mit großer Geste redet. Einschüchtern wirkt nicht, außer man kann belegen, dass er am Hafenamt von Maal vorbei handelt.}
 \foerule
-\foeaction{Feilschen}{4}{Macht keine Treffer. Wer mit ihm handelt und keine Probe auf Willenskraft besteht, zahlt mehr als geplant oder verspricht etwas, das er nicht versprechen wollte.}
+\foeaction{Feilschen}{6}{Macht keine Treffer. Vergleichende Probe: Der Gegner würfelt diese Aktion gegen Willenskraft des Ziels, das mit ihm handelt. Verliert das Ziel, so zahlt es mehr als geplant oder verspricht etwas, das es nicht versprechen wollte.}
 \foeaction{Tentakelschlag}{4}{Wucht 1.}
 \wbif{phasesix}{\par\faIcon{fire}\hspace{0.5em}}{}
 \end{foe}
@@ -352,7 +352,7 @@ Eine Vogelscheuche bewacht, was ihr Herr ihr aufgetragen hat, meist ein Feld, ei
 
 \begin{foe}{Werwolf}
 \foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 2}\enspace}
-{\small\itshape Der Werwolf ist halb Wolf, halb Mensch. Bei Vollmond verwandelt sich der sonst gewöhnliche Mensch in einen äußerst aggressiven Wolf, der bis zu zwei Schritt groß werden kann. Jeder, den sein Biss verwundet, wird beim nächsten Vollmond selbst zum Werwolf.\par}
+{\small\itshape Der Werwolf ist halb Wolf, halb Mensch. Bei Vollmond verwandelt sich der sonst gewöhnliche Mensch in einen äußerst aggressiven Wolf, der bis zu zwei Meter groß werden kann. Jeder, den sein Biss verwundet, wird beim nächsten Vollmond selbst zum Werwolf.\par}
 \foetrait{\trans{motives_and_tactics_label}}{Jagt bei Vollmond, fällt über alles her, was ihm begegnet, und flieht erst, wenn er schwer verwundet ist.}
 \foerule
 \foestats{12}{8}{2}{1\,/\,2}{5}{3}{3}
@@ -497,7 +497,7 @@ Eine Vogelscheuche bewacht, was ihr Herr ihr aufgetragen hat, meist ein Feld, ei
 \foefeature{Kennt das Gesetz}{\trans{foe_feature_passive}}{Überzeugen und Politik wirken bei ihm nur mit Beweisen oder einer Rechtslage, die ihm schadet. Einschüchtern und Attraktivität wirken nicht. Geld wirkt, wenn es mehr ist, als sein Mandant zahlt.}
 \foefeature{Einspruch}{\trans{foe_feature_reaction}}{Legt ein Charakter in seiner Gegenwart eine Probe auf Überzeugen, Politik oder Einschüchtern ab, so hebt er als Reaktion einen Erfolg davon auf.}
 \foerule
-\foeaction{Kreuzverhör}{6}{Macht keine Treffer. Das Ziel wirft Empathie gegen seine Erfolge. Hat es weniger, so verstrickt es sich in einen Widerspruch, den der Anwalt später gegen es verwendet.}
+\foeaction{Kreuzverhör}{8}{Macht keine Treffer. Vergleichende Probe: Der Gegner würfelt diese Aktion gegen Empathie des Ziels. Verliert das Ziel, so verstrickt es sich in einen Widerspruch, den der Anwalt später gegen es verwendet.}
 \wbif{phasesix}{\par\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}}{}
 \end{foe}
 
@@ -570,7 +570,7 @@ Eine Vogelscheuche bewacht, was ihr Herr ihr aufgetragen hat, meist ein Feld, ei
 \foefeature{Geliehener Körper}{\trans{foe_feature_passive}}{Jede Wunde am Besessenen trifft den Menschen darunter. Fällt er, so verlässt ihn das Wesen und fährt in einen anderen Menschen in der Nähe, der keine Probe auf Willenskraft besteht.}
 \foerule
 \foeaction{Fremde Kraft}{4}{Wucht 2. Der Besessene packt und schleudert sein Ziel, stärker, als sein Körper aussieht.}
-\foeaction{Geheimnis}{4}{Macht keine Treffer. Er spricht ein Geheimnis eines Charakters aus, das er nicht wissen kann. Der Charakter muss eine Probe auf Willenskraft bestehen oder bekommt zwei Punkte Stress.}
+\foeaction{Geheimnis}{6}{Macht keine Treffer. Er spricht ein Geheimnis eines Charakters aus, das er nicht wissen kann. Vergleichende Probe: Der Gegner würfelt diese Aktion gegen Willenskraft des Ziels. Verliert das Ziel, so bekommt es zwei Punkte Stress.}
 \wbif{phasesix}{\par\faIcon{spider}\hspace{0.5em}}{}
 \end{foe}
 
@@ -611,8 +611,8 @@ Eine Vogelscheuche bewacht, was ihr Herr ihr aufgetragen hat, meist ein Feld, ei
 \foerule
 \foefeature{Gute Geschichte}{\trans{foe_feature_passive}}{Wer ihr eine bessere Geschichte oder einen Beweis anbietet, kommt mit Überzeugen oder Politik weit. Einschüchtern wirkt nicht, eine Drohung wird für sie selbst zur Geschichte.}
 \foerule
-\foeaction{Kamera}{4}{Macht keine Treffer. Für jeden Erfolg hält sie ein Gesicht, ein Kennzeichen oder eine Tat auf Bild fest.}
-\foeaction{Konfrontieren}{4}{Macht keine Treffer. Sie stellt das Ziel mit laufender Kamera zur Rede. Das Ziel wirft Politik gegen ihre Erfolge, hat es weniger, so sagt es etwas, das am nächsten Tag in der Zeitung steht.}
+\foeaction{Kamera}{6}{Macht keine Treffer. Für jeden Erfolg hält sie ein Gesicht, ein Kennzeichen oder eine Tat auf Bild fest.}
+\foeaction{Konfrontieren}{6}{Macht keine Treffer. Sie stellt das Ziel mit laufender Kamera zur Rede. Vergleichende Probe: Der Gegner würfelt diese Aktion gegen Politik des Ziels. Verliert das Ziel, so sagt es etwas, das am nächsten Tag in der Zeitung steht.}
 \wbif{phasesix}{\par\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}}{}
 \end{foe}
 
@@ -625,7 +625,7 @@ Eine Vogelscheuche bewacht, was ihr Herr ihr aufgetragen hat, meist ein Feld, ei
 \foerule
 \foefeature{Hartnäckig}{\trans{foe_feature_passive}}{Proben auf Überzeugen und Politik wirken bei ihr, wenn man echte Hinweise oder Beweise vorlegt. Einschüchtern wirkt nicht, und ein Bestechungsversuch landet in ihrer Akte.}
 \foerule
-\foeaction{Nachhaken}{4}{Macht keine Treffer. Das Ziel wirft Täuschen und Betrügen gegen ihre Erfolge. Hat es weniger, so verplappert es sich und sie erfährt eine Sache, die es verbergen wollte.}
+\foeaction{Nachhaken}{6}{Macht keine Treffer. Vergleichende Probe: Der Gegner würfelt diese Aktion gegen Täuschen und Betrügen des Ziels. Verliert das Ziel, so verplappert es sich, und sie erfährt eine Sache, die es verbergen wollte.}
 \foeaction{Dienstpistole}{4}{Durchschlag 1}
 \wbif{phasesix}{\par\faIcon{microchip}\hspace{0.5em}}{}
 \end{foe}
@@ -639,7 +639,7 @@ Eine Vogelscheuche bewacht, was ihr Herr ihr aufgetragen hat, meist ein Feld, ei
 \foerule
 \foefeature{Unbeirrbar}{\trans{foe_feature_passive}}{Überzeugen, Täuschen und Betrügen sowie Einschüchtern wirken bei ihm nicht. Wer ihm mit Religion oder Historie einen Widerspruch in seiner eigenen Lehre nachweist (drei Erfolge), bringt ihn vor seinen Zuhörern ins Stocken. Empathie verrät, was er wirklich fürchtet.}
 \foerule
-\foeaction{Aufwiegeln}{8}{Der Fanatiker hetzt seine Zuhörer gegen ein Ziel auf. Hören ihm genug Leute zu und erzielt er drei oder mehr Erfolge, so wird aus ihnen eine Aufgebrachte Menge.}
+\foeaction{Aufwiegeln}{6}{Der Fanatiker hetzt seine Zuhörer gegen ein Ziel auf. Hören ihm genug Leute zu und erzielt er drei oder mehr Erfolge, so wird aus ihnen eine Aufgebrachte Menge.}
 \foeaction{Nahkampfwaffe}{4}{Blutend 1}
 \wbif{phasesix}{\par\faIcon{cube}\hspace{0.5em}}{}
 \end{foe}
@@ -735,7 +735,7 @@ Eine Vogelscheuche bewacht, was ihr Herr ihr aufgetragen hat, meist ein Feld, ei
 \foerule
 \foefeature{Glatt wie ein Aal}{\trans{foe_feature_passive}}{Überzeugen und Einschüchtern würfelt man bei ihm mit zwei Würfeln weniger, er spielt dieses Spiel länger als die Charaktere. Untersuchen an seinen Papieren und Empathie gegen seine Geschichten wirken normal. Wer ihm einen Widerspruch nachweist, würfelt danach Einschüchtern mit zwei Würfeln mehr.}
 \foerule
-\foeaction{Lügengeschichte}{8}{Der Hochstapler erzählt eine glaubhafte Geschichte. Wer sie durchschauen will, braucht eine Probe auf Empathie mit mehr Erfolgen als dieser Wurf.}
+\foeaction{Lügengeschichte}{6}{Macht keine Treffer. Der Hochstapler erzählt eine glaubhafte Geschichte. Vergleichende Probe: Der Gegner würfelt diese Aktion gegen Empathie des Ziels. Verliert das Ziel, so glaubt es die Geschichte.}
 \foeaction{Nahkampfwaffe}{4}{Blutend 1}
 \wbif{phasesix}{\par\faIcon{cube}\hspace{0.5em}}{}
 \end{foe}
@@ -1082,7 +1082,7 @@ Unter Jacke oder Kutte tragen sie eine Pistole oder eine Maschinenpistole, am G�
 \foefeature{Rang und Namen}{\trans{foe_feature_passive}}{Einschüchtern wirkt bei ihm nicht, jede Drohung ruft die Wache. Politik und Überzeugen wirken normal, ein passendes Geschenk oder ein Gefallen gibt zwei Würfel mehr. Täuschen und Betrügen wirkt nur mit gefälschten Papieren oder einem Fürsprecher, den er kennt.}
 \foefeature{Wache!}{\trans{foe_feature_action}}{Der Würdenträger ruft nach seinen Leuten. In 1W3 Kampfrunden treffen zwei Wachen ein.}
 \foerule
-\foeaction{Machtwort}{8}{Der Würdenträger beruft sich auf Rang und Gesetz. Wer ihm widerspricht, braucht eine Probe auf Politik oder Überzeugen mit mehr Erfolgen als dieser Wurf.}
+\foeaction{Machtwort}{6}{Macht keine Treffer. Der Würdenträger beruft sich auf Rang und Gesetz. Vergleichende Probe: Der Gegner würfelt diese Aktion gegen Politik oder Überzeugen des Ziels, das ihm widerspricht. Verliert das Ziel, so kommt es mit seinem Widerspruch nicht durch.}
 \foeaction{Nahkampfwaffe}{4}{Durchschlag 1}
 \wbif{phasesix}{\par\faIcon{cube}\hspace{0.5em}}{}
 \end{foe}
@@ -1102,7 +1102,7 @@ Unter Jacke oder Kutte tragen sie eine Pistole oder eine Maschinenpistole, am G�
 \foefeature{Was hilft}{\trans{foe_feature_passive}}{Täuschen und Betrügen wirkt bei ihm nicht, er lügt selbst besser. Überzeugen und Einschüchtern wirken wie bei einem Menschen. Fragen nach gemeinsamen Erinnerungen bringen ihn in Not, und eine gelungene Probe auf Empathie oder Untersuchen zeigt dann, dass etwas nicht stimmt.}
 \foerule
 \foeaction{Messer aus nächster Nähe}{6}{Blutend 1. Ein Stich gegen jemanden, der ihn für einen Freund hält. Ahnt das Ziel nichts, so ist es ein Überraschungsangriff.}
-\foeaction{Falsches Zeugnis}{4}{Macht keine Treffer. Er bringt andere gegen einen Charakter auf, meist mit der Stimme des Menschen, den er spielt. Wer ihm glaubt, misstraut dem Charakter bis zum Ende der Szene.}
+\foeaction{Falsches Zeugnis}{8}{Macht keine Treffer. Er bringt andere gegen einen Charakter auf, meist mit der Stimme des Menschen, den er spielt. Vergleichende Probe: Der Gegner würfelt diese Aktion gegen Empathie jedes Zuhörers. Wer verliert, misstraut dem Charakter bis zum Ende der Szene.}
 \wbif{phasesix}{\par\faIcon{spider}\hspace{0.5em}}{}
 \end{foe}
 
@@ -1756,6 +1756,19 @@ Ein Phantomkrieger weiß nicht mehr, wer er war, nur noch, was er tun sollte, et
 \wbif{phasesix}{\par\faIcon{cube}\hspace{0.5em}}{}
 \end{foe}
 
+\begin{foe}{Schaf}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Schafe sind wollige Nutztiere, knapp einen Meter hoch und weiß, grau, braun oder schwarz. Man hält sie für Wolle, Milch und Fleisch, und wo eins ist, sind meist viele. Ein einzelnes Schaf ist scheu und läuft davon. Eine Herde dagegen drängt und schiebt, und wer zwischen die Tiere gerät, kommt so schnell nicht wieder heraus. Treibt man ein Schaf in die Enge, so tritt und beißt es, und ein verängstigtes Mutterschaf ist kräftiger, als man denkt.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Flieht mit der Herde und wehrt sich nur, wenn man es in die Enge treibt.}
+\foerule
+\foestats{5}{4}{2}{--}{2}{1}{2}
+\foerule
+\foeaction{Blöken}{6}{Macht keine Treffer. Das Blöken der ganzen Herde verwirrt jeden, der darin steht. Gelingt der Wurf, so folgt für jeden inmitten der Herde eine vergleichende Probe: Der Gegner würfelt Geist gegen Willenskraft des Ziels. Wer verliert, verliert seine nächste Aktion.}
+\foeaction{Treten}{6}{}
+\foeaction{Biss}{5}{}
+\wbif{phasesix}{\par\faIcon{cube}\hspace{0.5em}}{}
+\end{foe}
+
 \begin{foe}{Schlange}
 \foebadges{\foebadge{Lauerer}\enspace\foebadge{\trans{tier_label} 1}\enspace}
 {\small\itshape Die Giftschlange liegt reglos und gut getarnt und beißt blitzschnell zu, sobald sich Beute nähert. Ihr Gift schwächt das Opfer, lähmt es oder zerstört es langsam von innen. Den offenen Kampf meidet sie, nach dem Biss zieht sie sich zurück, und zu fassen bekommt man sie kaum. Ein Fehler in ihrer Nähe kann tödlich sein.\par}
@@ -1909,6 +1922,7 @@ Ein Phantomkrieger weiß nicht mehr, wer er war, nur noch, was er tun sollte, et
 \foefeature{Rudeltaktik}{\trans{foe_feature_passive}}{Steht ein weiterer Verbündeter des Wolfs neben seinem Ziel, so wirft er einen Würfel mehr.}
 \foerule
 \foeaction{Biss}{7}{Blutend 1}
+\foeaction{Ruf nach dem Rudel}{4}{Der Wolf heult laut auf. Nach 1W3 Kampfrunden erscheinen weitere Wölfe entsprechend der Erfolge dieses Wurfs, falls welche in der Nähe sind.}
 \wbif{phasesix}{\par\faIcon{cube}\hspace{0.5em}}{}
 \end{foe}
 
@@ -1923,6 +1937,18 @@ Ein Phantomkrieger weiß nicht mehr, wer er war, nur noch, was er tun sollte, et
 \foerule
 \foeaction{Umschlingen}{7}{Das Ziel ist umschlungen und Gepackt und nimmt zu Beginn jeder seiner Kampfrunden eine Wunde. Es kommt nur mit einer Probe auf Kraft frei, die mehr Erfolge hat als dieser Wurf.}
 \foeaction{Biss}{6}{Durchschlag 1}
+\wbif{phasesix}{\par\faIcon{cube}\hspace{0.5em}}{}
+\end{foe}
+
+\begin{foe}{Ziege}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Ziegen sind genügsame Nutztiere mit Hörnern und Kinnbart, die man für Milch, Fleisch und Fell hält. Sie klettern gut und fressen fast alles, deshalb kommen sie auch dort zurecht, wo für Schafe und Rinder zu wenig wächst. Eine Ziege ist friedlich, solange man sie in Ruhe lässt. Bedrängt man sie, so beißt und tritt sie.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Ist friedlich, bis man sie bedrängt, beißt und tritt dann und läuft davon, sobald sie kann.}
+\foerule
+\foestats{6}{4}{2}{--}{3}{2}{2}
+\foerule
+\foeaction{Biss}{8}{}
+\foeaction{Treten}{6}{}
 \wbif{phasesix}{\par\faIcon{cube}\hspace{0.5em}}{}
 \end{foe}
 

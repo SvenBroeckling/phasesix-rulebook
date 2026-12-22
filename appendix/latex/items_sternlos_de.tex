@@ -12,14 +12,14 @@
 
     Mit Bandagen kann man die Fertigkeit Erste Hilfe anwenden.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.30 kg \\
         \textbf{\trans{price_label}:} & 5 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
         \textbf{\trans{usage_label}:} & Erste Hilfe\\
         \textbf{\trans{combat_usable_label}:} & \trans{yes_label}\\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -32,7 +32,7 @@
 
 Enthält 5 Anwendungen.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 5.00 kg \\
         \textbf{\trans{price_label}:} & 100 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
@@ -41,7 +41,7 @@ Enthält 5 Anwendungen.
         \textbf{\trans{usage_label}:} & Medizin (Erste Hilfe)\\
         \textbf{\trans{dice_label}:} & 1W3\\
         \textbf{\trans{combat_usable_label}:} & \trans{yes_label}\\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -52,13 +52,13 @@ Enthält 5 Anwendungen.
 
     Bei der Anwendung erzeugt die Adrenalinspritze 1W6+2 Boost.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.20 kg \\
         \textbf{\trans{price_label}:} & 200 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
         \textbf{\trans{dice_label}:} & 1W6+2\\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -67,17 +67,81 @@ Enthält 5 Anwendungen.
 
     \subsection*{Trauma-Pflaster}
 
-    Ein großes Wundpflaster mit leuchtendem Gel. Mit dem Pflaster kann man Erste Hilfe anwenden, und es heilt zusätzlich 1W3 Wunden. Das Pflaster meldet die Verletzung, den Ort und die Uhrzeit automatisch der Vorsorge AG.
+    Ein großes Wundpflaster mit leuchtendem Gel. Mit dem Pflaster kann man Erste Hilfe anwenden, und es heilt zusätzlich 1W3 Wunden. Das Pflaster meldet die Verletzung, den Ort und die Uhrzeit automatisch der Vorsorge AG. Daraufhin kommt ein Wagen von Vorsorge Akut. Ohne Vertrag ist er nach 2W6 Kampfrunden da und rettet auf Kredit. An Unbewerteten fährt er vorbei.
 
-\textit{Wir sind für Sie da. Ab vier Sternen. (Vorsorge AG)}
+\textit{Wir sind für Sie da. Die Rechnung auch. (Vorsorge AG)}
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.05 kg \\
         \textbf{\trans{price_label}:} & 80 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
         \textbf{\trans{charges_label}:} & 1\\
-    \end{tabular}
+        \textbf{\trans{combat_usable_label}:} & \trans{yes_label}\\
+    \end{tabularx}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{satellite-dish}\hspace{0.5em}    }{}
+
+
+    \subsection*{Tarifkarte Akut Live}
+
+    Der günstigste Vertrag mit Vorsorge Akut gilt einen Monat und ist ab zwei Sternen zu haben. Ein Druck auf den Leuchtstreifen ruft den Wagen, der nach 2W6 Kampfrunden da ist. Die Sanitäter stabilisieren einen sterbenden Patienten und heilen 1W3 Wunden. Der Einsatz läuft im WeKnow Feed, und jeder Zuschauer weiß, wo der Patient liegt. Über die Narkose stimmt das Publikum ab. Bei 1 bis 3 auf 1W6 fällt sie aus, und der Patient ist bis zur nächsten Rast Geschockt 1.
+
+Jede Ladung ist ein Einsatz, danach rettet Akut nur noch auf Kredit.
+
+\textit{Danke fürs Abstimmen. Der Patient bleibt wach. (Akut Live)}
+
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
+        \textbf{\trans{price_label}:} & 15 \\
+        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+        \textbf{\trans{charges_label}:} & 1\\
+        \textbf{\trans{combat_usable_label}:} & \trans{yes_label}\\
+    \end{tabularx}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{satellite-dish}\hspace{0.5em}    }{}
+
+
+    \subsection*{Tarifkarte Akut Plus}
+
+    Ein Monat Vorsorge Akut ohne Kameras, ab drei Sternen. Ein Druck auf den Leuchtstreifen ruft den Wagen, der nach 1W6 Kampfrunden da ist. Die Sanitäter stabilisieren einen sterbenden Patienten und heilen 2W6 Wunden. Eingesetzte Organe bleiben Eigentum der Vorsorge AG. Wird der Beitrag nicht bezahlt, holt Akut sie ab, und der Patient erhält so viele Wunden, wie der letzte Einsatz geheilt hat. Mindestens ein Herz bleibt ihm dabei immer.
+
+Jede Ladung ist ein Einsatz, danach rettet Akut nur noch auf Kredit.
+
+\textit{Ihre neue Niere ist bei uns in guten Händen. (Vorsorge Akut)}
+
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
+        \textbf{\trans{price_label}:} & 150 \\
+        \textbf{\trans{rarity_label}:} & Außergewöhnlich \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+        \textbf{\trans{charges_label}:} & 2\\
+        \textbf{\trans{combat_usable_label}:} & \trans{yes_label}\\
+    \end{tabularx}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{satellite-dish}\hspace{0.5em}    }{}
+
+
+    \subsection*{Tarifkarte Akut Vorab}
+
+    Ein Monat Vorsorge Akut mit Vorhersage, ab vier Sternen. Ein Algorithmus berechnet, wo der Träger gleich verletzt wird, und der Wagen steht bis zu 40 Minuten vorher da. Wird der Träger Sterbend, sind die Sanitäter nach 1W3 Kampfrunden bei ihm, stabilisieren ihn und heilen 2W6 Wunden. Den wartenden Wagen sieht jeder, auch die Wache des Hauses, in das man gerade einbricht. Im Teutoburger Wald steht er immer am falschen Ort, dort wirkt die Karte nicht.
+
+Jede Ladung ist ein Einsatz, danach rettet Akut nur noch auf Kredit.
+
+\textit{Wir stehen schon unten. (Vorsorge Akut)}
+
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
+        \textbf{\trans{price_label}:} & 900 \\
+        \textbf{\trans{rarity_label}:} & Selten \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+        \textbf{\trans{charges_label}:} & 3\\
+        \textbf{\trans{combat_usable_label}:} & \trans{yes_label}\\
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -92,13 +156,13 @@ Enthält 5 Anwendungen.
 
     Ein Injektor, den man sich durch die Hose ins Bein drückt. Er erzeugt 1W3+1 Boost. Bis zur nächsten Rast gilt danach für alle Proben ein Mindestwurf +1, weil der Körper merkt, was er gerade alles nicht gespürt hat.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.05 kg \\
         \textbf{\trans{price_label}:} & 60 \\
         \textbf{\trans{rarity_label}:} & Außergewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
         \textbf{\trans{charges_label}:} & 1\\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -111,13 +175,12 @@ Enthält 5 Anwendungen.
 
 \textit{Schicht+. Mehr Sie in Ihrer Schicht. (WeKnow)}
 
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.00 kg \\
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{price_label}:} & 25 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
         \textbf{\trans{charges_label}:} & 1\\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -128,7 +191,7 @@ Enthält 5 Anwendungen.
 
     Bei der Anwendung werden 1W3 Wunden geheilt. Enthält 3 Anwendungen.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.20 kg \\
         \textbf{\trans{price_label}:} & 100 \\
         \textbf{\trans{rarity_label}:} & Außergewöhnlich \\
@@ -136,7 +199,7 @@ Enthält 5 Anwendungen.
         \textbf{\trans{charges_label}:} & 3\\
         \textbf{\trans{dice_label}:} & 1W3\\
         \textbf{\trans{combat_usable_label}:} & \trans{yes_label}\\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -147,12 +210,12 @@ Enthält 5 Anwendungen.
 
     Ein Fläschchen Morphinlösung.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.01 kg \\
         \textbf{\trans{price_label}:} & 20 \\
         \textbf{\trans{rarity_label}:} & Selten \\
         \textbf{\trans{concealment_label}:} & 1 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -168,7 +231,7 @@ Enthält 5 Anwendungen.
     Kann bis zu 30 Meter weit geworfen werden.
 Entfernt im Radius von W6 Metern alle noch vorhandenen Aktionen von Teilnehmern am Kampf. Getroffene Teilnehmer erhalten am Anfang ihrer nächsten Kampfrunde nur die Hälfte ihrer Aktionen (abgerundet).
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.40 kg \\
         \textbf{\trans{price_label}:} & 100 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
@@ -176,7 +239,7 @@ Entfernt im Radius von W6 Metern alle noch vorhandenen Aktionen von Teilnehmern 
         \textbf{\trans{usage_label}:} & Werfen\\
         \textbf{\trans{dice_label}:} & 1W12\\
         \textbf{\trans{combat_usable_label}:} & \trans{yes_label}\\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -188,7 +251,7 @@ Entfernt im Radius von W6 Metern alle noch vorhandenen Aktionen von Teilnehmern 
     Kann bis zu 30 Meter weit geworfen werden.
 Verursacht im Radius von W6 Metern an jedem Teilnehmer am Kampf 3 Treffer mit je zwei Wunden und Durchschlag 1.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.50 kg \\
         \textbf{\trans{price_label}:} & 120 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
@@ -196,7 +259,7 @@ Verursacht im Radius von W6 Metern an jedem Teilnehmer am Kampf 3 Treffer mit je
         \textbf{\trans{usage_label}:} & Werfen\\
         \textbf{\trans{dice_label}:} & 1W12\\
         \textbf{\trans{combat_usable_label}:} & \trans{yes_label}\\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -210,7 +273,7 @@ Wenn die Tränengasgranate geworfen wird, entwickelt sich am Ende der Kampfrunde
 
 Die Gaswolke bleibt 1W6+2 Runden bestehen.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.20 kg \\
         \textbf{\trans{price_label}:} & 200 \\
         \textbf{\trans{rarity_label}:} & Außergewöhnlich \\
@@ -218,7 +281,7 @@ Die Gaswolke bleibt 1W6+2 Runden bestehen.
         \textbf{\trans{usage_label}:} & Werfen\\
         \textbf{\trans{dice_label}:} & 1W12\\
         \textbf{\trans{combat_usable_label}:} & \trans{yes_label}\\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -232,7 +295,7 @@ Wenn die Giftgasgranate geworfen wird, entwickelt sich am Ende der Kampfrunde ei
 
 Die Gaswolke bleibt 1W6+2 Runden bestehen.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.20 kg \\
         \textbf{\trans{price_label}:} & 350 \\
         \textbf{\trans{rarity_label}:} & Außergewöhnlich \\
@@ -240,7 +303,7 @@ Die Gaswolke bleibt 1W6+2 Runden bestehen.
         \textbf{\trans{usage_label}:} & Werfen\\
         \textbf{\trans{dice_label}:} & 1W12\\
         \textbf{\trans{combat_usable_label}:} & \trans{yes_label}\\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -254,7 +317,7 @@ Wenn die Rauchgranate geworfen wird, entwickelt sich am Ende der Kampfrunde eine
 
 Die Rauchwolke bleibt für 1W6+2 Runden bestehen.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.20 kg \\
         \textbf{\trans{price_label}:} & 50 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
@@ -262,7 +325,7 @@ Die Rauchwolke bleibt für 1W6+2 Runden bestehen.
         \textbf{\trans{usage_label}:} & Werfen\\
         \textbf{\trans{dice_label}:} & 1W12\\
         \textbf{\trans{combat_usable_label}:} & \trans{yes_label}\\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -276,14 +339,14 @@ Verursacht im Radius von W6 Metern an jedem Teilnehmer am Kampf einen Treffer mi
 
 Das Feuer bleibt für 1W6+2 Runden bestehen.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 1.00 kg \\
         \textbf{\trans{price_label}:} & 20 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 1 \\
         \textbf{\trans{usage_label}:} & Werfen\\
         \textbf{\trans{combat_usable_label}:} & \trans{yes_label}\\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -296,14 +359,14 @@ Das Feuer bleibt für 1W6+2 Runden bestehen.
 
 Gelingt der Wurf auf Werfen, ist der Gegner gefangen. Um sich zu befreien, braucht er eine Aktion und einen Wurf auf Geschick. Solange er im Netz steckt, kann er sich nicht bewegen, und alle seine Aktionen sind schwere Proben.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 1.00 kg \\
         \textbf{\trans{price_label}:} & 30 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-        \textbf{\trans{concealment_label}:} & 0 \\
+        \textbf{\trans{concealment_label}:} & 2 \\
         \textbf{\trans{usage_label}:} & Werfen\\
         \textbf{\trans{combat_usable_label}:} & \trans{yes_label}\\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -316,12 +379,12 @@ Gelingt der Wurf auf Werfen, ist der Gegner gefangen. Um sich zu befreien, brauc
 
 \textit{Heldmetall. Schutz, der wirkt.}
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.50 kg \\
         \textbf{\trans{price_label}:} & 300 \\
         \textbf{\trans{rarity_label}:} & Selten \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -330,18 +393,18 @@ Gelingt der Wurf auf Werfen, ist der Gegner gefangen. Um sich zu befreien, brauc
 
     \subsection*{Brandgranate Lagerfeuer}
 
-    Kann bis zu 30 Meter weit geworfen werden. Verursacht im Radius von W6 Metern an jedem Teilnehmer am Kampf einen Treffer mit einer Wunde und bei jedem Getroffenen Brennend 3. Entzündet Brennbares, das Feuer bleibt 1W6+2 Runden bestehen.
+    Kann bis zu 30 Meter weit geworfen werden. Verursacht im Radius von 2W6 Metern an jedem Teilnehmer am Kampf einen Treffer mit einer Wunde und bei jedem Getroffenen Brennend 3. Entzündet Brennbares, das Feuer bleibt 1W6+2 Runden bestehen.
 
 Heldmetall liefert sie an die Sternwacht, im Handel gibt es sie offiziell nicht.
 
 \textit{Lagerfeuer. Wärme für die Front. (Heldmetall)}
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.50 kg \\
         \textbf{\trans{price_label}:} & 150 \\
         \textbf{\trans{rarity_label}:} & Außergewöhnlich \\
         \textbf{\trans{concealment_label}:} & 1 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -355,12 +418,12 @@ Heldmetall liefert sie an die Sternwacht, im Handel gibt es sie offiziell nicht.
     \subsection*{Ledertasche}
 
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.80 kg \\
         \textbf{\trans{price_label}:} & 15 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 2 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -371,12 +434,12 @@ Heldmetall liefert sie an die Sternwacht, im Handel gibt es sie offiziell nicht.
 
     Ein Beutel aus Tuch, in dem man Dinge aufbewahrt oder mitnimmt.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.50 kg \\
         \textbf{\trans{price_label}:} & 5 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -387,12 +450,12 @@ Heldmetall liefert sie an die Sternwacht, im Handel gibt es sie offiziell nicht.
 
     Ein Geldbeutel, gerade groß genug, um dein Vermögen zu tragen.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.20 kg \\
         \textbf{\trans{price_label}:} & 10 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -403,12 +466,12 @@ Heldmetall liefert sie an die Sternwacht, im Handel gibt es sie offiziell nicht.
 
     Ein Sack aus Leinen, groß genug, um viele Gegenstände zu tragen.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 1.00 kg \\
         \textbf{\trans{price_label}:} & 10 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 1 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -419,12 +482,12 @@ Heldmetall liefert sie an die Sternwacht, im Handel gibt es sie offiziell nicht.
 
     Ein geflochtener Korb, in dem man allerlei Dinge trägt.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 1.00 kg \\
         \textbf{\trans{price_label}:} & 10 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+        \textbf{\trans{concealment_label}:} & 3 \\
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -435,12 +498,12 @@ Heldmetall liefert sie an die Sternwacht, im Handel gibt es sie offiziell nicht.
 
     Ein Eimer, der zehn Liter fasst.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.70 kg \\
         \textbf{\trans{price_label}:} & 5 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -451,12 +514,12 @@ Heldmetall liefert sie an die Sternwacht, im Handel gibt es sie offiziell nicht.
 
     Eine Glasflasche, in die man fast alles füllen kann.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.20 kg \\
         \textbf{\trans{price_label}:} & 5 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -466,12 +529,12 @@ Heldmetall liefert sie an die Sternwacht, im Handel gibt es sie offiziell nicht.
     \subsection*{Jadeschatulle}
 
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.50 kg \\
         \textbf{\trans{price_label}:} & 50 \\
         \textbf{\trans{rarity_label}:} & Außergewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -486,45 +549,59 @@ Heldmetall liefert sie an die Sternwacht, im Handel gibt es sie offiziell nicht.
 
     Dieser Dietrich ist für Kartenleser und Codeschlösser gemacht, man drückt ihn an das Schloss und lässt ihn rechnen. Er gibt einen Bonuswürfel auf Schloss knacken an elektronischen Schlössern. Gegen ein altes Schloss mit Schlüssel hilft er nicht.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.30 kg \\
         \textbf{\trans{price_label}:} & 400 \\
         \textbf{\trans{rarity_label}:} & Außergewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
 \faIcon{satellite-dish}\hspace{0.5em}    }{}
 
 
-    \subsection*{Kleiner Kessel}
+    \subsection*{Reißleine}
 
-    Ein kleiner Kessel aus Eisen
+    Ein Kabel für die Datenbuchse mit einem Trenner in der Mitte und einer Schlaufe für den Daumen. Mit ihr kostet das Ausklinken keine Aktion. Bei der Probe auf Willenskraft gegen die Totmannschaltung eines Totmanns gibt sie einen Bonuswürfel.
 
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 1.00 kg \\
-        \textbf{\trans{price_label}:} & 5 \\
-        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
+        \textbf{\trans{weight_label}:} & 0.10 kg \\
+        \textbf{\trans{price_label}:} & 200 \\
+        \textbf{\trans{rarity_label}:} & Außergewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
-        \textbf{\trans{usage_label}:} & Kochen (Wahrnehmung)\\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
-\faIcon{cube}\hspace{0.5em}    }{}
+\faIcon{satellite-dish}\hspace{0.5em}    }{}
+
+
+    \subsection*{Programm Maulkorb}
+
+    Ein Schutzprogramm, das dem ersten ICE, das zubeißt, einen Korb aus Licht über die Schnauze schiebt. Solange es auf einem Deck geladen ist, erhält dessen Benutzer beim ersten Treffer eines ICE in jeder Szene kein Geschockt. Es belegt einen Programmplatz.
+
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
+        \textbf{\trans{price_label}:} & 350 \\
+        \textbf{\trans{rarity_label}:} & Außergewöhnlich \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabularx}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{satellite-dish}\hspace{0.5em}    }{}
 
 
     \subsection*{Kabelbinder}
 
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.10 kg \\
         \textbf{\trans{price_label}:} & 1 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
         \textbf{\trans{usage_label}:} & Geschick\\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -535,12 +612,12 @@ Heldmetall liefert sie an die Sternwacht, im Handel gibt es sie offiziell nicht.
 
     Eine Handvoll einfacher Nägel.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.05 kg \\
         \textbf{\trans{price_label}:} & 0 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -551,28 +628,77 @@ Heldmetall liefert sie an die Sternwacht, im Handel gibt es sie offiziell nicht.
 
     Ein kleines Feuerzeug mit Klappdeckel, gefüllt mit Benzin oder Gas. Es zündet Kerzen, Lunten, Zigaretten und Lagerfeuer und brennt auch bei Wind, solange es nicht leer ist. Im Dunkeln gibt seine Flamme gerade genug Licht, um ein Schlüsselloch oder einen Zettel zu erkennen.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.10 kg \\
         \textbf{\trans{price_label}:} & 1 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
 \faIcon{flag}\hspace{0.5em}\faIcon{plane}\hspace{0.5em}\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}    }{}
 
 
+    \subsection*{Kleine Pfanne}
+
+
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
+        \textbf{\trans{weight_label}:} & 1.00 kg \\
+        \textbf{\trans{price_label}:} & 5 \\
+        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
+        \textbf{\trans{concealment_label}:} & 2 \\
+        \textbf{\trans{usage_label}:} & Kochen (Wahrnehmung)\\
+    \end{tabularx}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{cube}\hspace{0.5em}    }{}
+
+
+    \subsection*{Programm Nebelkerze}
+
+    Ein Tarnprogramm, das die Spur des Hackers im Netz in grauen Rauch hüllt. Solange es auf einem Deck geladen ist, braucht die Rückverfolgung eines Spürhunds fünf Runden statt drei. Es belegt einen Programmplatz.
+
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
+        \textbf{\trans{price_label}:} & 300 \\
+        \textbf{\trans{rarity_label}:} & Außergewöhnlich \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabularx}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{satellite-dish}\hspace{0.5em}    }{}
+
+
+    \subsection*{Cyberdeck Dienstgerät}
+
+    Das Deck, das die Konzerne an ihren Werkschutz und ihre Netztechniker ausgeben, flach und grau, mit Inventaraufkleber auf der Rückseite. Es gibt zwei Bonuswürfel auf Hacken und hat drei Programmplätze. Ein Programm wirkt nur, solange es auf einem Deck geladen ist.
+
+Eingeschaltet meldet das Deck seinen Standort an den Konzern, dem es gehört. Das endet erst, wenn jemand es mit einer Probe auf Hacken mit Mindestwurf +1 gesäubert hat. Zu kaufen gibt es ein Dienstgerät nur als Hehlerware.
+
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
+        \textbf{\trans{weight_label}:} & 1.00 kg \\
+        \textbf{\trans{price_label}:} & 5000 \\
+        \textbf{\trans{rarity_label}:} & Selten \\
+        \textbf{\trans{concealment_label}:} & 2 \\
+    \end{tabularx}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{satellite-dish}\hspace{0.5em}    }{}
+
+
     \subsection*{Messer}
 
     Ein Messer zum Zerlegen von Tieren.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.60 kg \\
         \textbf{\trans{price_label}:} & 10 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 2 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -583,12 +709,12 @@ Heldmetall liefert sie an die Sternwacht, im Handel gibt es sie offiziell nicht.
 
     Eine Rolle silbernes Gewebeband, 25 Meter. Es flickt Schläuche und Jacken, hält Kabel fest, verschließt Fenster und Münder und fesselt im Notfall Hände.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.30 kg \\
         \textbf{\trans{price_label}:} & 5 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 1 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -599,12 +725,12 @@ Heldmetall liefert sie an die Sternwacht, im Handel gibt es sie offiziell nicht.
 
     Eine Pfeife zum Rauchen von Tabak und ähnlichem.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.10 kg \\
         \textbf{\trans{price_label}:} & 100 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -615,59 +741,77 @@ Heldmetall liefert sie an die Sternwacht, im Handel gibt es sie offiziell nicht.
 
     Ein Blatt Papier. Man kann unter anderem darauf schreiben.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.10 kg \\
         \textbf{\trans{price_label}:} & 1 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
 \faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{plane}\hspace{0.5em}\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}    }{}
 
 
+    \subsection*{Einmalschlüssel}
+
+    Ein Datenstift vom Schieber mit einem vorbereiteten Zugang zu genau einem Ziel, etwa der Schleuse eines Viertels oder den Kameras eines Wohnturms. Das Ziel steht beim Kauf fest. Wer hacken kann, auch nur mit Informatik, steckt den Stift an sein Gerät, und die Probe auf Hacken gegen dieses Ziel gelingt ohne Wurf. Danach ist der Schlüssel verbraucht. Gegen ICE hilft er nicht.
+
+Der Zugang verfällt nach 1W6 Tagen, weil der Betreiber dann seine Schlüssel wechselt. Die Spielleitung würfelt verdeckt.
+
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
+        \textbf{\trans{price_label}:} & 300 \\
+        \textbf{\trans{rarity_label}:} & Außergewöhnlich \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+        \textbf{\trans{charges_label}:} & 1\\
+    \end{tabularx}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{satellite-dish}\hspace{0.5em}    }{}
+
+
+    \subsection*{Programm Brecheisen}
+
+    Ein Angriffsprogramm, in der erweiterten Realität ein Brecheisen aus rotem Licht. Solange es auf einem Deck geladen ist, gibt es einen Bonuswürfel auf Angriffe gegen ICE. Es belegt einen Programmplatz.
+
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
+        \textbf{\trans{price_label}:} & 400 \\
+        \textbf{\trans{rarity_label}:} & Außergewöhnlich \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabularx}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{satellite-dish}\hspace{0.5em}    }{}
+
+
     \subsection*{Goldener Schlüssel}
 
 
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 1.00 kg \\
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
+        \textbf{\trans{weight_label}:} & 0.10 kg \\
         \textbf{\trans{price_label}:} & 10 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
 \faIcon{cube}\hspace{0.5em}    }{}
 
 
-    \subsection*{Kleine Pfanne}
+    \subsection*{Fesselseil}
 
+    Ein Seil, mit dem man feste Knoten knüpfen kann.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 1.00 kg \\
-        \textbf{\trans{price_label}:} & 5 \\
+        \textbf{\trans{price_label}:} & 20 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-        \textbf{\trans{usage_label}:} & Kochen (Wahrnehmung)\\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{cube}\hspace{0.5em}    }{}
-
-
-    \subsection*{Flaschenzug}
-
-    Ein einfacher Flaschenzug, der mit einem Seil bis zu 100 kg hebt.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 2.00 kg \\
-        \textbf{\trans{price_label}:} & 40 \\
-        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+        \textbf{\trans{concealment_label}:} & 1 \\
+        \textbf{\trans{usage_label}:} & Geschick\\
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -682,47 +826,64 @@ Schießen ist eine Aktion und eine Probe auf Schießen. Hält der Haken, so zieh
 
 \textit{Pünktlich oben. Auch ohne Leiter. (Pünktlich AG, Fahrweg)}
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 2.50 kg \\
         \textbf{\trans{price_label}:} & 600 \\
         \textbf{\trans{rarity_label}:} & Außergewöhnlich \\
         \textbf{\trans{concealment_label}:} & 2 \\
         \textbf{\trans{charges_label}:} & 3\\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
 \faIcon{satellite-dish}\hspace{0.5em}    }{}
 
 
-    \subsection*{Cyberdeck Kellerkind}
+    \subsection*{Cyberdeck Meisterstück}
 
-    Ein selbstgebautes Deck aus Tastatur, Platinen und Klebeband, mit einem Kabel für die Datenbuchse. Es gibt einen Bonuswürfel auf Hacken. Gegen ICE kämpft man nur mit einem Deck oder einer Datenbuchse.
+    Ein Deck aus einer Werkstatt, in der jemand sein Handwerk versteht, mit gefrästem Gehäuse, sauberen Lötstellen und Tasten, die nicht klemmen. Es gibt zwei Bonuswürfel auf Hacken und hat zwei Programmplätze. Ein Programm wirkt nur, solange es auf einem Deck geladen ist.
 
-Jedes Kellerkind ist ein Einzelstück, und jedes stürzt auf seine eigene Art ab.
+Gebaut wird es auf Bestellung. Die Wartezeit beträgt einige Wochen, und der Erbauer will vorher wissen, für wen er arbeitet.
 
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 2.00 kg \\
-        \textbf{\trans{price_label}:} & 1200 \\
-        \textbf{\trans{rarity_label}:} & Außergewöhnlich \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
+        \textbf{\trans{weight_label}:} & 1.50 kg \\
+        \textbf{\trans{price_label}:} & 4000 \\
+        \textbf{\trans{rarity_label}:} & Selten \\
+        \textbf{\trans{concealment_label}:} & 2 \\
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
 \faIcon{satellite-dish}\hspace{0.5em}    }{}
+
+
+    \subsection*{Kleiner Kessel}
+
+    Ein kleiner Kessel aus Eisen
+
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
+        \textbf{\trans{weight_label}:} & 1.00 kg \\
+        \textbf{\trans{price_label}:} & 5 \\
+        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
+        \textbf{\trans{concealment_label}:} & 2 \\
+        \textbf{\trans{usage_label}:} & Kochen (Wahrnehmung)\\
+    \end{tabularx}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{cube}\hspace{0.5em}    }{}
 
 
     \subsection*{Ledergebundenes Notizbuch (30 Seiten, A6)}
 
     Ein kleines Notizbuch mit einem Schutzeinband aus weichem Leder.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.20 kg \\
         \textbf{\trans{price_label}:} & 0 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -733,94 +894,13 @@ Jedes Kellerkind ist ein Einzelstück, und jedes stürzt auf seine eigene Art ab
 
     Wer das Wissen Schloss knacken hat, würfelt mit einem Dietrich einen leichten Wurf statt eines normalen.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.20 kg \\
         \textbf{\trans{price_label}:} & 30 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
         \textbf{\trans{usage_label}:} & Schlossknacken (Mechanik), Geschick\\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{cube}\hspace{0.5em}    }{}
-
-
-    \subsection*{Brechstange}
-
-    Eine Stange aus geschmiedetem Stahl, an einem Ende flach wie ein Meißel, am anderen zur Klaue gebogen. Damit hebelt man Türen, Fenster, Kisten und Gitter auf und zieht Nägel. Mit der Brechstange ist das Aufbrechen ein leichter Wurf statt eines normalen, leise geht es trotzdem nie. Ein theoretischer Physiker soll damit einmal eine ganze Forschungsanlage freigeräumt haben.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 1.00 kg \\
-        \textbf{\trans{price_label}:} & 29 \\
-        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-        \textbf{\trans{concealment_label}:} & 1 \\
-        \textbf{\trans{usage_label}:} & Kraft\\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{cube}\hspace{0.5em}    }{}
-
-
-    \subsection*{Fesselseil}
-
-    Ein Seil, mit dem man feste Knoten knüpfen kann.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 1.00 kg \\
-        \textbf{\trans{price_label}:} & 20 \\
-        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-        \textbf{\trans{usage_label}:} & Geschick\\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{cube}\hspace{0.5em}    }{}
-
-
-    \subsection*{Schaufel}
-
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 1.00 kg \\
-        \textbf{\trans{price_label}:} & 30 \\
-        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-        \textbf{\trans{concealment_label}:} & 3 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{cube}\hspace{0.5em}    }{}
-
-
-    \subsection*{Zirkel}
-
-    Ein Zirkel für die Navigation und für geometrische Aufgaben.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.20 kg \\
-        \textbf{\trans{price_label}:} & 30 \\
-        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{cube}\hspace{0.5em}    }{}
-
-
-    \subsection*{Improvisierter Diedrich}
-
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.01 kg \\
-        \textbf{\trans{price_label}:} & 0 \\
-        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-        \textbf{\trans{usage_label}:} & Schlossknacken (Mechanik)\\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -831,27 +911,125 @@ Jedes Kellerkind ist ein Einzelstück, und jedes stürzt auf seine eigene Art ab
 
     Das Wartungsgerät der Techniker von Immerda für Androiden der Baureihe Hausgeist und für Smart Homes. Es gibt zwei Bonuswürfel auf Hacken gegen Geräte von Immerda. Offiziell verkauft Immerda den Koffer nur an zertifizierte Techniker, und jeder meldet sich einmal am Tag beim Hersteller.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 4.00 kg \\
         \textbf{\trans{price_label}:} & 2500 \\
         \textbf{\trans{rarity_label}:} & Selten \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+        \textbf{\trans{concealment_label}:} & 3 \\
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
 \faIcon{satellite-dish}\hspace{0.5em}    }{}
 
 
+    \subsection*{Brechstange}
+
+    Eine Stange aus geschmiedetem Stahl, an einem Ende flach wie ein Meißel, am anderen zur Klaue gebogen. Damit hebelt man Türen, Fenster, Kisten und Gitter auf und zieht Nägel. Mit der Brechstange ist das Aufbrechen ein leichter Wurf statt eines normalen, leise geht es trotzdem nie. Ein theoretischer Physiker soll damit einmal eine ganze Forschungsanlage freigeräumt haben.
+
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
+        \textbf{\trans{weight_label}:} & 1.00 kg \\
+        \textbf{\trans{price_label}:} & 29 \\
+        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
+        \textbf{\trans{concealment_label}:} & 1 \\
+        \textbf{\trans{usage_label}:} & Kraft\\
+    \end{tabularx}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{cube}\hspace{0.5em}    }{}
+
+
+    \subsection*{Schaufel}
+
+
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
+        \textbf{\trans{weight_label}:} & 1.00 kg \\
+        \textbf{\trans{price_label}:} & 30 \\
+        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
+        \textbf{\trans{concealment_label}:} & 3 \\
+    \end{tabularx}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{cube}\hspace{0.5em}    }{}
+
+
+    \subsection*{Flaschenzug}
+
+    Ein einfacher Flaschenzug, der mit einem Seil bis zu 100 kg hebt.
+
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
+        \textbf{\trans{weight_label}:} & 2.00 kg \\
+        \textbf{\trans{price_label}:} & 40 \\
+        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
+        \textbf{\trans{concealment_label}:} & 3 \\
+    \end{tabularx}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{cube}\hspace{0.5em}    }{}
+
+
+    \subsection*{Zirkel}
+
+    Ein Zirkel für die Navigation und für geometrische Aufgaben.
+
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
+        \textbf{\trans{weight_label}:} & 0.20 kg \\
+        \textbf{\trans{price_label}:} & 30 \\
+        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabularx}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{cube}\hspace{0.5em}    }{}
+
+
+    \subsection*{Cyberdeck Kellerkind}
+
+    Ein selbstgebautes Deck aus Tastatur, Platinen und Klebeband, mit einem Kabel für die Datenbuchse. Es gibt einen Bonuswürfel auf Hacken und hat einen Programmplatz. Ein Programm wirkt nur, solange es auf einem Deck geladen ist. Gegen ICE kämpft man nur mit einem Deck oder einer Datenbuchse.
+
+Jedes Kellerkind ist ein Einzelstück, und jedes stürzt auf seine eigene Art ab.
+
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
+        \textbf{\trans{weight_label}:} & 2.00 kg \\
+        \textbf{\trans{price_label}:} & 1200 \\
+        \textbf{\trans{rarity_label}:} & Außergewöhnlich \\
+        \textbf{\trans{concealment_label}:} & 3 \\
+    \end{tabularx}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{satellite-dish}\hspace{0.5em}    }{}
+
+
+    \subsection*{Improvisierter Diedrich}
+
+
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
+        \textbf{\trans{weight_label}:} & 0.01 kg \\
+        \textbf{\trans{price_label}:} & 0 \\
+        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+        \textbf{\trans{usage_label}:} & Schlossknacken (Mechanik)\\
+    \end{tabularx}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{cube}\hspace{0.5em}    }{}
+
+
     \subsection*{Hammer}
 
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 2.00 kg \\
         \textbf{\trans{price_label}:} & 30 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 1 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -862,12 +1040,12 @@ Jedes Kellerkind ist ein Einzelstück, und jedes stürzt auf seine eigene Art ab
 
     Ein Pinsel, mit dem man auf Leinwand malt.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.10 kg \\
         \textbf{\trans{price_label}:} & 5 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -881,12 +1059,12 @@ Jedes Kellerkind ist ein Einzelstück, und jedes stürzt auf seine eigene Art ab
     \subsection*{Taschenlampe}
 
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.80 kg \\
         \textbf{\trans{price_label}:} & 40 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 1 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -897,12 +1075,12 @@ Jedes Kellerkind ist ein Einzelstück, und jedes stürzt auf seine eigene Art ab
 
     Eine Fackel, die sehr hell brennt und die Umgebung in rötliches Licht taucht.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.20 kg \\
         \textbf{\trans{price_label}:} & 15 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -913,12 +1091,12 @@ Jedes Kellerkind ist ein Einzelstück, und jedes stürzt auf seine eigene Art ab
 
     Eine Kerze. Brennt etwa 8 Stunden.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.20 kg \\
         \textbf{\trans{price_label}:} & 5 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -929,13 +1107,13 @@ Jedes Kellerkind ist ein Einzelstück, und jedes stürzt auf seine eigene Art ab
 
     Ein Leuchtstab, der nach dem Knicken sechs Stunden grün leuchtet. Er braucht keinen Akku und kein Netz und funktioniert deshalb auch im Funkloch.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.05 kg \\
         \textbf{\trans{price_label}:} & 3 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
         \textbf{\trans{charges_label}:} & 1\\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -949,12 +1127,12 @@ Jedes Kellerkind ist ein Einzelstück, und jedes stürzt auf seine eigene Art ab
     \subsection*{Kamera}
 
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.80 kg \\
         \textbf{\trans{price_label}:} & 100 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 1 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -964,12 +1142,12 @@ Jedes Kellerkind ist ein Einzelstück, und jedes stürzt auf seine eigene Art ab
     \subsection*{Digitalkamera}
 
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.80 kg \\
         \textbf{\trans{price_label}:} & 400 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 2 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -979,12 +1157,12 @@ Jedes Kellerkind ist ein Einzelstück, und jedes stürzt auf seine eigene Art ab
     \subsection*{Handschellen}
 
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.50 kg \\
         \textbf{\trans{price_label}:} & 80 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -995,13 +1173,13 @@ Jedes Kellerkind ist ein Einzelstück, und jedes stürzt auf seine eigene Art ab
 
     Ein kleines Abhörgerät, das man versteckt in einem Raum oder bei einer Person anbringt.
 
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.00 kg \\
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
+        \textbf{\trans{weight_label}:} & 0.01 kg \\
         \textbf{\trans{price_label}:} & 150 \\
         \textbf{\trans{rarity_label}:} & Außergewöhnlich \\
         \textbf{\trans{concealment_label}:} & 1 \\
         \textbf{\trans{usage_label}:} & Heimlichkeit\\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1014,12 +1192,12 @@ Jedes Kellerkind ist ein Einzelstück, und jedes stürzt auf seine eigene Art ab
 
 \textit{Hilde denkt an alles. Auch an Sie. (Immerda)}
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.40 kg \\
         \textbf{\trans{price_label}:} & 120 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1030,13 +1208,13 @@ Jedes Kellerkind ist ein Einzelstück, und jedes stürzt auf seine eigene Art ab
 
     Ein schwarzer Kasten mit drei Antennen. Eingeschaltet legt er für eine Szene alle Drohnen, AR-Sichten und Funkgeräte in etwa 20 Metern Umkreis lahm, auch die eigenen. Drohnen in der Luft landen, wo sie gerade sind. Jede Ladung ist ein Einsatz, danach muss der Akku an die Steckdose.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 1.50 kg \\
         \textbf{\trans{price_label}:} & 600 \\
         \textbf{\trans{rarity_label}:} & Selten \\
-        \textbf{\trans{concealment_label}:} & 0 \\
+        \textbf{\trans{concealment_label}:} & 3 \\
         \textbf{\trans{charges_label}:} & 3\\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1047,12 +1225,12 @@ Jedes Kellerkind ist ein Einzelstück, und jedes stürzt auf seine eigene Art ab
 
     Ein Messgerät des MÜV, das die Kraftlinienwarnung in Grün, Gelb und Rot zeigt. Damit weiß man, wo die Magie stark ist, bevor man es am eigenen Leib merkt. Versicherungen verlangen es für Wohnungen in der Nähe von Kraftlinien, Straßenschamanen nutzen es, um gute Orte zu finden.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.30 kg \\
         \textbf{\trans{price_label}:} & 250 \\
         \textbf{\trans{rarity_label}:} & Außergewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1066,12 +1244,12 @@ Jedes Kellerkind ist ein Einzelstück, und jedes stürzt auf seine eigene Art ab
     \subsection*{Smartphone}
 
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.20 kg \\
         \textbf{\trans{price_label}:} & 500 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1081,12 +1259,12 @@ Jedes Kellerkind ist ein Einzelstück, und jedes stürzt auf seine eigene Art ab
     \subsection*{Signalpfeife}
 
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.03 kg \\
         \textbf{\trans{price_label}:} & 17 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1096,12 +1274,12 @@ Jedes Kellerkind ist ein Einzelstück, und jedes stürzt auf seine eigene Art ab
     \subsection*{Intercom-Funk}
 
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.10 kg \\
         \textbf{\trans{price_label}:} & 250 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1114,12 +1292,12 @@ Jedes Kellerkind ist ein Einzelstück, und jedes stürzt auf seine eigene Art ab
 
 \textit{Klarsicht. Sehen Sie endlich, was zählt. (WeKnow)}
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.05 kg \\
         \textbf{\trans{price_label}:} & 300 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1132,12 +1310,11 @@ Jedes Kellerkind ist ein Einzelstück, und jedes stürzt auf seine eigene Art ab
 
 \textit{Nahsicht. Näher dran am Leben. (WeKnow)}
 
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.00 kg \\
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{price_label}:} & 900 \\
         \textbf{\trans{rarity_label}:} & Außergewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1150,12 +1327,11 @@ Jedes Kellerkind ist ein Einzelstück, und jedes stürzt auf seine eigene Art ab
 
 Werbeblocker sind verboten. Prüft der Ordnungsdienst die Brille, fällt der Chip auf.
 
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.00 kg \\
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{price_label}:} & 150 \\
         \textbf{\trans{rarity_label}:} & Außergewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1166,13 +1342,28 @@ Werbeblocker sind verboten. Prüft der Ordnungsdienst die Brille, fällt der Chi
 
     Ein billiges Handy ohne Konto in der Nachbarschaft und ohne Bewertung. Es kann telefonieren und Nachrichten schicken, mehr nicht. Eine Ladung reicht für einen Tag, danach landet es im Gully. Wer damit erwischt wird, muss erklären, was er zu verbergen hat.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.10 kg \\
         \textbf{\trans{price_label}:} & 40 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
         \textbf{\trans{charges_label}:} & 10\\
-    \end{tabular}
+    \end{tabularx}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{satellite-dish}\hspace{0.5em}    }{}
+
+
+    \subsection*{Gastzugang Hilde Zuhause}
+
+    Ein Bildschirmfoto aus der App Hilde Zuhause eines bestimmten Hauses, mit dem Gastzugang, den die Familie für die Putzhilfe oder die Schwiegermutter angelegt hat. Es gibt einen Bonuswürfel auf alle Proben auf Hacken in diesem Smart Home, bis jemand im Haus das Passwort ändert. Schieber kaufen solche Bilder von Handwerkern und Babysittern.
+
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
+        \textbf{\trans{price_label}:} & 200 \\
+        \textbf{\trans{rarity_label}:} & Außergewöhnlich \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1186,12 +1377,12 @@ Werbeblocker sind verboten. Prüft der Ordnungsdienst die Brille, fällt der Chi
     \subsection*{Wurfzelt}
 
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 3.00 kg \\
         \textbf{\trans{price_label}:} & 100 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 5 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1201,12 +1392,12 @@ Werbeblocker sind verboten. Prüft der Ordnungsdienst die Brille, fällt der Chi
     \subsection*{Rucksack}
 
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 1.20 kg \\
         \textbf{\trans{price_label}:} & 100 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 2 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1216,12 +1407,12 @@ Werbeblocker sind verboten. Prüft der Ordnungsdienst die Brille, fällt der Chi
     \subsection*{Schlafsack}
 
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 1.00 kg \\
         \textbf{\trans{price_label}:} & 50 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 2 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1231,12 +1422,12 @@ Werbeblocker sind verboten. Prüft der Ordnungsdienst die Brille, fällt der Chi
     \subsection*{Decke}
 
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 1.00 kg \\
         \textbf{\trans{price_label}:} & 50 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 1 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1247,14 +1438,14 @@ Werbeblocker sind verboten. Prüft der Ordnungsdienst die Brille, fällt der Chi
 
     Einen Wurfhaken wirft man dorthin, wo er sich festhaken soll, am besten mit einem Seil daran.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 2.00 kg \\
         \textbf{\trans{price_label}:} & 90 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 1 \\
         \textbf{\trans{usage_label}:} & Werfen\\
         \textbf{\trans{combat_usable_label}:} & \trans{yes_label}\\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1264,12 +1455,12 @@ Werbeblocker sind verboten. Prüft der Ordnungsdienst die Brille, fällt der Chi
     \subsection*{Seil (3m)}
 
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 3.00 kg \\
         \textbf{\trans{price_label}:} & 30 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 2 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1280,12 +1471,12 @@ Werbeblocker sind verboten. Prüft der Ordnungsdienst die Brille, fällt der Chi
 
     Ein Kompass, seine Nadel zeigt nach Norden.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.10 kg \\
         \textbf{\trans{price_label}:} & 20 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1296,12 +1487,12 @@ Werbeblocker sind verboten. Prüft der Ordnungsdienst die Brille, fällt der Chi
 
     In den Fels geschlagen, hält ein Kletterhaken ein Seil. Zum Einschlagen nimmt man einen Hammer.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 1.00 kg \\
         \textbf{\trans{price_label}:} & 5 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+        \textbf{\trans{concealment_label}:} & 1 \\
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1312,12 +1503,12 @@ Werbeblocker sind verboten. Prüft der Ordnungsdienst die Brille, fällt der Chi
 
     Eine einfache Angelausrüstung.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.20 kg \\
         \textbf{\trans{price_label}:} & 10 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1328,12 +1519,12 @@ Werbeblocker sind verboten. Prüft der Ordnungsdienst die Brille, fällt der Chi
 
     Eine Lupe, mit der unter anderem ein Feuer entzündet werden kann.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.20 kg \\
         \textbf{\trans{price_label}:} & 50 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1344,12 +1535,12 @@ Werbeblocker sind verboten. Prüft der Ordnungsdienst die Brille, fällt der Chi
 
     Kleine Taschen, die man am Gürtel gut erreicht. Etwa vier passen an einen Gürtel.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.30 kg \\
         \textbf{\trans{price_label}:} & 30 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1360,12 +1551,12 @@ Werbeblocker sind verboten. Prüft der Ordnungsdienst die Brille, fällt der Chi
 
     Ein Seil mit Schlinge, mit dem man Tiere einfängt.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 2.00 kg \\
         \textbf{\trans{price_label}:} & 20 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+        \textbf{\trans{concealment_label}:} & 2 \\
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1376,12 +1567,12 @@ Werbeblocker sind verboten. Prüft der Ordnungsdienst die Brille, fällt der Chi
 
     Mit diesem Netz fängt man Fische.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 1.00 kg \\
         \textbf{\trans{price_label}:} & 10 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+        \textbf{\trans{concealment_label}:} & 2 \\
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1392,12 +1583,12 @@ Werbeblocker sind verboten. Prüft der Ordnungsdienst die Brille, fällt der Chi
 
     Zusammengerollt lässt sich die Strickleiter leicht verstauen, ausgerollt reicht sie 8 Meter hoch.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 2.00 kg \\
         \textbf{\trans{price_label}:} & 40 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+        \textbf{\trans{concealment_label}:} & 3 \\
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1408,12 +1599,12 @@ Werbeblocker sind verboten. Prüft der Ordnungsdienst die Brille, fällt der Chi
 
     Ein großes Zelt für vier bis fünf Personen, etwas mühsam aufzubauen.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 5.00 kg \\
         \textbf{\trans{price_label}:} & 70 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 1 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1424,12 +1615,12 @@ Werbeblocker sind verboten. Prüft der Ordnungsdienst die Brille, fällt der Chi
 
     Mit Schneeschuhen kommt man auf Schnee bequem und schnell voran.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 1.00 kg \\
         \textbf{\trans{price_label}:} & 20 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+        \textbf{\trans{concealment_label}:} & 3 \\
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1440,12 +1631,12 @@ Werbeblocker sind verboten. Prüft der Ordnungsdienst die Brille, fällt der Chi
 
     Ein Paar Ski, mit denen man schnell über Schnee kommt.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 3.00 kg \\
         \textbf{\trans{price_label}:} & 70 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+        \textbf{\trans{concealment_label}:} & 8 \\
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1456,12 +1647,12 @@ Werbeblocker sind verboten. Prüft der Ordnungsdienst die Brille, fällt der Chi
 
     Aufgespannt ist die Hängematte ein bequemer Schlafplatz.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 2.00 kg \\
         \textbf{\trans{price_label}:} & 20 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+        \textbf{\trans{concealment_label}:} & 2 \\
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1476,13 +1667,13 @@ Werbeblocker sind verboten. Prüft der Ordnungsdienst die Brille, fällt der Chi
     \subsection*{Italienischer Kräuterlikör 30\% 0,7L}
 
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 1.00 kg \\
         \textbf{\trans{price_label}:} & 16 \\
         \textbf{\trans{rarity_label}:} & Außergewöhnlich \\
-        \textbf{\trans{concealment_label}:} & 0 \\
+        \textbf{\trans{concealment_label}:} & 1 \\
         \textbf{\trans{combat_usable_label}:} & \trans{yes_label}\\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1493,13 +1684,13 @@ Werbeblocker sind verboten. Prüft der Ordnungsdienst die Brille, fällt der Chi
 
     Feingeschnittener Pfeifentabak, würzig und vollmundig.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.05 kg \\
         \textbf{\trans{price_label}:} & 15 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
         \textbf{\trans{charges_label}:} & 20\\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1510,13 +1701,13 @@ Werbeblocker sind verboten. Prüft der Ordnungsdienst die Brille, fällt der Chi
 
     Eine Flasche guten Weins.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 1.00 kg \\
         \textbf{\trans{price_label}:} & 80 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-        \textbf{\trans{concealment_label}:} & 0 \\
+        \textbf{\trans{concealment_label}:} & 1 \\
         \textbf{\trans{charges_label}:} & 3\\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1527,12 +1718,12 @@ Werbeblocker sind verboten. Prüft der Ordnungsdienst die Brille, fällt der Chi
 
     Kalt, kühl, lecker! Son frisches Bier, Junge, lecker. Kalt muss es sein, Junge!
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 1.00 kg \\
         \textbf{\trans{price_label}:} & 1 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+        \textbf{\trans{concealment_label}:} & 1 \\
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1543,13 +1734,13 @@ Werbeblocker sind verboten. Prüft der Ordnungsdienst die Brille, fällt der Chi
 
     Trockenfleisch, nahrhaft und lange haltbar
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.50 kg \\
         \textbf{\trans{price_label}:} & 1 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
         \textbf{\trans{charges_label}:} & 3\\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1560,12 +1751,12 @@ Werbeblocker sind verboten. Prüft der Ordnungsdienst die Brille, fällt der Chi
 
     Ein Eintopf aus allem, was der Koch gefunden hat. Er ist etwas schwer zu transportieren, macht aber satt.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.30 kg \\
         \textbf{\trans{price_label}:} & 5 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1578,12 +1769,12 @@ Werbeblocker sind verboten. Prüft der Ordnungsdienst die Brille, fällt der Chi
 
 \textit{Glück zum Löffeln. Jetzt auch als Ration. (Prof. Dr. Süßmann)}
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.20 kg \\
         \textbf{\trans{price_label}:} & 2 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1594,12 +1785,12 @@ Werbeblocker sind verboten. Prüft der Ordnungsdienst die Brille, fällt der Chi
 
     Eine Tagesration der Armee in graublauer Folie: Riegel, ein selbstwärmender Beutel Eintopf, Kaffee und Tabletten, deren Zweck niemand erklärt. Die Rationen gibt es offiziell nur an der Front, trotzdem verkauft sie jeder Kiosk in Paderborn.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.60 kg \\
         \textbf{\trans{price_label}:} & 6 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1612,12 +1803,12 @@ Werbeblocker sind verboten. Prüft der Ordnungsdienst die Brille, fällt der Chi
 
 \textit{Morgenrot. Für alle, die früh aufstehen. (Heldmetall)}
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.40 kg \\
         \textbf{\trans{price_label}:} & 4 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1628,12 +1819,12 @@ Werbeblocker sind verboten. Prüft der Ordnungsdienst die Brille, fällt der Chi
 
     Eine Flasche brauner Rum aus Zuckerrohr. Auf See wird er mit Wasser und Limettensaft als Grog ausgeschenkt, an Land trinkt man ihn, wie er ist.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 1.00 kg \\
         \textbf{\trans{price_label}:} & 5 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-        \textbf{\trans{concealment_label}:} & 2 \\
-    \end{tabular}
+        \textbf{\trans{concealment_label}:} & 1 \\
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1644,12 +1835,12 @@ Werbeblocker sind verboten. Prüft der Ordnungsdienst die Brille, fällt der Chi
 
     Ein Netz mit einem Dutzend Limetten. Auf langen Seereisen schützt ihr Saft vor Skorbut, der Krankheit, bei der das Zahnfleisch blutet und alte Wunden wieder aufgehen.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 1.00 kg \\
         \textbf{\trans{price_label}:} & 2 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 2 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1662,12 +1853,12 @@ Werbeblocker sind verboten. Prüft der Ordnungsdienst die Brille, fällt der Chi
 
 \textit{Sattmacher. Für Herrchen und Hund. (Prof. Dr. Süßmann)}
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.30 kg \\
         \textbf{\trans{price_label}:} & 2 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1682,13 +1873,13 @@ Werbeblocker sind verboten. Prüft der Ordnungsdienst die Brille, fällt der Chi
 
     Mit dem Kanu kommt man über Flüsse und Seen, aufs offene Meer kann man damit nicht.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 20.00 kg \\
         \textbf{\trans{price_label}:} & 60 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 8 \\
         \textbf{\trans{usage_label}:} & Fahrzeuge (Fahren)\\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1699,13 +1890,13 @@ Werbeblocker sind verboten. Prüft der Ordnungsdienst die Brille, fällt der Chi
 
     Ein Ruderboot samt Rudern.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 100.00 kg \\
         \textbf{\trans{price_label}:} & 120 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 8 \\
         \textbf{\trans{usage_label}:} & Fahrzeuge (Fahren)\\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1720,12 +1911,12 @@ Werbeblocker sind verboten. Prüft der Ordnungsdienst die Brille, fällt der Chi
 
     Hochwertiges Tierfutter. Eine Portion reicht etwa eine Woche.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 1.00 kg \\
         \textbf{\trans{price_label}:} & 1 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+        \textbf{\trans{concealment_label}:} & 1 \\
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1735,12 +1926,12 @@ Werbeblocker sind verboten. Prüft der Ordnungsdienst die Brille, fällt der Chi
     \subsection*{Zaumzeug}
 
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 1.00 kg \\
         \textbf{\trans{price_label}:} & 70 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+        \textbf{\trans{concealment_label}:} & 2 \\
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1750,12 +1941,12 @@ Werbeblocker sind verboten. Prüft der Ordnungsdienst die Brille, fällt der Chi
     \subsection*{Maulkorb}
 
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 1.00 kg \\
         \textbf{\trans{price_label}:} & 20 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+        \textbf{\trans{concealment_label}:} & 1 \\
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1766,12 +1957,12 @@ Werbeblocker sind verboten. Prüft der Ordnungsdienst die Brille, fällt der Chi
 
     Halsband und Leine für einen Hund. Oder den Lebensgefährten.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 1.00 kg \\
         \textbf{\trans{price_label}:} & 30 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+        \textbf{\trans{concealment_label}:} & 1 \\
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1781,12 +1972,12 @@ Werbeblocker sind verboten. Prüft der Ordnungsdienst die Brille, fällt der Chi
     \subsection*{Vogelkäfig}
 
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 1.00 kg \\
         \textbf{\trans{price_label}:} & 30 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 5 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1797,36 +1988,17 @@ Werbeblocker sind verboten. Prüft der Ordnungsdienst die Brille, fällt der Chi
 
 
 
-    \subsection*{Monatskarte der Pünktlich AG}
-
-    Freie Fahrt in allen Magnetbahnen und Bussen von OWL für einen Monat, solange sie fahren. Weil die Karte jede Fahrt an WeKnow meldet, fahren manche lieber schwarz.
-
-\textit{Pünktlich AG. Wir kommen an.}
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.00 kg \\
-        \textbf{\trans{price_label}:} & 90 \\
-        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{satellite-dish}\hspace{0.5em}    }{}
-
-
     \subsection*{Kriegsanleihe der Union}
 
     Eine Urkunde von Heldmetall über 100 Euro, verzinst mit drei Prozent Treuerabatt und auszahlbar nach dem Sieg. Viele Familien in OWL haben eine gerahmt im Wohnzimmer hängen, neben dem Bild ihres Rekruten. Ihre Besitzer gelten als treu, und der Bürgerwert dankt es ihnen.
 
 \textit{Ihr Geld kämpft mit. (Heldmetall)}
 
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.00 kg \\
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{price_label}:} & 100 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1837,12 +2009,12 @@ Werbeblocker sind verboten. Prüft der Ordnungsdienst die Brille, fällt der Chi
 
     Eine Brille, hoffentlich auf deine Sehstärke abgestimmt.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.40 kg \\
         \textbf{\trans{price_label}:} & 80 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1853,12 +2025,12 @@ Werbeblocker sind verboten. Prüft der Ordnungsdienst die Brille, fällt der Chi
 
     Dieser verzauberte Köcher erkennt, welchen Zauber sein Träger gerade wirkt, und verwandelt gewöhnliche Pfeile oder andere Geschosse in elementare Geschosse, die diesem Zauber entsprechen. Die Pfeile wandeln sich in dem Augenblick, in dem der Träger sie zieht.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.50 kg \\
         \textbf{\trans{price_label}:} & 1000 \\
         \textbf{\trans{rarity_label}:} & Selten \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1868,28 +2040,45 @@ Werbeblocker sind verboten. Prüft der Ordnungsdienst die Brille, fällt der Chi
     \subsection*{Kaugummi}
 
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.01 kg \\
         \textbf{\trans{price_label}:} & 1 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
 \faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}    }{}
 
 
+    \subsection*{Monatskarte der Pünktlich AG}
+
+    Freie Fahrt in allen Magnetbahnen und Bussen von OWL für einen Monat, solange sie fahren. Weil die Karte jede Fahrt an WeKnow meldet, fahren manche lieber schwarz.
+
+\textit{Pünktlich AG. Wir kommen an.}
+
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
+        \textbf{\trans{price_label}:} & 90 \\
+        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabularx}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{satellite-dish}\hspace{0.5em}    }{}
+
+
     \subsection*{Märchenbuch}
 
     Ein Buch mit Märchen.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 1.00 kg \\
         \textbf{\trans{price_label}:} & 10 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+        \textbf{\trans{concealment_label}:} & 1 \\
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1900,30 +2089,12 @@ Werbeblocker sind verboten. Prüft der Ordnungsdienst die Brille, fällt der Chi
 
     Eine Maske aus Spiegelfolie und Mustern, an der die Gesichtserkennung scheitert. Kameras und AR zeigen über dem Träger nur ein Fehlersymbol statt Sternen. Menschen dagegen fällt er sofort auf, und ein Kopf ohne Sterne gilt als verdächtig.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.10 kg \\
         \textbf{\trans{price_label}:} & 150 \\
         \textbf{\trans{rarity_label}:} & Außergewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{satellite-dish}\hspace{0.5em}    }{}
-
-
-    \subsection*{Magieschein Klasse H}
-
-    Die Erlaubnis des MÜV, Hausmagie zu wirken, mit Registrierung, Lichtbild und Siegel. Mit ihm darf man in der Öffentlichkeit zaubern, solange der Zauber zur Klasse passt, und muss einmal im Jahr zur Prüfung. Zaubern ohne Schein ist eine Straftat.
-
-\textit{Zaubern? Aber sicher. Mit Magieschein. (MÜV)}
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.00 kg \\
-        \textbf{\trans{price_label}:} & 400 \\
-        \textbf{\trans{rarity_label}:} & Außergewöhnlich \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1934,12 +2105,12 @@ Werbeblocker sind verboten. Prüft der Ordnungsdienst die Brille, fällt der Chi
 
     Ein silberner Ring.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.10 kg \\
         \textbf{\trans{price_label}:} & 10 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1950,12 +2121,12 @@ Werbeblocker sind verboten. Prüft der Ordnungsdienst die Brille, fällt der Chi
 
     Einmal am Tag gibt der Stein 3W6, die man als Bonuswürfel für die Rast oder zum Wiederherstellen von Arkana nutzen kann.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.20 kg \\
         \textbf{\trans{price_label}:} & 500 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1966,28 +2137,45 @@ Werbeblocker sind verboten. Prüft der Ordnungsdienst die Brille, fällt der Chi
 
     Eine einfache Stoffpuppe.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.30 kg \\
         \textbf{\trans{price_label}:} & 10 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
 \faIcon{cube}\hspace{0.5em}    }{}
 
 
+    \subsection*{Magieschein Klasse H}
+
+    Die Erlaubnis des MÜV, Hausmagie zu wirken, mit Registrierung, Lichtbild und Siegel. Mit ihm darf man in der Öffentlichkeit zaubern, solange der Zauber zur Klasse passt, und muss einmal im Jahr zur Prüfung. Zaubern ohne Schein ist eine Straftat.
+
+\textit{Zaubern? Aber sicher. Mit Magieschein. (MÜV)}
+
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
+        \textbf{\trans{price_label}:} & 400 \\
+        \textbf{\trans{rarity_label}:} & Außergewöhnlich \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabularx}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{satellite-dish}\hspace{0.5em}    }{}
+
+
     \subsection*{Beauty Set}
 
     Lippenstift, Kajal und Puder.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.26 kg \\
         \textbf{\trans{price_label}:} & 19 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1998,12 +2186,11 @@ Werbeblocker sind verboten. Prüft der Ordnungsdienst die Brille, fällt der Chi
 
     Eine zweite Identität mit drei Sternen, sauber im Ausweis und in der Nachbarschaft hinterlegt. Bei einer Streife des Ordnungsdienstes fällt sie nicht auf, eine Prüfung durch WeKnow übersteht sie aber nicht. Je länger man sie benutzt, desto mehr Spuren sammelt auch die neue Person.
 
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.00 kg \\
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{price_label}:} & 1500 \\
         \textbf{\trans{rarity_label}:} & Selten \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -2014,12 +2201,11 @@ Werbeblocker sind verboten. Prüft der Ordnungsdienst die Brille, fällt der Chi
 
     Sieht aus wie ein echter Magieschein, das Siegel leuchtet fast richtig. Er besteht jede Kontrolle auf der Straße, bis jemand beim MÜV nachfragt. Die Fälscher in OWL arbeiten meist für Straßenschamanen, die sich keine Prüfung leisten können oder keine bestehen würden.
 
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.00 kg \\
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{price_label}:} & 2000 \\
         \textbf{\trans{rarity_label}:} & Selten \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -2030,28 +2216,12 @@ Werbeblocker sind verboten. Prüft der Ordnungsdienst die Brille, fällt der Chi
 
     Ein einfacher, kleiner Handspiegel.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.30 kg \\
         \textbf{\trans{price_label}:} & 15 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{cube}\hspace{0.5em}    }{}
-
-
-    \subsection*{Jonglierbälle}
-
-    Entweder du kannst es, oder du kannst es nicht.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 1.00 kg \\
-        \textbf{\trans{price_label}:} & 10 \\
-        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -2061,12 +2231,12 @@ Werbeblocker sind verboten. Prüft der Ordnungsdienst die Brille, fällt der Chi
     \subsection*{Früchtekuchen}
 
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.30 kg \\
         \textbf{\trans{price_label}:} & 10 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -2077,30 +2247,46 @@ Werbeblocker sind verboten. Prüft der Ordnungsdienst die Brille, fällt der Chi
 
     Eine Haarnadel, die im Notfall auch als einfacher Dietrich oder zum Stechen taugt.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.03 kg \\
         \textbf{\trans{price_label}:} & 19 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
         \textbf{\trans{usage_label}:} & Schlossknacken (Mechanik)\\
         \textbf{\trans{combat_usable_label}:} & \trans{yes_label}\\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
 \faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{plane}\hspace{0.5em}\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}    }{}
 
 
+    \subsection*{Jonglierbälle}
+
+    Entweder du kannst es, oder du kannst es nicht.
+
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
+        \textbf{\trans{weight_label}:} & 1.00 kg \\
+        \textbf{\trans{price_label}:} & 10 \\
+        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
+        \textbf{\trans{concealment_label}:} & 1 \\
+    \end{tabularx}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{cube}\hspace{0.5em}    }{}
+
+
     \subsection*{Ring, Gold}
 
     Ein goldener Ring.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.10 kg \\
         \textbf{\trans{price_label}:} & 60 \\
         \textbf{\trans{rarity_label}:} & Außergewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -2111,36 +2297,16 @@ Werbeblocker sind verboten. Prüft der Ordnungsdienst die Brille, fällt der Chi
 
 
 
-    \subsection*{Ammoniak}
-
-    Ammoniak (NH\_3) ist ein wichtiger Grundstoff der chemischen Industrie.
-
-Das meiste davon wird zu stickstoffhaltigem Dünger wie Harnstoff oder Ammoniumnitrat verarbeitet. Außerdem braucht man es, um Kunststoffe und Kunstfasern herzustellen.
-
-Ammoniak ist giftig. In hoher Konzentration reizen seine Dämpfe Augen und Atemwege stark und können die Lunge so schädigen, dass man daran stirbt. Im Alltag kommt das selten vor.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 1.00 kg \\
-        \textbf{\trans{price_label}:} & 50 \\
-        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{plane}\hspace{0.5em}\faIcon{microchip}\hspace{0.5em}\faIcon{space-shuttle}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}\faIcon{spider}\hspace{0.5em}    }{}
-
-
     \subsection*{Goldnugget}
 
     Ein kleines Stück unverarbeitetes Gold, etwa 5 Gramm.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.05 kg \\
         \textbf{\trans{price_label}:} & 300 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -2151,12 +2317,12 @@ Ammoniak ist giftig. In hoher Konzentration reizen seine Dämpfe Augen und Atemw
 
     Ein glatter, ovaler Bernstein mit einem warmen, goldenen Schimmer. Seine polierte Oberfläche ist leicht transparent und reflektiert das Licht auf faszinierende Weise. Der handgroße Stein wirkt durch seine geschwungene Form wie ein natürlicher Talisman.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.10 kg \\
         \textbf{\trans{price_label}:} & 50 \\
         \textbf{\trans{rarity_label}:} & Außergewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -2171,16 +2337,53 @@ Seine Samen isst man auch, oder man presst daraus ein gutes Speiseöl.
 
 Fast alle Teile der Pflanze enthalten betäubende Wirkstoffe. Sie sammeln sich vor allem im weißen Milchsaft, der durch ein feines Kanalsystem die gesamte Pflanze durchläuft. Besonders dicht ist dieses Netz in der Wand der Kapselfrucht. Um sie zu gewinnen, ritzt man die unreifen Kapseln leicht an, bis der Saft austritt. Wenn dieser Milchsaft an der Luft trocknet, entsteht das bekannte Betäubungsmittel Opium.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.10 kg \\
         \textbf{\trans{price_label}:} & 100 \\
         \textbf{\trans{rarity_label}:} & Außergewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
 \faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{plane}\hspace{0.5em}\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}\faIcon{spider}\hspace{0.5em}    }{}
+
+
+    \subsection*{Ammoniak}
+
+    Ammoniak (NH\_3) ist ein wichtiger Grundstoff der chemischen Industrie.
+
+Das meiste davon wird zu stickstoffhaltigem Dünger wie Harnstoff oder Ammoniumnitrat verarbeitet. Außerdem braucht man es, um Kunststoffe und Kunstfasern herzustellen.
+
+Ammoniak ist giftig. In hoher Konzentration reizen seine Dämpfe Augen und Atemwege stark und können die Lunge so schädigen, dass man daran stirbt. Im Alltag kommt das selten vor.
+
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
+        \textbf{\trans{weight_label}:} & 1.00 kg \\
+        \textbf{\trans{price_label}:} & 50 \\
+        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
+        \textbf{\trans{concealment_label}:} & 1 \\
+    \end{tabularx}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{plane}\hspace{0.5em}\faIcon{microchip}\hspace{0.5em}\faIcon{space-shuttle}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}\faIcon{spider}\hspace{0.5em}    }{}
+
+
+    \subsection*{Kräutermischung}
+
+    Eine leckere Kräutermischung um Essen zu verfeinern.
+
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
+        \textbf{\trans{weight_label}:} & 0.10 kg \\
+        \textbf{\trans{price_label}:} & 5 \\
+        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+        \textbf{\trans{charges_label}:} & 10\\
+    \end{tabularx}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{cube}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
 
 
     \subsection*{Calciumchlorid}
@@ -2189,33 +2392,16 @@ Fast alle Teile der Pflanze enthalten betäubende Wirkstoffe. Sie sammeln sich v
 
 Chemisch gesehen befindet sich das Calcium darin in der Oxidationsstufe +2 und das Chlor in der Stufe -1. Man findet diesen Stoff in der Natur vor allem in Salzsolen gelöst. Wenn Calciumchlorid Wasser bindet und fest wird, entstehen daraus sehr seltene Minerale: Das Dihydrat wird als Sinjarit bezeichnet, während das Hexahydrat unter dem Namen Antarcticit bekannt ist. Man kann es aber auch einfach beim Chemikalienhändler kaufen.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 1.00 kg \\
         \textbf{\trans{price_label}:} & 50 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+        \textbf{\trans{concealment_label}:} & 1 \\
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
 \faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{plane}\hspace{0.5em}\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}\faIcon{spider}\hspace{0.5em}    }{}
-
-
-    \subsection*{Kräutermischung}
-
-    Eine leckere Kräutermischung um Essen zu verfeinern.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.10 kg \\
-        \textbf{\trans{price_label}:} & 5 \\
-        \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-        \textbf{\trans{charges_label}:} & 10\\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{cube}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
 
 
     \section{Musikinstrumente}
@@ -2226,12 +2412,12 @@ Chemisch gesehen befindet sich das Calcium darin in der Oxidationsstufe +2 und d
 
     Eine einfache Flöte aus Holz oder Knochen mit sechs Grifflöchern. Hirten, Spielleute und Kinder spielen sie überall, wo es Holz und Zeit gibt. Wer darauf spielt, würfelt auf Darbietung.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.20 kg \\
         \textbf{\trans{price_label}:} & 3 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 1 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -2242,12 +2428,12 @@ Chemisch gesehen befindet sich das Calcium darin in der Oxidationsstufe +2 und d
 
     Ein Holzrahmen mit einem gespannten Fell, den man mit der flachen Hand oder einem Schlegel schlägt. Sie gibt den Takt für Tanz, Arbeit und Marsch vor. Gespielt wird mit einer Probe auf Darbietung, und man hört sie weit.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 1.00 kg \\
         \textbf{\trans{price_label}:} & 8 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 3 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -2258,12 +2444,12 @@ Chemisch gesehen befindet sich das Calcium darin in der Oxidationsstufe +2 und d
 
     Ein kleiner Eisenbügel mit einer dünnen Stahlzunge, den man an die Zähne hält und anzupft. Der Mund ist der Klangkörper, und der Ton schnarrt so, dass man ihn liebt oder hasst. Passt in jede Tasche.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.05 kg \\
         \textbf{\trans{price_label}:} & 2 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -2274,12 +2460,12 @@ Chemisch gesehen befindet sich das Calcium darin in der Oxidationsstufe +2 und d
 
     Eine Violine mit gewölbtem Körper aus Ahorn und Fichte, vier Saiten und einem Bogen aus Rosshaar, in einem gefütterten Kasten. Sie spielt im Konzertsaal ebenso wie an der Straßenecke.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.50 kg \\
         \textbf{\trans{price_label}:} & 150 \\
         \textbf{\trans{rarity_label}:} & Außergewöhnlich \\
         \textbf{\trans{concealment_label}:} & 3 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -2290,12 +2476,12 @@ Chemisch gesehen befindet sich das Calcium darin in der Oxidationsstufe +2 und d
 
     Eine Gitarre mit sechs Saiten und einem hölzernen Korpus. Sie begleitet Lieder am Lagerfeuer, in Kneipen und auf Reisen und ist schnell gestimmt.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 2.00 kg \\
         \textbf{\trans{price_label}:} & 120 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 5 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -2306,12 +2492,12 @@ Chemisch gesehen befindet sich das Calcium darin in der Oxidationsstufe +2 und d
 
     Ein kleines Instrument aus Holz und Blech mit einer Reihe von Kanälen, in die man bläst und aus denen man zieht. Sie passt in jede Brusttasche und ist bei Soldaten, Cowboys und Gefangenen gleich beliebt.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.10 kg \\
         \textbf{\trans{price_label}:} & 10 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -2322,12 +2508,12 @@ Chemisch gesehen befindet sich das Calcium darin in der Oxidationsstufe +2 und d
 
     Ein Balg zwischen zwei Holzkästen mit Tasten und Knöpfen, den man mit beiden Armen zieht und drückt. Es spielt allein ein ganzes Tanzorchester und ist schwer genug, um nach einem Abend den Rücken zu spüren.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 8.00 kg \\
         \textbf{\trans{price_label}:} & 250 \\
         \textbf{\trans{rarity_label}:} & Außergewöhnlich \\
         \textbf{\trans{concealment_label}:} & 6 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -2338,12 +2524,12 @@ Chemisch gesehen befindet sich das Calcium darin in der Oxidationsstufe +2 und d
 
     Ein Blechblasinstrument aus Messing mit drei Ventilen. Sie gibt Signale beim Militär, spielt in Kapellen und Jazzkellern und ist über jeden Lärm hinweg zu hören.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 1.00 kg \\
         \textbf{\trans{price_label}:} & 200 \\
         \textbf{\trans{rarity_label}:} & Außergewöhnlich \\
         \textbf{\trans{concealment_label}:} & 4 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -2354,12 +2540,12 @@ Chemisch gesehen befindet sich das Calcium darin in der Oxidationsstufe +2 und d
 
     Ein geschwungenes Rohr aus Messing mit Klappen und einem Mundstück mit Rohrblatt. Es klingt rauchig und warm und gehört in Tanzlokale und Nachtclubs.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 2.50 kg \\
         \textbf{\trans{price_label}:} & 600 \\
         \textbf{\trans{rarity_label}:} & Außergewöhnlich \\
         \textbf{\trans{concealment_label}:} & 5 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -2370,12 +2556,12 @@ Chemisch gesehen befindet sich das Calcium darin in der Oxidationsstufe +2 und d
 
     Eine E-Gitarre mit Tonabnehmern, ein Kabel und ein kleiner Verstärker, der Strom braucht. Damit füllt man eine Halle, wer will, auch das Haus der Nachbarn. Proben auf Heimlichkeit in der Nähe sind sinnlos.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 6.00 kg \\
         \textbf{\trans{price_label}:} & 900 \\
         \textbf{\trans{rarity_label}:} & Außergewöhnlich \\
         \textbf{\trans{concealment_label}:} & 6 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -2386,12 +2572,12 @@ Chemisch gesehen befindet sich das Calcium darin in der Oxidationsstufe +2 und d
 
     Ein tragbares elektronisches Tasteninstrument mit Lautsprechern, eingebauten Klängen und Rhythmen. Es ersetzt Klavier, Orgel und Streicher und läuft mit Netzteil oder Batterien.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 7.00 kg \\
         \textbf{\trans{price_label}:} & 400 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 8 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -2402,12 +2588,12 @@ Chemisch gesehen befindet sich das Calcium darin in der Oxidationsstufe +2 und d
 
     Bassdrum, kleine Trommel, Toms und Becken auf Ständern. Auf- und Abbauen dauert eine halbe Stunde, und tragen kann man es nur in mehreren Gängen oder mit einem Lieferwagen.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 40.00 kg \\
         \textbf{\trans{price_label}:} & 1500 \\
         \textbf{\trans{rarity_label}:} & Außergewöhnlich \\
         \textbf{\trans{concealment_label}:} & 20 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -2418,12 +2604,12 @@ Chemisch gesehen befindet sich das Calcium darin in der Oxidationsstufe +2 und d
 
     Ein dünner Handschuh von WeKnow mit Sensoren in den Fingern. Greift man damit in die Luft, spielt er Klavier, Schlagzeug oder ein ganzes Orchester. Jeder mit AR-Brille in der Nähe hört und sieht es, ob er will oder nicht. Jeder Song läuft in den Feed und sammelt dort Likes. Proben auf Darbietung bekommen mit dem Handschuh einen Bonuswürfel.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.20 kg \\
         \textbf{\trans{price_label}:} & 450 \\
         \textbf{\trans{rarity_label}:} & Außergewöhnlich \\
         \textbf{\trans{concealment_label}:} & 1 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -2434,12 +2620,12 @@ Chemisch gesehen befindet sich das Calcium darin in der Oxidationsstufe +2 und d
 
     Ein Lautsprecher mit Mikrofon von Orinoko für Straßenmusik und Karaoke. Er spielt nur lizenzierte Songs, und jeder Abruf wird über WeKnow abgerechnet, bevor der erste Ton erklingt. Eigene Lieder spielt sie erst, wenn man sie hackt. Das sieht der Ordnungsdienst nicht gern.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 2.00 kg \\
         \textbf{\trans{price_label}:} & 120 \\
         \textbf{\trans{rarity_label}:} & Gewöhnlich \\
         \textbf{\trans{concealment_label}:} & 3 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -2450,12 +2636,12 @@ Chemisch gesehen befindet sich das Calcium darin in der Oxidationsstufe +2 und d
 
     Eine kleine Trommel in Graublau mit dem goldenen Sternenkreis, wie sie die Werber der Sternwacht in Fußgängerzonen schlagen. Beim ersten Takt bleiben die Leute stehen. Schlägt man sie, während man Leute anwirbt oder überredet, gibt es einen Bonuswürfel auf Überzeugen.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 4.00 kg \\
         \textbf{\trans{price_label}:} & 300 \\
         \textbf{\trans{rarity_label}:} & Außergewöhnlich \\
         \textbf{\trans{concealment_label}:} & 5 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}

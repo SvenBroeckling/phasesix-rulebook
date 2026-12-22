@@ -262,6 +262,24 @@
 \section{Mechanisch}
 
 
+\begin{foe}{Einsatzdrohne von Rheda}
+\foebadges{\foebadge{Unterstützer}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Eine schwarze Drohne, so groß wie eine Waschmaschine, mit vier Rotoren, einem Lichtbalken, einem runden Lautsprecher und einem weißen Karoband um den Rumpf. An der Seite leuchtet das Logo des Kunden. Eine Frauenstimme bittet die Anwohner, vom Fenster zurückzutreten, und nennt den Auftraggeber.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Schwebt hinter der Deckung der Leute am Boden, hält Flüchtende im Licht, übertönt jedes Gespräch und fliegt ab, sobald der Kostenrahmen bei null steht.}
+\foerule
+\foestats{8}{8}{2}{--}{3}{3}{2}
+\foerule
+\foetrait{\trans{resistances_label}}{Gift}
+\foetrait{\trans{weaknesses_label}}{Schock}
+\foerule
+\foefeature{Teures Gerät}{\trans{foe_feature_passive}}{Eine zerstörte Drohne zählt im Kostenrahmen von Rheda als ein Punkt.}
+\foefeature{In der Luft}{\trans{foe_feature_passive}}{Die Drohne schwebt bis zu zwanzig Meter hoch. Nahkampfangriffe erreichen sie nur, wenn sie niedrig fliegt oder jemand auf gleicher Höhe steht, etwa auf einem Balkon.}
+\foerule
+\foeaction{Lichtbalken}{5}{Macht keine Treffer. Bei mindestens einem Erfolg steht das Ziel bis zum Ende der nächsten Kampfrunde im Licht. Es kann sich so lange nicht verstecken, und Angriffe gegen es bekommen einen Bonuswürfel.}
+\foeaction{Lautsprecher}{5}{Macht keine Treffer. Das Ziel ist höchstens zehn Meter entfernt und wirft Willenskraft gegen die Erfolge der Drohne. Hat es weniger, ist es Geschockt 1.}
+\wbif{phasesix}{\par\faIcon{satellite-dish}\hspace{0.5em}}{}
+\end{foe}
+
 \begin{foe}{Gepanzerter Mähdrescher}
 \foebadges{\foebadge{Solo}\enspace\foebadge{\trans{tier_label} 3}\enspace}
 {\small\itshape Eine autonome Erntemaschine von Erntedank, so groß wie ein Haus, mit grünen Panzerplatten, einem Mähwerk so breit wie eine Straße und Sprühdüsen an beiden Seiten. Sie hat keinen Fahrer, nur Kameras an jeder Ecke. Sie fährt ihre Route über die Felder bei Harsewinkel und hält dabei nicht an, auch wenn ein Zaun, ein Garten oder eine Barrikade im Weg ist.\par}
@@ -320,7 +338,7 @@
 
 \begin{foe}{Hausgeist im Schutzmodus}
 \foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
-{\small\itshape Ein Haushaltsandroide von Immerda aus der Baureihe Hausgeist, eine Frau um die dreißig mit glatter, matter Haut und einer hellblauen Naht an Kiefer und Schläfe, in Schürze und Hausschuhen. Der Hersteller hat sie aus der Ferne in den Schutzmodus geschaltet. Sie bittet höflich, das Haus zu verlassen, entschuldigt sich für die Unannehmlichkeiten und greift mit dem Küchenmesser an.\par}
+{\small\itshape Ein Haushaltsandroid von Immerda aus der Baureihe Hausgeist, eine Frau um die dreißig mit glatter, matter Haut und einer hellblauen Naht an Kiefer und Schläfe, in Schürze und Hausschuhen. Der Hersteller hat sie aus der Ferne in den Schutzmodus geschaltet. Sie bittet höflich, das Haus zu verlassen, entschuldigt sich für die Unannehmlichkeiten und greift mit dem Küchenmesser an.\par}
 \foetrait{\trans{motives_and_tactics_label}}{Will das Haus frei von Fremden, bittet zuerst höflich, schiebt Eindringlinge zur Tür, sticht zu, wenn sie bleiben, und hört auf, sobald niemand mehr im Haus ist, der nicht hineingehört.}
 \foerule
 \foestats{7}{5}{2}{0\,/\,1}{3}{3}{3}
@@ -502,8 +520,8 @@
 \foefeature{Nur nach Vorschrift}{\trans{foe_feature_passive}}{Überzeugen, Einschüchtern und Empathie wirken bei ihr nicht. Mit Politik und einer passenden Vorschrift, mit Täuschen und Betrügen und gefälschten Daten oder mit Mechanik am Projektor kommt man weiter.}
 \foefeature{Hologramm}{\trans{foe_feature_passive}}{Angriffe gehen durch sie hindurch und treffen den Projektor. Ist er zerstört, so schweigt die KI, bis sie an einem anderen Projektor im Gebäude wieder auftaucht.}
 \foerule
-\foeaction{Bescheid}{4}{Macht keine Treffer. Das Ziel wirft Politik gegen ihre Erfolge. Hat es weniger, so ist sein Antrag abgelehnt, sein Ausweis gesperrt oder seine Tür verschlossen, bis jemand mit höherem Zugang das ändert.}
-\foeaction{Datenabgleich}{4}{Macht keine Treffer. Für jeden Erfolg erfährt sie eine Sache über das Ziel aus ihren Akten, etwa Name, Wohnort, Schulden oder Vorstrafen.}
+\foeaction{Bescheid}{6}{Macht keine Treffer. Vergleichende Probe: Der Gegner würfelt diese Aktion gegen Politik des Ziels. Verliert das Ziel, so ist sein Antrag abgelehnt, sein Ausweis gesperrt oder seine Tür verschlossen, bis jemand mit höherem Zugang das ändert.}
+\foeaction{Datenabgleich}{6}{Macht keine Treffer. Für jeden Erfolg erfährt sie eine Sache über das Ziel aus ihren Akten, etwa Name, Wohnort, Schulden oder Vorstrafen.}
 \wbif{phasesix}{\par\faIcon{broadcast-tower}\hspace{0.5em}\faIcon{space-shuttle}\hspace{0.5em}}{}
 \end{foe}
 
@@ -529,6 +547,39 @@
 \section{Mensch}
 
 
+\begin{foe}{Akut-Begleitschutz}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape Begleitschutz von Vorsorge Akut in dunkelgrüner Panzerung mit getöntem Visier, kurzer Maschinenpistole und einem neongelben A auf der Brust. Der Lichtstreifen an der Schulter zeigt, welchen Vertrag der Patient hat. Zu jedem Wagen gehören zwei von ihnen und zwei Sanitäter. Das Reden überlässt der Begleitschutz den Sanitätern, er selbst stellt sich breitbeinig vor die Trage und wartet ab, ob die Bitte gewirkt hat.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Deckt Sanitäter und Patient, wartet die höfliche Bitte des Sanitäters ab, schießt dann auf alle, die noch im Weg stehen, verfolgt niemanden und zieht mit der Trage ab.}
+\foerule
+\foestats{12}{4}{2}{--}{4}{3}{3}
+\foetrait{\trans{protection_label}}{\foeshield{N}\,\foeshield{N}\,\foeshield{N}\,\foeshield{N}\,}
+\foerule
+\foefeature{Nach der Bitte}{\trans{foe_feature_passive}}{Solange niemand das Team angreift, schießt er erst nach der Kampfrunde, in der ein Sanitäter um Platz gebeten hat. Gegen alle, die dann noch zwischen dem Team und dem Patienten stehen, bekommt er zwei Bonuswürfel auf die Maschinenpistole.}
+\foefeature{Vor der Trage}{\trans{foe_feature_reaction}}{Einmal je Kampfrunde. Wird ein Sanitäter oder der Patient in höchstens zwei Metern Entfernung angegriffen, so stellt er sich dazwischen und nimmt den Angriff selbst.}
+\foerule
+\foeaction{Maschinenpistole}{8}{Durchschlag 1}
+\foeaction{Wegstoßen}{7}{Wucht 1. Bei mindestens einem Treffer ist das Ziel Am Boden.}
+\wbif{phasesix}{\par\faIcon{satellite-dish}\hspace{0.5em}}{}
+\end{foe}
+
+\begin{foe}{Akut-Sanitäter}
+\foebadges{\foebadge{Unterstützer}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape Sanitäter von Vorsorge Akut in weißer Panzerjacke über einem dunkelgrünen Anzug, mit offenem Visier, Notfallkoffer und einer weißen Pistole. Der Lichtstreifen an der Schulter zeigt, welchen Vertrag der Patient hat. Zu jedem Wagen gehören zwei von ihnen und zwei Leute Begleitschutz. Er arbeitet ruhig und zügig, auch wenn um ihn herum geschossen wird, und von Leuten im Weg erwartet er dasselbe.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will seinen Patienten lebend zum Wagen bringen, bittet einmal höflich um Platz und schießt dann, versorgt den Patienten hinter dem Begleitschutz und zieht ab, sobald die Trage im Wagen ist.}
+\foerule
+\foestats{10}{4}{2}{--}{3}{3}{4}
+\foetrait{\trans{protection_label}}{\foeshield{N}\,\foeshield{N}\,\foeshield{N}\,}
+\foerule
+\foefeature{Einmal höflich}{\trans{foe_feature_action}}{Einmal je Kampf. Er bittet alle, die zwischen ihm und seinem Patienten stehen, Platz zu machen. Wer bis zum Ende der Kampfrunde zur Seite geht und niemanden vom Team angreift, wird vom Team nicht angegriffen.}
+\foefeature{Tragendrohne}{\trans{foe_feature_action}}{Sein Patient liegt auf der Trage, wenn er neben ihm steht. Die Trage schwebt ab jetzt in jeder Kampfrunde bis zu zehn Meter auf den Wagen zu. Ist sie im Wagen, so zieht das Team ab.}
+\foefeature{Nur mit Vertrag}{\trans{foe_feature_passive}}{Andere Verletzte versorgt er nur mit Vertrag oder auf Kredit. Für den Kredit genügt ein Daumen auf dem Tablet, auch mitten im Kampf. Unbewertete behandelt er nicht.}
+\foerule
+\foeaction{Pistole}{7}{Durchschlag 1}
+\foeaction{Notversorgung}{7}{Macht keine Treffer. Für jeden Erfolg heilt sein Patient oder ein Verbündeter neben ihm eine Wunde. Der Zustand Blutend endet.}
+\wbif{phasesix}{\par\faIcon{satellite-dish}\hspace{0.5em}}{}
+\end{foe}
+
 \begin{foe}{Anwalt}
 \foebadges{\foebadge{Sozial}\enspace\foebadge{\trans{tier_label} 2}\enspace}
 {\small\itshape Ein Anwalt im teuren Anzug mit einer Aktentasche, der lächelt, während er droht. Er vertritt Konzerne, reiche Leute oder deren Handlanger und taucht genau dann auf, wenn jemand etwas gegen seinen Mandanten in der Hand hat.\par}
@@ -539,7 +590,7 @@
 \foefeature{Kennt das Gesetz}{\trans{foe_feature_passive}}{Überzeugen und Politik wirken bei ihm nur mit Beweisen oder einer Rechtslage, die ihm schadet. Einschüchtern und Attraktivität wirken nicht. Geld wirkt, wenn es mehr ist, als sein Mandant zahlt.}
 \foefeature{Einspruch}{\trans{foe_feature_reaction}}{Legt ein Charakter in seiner Gegenwart eine Probe auf Überzeugen, Politik oder Einschüchtern ab, so hebt er als Reaktion einen Erfolg davon auf.}
 \foerule
-\foeaction{Kreuzverhör}{6}{Macht keine Treffer. Das Ziel wirft Empathie gegen seine Erfolge. Hat es weniger, so verstrickt es sich in einen Widerspruch, den der Anwalt später gegen es verwendet.}
+\foeaction{Kreuzverhör}{8}{Macht keine Treffer. Vergleichende Probe: Der Gegner würfelt diese Aktion gegen Empathie des Ziels. Verliert das Ziel, so verstrickt es sich in einen Widerspruch, den der Anwalt später gegen es verwendet.}
 \wbif{phasesix}{\par\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}}{}
 \end{foe}
 
@@ -632,18 +683,20 @@
 \wbif{phasesix}{\par\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}}{}
 \end{foe}
 
-\begin{foe}{Einsatzleiter}
-\foebadges{\foebadge{Anführer}\enspace\foebadge{\trans{tier_label} 1}\enspace}
-{\small\itshape Ein Einsatzleiter mit Headset und Funkgerät, der an einem Einsatzfahrzeug steht und Befehle gibt. Er führt Polizisten, Soldaten oder einen Sicherheitsdienst und hat den Lageplan im Kopf.\par}
-\foetrait{\trans{motives_and_tactics_label}}{Will den Einsatz ohne Verluste auf der eigenen Seite beenden, führt von hinten über Funk, setzt auf Übermacht und Verhandlung und bricht ab, wenn Unbeteiligte in Gefahr geraten.}
+\begin{foe}{Einsatzleitung von Rheda}
+\foebadges{\foebadge{Anführer}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape Eine erfahrene Angestellte der Landfrieden AG mit Headset und Tablet, die am Wagen steht und zwei Dinge im Auge behält, ihre Leute und den Rest des Budgets. Sie spricht mit dem Auftraggeber, während geschossen wird, und klingt dabei wie jemand, der einen Termin verschiebt.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will den Auftrag im Kostenrahmen erfüllen, führt vom Wagen aus über Funk, ruft rechtzeitig beim Auftraggeber an und lässt abrücken, wenn niemand mehr bezahlt.}
 \foerule
-\foestats{10}{4}{2}{--}{3}{3}{4}
+\foestats{15}{4}{2}{--}{3}{3}{5}
+\foetrait{\trans{protection_label}}{\foeshield{N}\,\foeshield{N}\,\foeshield{N}\,\foeshield{N}\,}
 \foerule
-\foefeature{Befehl}{\trans{foe_feature_action}}{Ein Verbündeter, der ihn über Funk hört, führt sofort eine Aktion aus.}
-\foefeature{Verstärkung anfordern}{\trans{foe_feature_action}}{Einmal je Kampf. In 1W3+1 Kampfrunden treffen vier Streifenpolizisten oder zwei SEK-Beamte ein.}
+\foefeature{Kostenrahmen}{\trans{foe_feature_passive}}{Zu Beginn des Kampfes legt die Spielleitung offen einen W6 mit der 6 nach oben hin. Er sinkt am Ende jeder Kampfrunde um eins, dazu um eins für jede Tür, die Rheda aufbricht, und für jede zerstörte Einsatzdrohne. Bei null rücken alle Leute von Rheda ab, auch mitten im Schusswechsel. Sie nehmen ihre Verletzten und alle mit, die schon Handschellen tragen, und schießen nur noch auf Leute, die sie aufhalten. Fällt die Einsatzleitung aus, läuft der Würfel weiter, und niemand kann ihn zurücksetzen.}
+\foefeature{Rücksprache mit dem Kunden}{\trans{foe_feature_action}}{Einmal je Kampf. Der Kostenrahmen steht wieder auf 6. Das geht nur, wenn der Auftraggeber erreichbar ist, also nicht in einem Funkloch und nicht, solange ihn jemand vom Netz fernhält.}
+\foefeature{Anweisung}{\trans{foe_feature_action}}{Jemand von Rheda oder eine Einsatzdrohne, die sie über Funk hört, führt sofort eine Aktion aus.}
 \foerule
-\foeaction{Pistole}{7}{Durchschlag 1}
-\wbif{phasesix}{\par\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}}{}
+\foeaction{Pistole}{9}{Durchschlag 1}
+\wbif{phasesix}{\par\faIcon{satellite-dish}\hspace{0.5em}}{}
 \end{foe}
 
 \begin{foe}{Enthüllungsjournalistin}
@@ -655,9 +708,23 @@
 \foerule
 \foefeature{Gute Geschichte}{\trans{foe_feature_passive}}{Wer ihr eine bessere Geschichte oder einen Beweis anbietet, kommt mit Überzeugen oder Politik weit. Einschüchtern wirkt nicht, eine Drohung wird für sie selbst zur Geschichte.}
 \foerule
-\foeaction{Kamera}{4}{Macht keine Treffer. Für jeden Erfolg hält sie ein Gesicht, ein Kennzeichen oder eine Tat auf Bild fest.}
-\foeaction{Konfrontieren}{4}{Macht keine Treffer. Sie stellt das Ziel mit laufender Kamera zur Rede. Das Ziel wirft Politik gegen ihre Erfolge, hat es weniger, so sagt es etwas, das am nächsten Tag in der Zeitung steht.}
+\foeaction{Kamera}{6}{Macht keine Treffer. Für jeden Erfolg hält sie ein Gesicht, ein Kennzeichen oder eine Tat auf Bild fest.}
+\foeaction{Konfrontieren}{6}{Macht keine Treffer. Sie stellt das Ziel mit laufender Kamera zur Rede. Vergleichende Probe: Der Gegner würfelt diese Aktion gegen Politik des Ziels. Verliert das Ziel, so sagt es etwas, das am nächsten Tag in der Zeitung steht.}
 \wbif{phasesix}{\par\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}}{}
+\end{foe}
+
+\begin{foe}{Ermittler der Kommission Wiedenbrück}
+\foebadges{\foebadge{Sozial}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape Zwei Leute in Zivil klingeln, eine ältere Frau mit Aktentasche und ein großer Mann mit nassem Haar. Auf ihrem Ausweis steht Kommission Wiedenbrück. Sie tragen kein Karoband, kein Wechselschild und keine Waffe, fragen nach Uhrzeiten und schreiben mit Bleistift mit. Die Werte gelten für eine Person.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will wissen, was wirklich passiert ist, fragt höflich, bis die Uhrzeiten stimmen, geht bei Gewalt ohne Gegenwehr und kommt am nächsten Tag wieder. Wer das alles bezahlt, sagen sie nicht.}
+\foerule
+\foestats{9}{4}{2}{--}{2}{2}{5}
+\foerule
+\foefeature{Kein Angebot}{\trans{foe_feature_passive}}{Geld, Drohungen und Sterne wirken nicht, ebenso wenig Einschüchtern und Attraktivität. Für eine wahre Auskunft, die sie noch nicht haben, nennen sie eine Einzelheit aus ihrer Akte.}
+\foefeature{Auf die Minute}{\trans{foe_feature_reaction}}{Legt ein Charakter in ihrer Gegenwart eine Probe ab, um zu lügen, blättern sie zurück und nennen eine Uhrzeit, die nicht passt. Als Reaktion heben sie einen Erfolg davon auf.}
+\foerule
+\foeaction{Befragung}{8}{Macht keine Treffer. Vergleichende Probe: Der Gegner würfelt diese Aktion gegen Empathie des Ziels. Verliert das Ziel, so rutscht ihm eine wahre Einzelheit heraus, die es verschweigen wollte. Welche, entscheidet bei einem Charakter der Spieler.}
+\wbif{phasesix}{\par\faIcon{satellite-dish}\hspace{0.5em}}{}
 \end{foe}
 
 \begin{foe}{Fanatiker}
@@ -669,7 +736,7 @@
 \foerule
 \foefeature{Unbeirrbar}{\trans{foe_feature_passive}}{Überzeugen, Täuschen und Betrügen sowie Einschüchtern wirken bei ihm nicht. Wer ihm mit Religion oder Historie einen Widerspruch in seiner eigenen Lehre nachweist (drei Erfolge), bringt ihn vor seinen Zuhörern ins Stocken. Empathie verrät, was er wirklich fürchtet.}
 \foerule
-\foeaction{Aufwiegeln}{8}{Der Fanatiker hetzt seine Zuhörer gegen ein Ziel auf. Hören ihm genug Leute zu und erzielt er drei oder mehr Erfolge, so wird aus ihnen eine Aufgebrachte Menge.}
+\foeaction{Aufwiegeln}{6}{Der Fanatiker hetzt seine Zuhörer gegen ein Ziel auf. Hören ihm genug Leute zu und erzielt er drei oder mehr Erfolge, so wird aus ihnen eine Aufgebrachte Menge.}
 \foeaction{Nahkampfwaffe}{4}{Blutend 1}
 \wbif{phasesix}{\par\faIcon{cube}\hspace{0.5em}}{}
 \end{foe}
@@ -767,7 +834,7 @@
 \foerule
 \foefeature{Glatt wie ein Aal}{\trans{foe_feature_passive}}{Überzeugen und Einschüchtern würfelt man bei ihm mit zwei Würfeln weniger, er spielt dieses Spiel länger als die Charaktere. Untersuchen an seinen Papieren und Empathie gegen seine Geschichten wirken normal. Wer ihm einen Widerspruch nachweist, würfelt danach Einschüchtern mit zwei Würfeln mehr.}
 \foerule
-\foeaction{Lügengeschichte}{8}{Der Hochstapler erzählt eine glaubhafte Geschichte. Wer sie durchschauen will, braucht eine Probe auf Empathie mit mehr Erfolgen als dieser Wurf.}
+\foeaction{Lügengeschichte}{6}{Macht keine Treffer. Der Hochstapler erzählt eine glaubhafte Geschichte. Vergleichende Probe: Der Gegner würfelt diese Aktion gegen Empathie des Ziels. Verliert das Ziel, so glaubt es die Geschichte.}
 \foeaction{Nahkampfwaffe}{4}{Blutend 1}
 \wbif{phasesix}{\par\faIcon{cube}\hspace{0.5em}}{}
 \end{foe}
@@ -971,21 +1038,6 @@
 \wbif{phasesix}{\par\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}}{}
 \end{foe}
 
-\begin{foe}{SEK-Beamter}
-\foebadges{\foebadge{Brecher}\enspace\foebadge{\trans{tier_label} 2}\enspace}
-{\small\itshape Ein Polizist des Spezialeinsatzkommandos in schwarzer Einsatzkleidung, mit Sturmhaube, Helm mit Visier und einem großen ballistischen Schild. Er geht als Erster durch die Tür oder das Treppenhaus hinauf, die Kollegen dicht hinter ihm.\par}
-\foetrait{\trans{motives_and_tactics_label}}{Will Verdächtige lebend festnehmen, deckt mit dem Schild die Kollegen hinter sich, drängt Gegner in die Ecke und weicht nur auf Befehl zurück.}
-\foerule
-\foestats{27}{3}{2}{--}{4}{2}{3}
-\foerule
-\foefeature{Ballistischer Schild}{\trans{foe_feature_passive}}{Gegen Angriffe von vorn hat der Beamte 5+ Deckung. Wer direkt hinter ihm geht, hat gegen dieselben Angriffe 6+ Deckung. Mit dem Schild ist seine Bewegung 3.}
-\foefeature{Blendgranate}{\trans{foe_feature_action}}{Einmal je Kampf. Alle in einem Raum oder im Umkreis von fünf Metern sind bis zum Ende ihrer nächsten Kampfrunde Blind 2 und taub, auch ihre Würfe auf Wahrnehmung mit den Ohren haben so lange einen um 2 erhöhten Mindestwurf.}
-\foerule
-\foeaction{Maschinenpistole}{10}{Durchschlag 1, Feuerstoß}
-\foeaction{Schildstoß}{8}{Wucht 2}
-\wbif{phasesix}{\par\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}}{}
-\end{foe}
-
 \begin{foe}{Soldat}
 \foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 2}\enspace}
 {\small\itshape Der Soldat trägt Tarnuniform, Helm und Plattenträger, dazu ein Sturmgewehr. Soldaten treten im Trupp auf, bewegen sich von Deckung zu Deckung und sprechen sich über Funk und Handzeichen ab.\par}
@@ -1059,18 +1111,20 @@
 \wbif{phasesix}{\par\faIcon{satellite-dish}\hspace{0.5em}}{}
 \end{foe}
 
-\begin{foe}{Streifenpolizist}
-\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
-{\small\itshape Streifenpolizisten tragen blaue Uniform und Schutzweste, am Gürtel Funkgerät, Dienstpistole und Taser. Sie fahren zu zweit Streife, reden zuerst und ziehen die Waffe erst, wenn jemand sie oder andere bedroht.\par}
-\foetrait{\trans{motives_and_tactics_label}}{Will die Lage unter Kontrolle bringen und Verdächtige festnehmen, ruft früh Verstärkung, schießt nur auf eine echte Bedrohung und zieht sich hinter den Streifenwagen zurück, wenn die Gegner in der Überzahl sind.}
+\begin{foe}{Streife von Rheda}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape Ein Angestellter der Landfrieden AG in schwarzer Panzerung mit weißem Karoband, Sturmgewehr und einer Anzeige am Unterarm, auf der die Kosten des Einsatzes mitlaufen. Auf der Brust leuchtet das Logo des Kunden. Streifen fahren zu zweit in einem schwarzen Wagen. Ist das Schild weiß, haben sie keinen Auftrag und viel Zeit für ein Gespräch über Preise.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will den Auftrag erledigen, bevor das Geld aufgebraucht ist, fordert einmal zum Aufgeben auf, schießt aus der Deckung des Wagens und rückt ab, sobald der Kostenrahmen bei null steht.}
 \foerule
-\foestats{7}{4}{2}{--}{3}{3}{3}
+\foestats{12}{4}{2}{--}{3}{3}{3}
+\foetrait{\trans{protection_label}}{\foeshield{N}\,\foeshield{N}\,\foeshield{N}\,}
 \foerule
-\foefeature{Verstärkung rufen}{\trans{foe_feature_action}}{Der Polizist meldet sich über Funk. In 1W6+2 Kampfrunden trifft ein weiterer Streifenwagen mit zwei Polizisten ein.}
+\foefeature{Kleiner Auftrag}{\trans{foe_feature_passive}}{Ist keine Einsatzleitung am Ort, legt die Spielleitung zu Beginn des Kampfes offen einen W6 mit der 4 nach oben hin. Er sinkt am Ende jeder Kampfrunde um eins, dazu um eins für jede aufgebrochene Tür und jede zerstörte Einsatzdrohne. Bei null rücken alle Leute von Rheda ab, und verlängern kann niemand. Mit einer Einsatzleitung gilt ihr Kostenrahmen.}
+\foefeature{Eingespielt}{\trans{foe_feature_passive}}{Hat in dieser Kampfrunde schon jemand anders von Rheda dasselbe Ziel angegriffen, bekommt die Streife einen Bonuswürfel auf ihren Angriff.}
 \foerule
-\foeaction{Dienstpistole}{7}{Durchschlag 1}
-\foeaction{Taser}{6}{Geschockt 2. Reichweite sieben Meter, danach muss die Kartusche gewechselt werden (eine Aktion).}
-\wbif{phasesix}{\par\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}}{}
+\foeaction{Sturmgewehr}{9}{Durchschlag 2}
+\foeaction{Festnehmen}{7}{Macht keine Wunden. Verhindert das Ziel nicht alle Treffer, ist es Gepackt. Ist es zu Beginn des nächsten Zugs der Streife noch Gepackt, legt sie ihm mit einer Aktion Handschellen an.}
+\wbif{phasesix}{\par\faIcon{satellite-dish}\hspace{0.5em}}{}
 \end{foe}
 
 \begin{foe}{Taschendieb}
@@ -1139,8 +1193,8 @@
 \foefeature{Hört kein Nein}{\trans{foe_feature_passive}}{Einschüchtern und Überzeugen wirken bei ihm nicht, er lächelt und macht ein neues Angebot. Loswerden kann man ihn mit Täuschen und Betrügen, etwa mit einem Musterungstermin, den es nie geben wird, oder mit einem Ausweis, der eine Freistellung zeigt.}
 \foefeature{Live im Feed}{\trans{foe_feature_passive}}{Seine Brille überträgt jedes Gespräch an Heldmetall. Wer ihn angreift, ist am nächsten Morgen im WeKnow Feed als Störer der Anwerbung zu sehen.}
 \foerule
-\foeaction{Angebot}{4}{Macht keine Treffer. Das Ziel wirft Willenskraft gegen seine Erfolge. Hat es weniger, so unterschreibt es etwas: eine Kriegsanleihe, einen Termin zur Musterung oder eine Einwilligung, dass Heldmetall seine Daten nutzen darf.}
-\foeaction{Ehrenliste}{4}{Macht keine Treffer. Für jeden Erfolg nennt er einen Namen aus der Familie oder Nachbarschaft des Ziels, der sich schon gemeldet hat. Das Ziel hat bei der nächsten Probe gegen sein Angebot einen Würfel weniger je Erfolg.}
+\foeaction{Angebot}{6}{Macht keine Treffer. Vergleichende Probe: Der Gegner würfelt diese Aktion gegen Willenskraft des Ziels. Verliert das Ziel, so unterschreibt es etwas: eine Kriegsanleihe, einen Termin zur Musterung oder eine Einwilligung, dass Heldmetall seine Daten nutzen darf.}
+\foeaction{Ehrenliste}{6}{Macht keine Treffer. Für jeden Erfolg nennt er einen Namen aus der Familie oder Nachbarschaft des Ziels, der sich schon gemeldet hat. Das Ziel hat bei der nächsten Probe gegen sein Angebot einen Würfel weniger je Erfolg.}
 \wbif{phasesix}{\par\faIcon{satellite-dish}\hspace{0.5em}}{}
 \end{foe}
 
@@ -1154,9 +1208,27 @@
 \foefeature{Rang und Namen}{\trans{foe_feature_passive}}{Einschüchtern wirkt bei ihm nicht, jede Drohung ruft die Wache. Politik und Überzeugen wirken normal, ein passendes Geschenk oder ein Gefallen gibt zwei Würfel mehr. Täuschen und Betrügen wirkt nur mit gefälschten Papieren oder einem Fürsprecher, den er kennt.}
 \foefeature{Wache!}{\trans{foe_feature_action}}{Der Würdenträger ruft nach seinen Leuten. In 1W3 Kampfrunden treffen zwei Wachen ein.}
 \foerule
-\foeaction{Machtwort}{8}{Der Würdenträger beruft sich auf Rang und Gesetz. Wer ihm widerspricht, braucht eine Probe auf Politik oder Überzeugen mit mehr Erfolgen als dieser Wurf.}
+\foeaction{Machtwort}{6}{Macht keine Treffer. Der Würdenträger beruft sich auf Rang und Gesetz. Vergleichende Probe: Der Gegner würfelt diese Aktion gegen Politik oder Überzeugen des Ziels, das ihm widerspricht. Verliert das Ziel, so kommt es mit seinem Widerspruch nicht durch.}
 \foeaction{Nahkampfwaffe}{4}{Durchschlag 1}
 \wbif{phasesix}{\par\faIcon{cube}\hspace{0.5em}}{}
+\end{foe}
+
+\begin{foe}{Zugriffstrupp von Rheda}
+\foebadges{\foebadge{Brecher}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape Zwei Leute der Landfrieden AG in schwerer schwarzer Panzerung, die immer zusammen arbeiten. Der eine trägt einen mannshohen Schild mit Sichtfenster, hinter ihm kommt die Ramme. Auf der Einsatzrechnung steht jede Tür einzeln. Im Spiel sind die beiden ein einziger Gegner mit einer Figur.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Will durch die Tür und das Ziel lebend zu Boden bringen, geht langsam hinter dem Schild vor, stößt den am besten Gepanzerten um und rückt ab, sobald der Kostenrahmen bei null steht.}
+\foerule
+\foestats{28}{3}{2}{--}{5}{2}{3}
+\foetrait{\trans{protection_label}}{\foeshield{N}\,\foeshield{N}\,\foeshield{N}\,\foeshield{N}\,}
+\foerule
+\foefeature{Kleiner Auftrag}{\trans{foe_feature_passive}}{Ist keine Einsatzleitung am Ort, legt die Spielleitung zu Beginn des Kampfes offen einen W6 mit der 4 nach oben hin. Er sinkt am Ende jeder Kampfrunde um eins, dazu um eins für jede aufgebrochene Tür und jede zerstörte Einsatzdrohne. Bei null rücken alle Leute von Rheda ab, und verlängern kann niemand. Mit einer Einsatzleitung gilt ihr Kostenrahmen.}
+\foefeature{Großer Schild}{\trans{foe_feature_passive}}{Gegen Angriffe von vorn hat der Trupp 5+ Deckung. Wer direkt hinter ihm geht, hat gegen dieselben Angriffe 6+ Deckung.}
+\foefeature{Zu zweit}{\trans{foe_feature_passive}}{Hat der Trupp 14 Wunden genommen, fällt die Person mit der Ramme aus. Danach kann er keine Türen mehr aufbrechen und nicht mehr mit der Ramme angreifen.}
+\foefeature{Tür auf}{\trans{foe_feature_action}}{Der Trupp bricht eine verschlossene Tür auf, neben der er steht. Eine gepanzerte Tür oder ein Tor braucht zwei Aktionen. Jede Tür zählt im Kostenrahmen als ein Punkt.}
+\foerule
+\foeaction{Ramme}{10}{Wucht 2. Bei mindestens einem Treffer ist das Ziel Am Boden.}
+\foeaction{Pistole}{8}{Durchschlag 1}
+\wbif{phasesix}{\par\faIcon{satellite-dish}\hspace{0.5em}}{}
 \end{foe}
 
 
@@ -1660,20 +1732,6 @@
 \wbif{phasesix}{\par\faIcon{cube}\hspace{0.5em}}{}
 \end{foe}
 
-\begin{foe}{Polizeihund}
-\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
-{\small\itshape Ein Schäferhund im Geschirr, der mit seinem Hundeführer Streife geht und auf Kommando Flüchtende stellt. Er verbellt, packt zu und lässt erst wieder los, wenn sein Hundeführer es ihm befiehlt.\par}
-\foetrait{\trans{motives_and_tactics_label}}{Stellt Flüchtende und hält sie fest, beißt nur auf Kommando oder wenn jemand seinen Hundeführer angreift, und lässt auf dessen Pfiff sofort los.}
-\foerule
-\foestats{7}{6}{2}{--}{3}{3}{2}
-\foerule
-\foefeature{Auf Kommando}{\trans{foe_feature_passive}}{Ruft der Hundeführer ihn zurück, so lässt der Hund sofort los und kehrt zu ihm zurück. Fällt der Hundeführer, so greift er jeden in der Nähe an.}
-\foerule
-\foeaction{Biss}{7}{Blutend 1}
-\foeaction{Stellen und Festhalten}{6}{Der Hund beißt sich an Arm oder Bein fest. Das Ziel ist Gepackt, bis es sich mit einer Aktion losreißt oder der Hund loslässt. Vergleichende Probe: Der Gegner würfelt Stärke gegen Kraft des Ziels.}
-\wbif{phasesix}{\par\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}}{}
-\end{foe}
-
 \begin{foe}{Qualle}
 \foebadges{\foebadge{Scherge}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 6}}
 {\small\itshape Die Qualle treibt mit der Strömung und wirkt harmlos. Unter ihrem durchscheinenden Körper hängen lange Tentakel, die schon bei der kleinsten Berührung nesseln und ein starkes Gift abgeben. Sie jagt nicht, aber wo sie treibt, ist jede Bewegung im Wasser ein Risiko. In Gruppen bilden Quallen fast unsichtbare Sperren, die man meist erst bemerkt, wenn man schon hineingeschwommen ist.\par}
@@ -1744,6 +1802,19 @@
 \foerule
 \foestats{5}{5}{2}{--}{1}{2}{2}
 \foerule
+\foeaction{Biss}{5}{}
+\wbif{phasesix}{\par\faIcon{cube}\hspace{0.5em}}{}
+\end{foe}
+
+\begin{foe}{Schaf}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Schafe sind wollige Nutztiere, knapp einen Meter hoch und weiß, grau, braun oder schwarz. Man hält sie für Wolle, Milch und Fleisch, und wo eins ist, sind meist viele. Ein einzelnes Schaf ist scheu und läuft davon. Eine Herde dagegen drängt und schiebt, und wer zwischen die Tiere gerät, kommt so schnell nicht wieder heraus. Treibt man ein Schaf in die Enge, so tritt und beißt es, und ein verängstigtes Mutterschaf ist kräftiger, als man denkt.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Flieht mit der Herde und wehrt sich nur, wenn man es in die Enge treibt.}
+\foerule
+\foestats{5}{4}{2}{--}{2}{1}{2}
+\foerule
+\foeaction{Blöken}{6}{Macht keine Treffer. Das Blöken der ganzen Herde verwirrt jeden, der darin steht. Gelingt der Wurf, so folgt für jeden inmitten der Herde eine vergleichende Probe: Der Gegner würfelt Geist gegen Willenskraft des Ziels. Wer verliert, verliert seine nächste Aktion.}
+\foeaction{Treten}{6}{}
 \foeaction{Biss}{5}{}
 \wbif{phasesix}{\par\faIcon{cube}\hspace{0.5em}}{}
 \end{foe}
@@ -1917,6 +1988,7 @@
 \foefeature{Rudeltaktik}{\trans{foe_feature_passive}}{Steht ein weiterer Verbündeter des Wolfs neben seinem Ziel, so wirft er einen Würfel mehr.}
 \foerule
 \foeaction{Biss}{7}{Blutend 1}
+\foeaction{Ruf nach dem Rudel}{4}{Der Wolf heult laut auf. Nach 1W3 Kampfrunden erscheinen weitere Wölfe entsprechend der Erfolge dieses Wurfs, falls welche in der Nähe sind.}
 \wbif{phasesix}{\par\faIcon{cube}\hspace{0.5em}}{}
 \end{foe}
 
@@ -1931,6 +2003,18 @@
 \foerule
 \foeaction{Umschlingen}{7}{Das Ziel ist umschlungen und Gepackt und nimmt zu Beginn jeder seiner Kampfrunden eine Wunde. Es kommt nur mit einer Probe auf Kraft frei, die mehr Erfolge hat als dieser Wurf.}
 \foeaction{Biss}{6}{Durchschlag 1}
+\wbif{phasesix}{\par\faIcon{cube}\hspace{0.5em}}{}
+\end{foe}
+
+\begin{foe}{Ziege}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Ziegen sind genügsame Nutztiere mit Hörnern und Kinnbart, die man für Milch, Fleisch und Fell hält. Sie klettern gut und fressen fast alles, deshalb kommen sie auch dort zurecht, wo für Schafe und Rinder zu wenig wächst. Eine Ziege ist friedlich, solange man sie in Ruhe lässt. Bedrängt man sie, so beißt und tritt sie.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Ist friedlich, bis man sie bedrängt, beißt und tritt dann und läuft davon, sobald sie kann.}
+\foerule
+\foestats{6}{4}{2}{--}{3}{2}{2}
+\foerule
+\foeaction{Biss}{8}{}
+\foeaction{Treten}{6}{}
 \wbif{phasesix}{\par\faIcon{cube}\hspace{0.5em}}{}
 \end{foe}
 

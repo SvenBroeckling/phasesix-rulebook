@@ -12,14 +12,14 @@
 
     With bandages a character can use the skill First Aid.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.30 kg \\
         \textbf{\trans{price_label}:} & 5 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 0 \\
         \textbf{\trans{usage_label}:} & First Aid\\
         \textbf{\trans{combat_usable_label}:} & \trans{yes_label}\\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -32,7 +32,7 @@
 
 Contains 5 applications.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 5.00 kg \\
         \textbf{\trans{price_label}:} & 100 \\
         \textbf{\trans{rarity_label}:} & Common \\
@@ -41,7 +41,7 @@ Contains 5 applications.
         \textbf{\trans{usage_label}:} & Medical science (First Aid)\\
         \textbf{\trans{dice_label}:} & 1d3\\
         \textbf{\trans{combat_usable_label}:} & \trans{yes_label}\\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -52,13 +52,13 @@ Contains 5 applications.
 
     When used, the adrenaline shot generates 1D6+2 boost.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.20 kg \\
         \textbf{\trans{price_label}:} & 200 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 0 \\
         \textbf{\trans{dice_label}:} & 1d6+2\\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -67,17 +67,81 @@ Contains 5 applications.
 
     \subsection*{Trauma Patch}
 
-    A large wound patch with glowing gel. It allows the use of First Aid and heals 1D3 additional wounds. The patch automatically reports the injury, place and time to Vorsorge AG.
+    A large wound patch with glowing gel. It allows the use of First Aid and heals 1D3 additional wounds. The patch automatically reports the injury, place and time to Vorsorge AG. A van from Vorsorge Akut then comes. Without a contract it arrives after 2D6 combat rounds and rescues on credit. It drives past the unrated.
 
-\textit{We're there for you. From four stars up. (Vorsorge AG)}
+\textit{Wir sind für Sie da. So is the bill. (Vorsorge AG)}
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.05 kg \\
         \textbf{\trans{price_label}:} & 80 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 0 \\
         \textbf{\trans{charges_label}:} & 1\\
-    \end{tabular}
+        \textbf{\trans{combat_usable_label}:} & \trans{yes_label}\\
+    \end{tabularx}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{satellite-dish}\hspace{0.5em}    }{}
+
+
+    \subsection*{Akut Live Contract Card}
+
+    The cheapest contract with Vorsorge Akut runs for one month and is available from two stars up. Pressing the light strip calls the van, which arrives after 2D6 combat rounds. The paramedics stabilise a dying patient and heal 1D3 wounds. The call-out runs in the WeKnow Feed, and every viewer knows where the patient is. The audience votes on the anaesthetic. On a 1 to 3 on 1D6 there is none, and the patient is Shocked 1 until the next rest.
+
+Each charge is one call-out, after that Akut only rescues on credit.
+
+\textit{Thanks for voting. The patient stays awake. (Akut Live)}
+
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
+        \textbf{\trans{price_label}:} & 15 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+        \textbf{\trans{charges_label}:} & 1\\
+        \textbf{\trans{combat_usable_label}:} & \trans{yes_label}\\
+    \end{tabularx}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{satellite-dish}\hspace{0.5em}    }{}
+
+
+    \subsection*{Akut Plus Contract Card}
+
+    One month of Vorsorge Akut without cameras, from three stars up. Pressing the light strip calls the van, which arrives after 1D6 combat rounds. The paramedics stabilise a dying patient and heal 2D6 wounds. Implanted organs remain the property of Vorsorge AG. If the fee is not paid, Akut collects them, and the patient takes as many wounds as the last call-out healed. They always keep at least one heart.
+
+Each charge is one call-out, after that Akut only rescues on credit.
+
+\textit{Your new kidney is in good hands with us. (Vorsorge Akut)}
+
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
+        \textbf{\trans{price_label}:} & 150 \\
+        \textbf{\trans{rarity_label}:} & Uncommon \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+        \textbf{\trans{charges_label}:} & 2\\
+        \textbf{\trans{combat_usable_label}:} & \trans{yes_label}\\
+    \end{tabularx}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{satellite-dish}\hspace{0.5em}    }{}
+
+
+    \subsection*{Akut Vorab Contract Card}
+
+    One month of Vorsorge Akut with prediction, from four stars up. An algorithm calculates where the holder is about to get hurt, and the van is there up to 40 minutes beforehand. If the holder is Dying, the paramedics reach them after 1D3 combat rounds, stabilise them and heal 2D6 wounds. Everyone can see the waiting van, including the guard of the building you are breaking into. In the Teutoburg Forest it is always in the wrong place, and the card has no effect there.
+
+Each charge is one call-out, after that Akut only rescues on credit.
+
+\textit{We're already downstairs. (Vorsorge Akut)}
+
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
+        \textbf{\trans{price_label}:} & 900 \\
+        \textbf{\trans{rarity_label}:} & Rare \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+        \textbf{\trans{charges_label}:} & 3\\
+        \textbf{\trans{combat_usable_label}:} & \trans{yes_label}\\
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -92,13 +156,13 @@ Contains 5 applications.
 
     An injector you press into your thigh through your trousers. It generates 1D3+1 boost. Until the next rest, a minimum roll +1 then applies to all tests, because the body notices everything it just didn't feel.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.05 kg \\
         \textbf{\trans{price_label}:} & 60 \\
         \textbf{\trans{rarity_label}:} & Uncommon \\
         \textbf{\trans{concealment_label}:} & 0 \\
         \textbf{\trans{charges_label}:} & 1\\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -111,13 +175,12 @@ Contains 5 applications.
 
 \textit{Schicht+. More you in your shift. (WeKnow)}
 
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.00 kg \\
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{price_label}:} & 25 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 0 \\
         \textbf{\trans{charges_label}:} & 1\\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -128,7 +191,7 @@ Contains 5 applications.
 
     Heals 1D3 wounds when used. Contains 3 doses.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.20 kg \\
         \textbf{\trans{price_label}:} & 100 \\
         \textbf{\trans{rarity_label}:} & Uncommon \\
@@ -136,7 +199,7 @@ Contains 5 applications.
         \textbf{\trans{charges_label}:} & 3\\
         \textbf{\trans{dice_label}:} & 1d3\\
         \textbf{\trans{combat_usable_label}:} & \trans{yes_label}\\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -147,12 +210,12 @@ Contains 5 applications.
 
     A small bottle of morphine solution.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.01 kg \\
         \textbf{\trans{price_label}:} & 20 \\
         \textbf{\trans{rarity_label}:} & Rare \\
         \textbf{\trans{concealment_label}:} & 1 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -168,7 +231,7 @@ Contains 5 applications.
     Can be thrown up to 30 metres.
 Removes all remaining actions of every participant in the fight within a radius of D6 metres. Participants who are hit get only half their actions (rounded down) at the start of their next combat round.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.40 kg \\
         \textbf{\trans{price_label}:} & 100 \\
         \textbf{\trans{rarity_label}:} & Common \\
@@ -176,7 +239,7 @@ Removes all remaining actions of every participant in the fight within a radius 
         \textbf{\trans{usage_label}:} & Throwing\\
         \textbf{\trans{dice_label}:} & 1d12\\
         \textbf{\trans{combat_usable_label}:} & \trans{yes_label}\\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -188,7 +251,7 @@ Removes all remaining actions of every participant in the fight within a radius 
     Can be thrown up to 30 metres.
 Causes 3 hits with 2 wounds each and piercing 1 on every participant in the fight within a radius of D6 metres.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.50 kg \\
         \textbf{\trans{price_label}:} & 120 \\
         \textbf{\trans{rarity_label}:} & Common \\
@@ -196,7 +259,7 @@ Causes 3 hits with 2 wounds each and piercing 1 on every participant in the figh
         \textbf{\trans{usage_label}:} & Throwing\\
         \textbf{\trans{dice_label}:} & 1d12\\
         \textbf{\trans{combat_usable_label}:} & \trans{yes_label}\\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -210,7 +273,7 @@ When the tear gas grenade is thrown, a gas cloud D6 metres in diameter forms at 
 
 The gas cloud lasts for 1D6+2 rounds.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.20 kg \\
         \textbf{\trans{price_label}:} & 200 \\
         \textbf{\trans{rarity_label}:} & Uncommon \\
@@ -218,7 +281,7 @@ The gas cloud lasts for 1D6+2 rounds.
         \textbf{\trans{usage_label}:} & Throwing\\
         \textbf{\trans{dice_label}:} & 1d12\\
         \textbf{\trans{combat_usable_label}:} & \trans{yes_label}\\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -232,7 +295,7 @@ When the toxic gas grenade is thrown, a gas cloud D6 metres in diameter forms at
 
 The gas cloud lasts for 1D6+2 rounds.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.20 kg \\
         \textbf{\trans{price_label}:} & 350 \\
         \textbf{\trans{rarity_label}:} & Uncommon \\
@@ -240,7 +303,7 @@ The gas cloud lasts for 1D6+2 rounds.
         \textbf{\trans{usage_label}:} & Throwing\\
         \textbf{\trans{dice_label}:} & 1d12\\
         \textbf{\trans{combat_usable_label}:} & \trans{yes_label}\\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -254,7 +317,7 @@ When the smoke grenade is thrown, a smoke cloud with a radius of 2D6 metres form
 
 The smoke cloud lasts for 1D6+2 rounds.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.20 kg \\
         \textbf{\trans{price_label}:} & 50 \\
         \textbf{\trans{rarity_label}:} & Common \\
@@ -262,7 +325,7 @@ The smoke cloud lasts for 1D6+2 rounds.
         \textbf{\trans{usage_label}:} & Throwing\\
         \textbf{\trans{dice_label}:} & 1d12\\
         \textbf{\trans{combat_usable_label}:} & \trans{yes_label}\\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -276,14 +339,14 @@ Causes one hit with one wound on every participant in the fight within a radius 
 
 The fire remains for 1D6+2 rounds.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 1.00 kg \\
         \textbf{\trans{price_label}:} & 20 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 1 \\
         \textbf{\trans{usage_label}:} & Throwing\\
         \textbf{\trans{combat_usable_label}:} & \trans{yes_label}\\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -296,14 +359,14 @@ The fire remains for 1D6+2 rounds.
 
 If the Throwing roll succeeds, the opponent is caught. To free themselves they need one action and a Deftness roll. As long as they are stuck in the net, they cannot move, and all their actions are difficult rolls.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 1.00 kg \\
         \textbf{\trans{price_label}:} & 30 \\
         \textbf{\trans{rarity_label}:} & Common \\
-        \textbf{\trans{concealment_label}:} & 0 \\
+        \textbf{\trans{concealment_label}:} & 2 \\
         \textbf{\trans{usage_label}:} & Throwing\\
         \textbf{\trans{combat_usable_label}:} & \trans{yes_label}\\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -316,12 +379,12 @@ If the Throwing roll succeeds, the opponent is caught. To free themselves they n
 
 \textit{Heldmetall. Protection that works.}
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.50 kg \\
         \textbf{\trans{price_label}:} & 300 \\
         \textbf{\trans{rarity_label}:} & Rare \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -330,18 +393,18 @@ If the Throwing roll succeeds, the opponent is caught. To free themselves they n
 
     \subsection*{Incendiary Grenade Lagerfeuer}
 
-    Can be thrown up to 30 metres. Deals one hit with one wound to every combatant within D6 metres and inflicts Burning 3 on everyone hit. Sets flammable things alight, the fire lasts 1D6+2 rounds.
+    Can be thrown up to 30 metres. Deals one hit with one wound to every combatant within 2D6 metres and inflicts Burning 3 on everyone hit. Sets flammable things alight, the fire lasts 1D6+2 rounds.
 
 Heldmetall supplies it to the Sternwacht. Officially, it is not for sale.
 
 \textit{Lagerfeuer. Warmth for the front. (Heldmetall)}
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.50 kg \\
         \textbf{\trans{price_label}:} & 150 \\
         \textbf{\trans{rarity_label}:} & Uncommon \\
         \textbf{\trans{concealment_label}:} & 1 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -355,12 +418,12 @@ Heldmetall supplies it to the Sternwacht. Officially, it is not for sale.
     \subsection*{Leatherbag}
 
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.80 kg \\
         \textbf{\trans{price_label}:} & 15 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 2 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -371,12 +434,12 @@ Heldmetall supplies it to the Sternwacht. Officially, it is not for sale.
 
     A bag of cloth for keeping or carrying things.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.50 kg \\
         \textbf{\trans{price_label}:} & 5 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -387,12 +450,12 @@ Heldmetall supplies it to the Sternwacht. Officially, it is not for sale.
 
     A purse just big enough to carry your fortune.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.20 kg \\
         \textbf{\trans{price_label}:} & 10 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -403,12 +466,12 @@ Heldmetall supplies it to the Sternwacht. Officially, it is not for sale.
 
     A linen sack, large enough to carry many items.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 1.00 kg \\
         \textbf{\trans{price_label}:} & 10 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 1 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -419,12 +482,12 @@ Heldmetall supplies it to the Sternwacht. Officially, it is not for sale.
 
     A woven basket for carrying all sorts of things.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 1.00 kg \\
         \textbf{\trans{price_label}:} & 10 \\
         \textbf{\trans{rarity_label}:} & Common \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+        \textbf{\trans{concealment_label}:} & 3 \\
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -435,12 +498,12 @@ Heldmetall supplies it to the Sternwacht. Officially, it is not for sale.
 
     A bucket that holds ten litres.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.70 kg \\
         \textbf{\trans{price_label}:} & 5 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -451,12 +514,12 @@ Heldmetall supplies it to the Sternwacht. Officially, it is not for sale.
 
     A glass bottle you can fill with almost anything.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.20 kg \\
         \textbf{\trans{price_label}:} & 5 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -466,12 +529,12 @@ Heldmetall supplies it to the Sternwacht. Officially, it is not for sale.
     \subsection*{Jade Casket}
 
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.50 kg \\
         \textbf{\trans{price_label}:} & 50 \\
         \textbf{\trans{rarity_label}:} & Uncommon \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -486,45 +549,59 @@ Heldmetall supplies it to the Sternwacht. Officially, it is not for sale.
 
     This lockpick is made for card readers and keypads. You press it against the lock and let it calculate. It gives one bonus die on Lock picking against electronic locks. Against an old lock with a key it is useless.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.30 kg \\
         \textbf{\trans{price_label}:} & 400 \\
         \textbf{\trans{rarity_label}:} & Uncommon \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
 \faIcon{satellite-dish}\hspace{0.5em}    }{}
 
 
-    \subsection*{Small Cauldron}
+    \subsection*{Ripcord}
 
-    A small iron cauldron.
+    A cable for the datajack with a breakaway link in the middle and a loop for the thumb. With it, jacking out costs no action. It gives one bonus die on the Willpower test against a Totmann's Dead Man's Switch.
 
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 1.00 kg \\
-        \textbf{\trans{price_label}:} & 5 \\
-        \textbf{\trans{rarity_label}:} & Common \\
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
+        \textbf{\trans{weight_label}:} & 0.10 kg \\
+        \textbf{\trans{price_label}:} & 200 \\
+        \textbf{\trans{rarity_label}:} & Uncommon \\
         \textbf{\trans{concealment_label}:} & 0 \\
-        \textbf{\trans{usage_label}:} & Cooking (Perception)\\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
-\faIcon{cube}\hspace{0.5em}    }{}
+\faIcon{satellite-dish}\hspace{0.5em}    }{}
+
+
+    \subsection*{Program Maulkorb}
+
+    A defence program that pushes a basket of light over the muzzle of the first ICE that bites. While it is loaded on a deck, its user does not gain Shocked from the first hit by an ICE in each scene. It takes one program slot.
+
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
+        \textbf{\trans{price_label}:} & 350 \\
+        \textbf{\trans{rarity_label}:} & Uncommon \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabularx}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{satellite-dish}\hspace{0.5em}    }{}
 
 
     \subsection*{Ziptie}
 
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.10 kg \\
         \textbf{\trans{price_label}:} & 1 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 0 \\
         \textbf{\trans{usage_label}:} & Deftness\\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -535,12 +612,12 @@ Heldmetall supplies it to the Sternwacht. Officially, it is not for sale.
 
     A handful of simple nails.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.05 kg \\
         \textbf{\trans{price_label}:} & 0 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -551,28 +628,77 @@ Heldmetall supplies it to the Sternwacht. Officially, it is not for sale.
 
     A small lighter with a flip-top lid, filled with petrol or gas. It lights candles, fuses, cigarettes and campfires and keeps burning in the wind as long as it isn't empty. In the dark its flame gives just enough light to make out a keyhole or a note.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.10 kg \\
         \textbf{\trans{price_label}:} & 1 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
 \faIcon{flag}\hspace{0.5em}\faIcon{plane}\hspace{0.5em}\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}    }{}
 
 
+    \subsection*{Small Pan}
+
+
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
+        \textbf{\trans{weight_label}:} & 1.00 kg \\
+        \textbf{\trans{price_label}:} & 5 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 2 \\
+        \textbf{\trans{usage_label}:} & Cooking (Perception)\\
+    \end{tabularx}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{cube}\hspace{0.5em}    }{}
+
+
+    \subsection*{Program Nebelkerze}
+
+    A cloaking program that wraps the hacker's trail in the Net in grey smoke. While it is loaded on a deck, the Trace of a Spürhund takes five rounds instead of three. It takes one program slot.
+
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
+        \textbf{\trans{price_label}:} & 300 \\
+        \textbf{\trans{rarity_label}:} & Uncommon \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabularx}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{satellite-dish}\hspace{0.5em}    }{}
+
+
+    \subsection*{Cyberdeck Dienstgerät}
+
+    The deck corporations issue to their plant security and network technicians, flat and grey, with an inventory sticker on the back. It gives two bonus dice on Hacking and has three program slots. A program only works while it is loaded on a deck.
+
+When switched on, the deck reports its location to the corporation it belongs to. That only ends once someone has cleaned it with a test on Hacking with minimum roll +1. A Dienstgerät can only be bought as stolen goods.
+
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
+        \textbf{\trans{weight_label}:} & 1.00 kg \\
+        \textbf{\trans{price_label}:} & 5000 \\
+        \textbf{\trans{rarity_label}:} & Rare \\
+        \textbf{\trans{concealment_label}:} & 2 \\
+    \end{tabularx}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{satellite-dish}\hspace{0.5em}    }{}
+
+
     \subsection*{Knife}
 
     A knife for butchering animals.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.60 kg \\
         \textbf{\trans{price_label}:} & 10 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 2 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -583,12 +709,12 @@ Heldmetall supplies it to the Sternwacht. Officially, it is not for sale.
 
     A roll of silver duct tape, 25 metres. It patches hoses and jackets, holds cables in place, seals windows and mouths and ties hands in a pinch.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.30 kg \\
         \textbf{\trans{price_label}:} & 5 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 1 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -599,12 +725,12 @@ Heldmetall supplies it to the Sternwacht. Officially, it is not for sale.
 
     A pipe for smoking tobacco or the like.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.10 kg \\
         \textbf{\trans{price_label}:} & 100 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -615,59 +741,77 @@ Heldmetall supplies it to the Sternwacht. Officially, it is not for sale.
 
     A sheet of paper. You can write on it, among other things.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.10 kg \\
         \textbf{\trans{price_label}:} & 1 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
 \faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{plane}\hspace{0.5em}\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}    }{}
 
 
+    \subsection*{One-Time Key}
+
+    A data stick from a fixer with prepared access to exactly one target, such as the security gate of a district or the cameras of a residential tower. The target is fixed when you buy it. Anyone who can hack, even with Computer Science only, plugs the stick into their device, and the test on Hacking against this target succeeds without a roll. After that the key is used up. It does not help against ICE.
+
+The access expires after 1D6 days, because the operator then changes its keys. The game master rolls in secret.
+
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
+        \textbf{\trans{price_label}:} & 300 \\
+        \textbf{\trans{rarity_label}:} & Uncommon \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+        \textbf{\trans{charges_label}:} & 1\\
+    \end{tabularx}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{satellite-dish}\hspace{0.5em}    }{}
+
+
+    \subsection*{Program Brecheisen}
+
+    An attack program, in augmented reality a crowbar of red light. While it is loaded on a deck, it gives one bonus die on attacks against ICE. It takes one program slot.
+
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
+        \textbf{\trans{price_label}:} & 400 \\
+        \textbf{\trans{rarity_label}:} & Uncommon \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabularx}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{satellite-dish}\hspace{0.5em}    }{}
+
+
     \subsection*{Goldener Schlüssel}
 
 
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 1.00 kg \\
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
+        \textbf{\trans{weight_label}:} & 0.10 kg \\
         \textbf{\trans{price_label}:} & 10 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
 \faIcon{cube}\hspace{0.5em}    }{}
 
 
-    \subsection*{Small Pan}
+    \subsection*{Tether Rope}
 
+    A rope for tying firm knots.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 1.00 kg \\
-        \textbf{\trans{price_label}:} & 5 \\
+        \textbf{\trans{price_label}:} & 20 \\
         \textbf{\trans{rarity_label}:} & Common \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-        \textbf{\trans{usage_label}:} & Cooking (Perception)\\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{cube}\hspace{0.5em}    }{}
-
-
-    \subsection*{Pulley}
-
-    A simple block and tackle that lifts up to 100 kg with a rope.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 2.00 kg \\
-        \textbf{\trans{price_label}:} & 40 \\
-        \textbf{\trans{rarity_label}:} & Common \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+        \textbf{\trans{concealment_label}:} & 1 \\
+        \textbf{\trans{usage_label}:} & Deftness\\
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -682,47 +826,64 @@ Firing takes an action and a roll on Shooting. If the hook holds, the winch pull
 
 \textit{On top, on time. Even without a ladder. (Pünktlich AG, Track Services)}
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 2.50 kg \\
         \textbf{\trans{price_label}:} & 600 \\
         \textbf{\trans{rarity_label}:} & Uncommon \\
         \textbf{\trans{concealment_label}:} & 2 \\
         \textbf{\trans{charges_label}:} & 3\\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
 \faIcon{satellite-dish}\hspace{0.5em}    }{}
 
 
-    \subsection*{Cyberdeck Kellerkind}
+    \subsection*{Cyberdeck Meisterstück}
 
-    A home-built deck of keyboard, circuit boards and duct tape, with a cable for a datajack. It gives one bonus die on Hacking. Anyone who wants to fight ICE needs a deck or a datajack.
+    A deck from a workshop where someone knows their trade, with a milled case, clean solder joints and keys that do not stick. It gives two bonus dice on Hacking and has two program slots. A program only works while it is loaded on a deck.
 
-Every Kellerkind is one of a kind, and each one crashes in its own way.
+It is built to order. The wait is a few weeks, and the builder wants to know beforehand who they are working for.
 
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 2.00 kg \\
-        \textbf{\trans{price_label}:} & 1200 \\
-        \textbf{\trans{rarity_label}:} & Uncommon \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
+        \textbf{\trans{weight_label}:} & 1.50 kg \\
+        \textbf{\trans{price_label}:} & 4000 \\
+        \textbf{\trans{rarity_label}:} & Rare \\
+        \textbf{\trans{concealment_label}:} & 2 \\
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
 \faIcon{satellite-dish}\hspace{0.5em}    }{}
+
+
+    \subsection*{Small Cauldron}
+
+    A small iron cauldron.
+
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
+        \textbf{\trans{weight_label}:} & 1.00 kg \\
+        \textbf{\trans{price_label}:} & 5 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 2 \\
+        \textbf{\trans{usage_label}:} & Cooking (Perception)\\
+    \end{tabularx}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{cube}\hspace{0.5em}    }{}
 
 
     \subsection*{Leather-Bound Notebook (30 Pages, A6)}
 
     A small notebook with a protective cover made of soft leather.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.20 kg \\
         \textbf{\trans{price_label}:} & 0 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -733,94 +894,13 @@ Every Kellerkind is one of a kind, and each one crashes in its own way.
 
     A character with the knowledge lock picking makes an easy roll with a lockpick instead of a normal one.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.20 kg \\
         \textbf{\trans{price_label}:} & 30 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 0 \\
         \textbf{\trans{usage_label}:} & Lock picking (Mechanics), Deftness\\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{cube}\hspace{0.5em}    }{}
-
-
-    \subsection*{Crowbar}
-
-    A bar of forged steel, flat like a chisel at one end and bent into a claw at the other. It pries open doors, windows, crates and grates and pulls nails. With the crowbar, breaking something open is an easy roll instead of a normal one, but it is never quiet. A theoretical physicist is said to have cleared an entire research facility with one.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 1.00 kg \\
-        \textbf{\trans{price_label}:} & 29 \\
-        \textbf{\trans{rarity_label}:} & Common \\
-        \textbf{\trans{concealment_label}:} & 1 \\
-        \textbf{\trans{usage_label}:} & Strength\\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{cube}\hspace{0.5em}    }{}
-
-
-    \subsection*{Tether Rope}
-
-    A rope for tying firm knots.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 1.00 kg \\
-        \textbf{\trans{price_label}:} & 20 \\
-        \textbf{\trans{rarity_label}:} & Common \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-        \textbf{\trans{usage_label}:} & Deftness\\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{cube}\hspace{0.5em}    }{}
-
-
-    \subsection*{Shovel}
-
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 1.00 kg \\
-        \textbf{\trans{price_label}:} & 30 \\
-        \textbf{\trans{rarity_label}:} & Common \\
-        \textbf{\trans{concealment_label}:} & 3 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{cube}\hspace{0.5em}    }{}
-
-
-    \subsection*{Compass (Drawing Tool)}
-
-    A pair of compasses for navigation and geometry.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.20 kg \\
-        \textbf{\trans{price_label}:} & 30 \\
-        \textbf{\trans{rarity_label}:} & Common \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{cube}\hspace{0.5em}    }{}
-
-
-    \subsection*{Improvised Picklock}
-
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.01 kg \\
-        \textbf{\trans{price_label}:} & 0 \\
-        \textbf{\trans{rarity_label}:} & Common \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-        \textbf{\trans{usage_label}:} & Lock picking (Mechanics)\\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -831,27 +911,125 @@ Every Kellerkind is one of a kind, and each one crashes in its own way.
 
     Immerda's maintenance kit for androids of the Hausgeist series and for smart homes. It gives two bonus dice on Hacking against Immerda devices. Officially Immerda only sells the case to certified technicians, and every case reports to the manufacturer once a day.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 4.00 kg \\
         \textbf{\trans{price_label}:} & 2500 \\
         \textbf{\trans{rarity_label}:} & Rare \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+        \textbf{\trans{concealment_label}:} & 3 \\
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
 \faIcon{satellite-dish}\hspace{0.5em}    }{}
 
 
+    \subsection*{Crowbar}
+
+    A bar of forged steel, flat like a chisel at one end and bent into a claw at the other. It pries open doors, windows, crates and grates and pulls nails. With the crowbar, breaking something open is an easy roll instead of a normal one, but it is never quiet. A theoretical physicist is said to have cleared an entire research facility with one.
+
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
+        \textbf{\trans{weight_label}:} & 1.00 kg \\
+        \textbf{\trans{price_label}:} & 29 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 1 \\
+        \textbf{\trans{usage_label}:} & Strength\\
+    \end{tabularx}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{cube}\hspace{0.5em}    }{}
+
+
+    \subsection*{Shovel}
+
+
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
+        \textbf{\trans{weight_label}:} & 1.00 kg \\
+        \textbf{\trans{price_label}:} & 30 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 3 \\
+    \end{tabularx}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{cube}\hspace{0.5em}    }{}
+
+
+    \subsection*{Pulley}
+
+    A simple block and tackle that lifts up to 100 kg with a rope.
+
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
+        \textbf{\trans{weight_label}:} & 2.00 kg \\
+        \textbf{\trans{price_label}:} & 40 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 3 \\
+    \end{tabularx}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{cube}\hspace{0.5em}    }{}
+
+
+    \subsection*{Compass (Drawing Tool)}
+
+    A pair of compasses for navigation and geometry.
+
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
+        \textbf{\trans{weight_label}:} & 0.20 kg \\
+        \textbf{\trans{price_label}:} & 30 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabularx}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{cube}\hspace{0.5em}    }{}
+
+
+    \subsection*{Cyberdeck Kellerkind}
+
+    A home-built deck of keyboard, circuit boards and duct tape, with a cable for a datajack. It gives one bonus die on Hacking and has one program slot. A program only works while it is loaded on a deck. Anyone who wants to fight ICE needs a deck or a datajack.
+
+Every Kellerkind is one of a kind, and each one crashes in its own way.
+
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
+        \textbf{\trans{weight_label}:} & 2.00 kg \\
+        \textbf{\trans{price_label}:} & 1200 \\
+        \textbf{\trans{rarity_label}:} & Uncommon \\
+        \textbf{\trans{concealment_label}:} & 3 \\
+    \end{tabularx}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{satellite-dish}\hspace{0.5em}    }{}
+
+
+    \subsection*{Improvised Picklock}
+
+
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
+        \textbf{\trans{weight_label}:} & 0.01 kg \\
+        \textbf{\trans{price_label}:} & 0 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+        \textbf{\trans{usage_label}:} & Lock picking (Mechanics)\\
+    \end{tabularx}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{cube}\hspace{0.5em}    }{}
+
+
     \subsection*{Hammer}
 
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 2.00 kg \\
         \textbf{\trans{price_label}:} & 30 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 1 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -862,12 +1040,12 @@ Every Kellerkind is one of a kind, and each one crashes in its own way.
 
     A brush for painting on canvas.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.10 kg \\
         \textbf{\trans{price_label}:} & 5 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -881,12 +1059,12 @@ Every Kellerkind is one of a kind, and each one crashes in its own way.
     \subsection*{Flashlight}
 
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.80 kg \\
         \textbf{\trans{price_label}:} & 40 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 1 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -897,12 +1075,12 @@ Every Kellerkind is one of a kind, and each one crashes in its own way.
 
     A flare that burns very brightly and bathes the surroundings in reddish light.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.20 kg \\
         \textbf{\trans{price_label}:} & 15 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -913,12 +1091,12 @@ Every Kellerkind is one of a kind, and each one crashes in its own way.
 
     A candle. Burns for about 8 hours.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.20 kg \\
         \textbf{\trans{price_label}:} & 5 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -929,13 +1107,13 @@ Every Kellerkind is one of a kind, and each one crashes in its own way.
 
     A light stick that glows green for six hours after you bend it. It needs no battery and no network, so it works in a dead zone too.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.05 kg \\
         \textbf{\trans{price_label}:} & 3 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 0 \\
         \textbf{\trans{charges_label}:} & 1\\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -949,12 +1127,12 @@ Every Kellerkind is one of a kind, and each one crashes in its own way.
     \subsection*{Camera}
 
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.80 kg \\
         \textbf{\trans{price_label}:} & 100 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 1 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -964,12 +1142,12 @@ Every Kellerkind is one of a kind, and each one crashes in its own way.
     \subsection*{Digital Camera}
 
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.80 kg \\
         \textbf{\trans{price_label}:} & 400 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 2 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -979,12 +1157,12 @@ Every Kellerkind is one of a kind, and each one crashes in its own way.
     \subsection*{Handcuffs}
 
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.50 kg \\
         \textbf{\trans{price_label}:} & 80 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -995,13 +1173,13 @@ Every Kellerkind is one of a kind, and each one crashes in its own way.
 
     A small listening device, hidden in a room or on a person.
 
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.00 kg \\
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
+        \textbf{\trans{weight_label}:} & 0.01 kg \\
         \textbf{\trans{price_label}:} & 150 \\
         \textbf{\trans{rarity_label}:} & Uncommon \\
         \textbf{\trans{concealment_label}:} & 1 \\
         \textbf{\trans{usage_label}:} & Stealth\\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1012,14 +1190,14 @@ Every Kellerkind is one of a kind, and each one crashes in its own way.
 
     The speaker of Immerda's home assistant, for households that can't afford a full smart home yet. Hilde Mini remembers everything she hears and orders whatever is missing through Vorrat. With a Hacking test she tells you what she has heard, and runners like to leave one where they want to listen.
 
-\textit{Hilde thinks of everything. Even of you. (Immerda)}
+\textit{Hilde denkt an alles. Auch an Sie. (Immerda)}
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.40 kg \\
         \textbf{\trans{price_label}:} & 120 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1030,13 +1208,13 @@ Every Kellerkind is one of a kind, and each one crashes in its own way.
 
     A black box with three antennas. Switched on, it shuts down every drone, AR view and radio within about 20 metres for one scene, your own included. Drones in the air land wherever they are. Each charge is one use, then the battery needs a socket.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 1.50 kg \\
         \textbf{\trans{price_label}:} & 600 \\
         \textbf{\trans{rarity_label}:} & Rare \\
-        \textbf{\trans{concealment_label}:} & 0 \\
+        \textbf{\trans{concealment_label}:} & 3 \\
         \textbf{\trans{charges_label}:} & 3\\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1047,12 +1225,12 @@ Every Kellerkind is one of a kind, and each one crashes in its own way.
 
     A MÜV meter that shows the ley line warning in green, yellow and red. It tells you where magic is strong before you feel it on your own body. Insurers require one for flats near ley lines, street shamans use it to find good places.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.30 kg \\
         \textbf{\trans{price_label}:} & 250 \\
         \textbf{\trans{rarity_label}:} & Uncommon \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1066,12 +1244,12 @@ Every Kellerkind is one of a kind, and each one crashes in its own way.
     \subsection*{Smartphone}
 
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.20 kg \\
         \textbf{\trans{price_label}:} & 500 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1081,12 +1259,12 @@ Every Kellerkind is one of a kind, and each one crashes in its own way.
     \subsection*{Signal whistle}
 
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.03 kg \\
         \textbf{\trans{price_label}:} & 17 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1096,12 +1274,12 @@ Every Kellerkind is one of a kind, and each one crashes in its own way.
     \subsection*{Intercoms}
 
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.10 kg \\
         \textbf{\trans{price_label}:} & 250 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1114,12 +1292,12 @@ Every Kellerkind is one of a kind, and each one crashes in its own way.
 
 \textit{Klarsicht. Finally see what counts. (WeKnow)}
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.05 kg \\
         \textbf{\trans{price_label}:} & 300 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1132,12 +1310,11 @@ Every Kellerkind is one of a kind, and each one crashes in its own way.
 
 \textit{Nahsicht. Closer to life. (WeKnow)}
 
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.00 kg \\
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{price_label}:} & 900 \\
         \textbf{\trans{rarity_label}:} & Uncommon \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1150,12 +1327,11 @@ Every Kellerkind is one of a kind, and each one crashes in its own way.
 
 Ad blockers are illegal. If the Ordnungsdienst checks the glasses, the chip is found.
 
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.00 kg \\
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{price_label}:} & 150 \\
         \textbf{\trans{rarity_label}:} & Uncommon \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1166,13 +1342,28 @@ Ad blockers are illegal. If the Ordnungsdienst checks the glasses, the chip is f
 
     A cheap phone with no account in the Nachbarschaft and no rating. It makes calls and sends messages, nothing more. One charge lasts a day, then it goes down the drain. Anyone caught with one has to explain what they have to hide.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.10 kg \\
         \textbf{\trans{price_label}:} & 40 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 0 \\
         \textbf{\trans{charges_label}:} & 10\\
-    \end{tabular}
+    \end{tabularx}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{satellite-dish}\hspace{0.5em}    }{}
+
+
+    \subsection*{Guest Access Hilde Zuhause}
+
+    A screenshot from the Hilde Zuhause app of one particular house, showing the guest access the family set up for the cleaner or the mother-in-law. It gives one bonus die on all Hacking tests in this smart home until someone in the house changes the password. Fixers buy such pictures from tradesmen and babysitters.
+
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
+        \textbf{\trans{price_label}:} & 200 \\
+        \textbf{\trans{rarity_label}:} & Uncommon \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1186,12 +1377,12 @@ Ad blockers are illegal. If the Ordnungsdienst checks the glasses, the chip is f
     \subsection*{Pop-up tent}
 
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 3.00 kg \\
         \textbf{\trans{price_label}:} & 100 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 5 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1201,12 +1392,12 @@ Ad blockers are illegal. If the Ordnungsdienst checks the glasses, the chip is f
     \subsection*{Backpack}
 
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 1.20 kg \\
         \textbf{\trans{price_label}:} & 100 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 2 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1216,12 +1407,12 @@ Ad blockers are illegal. If the Ordnungsdienst checks the glasses, the chip is f
     \subsection*{Bedroll}
 
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 1.00 kg \\
         \textbf{\trans{price_label}:} & 50 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 2 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1231,12 +1422,12 @@ Ad blockers are illegal. If the Ordnungsdienst checks the glasses, the chip is f
     \subsection*{Blanket}
 
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 1.00 kg \\
         \textbf{\trans{price_label}:} & 50 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 1 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1247,14 +1438,14 @@ Ad blockers are illegal. If the Ordnungsdienst checks the glasses, the chip is f
 
     You throw a grappling hook where you want it to catch, ideally with a rope tied to it.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 2.00 kg \\
         \textbf{\trans{price_label}:} & 90 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 1 \\
         \textbf{\trans{usage_label}:} & Throwing\\
         \textbf{\trans{combat_usable_label}:} & \trans{yes_label}\\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1264,12 +1455,12 @@ Ad blockers are illegal. If the Ordnungsdienst checks the glasses, the chip is f
     \subsection*{Rope (3m)}
 
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 3.00 kg \\
         \textbf{\trans{price_label}:} & 30 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 2 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1280,12 +1471,12 @@ Ad blockers are illegal. If the Ordnungsdienst checks the glasses, the chip is f
 
     A compass whose needle points north.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.10 kg \\
         \textbf{\trans{price_label}:} & 20 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1296,12 +1487,12 @@ Ad blockers are illegal. If the Ordnungsdienst checks the glasses, the chip is f
 
     Driven into the rock, a piton holds a rope. You drive it in with a hammer.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 1.00 kg \\
         \textbf{\trans{price_label}:} & 5 \\
         \textbf{\trans{rarity_label}:} & Common \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+        \textbf{\trans{concealment_label}:} & 1 \\
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1312,12 +1503,12 @@ Ad blockers are illegal. If the Ordnungsdienst checks the glasses, the chip is f
 
     Simple fishing gear.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.20 kg \\
         \textbf{\trans{price_label}:} & 10 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1328,12 +1519,12 @@ Ad blockers are illegal. If the Ordnungsdienst checks the glasses, the chip is f
 
     A magnifying glass that can be used to light a fire, among other things.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.20 kg \\
         \textbf{\trans{price_label}:} & 50 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1344,12 +1535,12 @@ Ad blockers are illegal. If the Ordnungsdienst checks the glasses, the chip is f
 
     Small pouches within easy reach on the belt. About four fit on one belt.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.30 kg \\
         \textbf{\trans{price_label}:} & 30 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1360,12 +1551,12 @@ Ad blockers are illegal. If the Ordnungsdienst checks the glasses, the chip is f
 
     A rope with a noose for catching animals.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 2.00 kg \\
         \textbf{\trans{price_label}:} & 20 \\
         \textbf{\trans{rarity_label}:} & Common \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+        \textbf{\trans{concealment_label}:} & 2 \\
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1376,12 +1567,12 @@ Ad blockers are illegal. If the Ordnungsdienst checks the glasses, the chip is f
 
     A net for catching fish.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 1.00 kg \\
         \textbf{\trans{price_label}:} & 10 \\
         \textbf{\trans{rarity_label}:} & Common \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+        \textbf{\trans{concealment_label}:} & 2 \\
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1392,12 +1583,12 @@ Ad blockers are illegal. If the Ordnungsdienst checks the glasses, the chip is f
 
     Rolled up, the rope ladder is easy to stow. Unrolled, it reaches 8 metres.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 2.00 kg \\
         \textbf{\trans{price_label}:} & 40 \\
         \textbf{\trans{rarity_label}:} & Common \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+        \textbf{\trans{concealment_label}:} & 3 \\
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1408,12 +1599,12 @@ Ad blockers are illegal. If the Ordnungsdienst checks the glasses, the chip is f
 
     A large tent for four to five people, somewhat tedious to put up.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 5.00 kg \\
         \textbf{\trans{price_label}:} & 70 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 1 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1424,12 +1615,12 @@ Ad blockers are illegal. If the Ordnungsdienst checks the glasses, the chip is f
 
     Snowshoes let you move over snow comfortably and quickly.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 1.00 kg \\
         \textbf{\trans{price_label}:} & 20 \\
         \textbf{\trans{rarity_label}:} & Common \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+        \textbf{\trans{concealment_label}:} & 3 \\
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1440,12 +1631,12 @@ Ad blockers are illegal. If the Ordnungsdienst checks the glasses, the chip is f
 
     A pair of skis for moving quickly over snow.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 3.00 kg \\
         \textbf{\trans{price_label}:} & 70 \\
         \textbf{\trans{rarity_label}:} & Common \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+        \textbf{\trans{concealment_label}:} & 8 \\
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1456,12 +1647,12 @@ Ad blockers are illegal. If the Ordnungsdienst checks the glasses, the chip is f
 
     Strung up, the hammock makes a comfortable place to sleep.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 2.00 kg \\
         \textbf{\trans{price_label}:} & 20 \\
         \textbf{\trans{rarity_label}:} & Common \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+        \textbf{\trans{concealment_label}:} & 2 \\
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1476,13 +1667,13 @@ Ad blockers are illegal. If the Ordnungsdienst checks the glasses, the chip is f
     \subsection*{Italian liqueur  30\% 0,7L}
 
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 1.00 kg \\
         \textbf{\trans{price_label}:} & 16 \\
         \textbf{\trans{rarity_label}:} & Uncommon \\
-        \textbf{\trans{concealment_label}:} & 0 \\
+        \textbf{\trans{concealment_label}:} & 1 \\
         \textbf{\trans{combat_usable_label}:} & \trans{yes_label}\\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1493,13 +1684,13 @@ Ad blockers are illegal. If the Ordnungsdienst checks the glasses, the chip is f
 
     Fine-cut pipe tobacco, spicy and full-bodied.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.05 kg \\
         \textbf{\trans{price_label}:} & 15 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 0 \\
         \textbf{\trans{charges_label}:} & 20\\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1510,13 +1701,13 @@ Ad blockers are illegal. If the Ordnungsdienst checks the glasses, the chip is f
 
     A bottle of fine wine.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 1.00 kg \\
         \textbf{\trans{price_label}:} & 80 \\
         \textbf{\trans{rarity_label}:} & Common \\
-        \textbf{\trans{concealment_label}:} & 0 \\
+        \textbf{\trans{concealment_label}:} & 1 \\
         \textbf{\trans{charges_label}:} & 3\\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1527,12 +1718,12 @@ Ad blockers are illegal. If the Ordnungsdienst checks the glasses, the chip is f
 
     Cold, cool, delicious! A fresh beer, lad, delicious. It must be cold, lad!
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 1.00 kg \\
         \textbf{\trans{price_label}:} & 1 \\
         \textbf{\trans{rarity_label}:} & Common \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+        \textbf{\trans{concealment_label}:} & 1 \\
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1543,13 +1734,13 @@ Ad blockers are illegal. If the Ordnungsdienst checks the glasses, the chip is f
 
     Dried meat, nutritious and long-lasting
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.50 kg \\
         \textbf{\trans{price_label}:} & 1 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 0 \\
         \textbf{\trans{charges_label}:} & 3\\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1560,12 +1751,12 @@ Ad blockers are illegal. If the Ordnungsdienst checks the glasses, the chip is f
 
     A stew of whatever the cook could find. It is a bit awkward to carry, but it fills you up.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.30 kg \\
         \textbf{\trans{price_label}:} & 5 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1576,14 +1767,14 @@ Ad blockers are illegal. If the Ordnungsdienst checks the glasses, the chip is f
 
     A cup of vanilla pudding by Prof. Dr. Süßmann, filling, long-lasting and available everywhere. On the street it counts as currency: a cup is a tip, a pallet is a bribe. It comes in vanilla and vanilla.
 
-\textit{Happiness by the spoonful. Now also as a ration. (Prof. Dr. Süßmann)}
+\textit{Glück zum Löffeln. Now also as a ration. (Prof. Dr. Süßmann)}
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.20 kg \\
         \textbf{\trans{price_label}:} & 2 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1594,12 +1785,12 @@ Ad blockers are illegal. If the Ordnungsdienst checks the glasses, the chip is f
 
     An army day ration in grey-blue foil: a bar, a self-heating pouch of stew, coffee and pills whose purpose nobody explains. Officially the rations only exist at the front, yet every kiosk in Paderborn sells them.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.60 kg \\
         \textbf{\trans{price_label}:} & 6 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1612,12 +1803,12 @@ Ad blockers are illegal. If the Ordnungsdienst checks the glasses, the chip is f
 
 \textit{Morgenrot. For everyone who rises early. (Heldmetall)}
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.40 kg \\
         \textbf{\trans{price_label}:} & 4 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1628,12 +1819,12 @@ Ad blockers are illegal. If the Ordnungsdienst checks the glasses, the chip is f
 
     A bottle of dark rum distilled from sugar cane. At sea it is served as grog, mixed with water and lime juice. Ashore people drink it as it is.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 1.00 kg \\
         \textbf{\trans{price_label}:} & 5 \\
         \textbf{\trans{rarity_label}:} & Common \\
-        \textbf{\trans{concealment_label}:} & 2 \\
-    \end{tabular}
+        \textbf{\trans{concealment_label}:} & 1 \\
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1644,12 +1835,12 @@ Ad blockers are illegal. If the Ordnungsdienst checks the glasses, the chip is f
 
     A net with a dozen limes. On long voyages their juice protects against scurvy, the disease that makes gums bleed and old wounds open again.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 1.00 kg \\
         \textbf{\trans{price_label}:} & 2 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 2 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1662,12 +1853,12 @@ Ad blockers are illegal. If the Ordnungsdienst checks the glasses, the chip is f
 
 \textit{Sattmacher. For master and dog. (Prof. Dr. Süßmann)}
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.30 kg \\
         \textbf{\trans{price_label}:} & 2 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1682,13 +1873,13 @@ Ad blockers are illegal. If the Ordnungsdienst checks the glasses, the chip is f
 
     A canoe takes you across rivers and lakes, but not out onto the open sea.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 20.00 kg \\
         \textbf{\trans{price_label}:} & 60 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 8 \\
         \textbf{\trans{usage_label}:} & Vehicles (Driving)\\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1699,13 +1890,13 @@ Ad blockers are illegal. If the Ordnungsdienst checks the glasses, the chip is f
 
     A rowing boat complete with oars.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 100.00 kg \\
         \textbf{\trans{price_label}:} & 120 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 8 \\
         \textbf{\trans{usage_label}:} & Vehicles (Driving)\\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1720,12 +1911,12 @@ Ad blockers are illegal. If the Ordnungsdienst checks the glasses, the chip is f
 
     High-quality animal feed. One portion lasts about a week.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 1.00 kg \\
         \textbf{\trans{price_label}:} & 1 \\
         \textbf{\trans{rarity_label}:} & Common \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+        \textbf{\trans{concealment_label}:} & 1 \\
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1735,12 +1926,12 @@ Ad blockers are illegal. If the Ordnungsdienst checks the glasses, the chip is f
     \subsection*{Bridle}
 
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 1.00 kg \\
         \textbf{\trans{price_label}:} & 70 \\
         \textbf{\trans{rarity_label}:} & Common \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+        \textbf{\trans{concealment_label}:} & 2 \\
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1750,12 +1941,12 @@ Ad blockers are illegal. If the Ordnungsdienst checks the glasses, the chip is f
     \subsection*{Muzzle}
 
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 1.00 kg \\
         \textbf{\trans{price_label}:} & 20 \\
         \textbf{\trans{rarity_label}:} & Common \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+        \textbf{\trans{concealment_label}:} & 1 \\
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1766,12 +1957,12 @@ Ad blockers are illegal. If the Ordnungsdienst checks the glasses, the chip is f
 
     Collar and leash for a dog. Or for your partner in life.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 1.00 kg \\
         \textbf{\trans{price_label}:} & 30 \\
         \textbf{\trans{rarity_label}:} & Common \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+        \textbf{\trans{concealment_label}:} & 1 \\
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1781,12 +1972,12 @@ Ad blockers are illegal. If the Ordnungsdienst checks the glasses, the chip is f
     \subsection*{Bird cage}
 
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 1.00 kg \\
         \textbf{\trans{price_label}:} & 30 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 5 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1797,36 +1988,17 @@ Ad blockers are illegal. If the Ordnungsdienst checks the glasses, the chip is f
 
 
 
-    \subsection*{Pünktlich AG Monthly Pass}
-
-    Free travel on all maglev trains and buses in OWL for one month, as long as they run. Because the card reports every trip to WeKnow, some people would rather ride without a ticket.
-
-\textit{Pünktlich AG. We get there.}
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.00 kg \\
-        \textbf{\trans{price_label}:} & 90 \\
-        \textbf{\trans{rarity_label}:} & Common \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{satellite-dish}\hspace{0.5em}    }{}
-
-
     \subsection*{Union War Bond}
 
     A Heldmetall certificate worth 100 euros, earning three percent interest as a loyalty discount and payable after victory. Many families in OWL have one framed in the living room, next to the picture of their recruit. Its owners count as loyal, and the Civic Score rewards them.
 
 \textit{Your money fights too. (Heldmetall)}
 
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.00 kg \\
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{price_label}:} & 100 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1837,12 +2009,12 @@ Ad blockers are illegal. If the Ordnungsdienst checks the glasses, the chip is f
 
     Glasses, hopefully matched to your prescription.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.40 kg \\
         \textbf{\trans{price_label}:} & 80 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1853,12 +2025,12 @@ Ad blockers are illegal. If the Ordnungsdienst checks the glasses, the chip is f
 
     This enchanted quiver recognises which spell its wearer is casting and turns ordinary arrows or other missiles into elemental missiles that match that spell. The arrows change the moment the wearer draws them.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.50 kg \\
         \textbf{\trans{price_label}:} & 1000 \\
         \textbf{\trans{rarity_label}:} & Rare \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1868,28 +2040,45 @@ Ad blockers are illegal. If the Ordnungsdienst checks the glasses, the chip is f
     \subsection*{Chewing Gum}
 
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.01 kg \\
         \textbf{\trans{price_label}:} & 1 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
 \faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}    }{}
 
 
+    \subsection*{Pünktlich AG Monthly Pass}
+
+    Free travel on all maglev trains and buses in OWL for one month, as long as they run. Because the card reports every trip to WeKnow, some people would rather ride without a ticket.
+
+\textit{Pünktlich AG. Wir kommen an.}
+
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
+        \textbf{\trans{price_label}:} & 90 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabularx}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{satellite-dish}\hspace{0.5em}    }{}
+
+
     \subsection*{Fairy Tale Book}
 
     A book of fairy tales.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 1.00 kg \\
         \textbf{\trans{price_label}:} & 10 \\
         \textbf{\trans{rarity_label}:} & Common \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+        \textbf{\trans{concealment_label}:} & 1 \\
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1900,30 +2089,12 @@ Ad blockers are illegal. If the Ordnungsdienst checks the glasses, the chip is f
 
     A mask of mirror foil and patterns that defeats face recognition. Cameras and AR show only an error symbol above the wearer instead of stars. People, on the other hand, notice the wearer at once, and anyone without stars is suspicious.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.10 kg \\
         \textbf{\trans{price_label}:} & 150 \\
         \textbf{\trans{rarity_label}:} & Uncommon \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{satellite-dish}\hspace{0.5em}    }{}
-
-
-    \subsection*{Magic Licence Class H}
-
-    The MÜV's permit for household magic, with registration, photo and seal. Holders may cast in public as long as the spell fits the class, and must sit the test once a year. Casting without a licence is a criminal offence.
-
-\textit{Magic? Safely. With a licence. (MÜV)}
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.00 kg \\
-        \textbf{\trans{price_label}:} & 400 \\
-        \textbf{\trans{rarity_label}:} & Uncommon \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1934,12 +2105,12 @@ Ad blockers are illegal. If the Ordnungsdienst checks the glasses, the chip is f
 
     A silver ring.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.10 kg \\
         \textbf{\trans{price_label}:} & 10 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1950,12 +2121,12 @@ Ad blockers are illegal. If the Ordnungsdienst checks the glasses, the chip is f
 
     Once a day the stone gives 3D6, which can be used as bonus dice for the rest or to restore arcana.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.20 kg \\
         \textbf{\trans{price_label}:} & 500 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1966,28 +2137,45 @@ Ad blockers are illegal. If the Ordnungsdienst checks the glasses, the chip is f
 
     A simple cloth doll.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.30 kg \\
         \textbf{\trans{price_label}:} & 10 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
 \faIcon{cube}\hspace{0.5em}    }{}
 
 
+    \subsection*{Magic Licence Class H}
+
+    The MÜV's permit for household magic, with registration, photo and seal. Holders may cast in public as long as the spell fits the class, and must sit the test once a year. Casting without a licence is a criminal offence.
+
+\textit{Zaubern? Aber sicher. Mit Magieschein. (MÜV)}
+
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
+        \textbf{\trans{price_label}:} & 400 \\
+        \textbf{\trans{rarity_label}:} & Uncommon \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+    \end{tabularx}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{satellite-dish}\hspace{0.5em}    }{}
+
+
     \subsection*{Beauty Set}
 
     Lipstick, kohl and powder.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.26 kg \\
         \textbf{\trans{price_label}:} & 19 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -1998,12 +2186,11 @@ Ad blockers are illegal. If the Ordnungsdienst checks the glasses, the chip is f
 
     A second identity with three stars, cleanly registered on the card and in the Nachbarschaft. It does not stand out on an Ordnungsdienst patrol, but it does not survive a check by WeKnow. The longer you use it, the more traces the new person collects as well.
 
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.00 kg \\
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{price_label}:} & 1500 \\
         \textbf{\trans{rarity_label}:} & Rare \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -2014,12 +2201,11 @@ Ad blockers are illegal. If the Ordnungsdienst checks the glasses, the chip is f
 
     Looks like a real magic licence, the seal glows almost right. It passes every check on the street until someone calls the MÜV. The forgers in OWL mostly work for street shamans who can't afford the test or wouldn't pass it.
 
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.00 kg \\
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{price_label}:} & 2000 \\
         \textbf{\trans{rarity_label}:} & Rare \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -2030,28 +2216,12 @@ Ad blockers are illegal. If the Ordnungsdienst checks the glasses, the chip is f
 
     A simple, small hand mirror.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.30 kg \\
         \textbf{\trans{price_label}:} & 15 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{cube}\hspace{0.5em}    }{}
-
-
-    \subsection*{Juggling Balls}
-
-    Either you can, or you can't.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 1.00 kg \\
-        \textbf{\trans{price_label}:} & 10 \\
-        \textbf{\trans{rarity_label}:} & Common \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -2061,12 +2231,12 @@ Ad blockers are illegal. If the Ordnungsdienst checks the glasses, the chip is f
     \subsection*{Fruit Cake}
 
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.30 kg \\
         \textbf{\trans{price_label}:} & 10 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -2077,30 +2247,46 @@ Ad blockers are illegal. If the Ordnungsdienst checks the glasses, the chip is f
 
     A hairpin that will also serve as a simple lockpick or for stabbing in an emergency.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.03 kg \\
         \textbf{\trans{price_label}:} & 19 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 0 \\
         \textbf{\trans{usage_label}:} & Lock picking (Mechanics)\\
         \textbf{\trans{combat_usable_label}:} & \trans{yes_label}\\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
 \faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{plane}\hspace{0.5em}\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}    }{}
 
 
+    \subsection*{Juggling Balls}
+
+    Either you can, or you can't.
+
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
+        \textbf{\trans{weight_label}:} & 1.00 kg \\
+        \textbf{\trans{price_label}:} & 10 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 1 \\
+    \end{tabularx}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{cube}\hspace{0.5em}    }{}
+
+
     \subsection*{Ring, Gold}
 
     A golden ring.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.10 kg \\
         \textbf{\trans{price_label}:} & 60 \\
         \textbf{\trans{rarity_label}:} & Uncommon \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -2111,36 +2297,16 @@ Ad blockers are illegal. If the Ordnungsdienst checks the glasses, the chip is f
 
 
 
-    \subsection*{Ammonia}
-
-    Ammonia (NH\_3) is an important base chemical of the chemical industry.
-
-Most of it is made into nitrogen fertilisers such as urea or ammonium nitrate. It is also needed to make plastics and synthetic fibres.
-
-Ammonia is toxic. In high concentrations its vapours badly irritate the eyes and airways and can damage the lungs so much that it kills. In everyday life this rarely happens.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 1.00 kg \\
-        \textbf{\trans{price_label}:} & 50 \\
-        \textbf{\trans{rarity_label}:} & Common \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{plane}\hspace{0.5em}\faIcon{microchip}\hspace{0.5em}\faIcon{space-shuttle}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}\faIcon{spider}\hspace{0.5em}    }{}
-
-
     \subsection*{Gold Nugget}
 
     A small piece of unprocessed gold, about 5 grams.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.05 kg \\
         \textbf{\trans{price_label}:} & 300 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -2151,12 +2317,12 @@ Ammonia is toxic. In high concentrations its vapours badly irritate the eyes and
 
     A smooth, oval-shaped amber with a warm golden hue. Its polished surface is slightly transparent and reflects light in a fascinating way. The hand-sized stone looks like a natural talisman due to its curved shape.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.10 kg \\
         \textbf{\trans{price_label}:} & 50 \\
         \textbf{\trans{rarity_label}:} & Uncommon \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -2171,16 +2337,53 @@ Its seeds are eaten too, or pressed into a good cooking oil.
 
 Almost all parts of the plant contain narcotic substances. They collect mainly in the white milky sap that runs through the entire plant via a fine channel system. This network is particularly dense in the wall of the capsule fruit. To get them, you lightly score the unripe capsules until the sap runs out. When this milky sap dries in the air, it produces the well-known narcotic opium.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.10 kg \\
         \textbf{\trans{price_label}:} & 100 \\
         \textbf{\trans{rarity_label}:} & Uncommon \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
 \faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{plane}\hspace{0.5em}\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}\faIcon{spider}\hspace{0.5em}    }{}
+
+
+    \subsection*{Ammonia}
+
+    Ammonia (NH\_3) is an important base chemical of the chemical industry.
+
+Most of it is made into nitrogen fertilisers such as urea or ammonium nitrate. It is also needed to make plastics and synthetic fibres.
+
+Ammonia is toxic. In high concentrations its vapours badly irritate the eyes and airways and can damage the lungs so much that it kills. In everyday life this rarely happens.
+
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
+        \textbf{\trans{weight_label}:} & 1.00 kg \\
+        \textbf{\trans{price_label}:} & 50 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 1 \\
+    \end{tabularx}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{plane}\hspace{0.5em}\faIcon{microchip}\hspace{0.5em}\faIcon{space-shuttle}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}\faIcon{spider}\hspace{0.5em}    }{}
+
+
+    \subsection*{Herbal Blend}
+
+    A delicious blend of herbs to flavour food.
+
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
+        \textbf{\trans{weight_label}:} & 0.10 kg \\
+        \textbf{\trans{price_label}:} & 5 \\
+        \textbf{\trans{rarity_label}:} & Common \\
+        \textbf{\trans{concealment_label}:} & 0 \\
+        \textbf{\trans{charges_label}:} & 10\\
+    \end{tabularx}
+
+    \wbif{phasesix}{
+        \vspace{3mm}
+\faIcon{cube}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
 
 
     \subsection*{Calcium Chloride}
@@ -2189,33 +2392,16 @@ Almost all parts of the plant contain narcotic substances. They collect mainly i
 
 Chemically speaking, the calcium in it has an oxidation state of +2 and the chlorine has an oxidation state of -1. This substance is found in nature mainly dissolved in salt brines. When calcium chloride binds with water and solidifies, it forms very rare minerals: the dihydrate is called sinjarite, while the hexahydrate is known as antarcticite. But you can also simply buy it from a chemicals dealer.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 1.00 kg \\
         \textbf{\trans{price_label}:} & 50 \\
         \textbf{\trans{rarity_label}:} & Common \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+        \textbf{\trans{concealment_label}:} & 1 \\
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
 \faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{plane}\hspace{0.5em}\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}\faIcon{spider}\hspace{0.5em}    }{}
-
-
-    \subsection*{Herbal Blend}
-
-    A delicious blend of herbs to flavour food.
-
-    \begin{tabular}{@{}ll@{}}
-        \textbf{\trans{weight_label}:} & 0.10 kg \\
-        \textbf{\trans{price_label}:} & 5 \\
-        \textbf{\trans{rarity_label}:} & Common \\
-        \textbf{\trans{concealment_label}:} & 0 \\
-        \textbf{\trans{charges_label}:} & 10\\
-    \end{tabular}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-\faIcon{cube}\hspace{0.5em}\faIcon{flask}\hspace{0.5em}    }{}
 
 
     \section{Musical Instruments}
@@ -2226,12 +2412,12 @@ Chemically speaking, the calcium in it has an oxidation state of +2 and the chlo
 
     A simple flute of wood or bone with six finger holes. Shepherds, minstrels and children play it wherever there is wood and time. Playing it takes a Performance roll.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.20 kg \\
         \textbf{\trans{price_label}:} & 3 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 1 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -2242,12 +2428,12 @@ Chemically speaking, the calcium in it has an oxidation state of +2 and the chlo
 
     A wooden frame with a stretched skin, struck with the flat hand or a beater. It keeps the beat for dancing, work and marching. It is played with a Performance test, and it carries a long way.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 1.00 kg \\
         \textbf{\trans{price_label}:} & 8 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 3 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -2258,12 +2444,12 @@ Chemically speaking, the calcium in it has an oxidation state of +2 and the chlo
 
     A small iron frame with a thin steel tongue, held against the teeth and plucked. The mouth is the sound box, and the tone twangs in a way people either love or hate. It fits in any pocket.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.05 kg \\
         \textbf{\trans{price_label}:} & 2 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -2274,12 +2460,12 @@ Chemically speaking, the calcium in it has an oxidation state of +2 and the chlo
 
     A violin with an arched body of maple and spruce, four strings and a horsehair bow, in a lined case. It plays in the concert hall as well as on the street corner.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.50 kg \\
         \textbf{\trans{price_label}:} & 150 \\
         \textbf{\trans{rarity_label}:} & Uncommon \\
         \textbf{\trans{concealment_label}:} & 3 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -2290,12 +2476,12 @@ Chemically speaking, the calcium in it has an oxidation state of +2 and the chlo
 
     A guitar with six strings and a wooden body. It accompanies songs by the campfire, in pubs and on the road and is quickly tuned.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 2.00 kg \\
         \textbf{\trans{price_label}:} & 120 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 5 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -2306,12 +2492,12 @@ Chemically speaking, the calcium in it has an oxidation state of +2 and the chlo
 
     A small instrument of wood and tin with a row of channels you blow into and draw from. It fits in any breast pocket and is equally loved by soldiers, cowboys and prisoners.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.10 kg \\
         \textbf{\trans{price_label}:} & 10 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 0 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -2322,12 +2508,12 @@ Chemically speaking, the calcium in it has an oxidation state of +2 and the chlo
 
     A bellows between two wooden boxes with keys and buttons, pulled and pushed with both arms. On its own it plays like a whole dance band and is heavy enough that you feel your back after an evening.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 8.00 kg \\
         \textbf{\trans{price_label}:} & 250 \\
         \textbf{\trans{rarity_label}:} & Uncommon \\
         \textbf{\trans{concealment_label}:} & 6 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -2338,12 +2524,12 @@ Chemically speaking, the calcium in it has an oxidation state of +2 and the chlo
 
     A brass instrument with three valves. It sounds signals in the army, plays in bands and jazz cellars and can be heard over any noise.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 1.00 kg \\
         \textbf{\trans{price_label}:} & 200 \\
         \textbf{\trans{rarity_label}:} & Uncommon \\
         \textbf{\trans{concealment_label}:} & 4 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -2354,12 +2540,12 @@ Chemically speaking, the calcium in it has an oxidation state of +2 and the chlo
 
     A curved brass tube with keys and a mouthpiece with a reed. It sounds smoky and warm and belongs in dance halls and night clubs.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 2.50 kg \\
         \textbf{\trans{price_label}:} & 600 \\
         \textbf{\trans{rarity_label}:} & Uncommon \\
         \textbf{\trans{concealment_label}:} & 5 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -2370,12 +2556,12 @@ Chemically speaking, the calcium in it has an oxidation state of +2 and the chlo
 
     An electric guitar with pickups, a cable and a small amplifier that needs power. It fills a hall, and if you like, the neighbours' house as well. Stealth rolls nearby are pointless.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 6.00 kg \\
         \textbf{\trans{price_label}:} & 900 \\
         \textbf{\trans{rarity_label}:} & Uncommon \\
         \textbf{\trans{concealment_label}:} & 6 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -2386,12 +2572,12 @@ Chemically speaking, the calcium in it has an oxidation state of +2 and the chlo
 
     A portable electronic keyboard with speakers and built-in sounds and rhythms. It stands in for piano, organ and strings and runs on a power supply or batteries.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 7.00 kg \\
         \textbf{\trans{price_label}:} & 400 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 8 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -2402,12 +2588,12 @@ Chemically speaking, the calcium in it has an oxidation state of +2 and the chlo
 
     Bass drum, snare, toms and cymbals on stands. Setting it up or packing it takes half an hour, and it can only be carried in several trips or in a van.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 40.00 kg \\
         \textbf{\trans{price_label}:} & 1500 \\
         \textbf{\trans{rarity_label}:} & Uncommon \\
         \textbf{\trans{concealment_label}:} & 20 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -2418,12 +2604,12 @@ Chemically speaking, the calcium in it has an oxidation state of +2 and the chlo
 
     A thin glove by WeKnow with sensors in the fingers. Reach into the air with it and it plays piano, drums or a whole orchestra. Everyone nearby wearing AR glasses hears and sees it, whether they want to or not. Every song goes into the Feed and collects likes there. Performance tests get a bonus die with the glove.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 0.20 kg \\
         \textbf{\trans{price_label}:} & 450 \\
         \textbf{\trans{rarity_label}:} & Uncommon \\
         \textbf{\trans{concealment_label}:} & 1 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -2434,12 +2620,12 @@ Chemically speaking, the calcium in it has an oxidation state of +2 and the chlo
 
     A loudspeaker with a microphone by Orinoko for street music and karaoke. It plays only licensed songs, and every play is billed through WeKnow before the first note sounds. It only plays your own songs once you hack it. The Ordnungsdienst does not like to see that.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 2.00 kg \\
         \textbf{\trans{price_label}:} & 120 \\
         \textbf{\trans{rarity_label}:} & Common \\
         \textbf{\trans{concealment_label}:} & 3 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}
@@ -2450,12 +2636,12 @@ Chemically speaking, the calcium in it has an oxidation state of +2 and the chlo
 
     A small snare drum in grey-blue with the golden ring of stars, the kind the recruiters of the Sternwacht beat in pedestrian zones. At the first beat people stop. Drumming it while you recruit or persuade people gives a bonus die on Persuasion.
 
-    \begin{tabular}{@{}ll@{}}
+    \begin{tabularx}{\columnwidth}{@{}lV@{}}
         \textbf{\trans{weight_label}:} & 4.00 kg \\
         \textbf{\trans{price_label}:} & 300 \\
         \textbf{\trans{rarity_label}:} & Uncommon \\
         \textbf{\trans{concealment_label}:} & 5 \\
-    \end{tabular}
+    \end{tabularx}
 
     \wbif{phasesix}{
         \vspace{3mm}

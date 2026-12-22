@@ -322,6 +322,18 @@
 \wbif{phasesix}{\par\faIcon{cube}\hspace{0.5em}}{}
 \end{foe}
 
+\begin{foe}{Goat}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Goats are undemanding farm animals with horns and a chin beard, kept for milk, meat and hide. They climb well and eat almost anything, so they also get by where too little grows for sheep and cattle. A goat is peaceful as long as it is left alone. If pressed, it bites and kicks.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Is peaceful until pressed, then bites and kicks and runs off as soon as it can.}
+\foerule
+\foestats{6}{4}{2}{--}{3}{2}{2}
+\foerule
+\foeaction{Bite}{8}{}
+\foeaction{Kick}{6}{}
+\wbif{phasesix}{\par\faIcon{cube}\hspace{0.5em}}{}
+\end{foe}
+
 \begin{foe}{Goose}
 \foebadges{\foebadge{Minion}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 4}}
 {\small\itshape The goose lives by water and on open meadows and looks harmless until someone comes too close to it or its goslings. Then it hisses, spreads its wings and goes for the intruder without hesitation. It pecks with its beak, strikes with its powerful wings and rarely backs down.\par}
@@ -570,20 +582,6 @@
 \wbif{phasesix}{\par\faIcon{cube}\hspace{0.5em}}{}
 \end{foe}
 
-\begin{foe}{Police Dog}
-\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
-{\small\itshape A shepherd dog in a harness that patrols with its handler and runs down fugitives on command. It barks, bites and only lets go when its handler tells it to.\par}
-\foetrait{\trans{motives_and_tactics_label}}{Runs down fugitives and holds them, only bites on command or when someone attacks its handler, and lets go at once when the handler whistles.}
-\foerule
-\foestats{7}{6}{2}{--}{3}{3}{2}
-\foerule
-\foefeature{On Command}{\trans{foe_feature_passive}}{If the handler calls it back, the dog lets go at once and returns to its handler. If the handler falls, it attacks anyone nearby.}
-\foerule
-\foeaction{Bite}{7}{Bleeding 1}
-\foeaction{Seize and Hold}{6}{The dog bites into an arm or leg and holds on. The target is Grappled until they tear free with an action or the dog lets go. Opposed roll: the foe rolls Strength against the target's Strength.}
-\wbif{phasesix}{\par\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}}{}
-\end{foe}
-
 \begin{foe}{Ram}
 \foebadges{\foebadge{Minion}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 4}}
 {\small\itshape A ram is a male sheep with heavy, curled horns, shaggy fleece and a hard skull. On pastures and moors the rams defend their flock and run head down at anything they take for a rival. A single ram is a nuisance, several together knock over even an adult.\par}
@@ -667,6 +665,19 @@
 \foefeature{Scent of Blood}{\trans{foe_feature_passive}}{The shark notices every bleeding character in the water within a hundred metres and attacks them first. Out of the water it cannot attack.}
 \foerule
 \foeaction{Bite}{7}{Piercing 1}
+\wbif{phasesix}{\par\faIcon{cube}\hspace{0.5em}}{}
+\end{foe}
+
+\begin{foe}{Sheep}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape Sheep are woolly farm animals, just under a metre tall and white, grey, brown or black. They are kept for wool, milk and meat, and where there is one, there are usually many. A single sheep is shy and runs away. A flock, however, pushes and shoves, and whoever gets caught between the animals does not get out again quickly. If you corner a sheep, it kicks and bites, and a frightened ewe is stronger than you would think.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Flees with the flock and only fights back when cornered.}
+\foerule
+\foestats{5}{4}{2}{--}{2}{1}{2}
+\foerule
+\foeaction{Bleat}{6}{Causes no hits. The bleating of the whole flock confuses anyone standing in it. If the roll succeeds, everyone in the middle of the flock faces an opposed roll: the foe rolls Mind against the target's Willpower. Whoever loses loses their next action.}
+\foeaction{Kick}{6}{}
+\foeaction{Bite}{5}{}
 \wbif{phasesix}{\par\faIcon{cube}\hspace{0.5em}}{}
 \end{foe}
 
@@ -783,12 +794,46 @@
 \foefeature{Pack Tactics}{\trans{foe_feature_passive}}{If another ally of the wolf stands next to its target, it rolls one more die.}
 \foerule
 \foeaction{Bite}{7}{Bleeding 1}
+\foeaction{Call to the Pack}{4}{The wolf howls loudly. After 1D3 combat rounds, additional wolves arrive equal to the number of successes on this roll, if any are nearby.}
 \wbif{phasesix}{\par\faIcon{cube}\hspace{0.5em}}{}
 \end{foe}
 
 
 \section{Human}
 
+
+\begin{foe}{Akut Escort Guard}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape An escort guard from Vorsorge Akut in dark green armour with a tinted visor, a short submachine gun and a neon-yellow A on the chest. The light strip on the shoulder shows which contract the patient has. Every van carries two of them and two paramedics. Escort guards leave the talking to the paramedics, plant themselves in front of the stretcher and wait to see whether the request has worked.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Covers the paramedics and the patient, waits for the paramedic's polite request, then shoots at everyone still in the way, pursues nobody and pulls out with the stretcher.}
+\foerule
+\foestats{12}{4}{2}{--}{4}{3}{3}
+\foetrait{\trans{protection_label}}{\foeshield{N}\,\foeshield{N}\,\foeshield{N}\,\foeshield{N}\,}
+\foerule
+\foefeature{After the Request}{\trans{foe_feature_passive}}{As long as nobody attacks the team, they only shoot after the combat round in which a paramedic has asked for room. Against everyone who is still standing between the team and the patient then, they get two bonus dice on the submachine gun.}
+\foefeature{In Front of the Stretcher}{\trans{foe_feature_reaction}}{Once per combat round. When a paramedic or the patient is attacked within two metres of them, they step in between and take the attack themselves.}
+\foerule
+\foeaction{Submachine Gun}{8}{Piercing 1}
+\foeaction{Shove Aside}{7}{Force 1. With at least one hit the target is Prone.}
+\wbif{phasesix}{\par\faIcon{satellite-dish}\hspace{0.5em}}{}
+\end{foe}
+
+\begin{foe}{Akut Paramedic}
+\foebadges{\foebadge{Support}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape A paramedic from Vorsorge Akut in a white armoured jacket over a dark green suit, with an open visor, a medical case and a white pistol. The light strip on the shoulder shows which contract the patient has. Every van carries two of them and two escort guards. They work calmly and briskly even while people are shooting around them, and they expect the same of anyone in the way.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants to get their patient to the van alive, asks politely for room once and then shoots, treats the patient behind the escort guards and pulls out as soon as the stretcher is in the van.}
+\foerule
+\foestats{10}{4}{2}{--}{3}{3}{4}
+\foetrait{\trans{protection_label}}{\foeshield{N}\,\foeshield{N}\,\foeshield{N}\,}
+\foerule
+\foefeature{Politely, Once}{\trans{foe_feature_action}}{Once per fight. They ask everyone standing between them and their patient to make way. The team does not attack anyone who steps aside by the end of the combat round and attacks nobody on the team.}
+\foefeature{Stretcher Drone}{\trans{foe_feature_action}}{If they are next to their patient, the patient is on the stretcher. From now on the stretcher hovers up to ten metres towards the van in every combat round. Once it is in the van, the team pulls out.}
+\foefeature{Contract Only}{\trans{foe_feature_passive}}{They only treat other injured people with a contract or on credit. For credit a thumb on the tablet is enough, even in the middle of a fight. They do not treat the unrated.}
+\foerule
+\foeaction{Pistol}{7}{Piercing 1}
+\foeaction{Emergency Care}{7}{Causes no hits. For each success their patient or an ally next to them heals one wound. The Bleeding condition ends.}
+\wbif{phasesix}{\par\faIcon{satellite-dish}\hspace{0.5em}}{}
+\end{foe}
 
 \begin{foe}{Angry Mob}
 \foebadges{\foebadge{Horde}\enspace\foebadge{\trans{tier_label} 1}\enspace\foebadge{\trans{group_size_label} 20}}
@@ -917,7 +962,7 @@
 \foefeature{Rank and Name}{\trans{foe_feature_passive}}{Intimidation does not work on them, every threat brings the guard. Politics and Persuasion work normally, and a fitting gift or favour gives two extra dice. Deception only works with forged papers or an advocate they know.}
 \foefeature{Guards!}{\trans{foe_feature_action}}{The dignitary calls for their people. Two guards arrive in 1D3 combat rounds.}
 \foerule
-\foeaction{Word of Authority}{8}{The dignitary invokes rank and law. Anyone who contradicts them needs a Politics or Persuasion test scoring more successes than this roll.}
+\foeaction{Word of Authority}{6}{Causes no hits. The dignitary invokes rank and law. Opposed roll: the foe rolls this action against the Politics or Persuasion of a target who contradicts them. If the target loses, their objection gets nowhere.}
 \foeaction{Melee Weapon}{4}{Piercing 1}
 \wbif{phasesix}{\par\faIcon{cube}\hspace{0.5em}}{}
 \end{foe}
@@ -945,7 +990,7 @@
 \foerule
 \foefeature{Unshakeable}{\trans{foe_feature_passive}}{Persuasion, Deception and Intimidation do not work on them. Anyone who uses Religion or History to prove a contradiction in the fanatic's own teaching (three successes) makes the fanatic falter in front of their listeners. Empathy reveals what they truly fear.}
 \foerule
-\foeaction{Incite}{8}{The fanatic turns their listeners against a target. If enough people are listening and the fanatic scores three or more successes, the listeners become an Angry Mob.}
+\foeaction{Incite}{6}{The fanatic turns their listeners against a target. If enough people are listening and the fanatic scores three or more successes, the listeners become an Angry Mob.}
 \foeaction{Melee Weapon}{4}{Bleeding 1}
 \wbif{phasesix}{\par\faIcon{cube}\hspace{0.5em}}{}
 \end{foe}
@@ -1069,23 +1114,9 @@
 \foerule
 \foefeature{Slippery}{\trans{foe_feature_passive}}{Persuasion and Intimidation against them are rolled with two fewer dice, they have played this game longer than the characters. Investigation of their papers and Empathy against their stories work normally. Anyone who proves a contradiction in the impostor's story rolls Intimidation with two extra dice afterwards.}
 \foerule
-\foeaction{Tall Tale}{8}{The impostor tells a convincing story. Anyone who wants to see through it needs an Empathy test scoring more successes than this roll.}
+\foeaction{Tall Tale}{6}{Causes no hits. The impostor tells a convincing story. Opposed roll: the foe rolls this action against the target's Empathy. If the target loses, they believe the story.}
 \foeaction{Melee Weapon}{4}{Bleeding 1}
 \wbif{phasesix}{\par\faIcon{cube}\hspace{0.5em}}{}
-\end{foe}
-
-\begin{foe}{Incident Commander}
-\foebadges{\foebadge{Leader}\enspace\foebadge{\trans{tier_label} 1}\enspace}
-{\small\itshape An incident commander with headset and radio who stands at a command vehicle and gives orders. They lead police officers, soldiers or a security team and keep the site plan in their head.\par}
-\foetrait{\trans{motives_and_tactics_label}}{Wants to end the operation without losses on their own side, leads from the rear by radio, relies on superior numbers and negotiation and calls it off when bystanders are put at risk.}
-\foerule
-\foestats{10}{4}{2}{--}{3}{3}{4}
-\foerule
-\foefeature{Order}{\trans{foe_feature_action}}{An ally who can hear them over the radio immediately takes one action.}
-\foefeature{Request Reinforcements}{\trans{foe_feature_action}}{Once per fight. Four patrol officers or two SWAT officers arrive in 1D3+1 combat rounds.}
-\foerule
-\foeaction{Pistol}{7}{Piercing 1}
-\wbif{phasesix}{\par\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}}{}
 \end{foe}
 
 \begin{foe}{Informant}
@@ -1111,9 +1142,23 @@
 \foerule
 \foefeature{A Good Story}{\trans{foe_feature_passive}}{Anyone who offers her a better story or evidence gets far with Persuasion or Politics. Intimidation does not work, a threat becomes a story in its own right for her.}
 \foerule
-\foeaction{Camera}{4}{Causes no hits. For each success she captures a face, a number plate or a deed on camera.}
-\foeaction{Confront}{4}{Causes no hits. She confronts the target with the camera running. The target rolls Politics against her successes, and if they get fewer, they say something that will be in the paper the next day.}
+\foeaction{Camera}{6}{Causes no hits. For each success she captures a face, a number plate or a deed on camera.}
+\foeaction{Confront}{6}{Causes no hits. She confronts the target with the camera running. Opposed roll: the foe rolls this action against the target's Politics. If the target loses, they say something that will be in the paper the next day.}
 \wbif{phasesix}{\par\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}}{}
+\end{foe}
+
+\begin{foe}{Kommission Wiedenbrück Investigator}
+\foebadges{\foebadge{Social}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape Two people in plain clothes ring the bell, an older woman with a briefcase and a tall man with wet hair. Their ID says Kommission Wiedenbrück. They wear no checkerboard band and no swap plate, carry no weapon, ask about times of day and take notes in pencil. The values are for one person.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants to know what really happened, asks politely until the times of day are right, leaves without resisting if there is violence and comes back the next day. They don't say who pays for it all.}
+\foerule
+\foestats{9}{4}{2}{--}{2}{2}{5}
+\foerule
+\foefeature{No Offers}{\trans{foe_feature_passive}}{Money, threats and stars do not work, and neither do Intimidation and Attractiveness. In return for a true piece of information they don't have yet, they name one detail from their file.}
+\foefeature{To the Minute}{\trans{foe_feature_reaction}}{When a character makes a test in their presence in order to lie, they leaf back and name a time that doesn't fit. As a reaction they cancel one of its successes.}
+\foerule
+\foeaction{Questioning}{8}{Causes no hits. Opposed roll: the foe rolls this action against the target's Empathy. If the target loses, a true detail slips out that they wanted to keep to themselves. For a character, the player decides which.}
+\wbif{phasesix}{\par\faIcon{satellite-dish}\hspace{0.5em}}{}
 \end{foe}
 
 \begin{foe}{Lawyer}
@@ -1126,7 +1171,7 @@
 \foefeature{Knows the Law}{\trans{foe_feature_passive}}{Persuasion and Politics only work on them with evidence or a legal position that hurts them. Intimidation and Attractiveness do not work. Money works if it is more than their client pays.}
 \foefeature{Objection}{\trans{foe_feature_reaction}}{When a character makes a Persuasion, Politics or Intimidation test in the lawyer's presence, the lawyer cancels one of its successes as a reaction.}
 \foerule
-\foeaction{Cross-Examination}{6}{Causes no hits. The target rolls Empathy against the lawyer's successes. If they get fewer, they get tangled in a contradiction that the lawyer later uses against them.}
+\foeaction{Cross-Examination}{8}{Causes no hits. Opposed roll: the foe rolls this action against the target's Empathy. If the target loses, they get tangled in a contradiction that the lawyer later uses against them.}
 \wbif{phasesix}{\par\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}}{}
 \end{foe}
 
@@ -1234,20 +1279,6 @@
 \wbif{phasesix}{\par\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}}{}
 \end{foe}
 
-\begin{foe}{Patrol Officer}
-\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 1}\enspace}
-{\small\itshape Police officers in blue uniform and protective vest, with radio, service pistol and taser on the belt. They patrol in pairs, talk first and only draw their weapon when someone threatens them or others.\par}
-\foetrait{\trans{motives_and_tactics_label}}{Wants to bring the situation under control and arrest suspects, calls for backup early, only shoots at a real threat and falls back behind the patrol car when outnumbered.}
-\foerule
-\foestats{7}{4}{2}{--}{3}{3}{3}
-\foerule
-\foefeature{Call for Backup}{\trans{foe_feature_action}}{The officer calls in on the radio. Another patrol car with two officers arrives in 1D6+2 combat rounds.}
-\foerule
-\foeaction{Service Pistol}{7}{Piercing 1}
-\foeaction{Taser}{6}{Shocked 2. Range seven metres, after that the cartridge has to be changed (one action).}
-\wbif{phasesix}{\par\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}}{}
-\end{foe}
-
 \begin{foe}{Pickpocket}
 \foebadges{\foebadge{Skulk}\enspace\foebadge{\trans{tier_label} 1}\enspace}
 {\small\itshape Pickpockets work markets, harbour quays and anywhere people stand packed together. Most are young and plainly dressed, and they often work in pairs, one bumping into the victim and the other grabbing. If caught they run, and they only draw a knife when there is no other way.\par}
@@ -1260,6 +1291,56 @@
 \foeaction{Steal}{7}{The pickpocket takes an item from the pocket or belt of a target next to them. The target only notices with a Perception test scoring more successes than this roll.}
 \foeaction{Melee Weapon}{5}{Bleeding 1}
 \wbif{phasesix}{\par\faIcon{cube}\hspace{0.5em}}{}
+\end{foe}
+
+\begin{foe}{Rheda Assault Team}
+\foebadges{\foebadge{Bruiser}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape Two people from Landfrieden AG in heavy black armour who always work together. One carries a shield as tall as a man with a viewing window, and behind it comes the battering ram. Every door is listed separately on the deployment invoice. In play the two are a single foe with one figure.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants to get through the door and bring the target to the ground alive, advances slowly behind the shield, knocks over whoever wears the best armour and pulls out as soon as the cost limit is at zero.}
+\foerule
+\foestats{28}{3}{2}{--}{5}{2}{3}
+\foetrait{\trans{protection_label}}{\foeshield{N}\,\foeshield{N}\,\foeshield{N}\,\foeshield{N}\,}
+\foerule
+\foefeature{Small Job}{\trans{foe_feature_passive}}{If no commander is on site, the game master openly places a D6 showing 4 at the start of the fight. It drops by one at the end of every combat round, and by one more for every door broken open and every tactical drone destroyed. At zero all of Rheda's people pull out, and nobody can extend it. If a commander is there, their cost limit applies.}
+\foefeature{Large Shield}{\trans{foe_feature_passive}}{Against attacks from the front the team has 5+ cover. Anyone walking directly behind them has 6+ cover against the same attacks.}
+\foefeature{Two of Them}{\trans{foe_feature_passive}}{When the team has taken 14 wounds, the person with the ram is out of action. After that the team can no longer break doors open or attack with the ram.}
+\foefeature{Open Up}{\trans{foe_feature_action}}{The team breaks open a locked door it is standing next to. An armoured door or a gate takes two actions. Every door counts as one point in the cost limit.}
+\foerule
+\foeaction{Battering Ram}{10}{Force 2. With at least one hit the target is Prone.}
+\foeaction{Pistol}{8}{Piercing 1}
+\wbif{phasesix}{\par\faIcon{satellite-dish}\hspace{0.5em}}{}
+\end{foe}
+
+\begin{foe}{Rheda Commander}
+\foebadges{\foebadge{Leader}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape An experienced employee of Landfrieden AG with a headset and a tablet who stands by the car and keeps an eye on two things, her people and what is left of the budget. She talks to the client while shots are being fired, and sounds like someone rescheduling an appointment.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants to complete the job within the cost limit, leads by radio from the car, calls the client in good time and orders her people to pull out when nobody is paying any more.}
+\foerule
+\foestats{15}{4}{2}{--}{3}{3}{5}
+\foetrait{\trans{protection_label}}{\foeshield{N}\,\foeshield{N}\,\foeshield{N}\,\foeshield{N}\,}
+\foerule
+\foefeature{Cost Limit}{\trans{foe_feature_passive}}{At the start of the fight the game master openly places a D6 showing 6. It drops by one at the end of every combat round, and by one more for every door Rheda breaks open and every tactical drone destroyed. At zero all of Rheda's people pull out, even in the middle of a firefight. They take their wounded and everyone already in handcuffs with them and only shoot at people who try to stop them. If the commander is out of action, the die keeps running and nobody can reset it.}
+\foefeature{Checking with the Customer}{\trans{foe_feature_action}}{Once per fight. The cost limit goes back to 6. This only works if the client can be reached, so not in a dead zone and not while someone is keeping them off the Net.}
+\foefeature{Instruction}{\trans{foe_feature_action}}{Someone from Rheda or a tactical drone that can hear her over the radio immediately takes one action.}
+\foerule
+\foeaction{Pistol}{9}{Piercing 1}
+\wbif{phasesix}{\par\faIcon{satellite-dish}\hspace{0.5em}}{}
+\end{foe}
+
+\begin{foe}{Rheda Patrol Officer}
+\foebadges{\foebadge{Standard}\enspace\foebadge{\trans{tier_label} 2}\enspace}
+{\small\itshape An employee of Landfrieden AG in black armour with a white checkerboard band, with an assault rifle and a display on the forearm that shows the running costs of the deployment. The customer's logo glows on their chest. Patrols drive in pairs in a black car. If the plate is white, they have no job and plenty of time for a talk about prices.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Wants to finish the job before the money is used up, calls on people to surrender once, shoots from the cover of the car and pulls out as soon as the cost limit is at zero.}
+\foerule
+\foestats{12}{4}{2}{--}{3}{3}{3}
+\foetrait{\trans{protection_label}}{\foeshield{N}\,\foeshield{N}\,\foeshield{N}\,}
+\foerule
+\foefeature{Small Job}{\trans{foe_feature_passive}}{If no commander is on site, the game master openly places a D6 showing 4 at the start of the fight. It drops by one at the end of every combat round, and by one more for every door broken open and every tactical drone destroyed. At zero all of Rheda's people pull out, and nobody can extend it. If a commander is there, their cost limit applies.}
+\foefeature{Well-Rehearsed}{\trans{foe_feature_passive}}{If someone else from Rheda has already attacked the same target in this combat round, the patrol officer gets one bonus die on their attack.}
+\foerule
+\foeaction{Assault Rifle}{9}{Piercing 2}
+\foeaction{Arrest}{7}{Causes no wounds. If the target does not prevent all hits, it is Grappled. If it is still Grappled at the start of the officer's next turn, they handcuff it with one action.}
+\wbif{phasesix}{\par\faIcon{satellite-dish}\hspace{0.5em}}{}
 \end{foe}
 
 \begin{foe}{Riot Mob}
@@ -1369,8 +1450,8 @@
 \foefeature{Never Hears No}{\trans{foe_feature_passive}}{Intimidation and Persuasion do not work on him, he smiles and makes a new offer. You can get rid of him with Deception, such as a recruitment appointment that will never happen, or an ID that shows an exemption.}
 \foefeature{Live on the Feed}{\trans{foe_feature_passive}}{His glasses stream every conversation to Heldmetall. Whoever attacks him can be seen on the WeKnow Feed the next morning as a disruptor of recruitment.}
 \foerule
-\foeaction{Offer}{4}{Causes no hits. The target rolls Willpower against his successes. If they get fewer, they sign something: a war bond, a recruitment appointment or consent for Heldmetall to use their data.}
-\foeaction{Roll of Honour}{4}{Causes no hits. For each success he names someone from the target's family or neighbourhood who has already signed up. The target has one die fewer per success on their next test against his offer.}
+\foeaction{Offer}{6}{Causes no hits. Opposed roll: the foe rolls this action against the target's Willpower. If the target loses, they sign something: a war bond, a recruitment appointment or consent for Heldmetall to use their data.}
+\foeaction{Roll of Honour}{6}{Causes no hits. For each success he names someone from the target's family or neighbourhood who has already signed up. The target has one die fewer per success on their next test against his offer.}
 \wbif{phasesix}{\par\faIcon{satellite-dish}\hspace{0.5em}}{}
 \end{foe}
 
@@ -1389,21 +1470,6 @@
 \foeaction{Arcane Bolt}{9}{Piercing 1. A bolt of light against a target up to twenty metres away.}
 \foeaction{Dagger}{5}{Bleeding 1.}
 \wbif{phasesix}{\par\faIcon{magic}\hspace{0.5em}}{}
-\end{foe}
-
-\begin{foe}{SWAT Officer}
-\foebadges{\foebadge{Bruiser}\enspace\foebadge{\trans{tier_label} 2}\enspace}
-{\small\itshape An officer of a police special operations unit in black tactical gear, with balaclava, visored helmet and a large ballistic shield. They are the first through the door or up the stairwell, their colleagues close behind them.\par}
-\foetrait{\trans{motives_and_tactics_label}}{Wants to arrest suspects alive, covers their colleagues behind the shield, pushes opponents into a corner and only falls back on orders.}
-\foerule
-\foestats{27}{3}{2}{--}{4}{2}{3}
-\foerule
-\foefeature{Ballistic Shield}{\trans{foe_feature_passive}}{Against attacks from the front the officer has 5+ cover. Anyone walking directly behind them has 6+ cover against the same attacks. With the shield their movement is 3.}
-\foefeature{Flashbang}{\trans{foe_feature_action}}{Once per fight. Everyone in a room or within five metres is Blind 2 and deafened until the end of their next combat round. For that time, their Perception rolls by ear also have their minimum roll increased by 2.}
-\foerule
-\foeaction{Submachine Gun}{10}{Piercing 1, Burst}
-\foeaction{Shield Bash}{8}{Force 2}
-\wbif{phasesix}{\par\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}}{}
 \end{foe}
 
 \begin{foe}{Veteran}
@@ -1594,8 +1660,8 @@
 \foefeature{Strictly by the Rules}{\trans{foe_feature_passive}}{Persuasion, Intimidation and Empathy do not work on it. Politics and a fitting regulation, Deception and forged data, or Mechanics on the projector get you further.}
 \foefeature{Hologram}{\trans{foe_feature_passive}}{Attacks pass through it and hit the projector. Once the projector is destroyed, the AI falls silent until it reappears at another projector in the building.}
 \foerule
-\foeaction{Ruling}{4}{Causes no hits. The target rolls Politics against the AI's successes. If they get fewer, their application is rejected, their ID blocked or their door locked until someone with higher access changes it.}
-\foeaction{Records Check}{4}{Causes no hits. For each success it learns one thing about the target from its files, such as name, address, debts or criminal record.}
+\foeaction{Ruling}{6}{Causes no hits. Opposed roll: the foe rolls this action against the target's Politics. If the target loses, their application is rejected, their ID blocked or their door locked until someone with higher access changes it.}
+\foeaction{Records Check}{6}{Causes no hits. For each success it learns one thing about the target from its files, such as name, address, debts or criminal record.}
 \wbif{phasesix}{\par\faIcon{broadcast-tower}\hspace{0.5em}\faIcon{space-shuttle}\hspace{0.5em}}{}
 \end{foe}
 
@@ -1794,6 +1860,24 @@
 \foeaction{Repair}{5}{For each success a machine next to the drone regains one wound.}
 \foeaction{Welding Torch}{5}{Burning 1}
 \wbif{phasesix}{\par\faIcon{broadcast-tower}\hspace{0.5em}\faIcon{space-shuttle}\hspace{0.5em}}{}
+\end{foe}
+
+\begin{foe}{Rheda Tactical Drone}
+\foebadges{\foebadge{Support}\enspace\foebadge{\trans{tier_label} 1}\enspace}
+{\small\itshape A black drone as large as a washing machine, with four rotors, a light bar, a round loudspeaker and a white checkerboard band around its body. The customer's logo glows on its side. A woman's voice asks the residents to step back from the window and names the client.\par}
+\foetrait{\trans{motives_and_tactics_label}}{Hovers behind the cover of the people on the ground, keeps anyone fleeing in its light, drowns out every conversation and flies off as soon as the cost limit is at zero.}
+\foerule
+\foestats{8}{8}{2}{--}{3}{3}{2}
+\foerule
+\foetrait{\trans{resistances_label}}{Poison}
+\foetrait{\trans{weaknesses_label}}{Shock}
+\foerule
+\foefeature{Expensive Equipment}{\trans{foe_feature_passive}}{A destroyed drone counts as one point in Rheda's cost limit.}
+\foefeature{Airborne}{\trans{foe_feature_passive}}{The drone hovers up to twenty metres up. Melee attacks only reach it when it flies low or someone stands at the same height, for example on a balcony.}
+\foerule
+\foeaction{Light Bar}{5}{Causes no hits. With at least one success the target stands in the light until the end of the next combat round. During that time it cannot hide, and attacks against it get one bonus die.}
+\foeaction{Loudspeaker}{5}{Causes no hits. The target is at most ten metres away and rolls Willpower against the drone's successes. If it gets fewer, it is Shocked 1.}
+\wbif{phasesix}{\par\faIcon{satellite-dish}\hspace{0.5em}}{}
 \end{foe}
 
 \begin{foe}{Security Drone}
