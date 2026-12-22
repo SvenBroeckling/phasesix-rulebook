@@ -57,7 +57,16 @@
     \textbf{\trans{contacts_label}} & << lineage.contacts >>\\
     \textbf{\trans{template_points_label}} & << lineage.template_points >>\\
 <% if world != "tirakan" and s %>
-    \textbf{\trans{socket_label}} & \trans{head_label} << s.head >>, \trans{torso_label} << s.torso >><% if s.left_arm == s.right_arm %>, \trans{arms_label} << s.left_arm >><% else %>, \trans{left_arm_label} << s.left_arm >>, \trans{right_arm_label} << s.right_arm >><% endif %><% if s.left_leg == s.right_leg %>, \trans{legs_label} << s.left_leg >><% else %>, \trans{left_leg_label} << s.left_leg >>, \trans{right_leg_label} << s.right_leg >><% endif %>\\
+<# Split over several rows, one row would be wider than the column. #>
+    \textbf{\trans{socket_label}} & \trans{head_label} << s.head >>, \trans{torso_label} << s.torso >>\\
+<% if s.left_arm == s.right_arm and s.left_leg == s.right_leg %>
+    & \trans{arms_label} << s.left_arm >>, \trans{legs_label} << s.left_leg >>\\
+<% else %>
+    & \trans{left_arm_label} << s.left_arm >>\\
+    & \trans{right_arm_label} << s.right_arm >>\\
+    & \trans{left_leg_label} << s.left_leg >>\\
+    & \trans{right_leg_label} << s.right_leg >>\\
+<% endif %>
 <% if lineage.energy %>
     \textbf{\trans{energy_supply_label}} & << lineage.energy >> mA\\
 <% endif %>
