@@ -56,11 +56,15 @@
   "weapon_modifications": {
     "de": {
       "Giftpfeile": "Diese Pfeile verursachen Vergiftungen, die der Stärke des verwendeten Giftes entsprechen.",
-      "Giftkanal": "Eine Kerbe zum Auftragen von Gift. Klingenwaffen können damit modifiziert werden. Vergiftet in der Stärke des verwendeten Giftes."
+      "Giftkanal": "Eine Kerbe zum Auftragen von Gift. Klingenwaffen können damit modifiziert werden. Vergiftet in der Stärke des verwendeten Giftes.",
+      "Gekrümmte Klinge": "Eine bestehende Waffe kann nicht durch einen Schmied auf eine gekrümmte Klinge umgerüstet werden, dies muss bei neuen Waffen direkt beauftragt werden.",
+      "Schnellader für Revolver": "Das Bestücken des Schnellladers dauert genauso lange wie das manuelle Laden eines Revolvers."
     },
     "en": {
       "Poison Arrows": "These arrows will cause poisoning according to the strength of the poison used.",
-      "Poison Notch": "A notch for applying poison. Bladed weapons can be modified with this. Poisons with the strength of the poison used."
+      "Poison Notch": "A notch for applying poison. Bladed weapons can be modified with this. Poisons with the strength of the poison used.",
+      "Curved Blade": "An existing weapon cannot be converted to a curved blade by a blacksmith; this must be ordered directly for new weapons.",
+      "Quick loader for revolvers": "Filling the quick loader takes just as long as loading a revolver by hand."
     }
   },
   "items": {
