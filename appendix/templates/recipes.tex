@@ -38,6 +38,9 @@
         <% if ingredient.ingredient_description %>
         << ingredient.ingredient_description|markdown_to_latex >>
         <% endif %>
+        <% if ingredient.ingredient_rules %>
+        << ingredient.ingredient_rules|markdown_to_latex >>
+        <% endif %>
         <% endfor %>
     \end{denseitemize}
     <% endif %>

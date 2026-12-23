@@ -2,124 +2,71 @@
 \label{ch:appendix-spells}
 
 \begin{multicols}{2}
-
+{\small\noindent\trans{spells_legend}\par\vskip0.6ex\raggedright\noindent
+\iconvalue{gem}{\trans{arcana_cost_label}}\quad
+\iconvalue{hand-paper}{\trans{actions_label}}\quad
+\iconvalue{arrows-alt-h}{\trans{range_label}}\quad
+\iconvalue{hourglass-half}{\trans{duration_label}}\quad
+\iconvalue{eye}{\trans{concentration_label}}\par}
 
 \section{White Magic}
 
+\spellhead{5}{Banish Lower Undead}{9~\trans{spell_points_short}}{Abjuration, Light}{%
+    \iconvalue{gem}{3}\iconsep
+    \iconvalue{hand-paper}{1}\iconsep
+    \iconvalue{arrows-alt-h}{10}%
+}
 
-\subsection*{Banish Lower Undead}
+{\small A glaring white flash of light shoots from the caster's hand and strikes up to \textbf{power} undead. They burst at once and leave nothing but a smoking heap of bones. This only applies to lower undead such as zombies, skeletons or lower vampires. Higher undead such as higher vampires or were-creatures take heavy damage (\textbf{magic level}*3 wounds).\par}
 
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{spell_points_label}:} & 9\\
-    \textbf{\trans{arcana_cost_label}:} & 3\\
-    \textbf{\trans{range_label}:} & 10\\
-    \textbf{\trans{actions_label}:} & 1\\
-    \textbf{\trans{concentration_label}:} & \trans{no_label} \\
-\textbf{\trans{type_label}:} & Abjuration\\
-\textbf{\trans{variant_label}:} & Light\\
-\end{tabularx}
+\spellhead{5}{Banish Higher Undead}{13~\trans{spell_points_short}}{Abjuration, Light, Wall}{%
+    \iconvalue{gem}{5}\iconsep
+    \iconvalue{hand-paper}{1}\iconsep
+    \iconvalue{arrows-alt-h}{0}%
+}
 
+{\small A glaring white wall of light shoots from the caster's hands and glides towards an undead. It bursts into flames and suffers unimaginable agony (it is said that it lives through all the agonies of its victims at once). Nothing but a heap of ash remains of the higher undead. The wall of light is about \textbf{power}\textit{3 metres wide. It also destroys several lower undead that it hits, but only one higher undead. Other higher undead next to the victim take \textbf{magic level}}2 wounds.
 
-A glaring white flash of light shoots from the caster's hand and strikes up to \textbf{power} undead. They burst at once and leave nothing but a smoking heap of bones. This only applies to lower undead such as zombies, skeletons or lower vampires. Higher undead such as higher vampires or were-creatures take heavy damage (\textbf{magic level}*3 wounds).
-
-\wbif{phasesix}{\par\faIcon{dragon}\hspace{0.5em}\faIcon{magic}\hspace{0.5em}\faIcon{spider}\hspace{0.5em}}{}
-
-
-\subsection*{Banish Higher Undead}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{spell_points_label}:} & 13\\
-    \textbf{\trans{arcana_cost_label}:} & 5\\
-    \textbf{\trans{range_label}:} & 0\\
-    \textbf{\trans{actions_label}:} & 1\\
-    \textbf{\trans{concentration_label}:} & \trans{no_label} \\
-\textbf{\trans{shape_label}:} & Wall\\\textbf{\trans{type_label}:} & Abjuration\\
-\textbf{\trans{variant_label}:} & Light\\
-\end{tabularx}
-
-
-A glaring white wall of light shoots from the caster's hands and glides towards an undead. It bursts into flames and suffers unimaginable agony (it is said that it lives through all the agonies of its victims at once). Nothing but a heap of ash remains of the higher undead. The wall of light is about \textbf{power}\textit{3 metres wide. It also destroys several lower undead that it hits, but only one higher undead. Other higher undead next to the victim take \textbf{magic level}}2 wounds.
-
-The wall moves \textbf{magic level}+1 paces per combat round.
-
-\wbif{phasesix}{\par\faIcon{dragon}\hspace{0.5em}\faIcon{magic}\hspace{0.5em}\faIcon{spider}\hspace{0.5em}}{}
-
+The wall moves \textbf{magic level}+1 paces per combat round.\par}
 
 \section{Necrology}
 
+\spellhead{4}{Awaken Zombie}{11~\trans{spell_points_short}}{Conjuration, Arcana}{%
+    \iconvalue{gem}{3}\iconsep
+    \iconvalue{hand-paper}{1}\iconsep
+    \iconvalue{arrows-alt-h}{0}%
+    \iconsep\iconvalue*{hourglass-half}{Power minutes}%
+}
 
-\subsection*{Awaken Zombie}
+{\small The caster awakens up to \textbf{magic level} corpses within a radius of 10 metres. The zombies follow their commands and stay alive for up to \textbf{power} minutes.\par}
 
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{spell_points_label}:} & 11\\
-    \textbf{\trans{arcana_cost_label}:} & 3\\
-    \textbf{\trans{range_label}:} & 0\\
-    \textbf{\trans{actions_label}:} & 1\\
-\textbf{\trans{duration_label}:} & Power minutes\\    \textbf{\trans{concentration_label}:} & \trans{no_label} \\
-\textbf{\trans{type_label}:} & Conjuration\\
-\textbf{\trans{variant_label}:} & Arcana\\
-\end{tabularx}
+\spellhead{9}{Creature of the Dead}{7~\trans{spell_points_short}}{Transmutation, Blood}{%
+    \iconvalue{gem}{2}\iconsep
+    \iconvalue{hand-paper}{3}\iconsep
+    \iconvalue{arrows-alt-h}{0}%
+    \iconsep\iconvalue*{hourglass-half}{Magic level*\allowbreak 2 rounds}%
+}
 
+{\small The caster creates an undead hybrid creature from different skeletons. The creature can perform uncontrolled actions. It can wield weapons with a skill value of \textbf{power}*2. It has all the abilities of the creatures whose skeletons it is made of.
 
-The caster awakens up to \textbf{magic level} corpses within a radius of 10 metres. The zombies follow their commands and stay alive for up to \textbf{power} minutes.
+The creature remains \textbf{magic level}*2 combat rounds.\par}
 
-\wbif{phasesix}{\par\faIcon{dragon}\hspace{0.5em}\faIcon{magic}\hspace{0.5em}\faIcon{spider}\hspace{0.5em}}{}
+\spellhead{9}{Dance of Death}{9~\trans{spell_points_short}}{Conjuration, Blood}{%
+    \iconvalue{gem}{3}\iconsep
+    \iconvalue{hand-paper}{1}\iconsep
+    \iconvalue{arrows-alt-h}{0}%
+    \iconsep\iconvalue*{hourglass-half}{Magic level hours}%
+}
 
+{\small Within \textbf{power}*3 metres of the caster, all the dead rise from the earth and obey the caster. They can also perform uncontrolled actions and stay on their feet for \textbf{magic level} hours.\par}
 
-\subsection*{Creature of the Dead}
+\spellhead{9}{Summon Skeletons}{9~\trans{spell_points_short}}{Conjuration, Blood}{%
+    \iconvalue{gem}{3}\iconsep
+    \iconvalue{hand-paper}{1}\iconsep
+    \iconvalue{arrows-alt-h}{0}%
+    \iconsep\iconvalue*{hourglass-half}{Power*\allowbreak 3 rounds}%
+}
 
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{spell_points_label}:} & 7\\
-    \textbf{\trans{arcana_cost_label}:} & 2\\
-    \textbf{\trans{range_label}:} & 0\\
-    \textbf{\trans{actions_label}:} & 3\\
-\textbf{\trans{duration_label}:} & Magic level*\allowbreak 2 rounds\\    \textbf{\trans{concentration_label}:} & \trans{no_label} \\
-\textbf{\trans{type_label}:} & Transmutation\\
-\textbf{\trans{variant_label}:} & Blood\\
-\end{tabularx}
-
-
-The caster creates an undead hybrid creature from different skeletons. The creature can perform uncontrolled actions. It can wield weapons with a skill value of \textbf{power}*2. It has all the abilities of the creatures whose skeletons it is made of.
-
-The creature remains \textbf{magic level}*2 combat rounds.
-
-\wbif{phasesix}{\par\faIcon{dragon}\hspace{0.5em}\faIcon{magic}\hspace{0.5em}\faIcon{spider}\hspace{0.5em}}{}
-
-
-\subsection*{Dance of Death}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{spell_points_label}:} & 9\\
-    \textbf{\trans{arcana_cost_label}:} & 3\\
-    \textbf{\trans{range_label}:} & 0\\
-    \textbf{\trans{actions_label}:} & 1\\
-\textbf{\trans{duration_label}:} & Magic level hours\\    \textbf{\trans{concentration_label}:} & \trans{no_label} \\
-\textbf{\trans{type_label}:} & Conjuration\\
-\textbf{\trans{variant_label}:} & Blood\\
-\end{tabularx}
-
-
-Within \textbf{power}*3 metres of the caster, all the dead rise from the earth and obey the caster. They can also perform uncontrolled actions and stay on their feet for \textbf{magic level} hours.
-
-\wbif{phasesix}{\par\faIcon{dragon}\hspace{0.5em}\faIcon{magic}\hspace{0.5em}\faIcon{spider}\hspace{0.5em}}{}
-
-
-\subsection*{Summon Skeletons}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{spell_points_label}:} & 9\\
-    \textbf{\trans{arcana_cost_label}:} & 3\\
-    \textbf{\trans{range_label}:} & 0\\
-    \textbf{\trans{actions_label}:} & 1\\
-\textbf{\trans{duration_label}:} & Power*\allowbreak 3 rounds\\    \textbf{\trans{concentration_label}:} & \trans{no_label} \\
-\textbf{\trans{type_label}:} & Conjuration\\
-\textbf{\trans{variant_label}:} & Blood\\
-\end{tabularx}
-
-
-From the ground rise \textbf{power} skeletons armed with bone swords. They fight with the caster's skill, have \textbf{magic level} possible wounds and stay for \textbf{power}*3 combat rounds.
-
-\wbif{phasesix}{\par\faIcon{dragon}\hspace{0.5em}\faIcon{magic}\hspace{0.5em}\faIcon{spider}\hspace{0.5em}}{}
-
+{\small From the ground rise \textbf{power} skeletons armed with bone swords. They fight with the caster's skill, have \textbf{magic level} possible wounds and stay for \textbf{power}*3 combat rounds.\par}
 
 \end{multicols}

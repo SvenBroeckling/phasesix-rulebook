@@ -1,4 +1,4 @@
-<% from "appendix/templates/_macros.tex" import lineage_rows %>
+<% from "appendix/templates/_macros.tex" import lineage_rows, icons %>
 <# The values of a template: group label on the left, name and value on the right. #>
 <% macro template_values(modifiers) %>
 <% set groups = [] %>
@@ -64,6 +64,37 @@
     <% for ext in object.extensions %>\faIcon{<< ext.icon|fa_icon >>}\hspace{0.5em}<% endfor %>
 }{}
 <% endmacro %>
+<# All templates that are not a lineage: name and cost, quote, values in one line, rules. #>
+<% macro compact_entry(object) %>
+<% set values = [] %>
+<% for group, modifiers in object.modifiers.items() %>
+<% if group != "knowledge_skills" and modifiers is mapping %>
+<% for name, value in modifiers.items() %>
+<% set skill = (object.modifiers.knowledge_skills or {}).get(name) if group == "knowledge" else none %>
+<% set label = name|replace(" (Sternlos)", "") ~ (" (" ~ skill ~ ")" if skill else "") %>
+<% if group == "spell_origins" %>
+<% set _ = values.append(label) %>
+<% else %>
+<# The template sets the starting Civic Score, so it prints without a sign. #>
+<% set number = value|replace("+", "") if label in ["Bürgerwert", "Civic Score"] else value|value %>
+<% set _ = values.append(label ~ "~\\textbf{" ~ number ~ "}") %>
+<% endif %>
+<% endfor %>
+<% endif %>
+<% endfor %>
+\begingroup\setlength{\parskip}{0pt}%
+\compacthead{<< object.name|markdown_to_latex >><< icons(object.extensions, world, ext_icons)|trim("\n") >><% if object.is_mastery %> \faIcon{crown}<% endif %><% if object.npc_only %> {\rmfamily\footnotesize\textit{\trans{npc_only_label}}}<% endif %>}{<< object.cost >>~\trans{reputation_label}}
+<% if object.quote %>
+\templatequote{<< (object.quote|markdown_to_latex).rsplit(" ", 1)|join("~") >>}{<< (object.quote_author or "")|markdown_to_latex >>}
+<% endif %>
+<% if values %>
+{\small\raggedright << values|join(", ") >>\par}
+<% endif %>
+<% if object.rules %>
+\addvspace{0.5ex}{\small << object.rules|markdown_to_latex >>\par}
+<% endif %>
+\endgroup
+<% endmacro %>
 \worldchapter{\trans{templates_title}}{appendix-templates}
 \label{ch:appendix-templates}
 
@@ -97,12 +128,17 @@
 
 <% endif %>
 <% for object in group.objects %>
+<% if not group.lineage and not object.lineage %>
+<< compact_entry(object)|trim >>
+
+<% else %>
 <% if group.lineage %>
 \subsubsection*{<< object.name|markdown_to_latex >>}
 <% else %>
 \subsection*{<< object.name|markdown_to_latex >> \hspace*{\fill}\small{<< object.cost >>~\trans{reputation_label}}}
 <% endif %>
 << template_body(object, group) >>
+<% endif %>
 
 <% endfor %>
 <% endfor %>

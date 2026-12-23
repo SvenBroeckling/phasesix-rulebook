@@ -73,3 +73,39 @@
 <% endif %>
 <% endif %>
 <% endmacro %>
+
+<# Tables: header row, the name of an entry, and the end of a row with its rule text. #>
+<% macro table_head(titles) %>
+<% for title in titles %>\tabletitle{<< title >>}<% if not loop.last %> & <% endif %><% endfor %>\\\hline\noalign{\vskip0.5ex}\endhead
+<% endmacro %>
+
+<% macro icons(extensions, world, ext_icons) %>
+<% if world == "phasesix" %> \extensionicons{<< extension_icons(extensions, ext_icons)|trim|replace("0.5em", "0.3em") >>}<% endif %>
+<% endmacro %>
+
+<% macro entry_name(object, world, ext_icons) %>
+\textbf{<< object.name|markdown_to_latex >>}<< icons(object.extensions, world, ext_icons)|trim("\n") >>
+<% endmacro %>
+
+<# The lists in a rule text become running text, a table cell has no room for them. #>
+<% macro row_end(rules, columns) %>
+<% if rules %>
+\tablerule{<< columns >>}{<< rules|markdown_to_latex|replace("\n\n", " ")|replace("\\begin{denseitemize}", "")|replace("\\end{denseitemize}", "")|replace("\\item", " ") >>}
+<% else %>
+\tablerowend
+<% endif %>
+<% endmacro %>
+
+<% macro rarity(object, language) %>
+<< {"de": {"c": "G", "u": "A", "r": "S", "1": "E", "l": "L"}, "en": {"c": "C", "u": "U", "r": "R", "1": "X", "l": "L"}}[language].get(object.rarity_code, "–") >>
+<% endmacro %>
+
+<# The spell variants with a colour and an icon in utils/appendix.tex. #>
+<% macro spell_variant(variant) %>
+<< variant.id if variant and variant.id in range(1, 13) else 0 >>
+<% endmacro %>
+
+<# Protection as "4N 2K", a dash if there is none. #>
+<% macro protection(protections) %>
+<% for item in protections %><< item.value >><< item.letter >><% if not loop.last %> <% endif %><% else %>–<% endfor %>
+<% endmacro %>

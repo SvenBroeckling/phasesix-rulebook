@@ -2,6 +2,13 @@
 \label{ch:appendix-vehicles}
 
 \begin{multicols}{2}
+{\small\noindent\trans{vehicles_legend}\par\vskip0.6ex\raggedright\noindent
+\iconvalue{shield-alt}{\trans{protection_label}}\quad
+\iconvalue{user}{\trans{seats_label}}\quad
+\iconvalue{box}{\trans{cargo_label}}\quad
+\iconvalue{cog}{\trans{drive_label}}\quad
+\iconvalue{eye-slash}{\trans{concealment_label}}\quad
+\iconvalue{star}{\trans{rarity_label}}\par}
 
 
 \section{Car}
@@ -9,91 +16,65 @@
 Passenger cars for four or five people, from the small car to the armoured limousine. Size 2.
 
 
-\subsection*{Off-Road Vehicle}
-
-\begin{pexample}
-A tall four-wheel-drive car with plenty of ground clearance and a front that takes a deer fence. On forest tracks, fields and snow, where other cars get stuck, the game master does not raise its minimum roll. Its roof can carry a heavy gun mount.
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & 0 \\
-    \textbf{\trans{speed_label}:} & 3 \\
-    \textbf{\trans{size_label}:} & 2 \\
-    \textbf{\trans{structure_label}:} & 16 \\
-    \textbf{\trans{protection_label}:} & N N N \\
-    \textbf{\trans{sensors_label}:} & 1 \\
-    \textbf{\trans{autopilot_label}:} & 1 \\
-    \textbf{\trans{seats_label}:} & 5 \\
-    \textbf{\trans{cargo_label}:} & 600 kg \\
-    \textbf{\trans{drive_label}:} & Combustion engine \\
-    \textbf{\trans{concealment_label}:} & 9 \\
-    \textbf{\trans{price_label}:} & 55000 \\
-    \textbf{\trans{rarity_label}:} & Common \\
-\end{tabularx}
-
-\par\smallskip\noindent\textbf{\trans{mounts_label}}\\
-roof (Weapon, Large)\\
-front (Equipment, Medium)\\
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}}{}
+\compacthead[\large\bfseries]{Off-Road Vehicle}{55000}
+\entrydescription{A tall four-wheel-drive car with plenty of ground clearance and a front that takes a deer fence. On forest tracks, fields and snow, where other cars get stuck, the game master does not raise its minimum roll. Its roof can carry a heavy gun mount.}
+\begin{valuepanel}{6}
+    \valuetile{0}{\trans{handling_label}}
+    \valuetile{3}{\trans{speed_short}}
+    \valuetile{2}{\trans{size_label}}
+    \valuetile{16}{\trans{structure_label}}
+    \valuetile{1}{\trans{sensors_label}}
+    \valuetile{1}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{3N}\iconsep
+\iconvalue{user}{5}\iconsep
+\iconvalue{box}{600~kg}\iconsep
+\iconvalue{cog}{Combustion engine}\iconsep
+\iconvalue{eye-slash}{9}\iconsep
+\iconvalue{star}{Common}\par
+\noindent\textbf{\trans{mounts_label}:} roof (Weapon, Large), front (Equipment, Medium)\par
+}
 
 
-\subsection*{Saloon}
-
-\begin{pexample}
-A large upper mid-range saloon, comfortable on long trips and fast enough for the motorway. Authorities and agents mostly drive it in black, grey or silver, because nobody notices a car like that in a car park.
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & 0 \\
-    \textbf{\trans{speed_label}:} & 4 \\
-    \textbf{\trans{size_label}:} & 2 \\
-    \textbf{\trans{structure_label}:} & 14 \\
-    \textbf{\trans{protection_label}:} & N N \\
-    \textbf{\trans{sensors_label}:} & 1 \\
-    \textbf{\trans{autopilot_label}:} & 2 \\
-    \textbf{\trans{seats_label}:} & 5 \\
-    \textbf{\trans{cargo_label}:} & 450 kg \\
-    \textbf{\trans{drive_label}:} & Combustion engine \\
-    \textbf{\trans{concealment_label}:} & 8 \\
-    \textbf{\trans{price_label}:} & 45000 \\
-    \textbf{\trans{rarity_label}:} & Common \\
-\end{tabularx}
+\compacthead[\large\bfseries]{Saloon}{45000}
+\entrydescription{A large upper mid-range saloon, comfortable on long trips and fast enough for the motorway. Authorities and agents mostly drive it in black, grey or silver, because nobody notices a car like that in a car park.}
+\begin{valuepanel}{6}
+    \valuetile{0}{\trans{handling_label}}
+    \valuetile{4}{\trans{speed_short}}
+    \valuetile{2}{\trans{size_label}}
+    \valuetile{14}{\trans{structure_label}}
+    \valuetile{1}{\trans{sensors_label}}
+    \valuetile{2}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{2N}\iconsep
+\iconvalue{user}{5}\iconsep
+\iconvalue{box}{450~kg}\iconsep
+\iconvalue{cog}{Combustion engine}\iconsep
+\iconvalue{eye-slash}{8}\iconsep
+\iconvalue{star}{Common}\par
+}
 
 
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}}{}
-
-
-\subsection*{Small Car}
-
-\begin{pexample}
-An ordinary city car with four seats and a small boot. Nobody notices it, and it fits into any parking space. On the motorway an assistant takes the wheel for a while.
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & 0 \\
-    \textbf{\trans{speed_label}:} & 3 \\
-    \textbf{\trans{size_label}:} & 2 \\
-    \textbf{\trans{structure_label}:} & 12 \\
-    \textbf{\trans{protection_label}:} & N N \\
-    \textbf{\trans{sensors_label}:} & 1 \\
-    \textbf{\trans{autopilot_label}:} & 2 \\
-    \textbf{\trans{seats_label}:} & 4 \\
-    \textbf{\trans{cargo_label}:} & 300 kg \\
-    \textbf{\trans{drive_label}:} & Electric \\
-    \textbf{\trans{concealment_label}:} & 8 \\
-    \textbf{\trans{price_label}:} & 18000 \\
-    \textbf{\trans{rarity_label}:} & Common \\
-\end{tabularx}
-
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}}{}
+\compacthead[\large\bfseries]{Small Car}{18000}
+\entrydescription{An ordinary city car with four seats and a small boot. Nobody notices it, and it fits into any parking space. On the motorway an assistant takes the wheel for a while.}
+\begin{valuepanel}{6}
+    \valuetile{0}{\trans{handling_label}}
+    \valuetile{3}{\trans{speed_short}}
+    \valuetile{2}{\trans{size_label}}
+    \valuetile{12}{\trans{structure_label}}
+    \valuetile{1}{\trans{sensors_label}}
+    \valuetile{2}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{2N}\iconsep
+\iconvalue{user}{4}\iconsep
+\iconvalue{box}{300~kg}\iconsep
+\iconvalue{cog}{Electric}\iconsep
+\iconvalue{eye-slash}{8}\iconsep
+\iconvalue{star}{Common}\par
+}
 
 
 \section{Motorbike}
@@ -101,32 +82,24 @@ An ordinary city car with four seats and a small boot. Nobody notices it, and it
 Two wheels and an engine. They are fast and nimble but give rider and pillion no cover. Size 1.
 
 
-\subsection*{Motorbike}
-
-\begin{pexample}
-A heavy road bike that gets through alleys and along the hard shoulder where no car fits any more. Rider and pillion get no cover from the vehicle.
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & +2 \\
-    \textbf{\trans{speed_label}:} & 4 \\
-    \textbf{\trans{size_label}:} & 1 \\
-    \textbf{\trans{structure_label}:} & 6 \\
-    \textbf{\trans{protection_label}:} & --\\
-    \textbf{\trans{sensors_label}:} & 0 \\
-    \textbf{\trans{autopilot_label}:} & 0 \\
-    \textbf{\trans{seats_label}:} & 2 \\
-    \textbf{\trans{cargo_label}:} & 20 kg \\
-    \textbf{\trans{drive_label}:} & Combustion engine \\
-    \textbf{\trans{concealment_label}:} & 6 \\
-    \textbf{\trans{price_label}:} & 11000 \\
-    \textbf{\trans{rarity_label}:} & Common \\
-\end{tabularx}
-
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}}{}
+\compacthead[\large\bfseries]{Motorbike}{11000}
+\entrydescription{A heavy road bike that gets through alleys and along the hard shoulder where no car fits any more. Rider and pillion get no cover from the vehicle.}
+\begin{valuepanel}{6}
+    \valuetile{+2}{\trans{handling_label}}
+    \valuetile{4}{\trans{speed_short}}
+    \valuetile{1}{\trans{size_label}}
+    \valuetile{6}{\trans{structure_label}}
+    \valuetile{0}{\trans{sensors_label}}
+    \valuetile{0}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{–}\iconsep
+\iconvalue{user}{2}\iconsep
+\iconvalue{box}{20~kg}\iconsep
+\iconvalue{cog}{Combustion engine}\iconsep
+\iconvalue{eye-slash}{6}\iconsep
+\iconvalue{star}{Common}\par
+}
 
 
 \section{Van}
@@ -134,34 +107,25 @@ A heavy road bike that gets through alleys and along the hard shoulder where no 
 Panel vans and transporters for cargo and small groups. Size 3.
 
 
-\subsection*{Van}
-
-\begin{pexample}
-A white panel van with three seats up front and a windowless load space for cargo, tools or a few people who should not be seen. Hundreds of them drive through every city, and nobody remembers their number plates.
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & -1 \\
-    \textbf{\trans{speed_label}:} & 3 \\
-    \textbf{\trans{size_label}:} & 3 \\
-    \textbf{\trans{structure_label}:} & 16 \\
-    \textbf{\trans{protection_label}:} & N N N \\
-    \textbf{\trans{sensors_label}:} & 1 \\
-    \textbf{\trans{autopilot_label}:} & 2 \\
-    \textbf{\trans{seats_label}:} & 3 \\
-    \textbf{\trans{cargo_label}:} & 1200 kg \\
-    \textbf{\trans{drive_label}:} & Combustion engine \\
-    \textbf{\trans{concealment_label}:} & 10 \\
-    \textbf{\trans{price_label}:} & 35000 \\
-    \textbf{\trans{rarity_label}:} & Common \\
-\end{tabularx}
-
-\par\smallskip\noindent\textbf{\trans{mounts_label}}\\
-roof (Equipment, Medium)\\
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}}{}
+\compacthead[\large\bfseries]{Van}{35000}
+\entrydescription{A white panel van with three seats up front and a windowless load space for cargo, tools or a few people who should not be seen. Hundreds of them drive through every city, and nobody remembers their number plates.}
+\begin{valuepanel}{6}
+    \valuetile{-1}{\trans{handling_label}}
+    \valuetile{3}{\trans{speed_short}}
+    \valuetile{3}{\trans{size_label}}
+    \valuetile{16}{\trans{structure_label}}
+    \valuetile{1}{\trans{sensors_label}}
+    \valuetile{2}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{3N}\iconsep
+\iconvalue{user}{3}\iconsep
+\iconvalue{box}{1200~kg}\iconsep
+\iconvalue{cog}{Combustion engine}\iconsep
+\iconvalue{eye-slash}{10}\iconsep
+\iconvalue{star}{Common}\par
+\noindent\textbf{\trans{mounts_label}:} roof (Equipment, Medium)\par
+}
 
 
 \section{Lorry}
@@ -169,34 +133,25 @@ roof (Equipment, Medium)\\
 Lorries and articulated lorries for heavy cargo. Size 4.
 
 
-\subsection*{Lorry}
-
-\begin{pexample}
-An articulated lorry with a trailer for up to twenty tonnes of cargo. It keeps up on the motorway and barely gets round corners in town. When it rams a car, it hits it with force 2.
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & -2 \\
-    \textbf{\trans{speed_label}:} & 2 \\
-    \textbf{\trans{size_label}:} & 4 \\
-    \textbf{\trans{structure_label}:} & 30 \\
-    \textbf{\trans{protection_label}:} & N N N N \\
-    \textbf{\trans{sensors_label}:} & 1 \\
-    \textbf{\trans{autopilot_label}:} & 1 \\
-    \textbf{\trans{seats_label}:} & 2 \\
-    \textbf{\trans{cargo_label}:} & 20000 kg \\
-    \textbf{\trans{drive_label}:} & Combustion engine \\
-    \textbf{\trans{concealment_label}:} & 12 \\
-    \textbf{\trans{price_label}:} & 110000 \\
-    \textbf{\trans{rarity_label}:} & Common \\
-\end{tabularx}
-
-\par\smallskip\noindent\textbf{\trans{mounts_label}}\\
-rear (Equipment, Medium)\\
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}}{}
+\compacthead[\large\bfseries]{Lorry}{110000}
+\entrydescription{An articulated lorry with a trailer for up to twenty tonnes of cargo. It keeps up on the motorway and barely gets round corners in town. When it rams a car, it hits it with force 2.}
+\begin{valuepanel}{6}
+    \valuetile{-2}{\trans{handling_label}}
+    \valuetile{2}{\trans{speed_short}}
+    \valuetile{4}{\trans{size_label}}
+    \valuetile{30}{\trans{structure_label}}
+    \valuetile{1}{\trans{sensors_label}}
+    \valuetile{1}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{4N}\iconsep
+\iconvalue{user}{2}\iconsep
+\iconvalue{box}{20000~kg}\iconsep
+\iconvalue{cog}{Combustion engine}\iconsep
+\iconvalue{eye-slash}{12}\iconsep
+\iconvalue{star}{Common}\par
+\noindent\textbf{\trans{mounts_label}:} rear (Equipment, Medium)\par
+}
 
 
 \section{Drone}
@@ -204,35 +159,25 @@ rear (Equipment, Medium)\\
 Unmanned aircraft. They act with their autopilot or are controlled over the net, and a wire pilot jacks in through a datajack.
 
 
-\subsection*{Combat Drone}
-
-\begin{pexample}
-An unmanned aircraft hardly bigger than a small car, with cameras in the nose and hardpoints under the fuselage and wings. It flies low and fast and is controlled remotely, often by someone hundreds of kilometres away. A jammer forces it to land, and anyone who breaks into the radio link can take it over.
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & +1 \\
-    \textbf{\trans{speed_label}:} & 5 \\
-    \textbf{\trans{size_label}:} & 2 \\
-    \textbf{\trans{structure_label}:} & 10 \\
-    \textbf{\trans{protection_label}:} & N N N C \\
-    \textbf{\trans{sensors_label}:} & 4 \\
-    \textbf{\trans{autopilot_label}:} & 4 \\
-    \textbf{\trans{seats_label}:} & 0 \\
-    \textbf{\trans{cargo_label}:} & 100 kg \\
-    \textbf{\trans{drive_label}:} & Combustion engine \\
-    \textbf{\trans{concealment_label}:} & 10 \\
-    \textbf{\trans{price_label}:} & 400000 \\
-    \textbf{\trans{rarity_label}:} & Rare \\
-\end{tabularx}
-
-\par\smallskip\noindent\textbf{\trans{mounts_label}}\\
-fuselage (Weapon, Medium): Machine gun mount\\
-wings (Weapon, Medium)\\
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}}{}
+\compacthead[\large\bfseries]{Combat Drone}{400000}
+\entrydescription{An unmanned aircraft hardly bigger than a small car, with cameras in the nose and hardpoints under the fuselage and wings. It flies low and fast and is controlled remotely, often by someone hundreds of kilometres away. A jammer forces it to land, and anyone who breaks into the radio link can take it over.}
+\begin{valuepanel}{6}
+    \valuetile{+1}{\trans{handling_label}}
+    \valuetile{5}{\trans{speed_short}}
+    \valuetile{2}{\trans{size_label}}
+    \valuetile{10}{\trans{structure_label}}
+    \valuetile{4}{\trans{sensors_label}}
+    \valuetile{4}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{3N 1C}\iconsep
+\iconvalue{user}{0}\iconsep
+\iconvalue{box}{100~kg}\iconsep
+\iconvalue{cog}{Combustion engine}\iconsep
+\iconvalue{eye-slash}{10}\iconsep
+\iconvalue{star}{Rare}\par
+\noindent\textbf{\trans{mounts_label}:} fuselage (Weapon, Medium: Machine gun mount), wings (Weapon, Medium)\par
+}
 
 
 \section{Helicopter}
@@ -240,35 +185,25 @@ wings (Weapon, Medium)\\
 Rotorcraft for rescue, transport and combat. Flying one takes the knowledge Aeronautics as well as Driving.
 
 
-\subsection*{Helicopter}
-
-\begin{pexample}
-A civilian helicopter for six people, as flown by rescue services, TV stations and corporations. Flying it takes the knowledge Aeronautics as well as Driving. A gun mount can be hooked into the door and a winch onto the fuselage.
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & +1 \\
-    \textbf{\trans{speed_label}:} & 4 \\
-    \textbf{\trans{size_label}:} & 4 \\
-    \textbf{\trans{structure_label}:} & 24 \\
-    \textbf{\trans{protection_label}:} & N N \\
-    \textbf{\trans{sensors_label}:} & 2 \\
-    \textbf{\trans{autopilot_label}:} & 1 \\
-    \textbf{\trans{seats_label}:} & 6 \\
-    \textbf{\trans{cargo_label}:} & 1000 kg \\
-    \textbf{\trans{drive_label}:} & Combustion engine \\
-    \textbf{\trans{concealment_label}:} & 15 \\
-    \textbf{\trans{price_label}:} & 1800000 \\
-    \textbf{\trans{rarity_label}:} & Uncommon \\
-\end{tabularx}
-
-\par\smallskip\noindent\textbf{\trans{mounts_label}}\\
-door (Weapon, Medium)\\
-fuselage (Equipment, Medium)\\
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}}{}
+\compacthead[\large\bfseries]{Helicopter}{1800000}
+\entrydescription{A civilian helicopter for six people, as flown by rescue services, TV stations and corporations. Flying it takes the knowledge Aeronautics as well as Driving. A gun mount can be hooked into the door and a winch onto the fuselage.}
+\begin{valuepanel}{6}
+    \valuetile{+1}{\trans{handling_label}}
+    \valuetile{4}{\trans{speed_short}}
+    \valuetile{4}{\trans{size_label}}
+    \valuetile{24}{\trans{structure_label}}
+    \valuetile{2}{\trans{sensors_label}}
+    \valuetile{1}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{2N}\iconsep
+\iconvalue{user}{6}\iconsep
+\iconvalue{box}{1000~kg}\iconsep
+\iconvalue{cog}{Combustion engine}\iconsep
+\iconvalue{eye-slash}{15}\iconsep
+\iconvalue{star}{Uncommon}\par
+\noindent\textbf{\trans{mounts_label}:} door (Weapon, Medium), fuselage (Equipment, Medium)\par
+}
 
 
 \section{Boat}
@@ -276,118 +211,85 @@ fuselage (Equipment, Medium)\\
 Small craft from the rowing boat to the speedboat.
 
 
-\subsection*{Outrigger Canoe}
-
-\begin{pexample}
-A narrow canoe with a float on two crossbars that keeps it upright even in a swell. It is paddled or rigged with a small sail. In lagoons, over reefs and between nearby islands it moves faster than any rowing boat.
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & +1 \\
-    \textbf{\trans{speed_label}:} & 2 \\
-    \textbf{\trans{size_label}:} & 1 \\
-    \textbf{\trans{structure_label}:} & 4 \\
-    \textbf{\trans{protection_label}:} & --\\
-    \textbf{\trans{sensors_label}:} & 0 \\
-    \textbf{\trans{autopilot_label}:} & 0 \\
-    \textbf{\trans{seats_label}:} & 3 \\
-    \textbf{\trans{cargo_label}:} & 150 kg \\
-    \textbf{\trans{drive_label}:} & Muscle power and draught animals \\
-    \textbf{\trans{concealment_label}:} & 50 \\
-    \textbf{\trans{price_label}:} & 150 \\
-    \textbf{\trans{rarity_label}:} & Common \\
-\end{tabularx}
+\compacthead[\large\bfseries]{Outrigger Canoe}{150}
+\entrydescription{A narrow canoe with a float on two crossbars that keeps it upright even in a swell. It is paddled or rigged with a small sail. In lagoons, over reefs and between nearby islands it moves faster than any rowing boat.}
+\begin{valuepanel}{6}
+    \valuetile{+1}{\trans{handling_label}}
+    \valuetile{2}{\trans{speed_short}}
+    \valuetile{1}{\trans{size_label}}
+    \valuetile{4}{\trans{structure_label}}
+    \valuetile{0}{\trans{sensors_label}}
+    \valuetile{0}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{–}\iconsep
+\iconvalue{user}{3}\iconsep
+\iconvalue{box}{150~kg}\iconsep
+\iconvalue{cog}{Muscle power and draught animals}\iconsep
+\iconvalue{eye-slash}{50}\iconsep
+\iconvalue{star}{Common}\par
+}
 
 
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{eye}\hspace{0.5em}\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{plane}\hspace{0.5em}\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}}{}
+\compacthead[\large\bfseries]{Raft}{30}
+\entrydescription{A few logs or barrels lashed together with rope, plus a pole for punting or an oar. A raft drifts more than it sails, but it does not sink, and castaways build it from whatever the waves throw onto the beach.}
+\begin{valuepanel}{6}
+    \valuetile{-2}{\trans{handling_label}}
+    \valuetile{1}{\trans{speed_short}}
+    \valuetile{2}{\trans{size_label}}
+    \valuetile{6}{\trans{structure_label}}
+    \valuetile{0}{\trans{sensors_label}}
+    \valuetile{0}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{–}\iconsep
+\iconvalue{user}{6}\iconsep
+\iconvalue{box}{1000~kg}\iconsep
+\iconvalue{cog}{Muscle power and draught animals}\iconsep
+\iconvalue{eye-slash}{30}\iconsep
+\iconvalue{star}{Common}\par
+}
 
 
-\subsection*{Raft}
-
-\begin{pexample}
-A few logs or barrels lashed together with rope, plus a pole for punting or an oar. A raft drifts more than it sails, but it does not sink, and castaways build it from whatever the waves throw onto the beach.
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & -2 \\
-    \textbf{\trans{speed_label}:} & 1 \\
-    \textbf{\trans{size_label}:} & 2 \\
-    \textbf{\trans{structure_label}:} & 6 \\
-    \textbf{\trans{protection_label}:} & --\\
-    \textbf{\trans{sensors_label}:} & 0 \\
-    \textbf{\trans{autopilot_label}:} & 0 \\
-    \textbf{\trans{seats_label}:} & 6 \\
-    \textbf{\trans{cargo_label}:} & 1000 kg \\
-    \textbf{\trans{drive_label}:} & Muscle power and draught animals \\
-    \textbf{\trans{concealment_label}:} & 30 \\
-    \textbf{\trans{price_label}:} & 30 \\
-    \textbf{\trans{rarity_label}:} & Common \\
-\end{tabularx}
+\compacthead[\large\bfseries]{Rowing Boat}{300}
+\entrydescription{A wooden boat with two rowing benches for four people. It gets into shallow water where no ship can go and can be pulled into the reeds on the bank.}
+\begin{valuepanel}{6}
+    \valuetile{0}{\trans{handling_label}}
+    \valuetile{1}{\trans{speed_short}}
+    \valuetile{1}{\trans{size_label}}
+    \valuetile{5}{\trans{structure_label}}
+    \valuetile{0}{\trans{sensors_label}}
+    \valuetile{0}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{–}\iconsep
+\iconvalue{user}{4}\iconsep
+\iconvalue{box}{300~kg}\iconsep
+\iconvalue{cog}{Muscle power and draught animals}\iconsep
+\iconvalue{eye-slash}{5}\iconsep
+\iconvalue{star}{Common}\par
+}
 
 
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{cube}\hspace{0.5em}}{}
-
-
-\subsection*{Rowing Boat}
-
-\begin{pexample}
-A wooden boat with two rowing benches for four people. It gets into shallow water where no ship can go and can be pulled into the reeds on the bank.
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & 0 \\
-    \textbf{\trans{speed_label}:} & 1 \\
-    \textbf{\trans{size_label}:} & 1 \\
-    \textbf{\trans{structure_label}:} & 5 \\
-    \textbf{\trans{protection_label}:} & --\\
-    \textbf{\trans{sensors_label}:} & 0 \\
-    \textbf{\trans{autopilot_label}:} & 0 \\
-    \textbf{\trans{seats_label}:} & 4 \\
-    \textbf{\trans{cargo_label}:} & 300 kg \\
-    \textbf{\trans{drive_label}:} & Muscle power and draught animals \\
-    \textbf{\trans{concealment_label}:} & 5 \\
-    \textbf{\trans{price_label}:} & 300 \\
-    \textbf{\trans{rarity_label}:} & Common \\
-\end{tabularx}
-
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{eye}\hspace{0.5em}\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{plane}\hspace{0.5em}\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}}{}
-
-
-\subsection*{Speedboat}
-
-\begin{pexample}
-A low motorboat with two powerful outboards, fast enough to outrun most coastguard boats. Smugglers use it and so does the coastguard. The bow has room for a heavy gun mount.
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & +1 \\
-    \textbf{\trans{speed_label}:} & 5 \\
-    \textbf{\trans{size_label}:} & 3 \\
-    \textbf{\trans{structure_label}:} & 18 \\
-    \textbf{\trans{protection_label}:} & N N \\
-    \textbf{\trans{sensors_label}:} & 1 \\
-    \textbf{\trans{autopilot_label}:} & 0 \\
-    \textbf{\trans{seats_label}:} & 6 \\
-    \textbf{\trans{cargo_label}:} & 500 kg \\
-    \textbf{\trans{drive_label}:} & Combustion engine \\
-    \textbf{\trans{concealment_label}:} & 12 \\
-    \textbf{\trans{price_label}:} & 220000 \\
-    \textbf{\trans{rarity_label}:} & Uncommon \\
-\end{tabularx}
-
-\par\smallskip\noindent\textbf{\trans{mounts_label}}\\
-bow (Weapon, Large)\\
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}}{}
+\compacthead[\large\bfseries]{Speedboat}{220000}
+\entrydescription{A low motorboat with two powerful outboards, fast enough to outrun most coastguard boats. Smugglers use it and so does the coastguard. The bow has room for a heavy gun mount.}
+\begin{valuepanel}{6}
+    \valuetile{+1}{\trans{handling_label}}
+    \valuetile{5}{\trans{speed_short}}
+    \valuetile{3}{\trans{size_label}}
+    \valuetile{18}{\trans{structure_label}}
+    \valuetile{1}{\trans{sensors_label}}
+    \valuetile{0}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{2N}\iconsep
+\iconvalue{user}{6}\iconsep
+\iconvalue{box}{500~kg}\iconsep
+\iconvalue{cog}{Combustion engine}\iconsep
+\iconvalue{eye-slash}{12}\iconsep
+\iconvalue{star}{Uncommon}\par
+\noindent\textbf{\trans{mounts_label}:} bow (Weapon, Large)\par
+}
 
 
 \end{multicols}

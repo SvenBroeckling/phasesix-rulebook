@@ -1,8 +1,16 @@
+<% from "appendix/templates/_macros.tex" import icons, protection %>
 \worldchapter{\trans{vehicles_title}}{appendix-vehicles}
 \label{ch:appendix-vehicles}
 
-<# One block per vehicle: description, values, mounts (with default machinery) and stations. The mountable machinery follows in vehicle_machinery.tex, in the same chapter. #>
+<# One block per vehicle: description, panel with the driving values, other values as icons, mounts (with default machinery) and stations. The mountable machinery follows in vehicle_machinery.tex, in the same chapter. #>
 \begin{multicols}{2}
+{\small\noindent\trans{vehicles_legend}\par\vskip0.6ex\raggedright\noindent
+\iconvalue{shield-alt}{\trans{protection_label}}\quad
+\iconvalue{user}{\trans{seats_label}}\quad
+\iconvalue{box}{\trans{cargo_label}}\quad
+\iconvalue{cog}{\trans{drive_label}}\quad
+\iconvalue{eye-slash}{\trans{concealment_label}}\quad
+\iconvalue{star}{\trans{rarity_label}}\par}
 
 <% for category in categories %>
 <% if category.objects %>
@@ -15,47 +23,35 @@
 
 <% for object in category.objects %>
 
-\subsection*{<< object.name|markdown_to_latex >>}
-
+\compacthead[\large\bfseries]{<< object.name|markdown_to_latex >><< icons(object.extensions, world, ext_icons)|trim("\n") >>}{<< object.price >>}
 <% if object.description %>
-\begin{pexample}
-<< object.description|markdown_to_latex >>
-\end{pexample}
+\entrydescription{<< object.description|markdown_to_latex >>}
 <% endif %>
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & << "%+d"|format(object.handling) if object.handling else "0" >> \\
-    \textbf{\trans{speed_label}:} & << object.speed >> \\
-    \textbf{\trans{size_label}:} & << object.size >> \\
-    \textbf{\trans{structure_label}:} & << object.structure >> \\
-    \textbf{\trans{protection_label}:} & <% if object.protections %><% for protection in object.protections %><% for i in range(protection.value) %><< protection.letter >> <% endfor %><% endfor %><% else %>--<% endif %>\\
+\begin{valuepanel}{<< 7 if object.shields else 6 >>}
+    \valuetile{<< "%+d"|format(object.handling) if object.handling else "0" >>}{\trans{handling_label}}
+    \valuetile{<< object.speed >>}{\trans{speed_short}}
+    \valuetile{<< object.size >>}{\trans{size_label}}
+    \valuetile{<< object.structure >>}{\trans{structure_label}}
 <% if object.shields %>
-    \textbf{\trans{shields_label}:} & << object.shields >> \\
+    \valuetile{<< object.shields >>}{\trans{shields_label}}
 <% endif %>
-    \textbf{\trans{sensors_label}:} & << object.sensors >> \\
-    \textbf{\trans{autopilot_label}:} & << object.autopilot >> \\
-    \textbf{\trans{seats_label}:} & << object.seats >> \\
-    \textbf{\trans{cargo_label}:} & << object.cargo >> kg \\
-    \textbf{\trans{drive_label}:} & << object.drive_label|markdown_to_latex >> \\
-    \textbf{\trans{concealment_label}:} & << object.concealment >> \\
-    \textbf{\trans{price_label}:} & << object.price >> \\
-    \textbf{\trans{rarity_label}:} & << object.rarity|markdown_to_latex >> \\
-\end{tabularx}
-
+    \valuetile{<< object.sensors >>}{\trans{sensors_label}}
+    \valuetile{<< object.autopilot >>}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{<< protection(object.protections)|trim >>}\iconsep
+\iconvalue{user}{<< object.seats >>}\iconsep
+\iconvalue{box}{<< object.cargo >>~kg}\iconsep
+\iconvalue{cog}{<< object.drive_label|markdown_to_latex >>}\iconsep
+\iconvalue{eye-slash}{<< object.concealment >>}\iconsep
+\iconvalue{star}{<< object.rarity|markdown_to_latex >>}\par
 <% if object.mounts %>
-\par\smallskip\noindent\textbf{\trans{mounts_label}}\\
-<% for mount in object.mounts %>
-<< mount.name|markdown_to_latex >> (<< mount.kind_label|markdown_to_latex >>, << mount.size_label|markdown_to_latex >>)<% if mount.default_machinery %>: << mount.default_machinery|markdown_to_latex >><% endif %>\\
-<% endfor %>
+\noindent\textbf{\trans{mounts_label}:} <% for mount in object.mounts %><< mount.name|markdown_to_latex >> (<< mount.kind_label|markdown_to_latex >>, << mount.size_label|markdown_to_latex >><% if mount.default_machinery %>: << mount.default_machinery|markdown_to_latex >><% endif %>)<% if not loop.last %>, <% endif %><% endfor %>\par
 <% endif %>
 <% if object.stations %>
-\par\smallskip\noindent\textbf{\trans{stations_label}:} <% for station in object.stations %><< station.label|markdown_to_latex >><% if station.count > 1 %> (<< station.count >>)<% endif %><% if not loop.last %>, <% endif %><% endfor %>\par
+\noindent\textbf{\trans{stations_label}:} <% for station in object.stations %><< station.label|markdown_to_latex >><% if station.count > 1 %> (<< station.count >>)<% endif %><% if not loop.last %>, <% endif %><% endfor %>\par
 <% endif %>
-
-\wbif{phasesix}{
-    \vspace{3mm}
-    <% for ext in object.extensions %>\faIcon{<< ext.icon|fa_icon >>}\hspace{0.5em}<% endfor %>
-}{}
+}
 
 <% endfor %>
 <% endif %>

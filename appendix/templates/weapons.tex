@@ -1,50 +1,30 @@
+<% from "appendix/templates/_macros.tex" import table_head, entry_name, row_end, rarity %>
+<# The keywords with a column of their own, all others are listed under "Other". #>
+<% set columns = {"de": ["Schadenspotential", "Durchschlag", "Reichweite", "Kapazität", "Verborgenheit"], "en": ["Damage Potential", "Piercing", "Range", "Capacity", "Concealment"]}[language] %>
+<% set short = {"Aktionen zum Bereitmachen": "Bereitmachen", "Nachladeaktionen": "Nachladen", "Rückstoßkompensation": "Rückstoß", "Actions to ready": "Ready", "Reload actions": "Reload", "Recoil Compensation": "Recoil"} %>
 \worldchapter{\trans{weapons_title}}{appendix-weapons}
 \label{ch:appendix-weapons}
 
-\begin{multicols}{2}
-
+\begin{appendixtables}
+\tablelegend{\trans{weapons_legend}}
 <% for category in categories %>
 <% if category.objects %>
 
-\section{<< category.name|markdown_to_latex >>}
-
+\tablesection{<< category.name|markdown_to_latex >>}
 <% if category.description %>
 << category.description|markdown_to_latex >>
 <% endif %>
-
+\begin{longtable}{@{\extracolsep{\fill}}L{41mm}L{17mm}ccccL{29mm}crrc@{}}
+<< table_head(["\\trans{weapon_label}", "\\trans{attack_label}", "\\trans{damage_short}", "\\trans{piercing_short}", "\\trans{range_short}", "\\trans{capacity_short}", "\\trans{other_label}", "\\trans{concealment_short}", "kg", "\\trans{price_label}", "\\trans{rarity_short}"])|trim >>
 <% for object in category.objects %>
-
-\subsection*{<< object.name|markdown_to_latex >>}
-
-<% if object.description %>
-\begin{pexample}
-<< object.description|markdown_to_latex >>
-\end{pexample}
-<% endif %>
-
-<% for mode in object.attack_modes %>
-    {\small << mode >>}\\
-<% endfor %>
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{weight_label}:} & << object.weight >> kg \\
-    \textbf{\trans{price_label}:} & << object.price >> \\
-<% if object.rarity %>
-    \textbf{\trans{rarity_label}:} & << object.rarity >> \\
-<% endif %>
+<% set values = {} %>
+<% set other = [] %>
 <% for keyword in object.keywords %>
-    \textbf{<< keyword.name >>} & << keyword.value >>\\
+<% if keyword.name in columns %><% set _ = values.update({keyword.name: keyword.value}) %><% else %><% set _ = other.append(short.get(keyword.name, keyword.name) ~ " " ~ keyword.value) %><% endif %>
 <% endfor %>
-\end{tabularx}
-
-\wbif{phasesix}{
-    \vspace{3mm}
-    <% for ext in object.extensions %>\faIcon{<< ext.icon|fa_icon >>}\hspace{0.5em}<% endfor %>
-}{}
-
-
+<< entry_name(object, world, ext_icons)|trim >> & << object.attack_modes|join(", ") >><% for name in columns[:4] %> & << values[name]|default("–") >><% endfor %> & << other|join(", ") >> & << values[columns[4]]|default("–") >> & << object.weight >> & << object.price >> & << rarity(object, language)|trim >><< row_end(object|rule_text, 11)|trim >>
 <% endfor %>
+\end{longtable}
 <% endif %>
 <% endfor %>
-
-\end{multicols}
+\end{appendixtables}

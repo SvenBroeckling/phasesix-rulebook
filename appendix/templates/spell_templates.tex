@@ -1,56 +1,30 @@
-<% from "appendix/templates/_macros.tex" import extension_icons %>
+<% from "appendix/templates/_macros.tex" import table_head, entry_name, spell_variant %>
 \worldchapter{\trans{spell_modifications_title}}{appendix-spellmodifications}
 \label{ch:appendix-spellmodifications}
 
-\begin{multicols}{2}
+\begin{appendixtables}
+<% for category in categories %>
+<% if category.objects %>
 
-    <% for category in categories %>
-    <% if category.objects %>
-    \section{<< category.name|markdown_to_latex >>}
-
-    <% if category.description %>
-    << category.description|markdown_to_latex >>
-    <% endif %>
-
-    <% for object in category.objects %>
-
-    \subsection*{<< object.name|markdown_to_latex >>}
-
-    <% if object.rules %>
-    << object.rules|markdown_to_latex >>
-    <% endif %>
-
-    \begin{tabularx}{\columnwidth}{@{}lV@{}}
-        \textbf{\trans{spell_points_label}:} & << object.spell_point_cost >> \\
-    \end{tabularx}
-
-    <% if object.quote %>
-    \begin{quote}
-        << object.quote >>
-        \begin{flushright}
-            -- << object.quote_author >>
-        \end{flushright}
-    \end{quote}
-    <% endif %>
-
-    <% for modifier in object.modifiers %>
-      <% if modifier.attribute %>
-        \textbf{<< modifier.attribute >>:} << "%+d"|format(modifier.attribute_modifier) >>\\
-      <% endif %>
-      <% if modifier.variant_change %>
-        \textbf{\trans{variant_label}:} << modifier.variant_change.name >> << modifier.variant_change.value >>\\
-      <% endif %>
-      <% if modifier.type_change %>
-        \textbf{\trans{type_label}:} << modifier.type_change.name >> << modifier.type_change.value >>\\
-      <% endif %>
-      <% if modifier.shape_change %>
-        \textbf{\trans{shape_label}:} << modifier.shape_change.name >> << modifier.shape_change.value >>\\
-      <% endif %>
-    <% endfor %>
-
-    \wbif{phasesix}{\par<< extension_icons(object.extensions, ext_icons)|trim >>}{}
-
-    <% endfor %>
-    <% endif %>
-    <% endfor %>
-\end{multicols}
+\tablesection{<< category.name|markdown_to_latex >>}
+<% if category.description %>
+<< category.description|markdown_to_latex >>
+<% endif %>
+\begin{longtable}{@{\extracolsep{\fill}}L{44mm}cL{25mm}L{70mm}@{}}
+<< table_head(["\\trans{modification_label}", "\\trans{spell_points_short}", "\\trans{values_label}", "\\trans{effect_label}"])|trim >>
+<% for object in category.objects %>
+<# A change of type, variant or shape is in the rule text. #>
+<% set values = [] %>
+<% for modifier in object.modifiers %>
+<% if modifier.attribute %><% set _ = values.append(modifier.attribute ~ " " ~ "%+d"|format(modifier.attribute_modifier)) %><% endif %>
+<% if modifier.variant_change %>
+<% set variant = spell_variant(modifier.variant_change)|trim %>
+\makebox[4.5mm][l]{\textcolor{spellvariant<< variant >>}{\spellicon{<< variant >>}}}%
+<% endif %>
+<% endfor %>
+<< entry_name(object, world, ext_icons)|trim >> & << object.spell_point_cost >> & << values|join(", ") or "–" >> & << object.rules|markdown_to_latex|trim >>\tablerowend
+<% endfor %>
+\end{longtable}
+<% endif %>
+<% endfor %>
+\end{appendixtables}

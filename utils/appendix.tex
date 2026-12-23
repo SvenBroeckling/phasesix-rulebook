@@ -1,0 +1,129 @@
+% Building blocks of the appendix: full-width tables, compact entries, spells.
+% Used by the templates in appendix/templates.
+
+% Tables of weapons, armour, items and so on, one longtable per category.
+% Usage: \begin{appendixtables} \tablesection{Name} \begin{longtable}... \end{appendixtables}
+\newenvironment{appendixtables}{%
+    \small
+    \setlength{\tabcolsep}{3pt}%
+    \setlength{\LTleft}{0pt}\setlength{\LTright}{0pt}%
+    \setlength{\LTpre}{1ex}\setlength{\LTpost}{1ex}%
+}{\par}
+
+% Section of a table. It moves to the next page if only the heading and the
+% first rows would fit on this one.
+\newcommand{\tablesection}[1]{%
+    \par
+    \ifdim\dimexpr\pagegoal-\pagetotal\relax<45mm\newpage\fi
+    \section{#1}}
+
+\newcommand{\tablelegend}[1]{{\footnotesize\noindent #1\par}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\tabletitle}[1]{\textbf{\textcolor{headingcolor}{#1}}}
+
+% End of a table row. \tablerule puts the rule text below it, over the full width.
+% Usage: ... last cell\tablerowend   or   ... last cell\tablerule{columns}{text}
+\newcommand{\tablerowend}{\\[0.35ex]}
+\newcommand{\tablerule}[2]{\\*[0.1ex]%
+    \multicolumn{#1}{@{}p{\linewidth}@{}}{%
+        \setlength{\parskip}{0pt}\setlength{\leftskip}{3mm}\leavevmode
+        \fontsize{8.7}{10.2}\selectfont #2}\\[0.9ex]}
+
+% Icons of the extensions an entry belongs to (only in the phasesix book).
+\newcommand{\extensionicons}[1]{{\tiny\textcolor{headingcolor}{#1}}}
+
+% Heading of a compact entry: name on the left, cost on the right, line below.
+% The cost moves to a line of its own if there is no room. The optional argument
+% is the size of the name.
+% Usage: \compacthead[\small]{name}{cost}
+\newcommand{\compacthead}[3][\small]{%
+    \par\addvspace{2.2ex plus .6ex}%
+    {\noindent\raggedright{\titlefont#1\textcolor{headingcolor}{#2}}%
+    \unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfil\mbox{\small #3}\strut
+    \parfillskip=0pt\rightskip=0pt\finalhyphendemerits=0
+    \par}\nobreak\vskip0.5pt{\color{headingcolor}\hrule height 0.4pt}\nobreak\vskip3.5pt}
+
+% Colour and icon of the spell variants, by their id on phasesix.org. 0 is used
+% for a variant that is missing here (see SPELL_VARIANTS in _macros.tex).
+\makeatletter
+\newcommand{\spellvariant}[3]{%
+    \definecolor{spellvariant#1}{RGB}{#2}%
+    \expandafter\gdef\csname spellicon@#1\endcsname{\faIcon{#3}}}
+\newcommand{\spellicon}[1]{\csname spellicon@#1\endcsname}
+\makeatother
+\spellvariant{0}{70,70,70}{magic}
+\spellvariant{1}{52,98,48}{leaf}         % nature
+\spellvariant{2}{26,104,132}{bolt}       % energy
+\spellvariant{3}{178,66,18}{fire}        % fire
+\spellvariant{4}{88,52,120}{magic}       % arcana
+\spellvariant{5}{158,106,14}{sun}        % light
+\spellvariant{6}{112,76,44}{mountain}    % earth
+\spellvariant{7}{52,74,128}{brain}       % mind
+\spellvariant{8}{58,40,48}{skull}        % demonic
+\spellvariant{9}{134,22,34}{tint}        % blood
+\spellvariant{10}{22,84,140}{water}      % water
+\spellvariant{11}{84,108,122}{wind}      % air
+\spellvariant{12}{58,124,158}{snowflake} % ice
+
+% Round seal in the colour of a spell variant.
+\newcommand{\spellseal}[1]{%
+    \begin{tikzpicture}[baseline=(s.base)]
+        \node[circle, fill=spellvariant#1, text=white, inner sep=0pt, minimum size=8.4mm,
+            font=\normalsize] (s) {\spellicon{#1}};
+        \draw[white, line width=0.5pt] (s.center) circle[radius=3.55mm];
+        \draw[spellvariant#1, line width=0.5pt] (s.center) circle[radius=4.75mm];
+    \end{tikzpicture}}
+
+% One value with its icon. The starred form may break.
+\makeatletter
+\newcommand{\iconvalue}{\@ifstar{\iconvalue@}{\iconvalue@box}}
+\newcommand{\iconvalue@}[2]{\textcolor{headingcolor}{\footnotesize\faIcon{#1}}\hspace{0.28em}#2}
+\newcommand{\iconvalue@box}[2]{\mbox{\iconvalue@{#1}{#2}}}
+\makeatother
+
+% Head of a spell: seal, name, spell points, type line and values.
+% Usage: \spellhead{variant id}{name}{points}{type line}{values}
+\newcommand{\spellhead}[5]{%
+    \par\addvspace{2.6ex plus .8ex}{\setlength{\parskip}{0pt}\noindent
+    \begin{tabular}{@{}m{10mm}@{\hspace{2mm}}m{\dimexpr\linewidth-12mm\relax}@{}}%
+        \spellseal{#1}&
+        \parbox[b]{\dimexpr\linewidth-12mm\relax}{\raggedright\titlefont\normalsize\textcolor{headingcolor}{#2}\strut}%
+        \hfill{\small #3\strut}\par
+        \vskip1.2pt{\color{spellvariant#1}\hrule height 0.6pt}\vskip2.4pt
+        {\footnotesize\itshape\textcolor{spellvariant#1}{#4}}\par
+        \vskip0.6pt{\small\raggedright #5\par}%
+    \end{tabular}\par}\nobreak\vskip0.9ex}
+
+% Separates two values with icons. The line can break here.
+\newcommand{\iconsep}{\hspace{0.5em}}
+
+% Description at the start of an entry. No column break after the heading.
+\newcommand{\entrydescription}[1]{%
+    {\small\clubpenalty=10000\noindent\color{examplecolor}#1\par}}
+
+% Panel with the main values of a vehicle or foe: a row of tiles with the value on top and the
+% name below. The first argument is the number of tiles in the row.
+% The tiles are only outlined, so that they do not outshine the name of the entry.
+% Usage: \begin{valuepanel}{6} \valuetile{4}{Speed} ... \end{valuepanel}
+\newlength{\valuetilewidth}
+\newenvironment{valuepanel}[1]{%
+    \par\nobreak\addvspace{0.8ex}\noindent
+    \setlength{\valuetilewidth}{\dimexpr(\linewidth-1mm*(#1-1))/#1\relax}%
+    \ignorespaces
+}{\unskip\par\nobreak\vskip0.8ex}
+% A name that is too long for its tile is scaled down.
+\newcommand{\valuetilelabel}[1]{%
+    \sbox0{\fontsize{6}{6}\selectfont #1}%
+    \ifdim\wd0>\dimexpr\valuetilewidth-0.8mm\relax
+        \resizebox{\dimexpr\valuetilewidth-0.8mm\relax}{!}{\usebox0}%
+    \else
+        \usebox0%
+    \fi}
+\newcommand{\valuetile}[2]{%
+    \begin{tikzpicture}[baseline=0pt]
+        \useasboundingbox (0,0) rectangle (\valuetilewidth,8.6mm);
+        \draw[headingcolor!45, line width=0.4pt] (0,0) rectangle (\valuetilewidth,8.6mm);
+        \node[anchor=base, text=headingcolor, inner sep=0pt, font=\titlefont\fontsize{11}{11}\selectfont]
+            at (0.5\valuetilewidth,4mm) {#1};
+        \node[anchor=base, text=primarytext, inner sep=0pt] at (0.5\valuetilewidth,1.3mm) {\valuetilelabel{#2}};
+    \end{tikzpicture}\hspace{1mm plus 0pt minus 1mm}\ignorespaces}

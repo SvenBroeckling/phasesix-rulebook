@@ -1,62 +1,26 @@
-<% from "appendix/templates/_macros.tex" import modifier_rows %>
+<% from "appendix/templates/_macros.tex" import table_head, entry_name, row_end, protection %>
 \worldchapter{\trans{riotgear_title}}{appendix-riotgear}
 \label{ch:appendix-riotgear}
 
-\begin{multicols}{2}
-
+\begin{appendixtables}
+\tablelegend{\trans{riotgear_legend} << (categories|selectattr("objects")|first).protection_footnote >>.}
 <% for category in categories %>
 <% if category.objects %>
 
-\section{<< category.name >>}
-
+\tablesection{<< category.name|markdown_to_latex >>}
 <% if category.description %>
 << category.description|markdown_to_latex >>
 <% endif %>
-
+\begin{longtable}{@{\extracolsep{\fill}}L{48mm}L{20mm}cccL{28mm}rr@{}}
+<< table_head(["\\trans{armour_label}", "\\trans{protection_label}", "\\trans{cover_short}", "\\trans{encumbrance_short}", "\\trans{concealment_short}", "\\trans{other_label}", "kg", "\\trans{price_label}"])|trim >>
 <% for object in category.objects %>
-
-\subsection*{<< object.name|markdown_to_latex >>}
-
-<% if object.description %>
-\begin{pexample}
-<< object.description|markdown_to_latex >>
-\end{pexample}
-<% endif %>
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{weight_label}:} & << object.weight >> kg \\
-    \textbf{\trans{price_label}:} & << object.price >> \\
-    <% if object.shield_cover %>
-    \textbf{\trans{cover_label}:} & << object.shield_cover >>+ \\
-    <% endif %>
-    <% if object.concealment %>
-    \textbf{\trans{concealment_label}:} & << object.concealment >> \\
-    <% endif %>
-    <% if object.encumbrance %>
-    \textbf{\trans{encumbrance_label}:} & << object.encumbrance >> \\
-    <% endif %>
-    \textbf{\trans{protection_label}:} &
-    <% for protection in object.protections %>
-    <% for l in range(protection.value) %><< protection.letter >> <% endfor %>
-    <% endfor %>
-    <% if loop.first %>\footnote{<< category.protection_footnote >>}<% endif %>\\
-\end{tabularx}
-
-
-
-<% if object.modifiers.items() %>
-\begin{tabular}{@{}ll@{}}
-<< modifier_rows(object.modifiers)|trim >>
-\end{tabular}
-<% endif %>
-
-\wbif{phasesix}{
-    \vspace{3mm}
-    <% for ext in object.extensions %>\faIcon{<< ext.icon|fa_icon >>}\hspace{0.5em}<% endfor %>
-}{}
-
+<% set other = [] %>
+<% for group, modifiers in object.modifiers.items() %>
+<% if group != "knowledge_skills" %><% for name, value in modifiers.items() %><% set _ = other.append(name ~ " " ~ value) %><% endfor %><% endif %>
 <% endfor %>
+<< entry_name(object, world, ext_icons)|trim >> & << protection(object.protections)|trim >> & <% if object.shield_cover %><< object.shield_cover >>+<% else %>–<% endif %> & << object.encumbrance or "–" >> & << object.concealment or "–" >> & << other|join(", ") >> & << object.weight >> & << object.price >><< row_end(object|rule_text, 8)|trim >>
+<% endfor %>
+\end{longtable}
 <% endif %>
 <% endfor %>
-
-\end{multicols}
+\end{appendixtables}

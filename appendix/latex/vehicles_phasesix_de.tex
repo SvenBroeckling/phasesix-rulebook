@@ -2,6 +2,13 @@
 \label{ch:appendix-vehicles}
 
 \begin{multicols}{2}
+{\small\noindent\trans{vehicles_legend}\par\vskip0.6ex\raggedright\noindent
+\iconvalue{shield-alt}{\trans{protection_label}}\quad
+\iconvalue{user}{\trans{seats_label}}\quad
+\iconvalue{box}{\trans{cargo_label}}\quad
+\iconvalue{cog}{\trans{drive_label}}\quad
+\iconvalue{eye-slash}{\trans{concealment_label}}\quad
+\iconvalue{star}{\trans{rarity_label}}\par}
 
 
 \section{Auto}
@@ -9,186 +16,133 @@
 Personenwagen für vier oder fünf Leute, vom Kleinwagen bis zur gepanzerten Limousine. Größe 2.
 
 
-\subsection*{Geländewagen}
-
-\begin{pexample}
-Ein hoher Wagen mit Allradantrieb und viel Bodenfreiheit, seine Front hält auch einen Wildzaun aus. Auf Waldwegen, Feldern und im Schnee, wo andere Autos stecken bleiben, erhöht die Spielleitung seinen Mindestwurf nicht. Auf dem Dach hält er eine schwere Lafette aus.
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & 0 \\
-    \textbf{\trans{speed_label}:} & 3 \\
-    \textbf{\trans{size_label}:} & 2 \\
-    \textbf{\trans{structure_label}:} & 16 \\
-    \textbf{\trans{protection_label}:} & N N N \\
-    \textbf{\trans{sensors_label}:} & 1 \\
-    \textbf{\trans{autopilot_label}:} & 1 \\
-    \textbf{\trans{seats_label}:} & 5 \\
-    \textbf{\trans{cargo_label}:} & 600 kg \\
-    \textbf{\trans{drive_label}:} & Verbrenner \\
-    \textbf{\trans{concealment_label}:} & 9 \\
-    \textbf{\trans{price_label}:} & 55000 \\
-    \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-\end{tabularx}
-
-\par\smallskip\noindent\textbf{\trans{mounts_label}}\\
-Dach (Waffe, Groß)\\
-Front (Ausrüstung, Mittel)\\
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}}{}
+\compacthead[\large\bfseries]{Geländewagen \extensionicons{\faIcon{microchip}\hspace{0.3em}\faIcon{broadcast-tower}\hspace{0.3em}}}{55000}
+\entrydescription{Ein hoher Wagen mit Allradantrieb und viel Bodenfreiheit, seine Front hält auch einen Wildzaun aus. Auf Waldwegen, Feldern und im Schnee, wo andere Autos stecken bleiben, erhöht die Spielleitung seinen Mindestwurf nicht. Auf dem Dach hält er eine schwere Lafette aus.}
+\begin{valuepanel}{6}
+    \valuetile{0}{\trans{handling_label}}
+    \valuetile{3}{\trans{speed_short}}
+    \valuetile{2}{\trans{size_label}}
+    \valuetile{16}{\trans{structure_label}}
+    \valuetile{1}{\trans{sensors_label}}
+    \valuetile{1}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{3N}\iconsep
+\iconvalue{user}{5}\iconsep
+\iconvalue{box}{600~kg}\iconsep
+\iconvalue{cog}{Verbrenner}\iconsep
+\iconvalue{eye-slash}{9}\iconsep
+\iconvalue{star}{Gewöhnlich}\par
+\noindent\textbf{\trans{mounts_label}:} Dach (Waffe, Groß), Front (Ausrüstung, Mittel)\par
+}
 
 
-\subsection*{Immerda-Limousine Geleit}
+\compacthead[\large\bfseries]{Immerda-Limousine Geleit \extensionicons{\faIcon{satellite-dish}\hspace{0.3em}}}{260000}
+\entrydescription{Eine lange schwarze Limousine mit gepanzerten Türen, Scheiben, die von außen nur das eigene Spiegelbild zeigen, und einem Fond, in dem Hilde leise Musik spielt. Immerda fährt darin Vorstände und Gäste vom Campus zum Flughafen, und auch andere Konzerne kaufen sie. Sie fährt allein, trotzdem sitzt meist ein Fahrer vom Werkschutz am Steuer, weil sich ein Autopilot leichter hacken lässt als ein Mensch.
 
-\begin{pexample}
-Eine lange schwarze Limousine mit gepanzerten Türen, Scheiben, die von außen nur das eigene Spiegelbild zeigen, und einem Fond, in dem Hilde leise Musik spielt. Immerda fährt darin Vorstände und Gäste vom Campus zum Flughafen, und auch andere Konzerne kaufen sie. Sie fährt allein, trotzdem sitzt meist ein Fahrer vom Werkschutz am Steuer, weil sich ein Autopilot leichter hacken lässt als ein Mensch.
-
-\textit{Geleit. Sie kommen an. Alles andere bleibt draußen. (Immerda)}
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & 0 \\
-    \textbf{\trans{speed_label}:} & 4 \\
-    \textbf{\trans{size_label}:} & 2 \\
-    \textbf{\trans{structure_label}:} & 20 \\
-    \textbf{\trans{protection_label}:} & N N N N K K \\
-    \textbf{\trans{sensors_label}:} & 2 \\
-    \textbf{\trans{autopilot_label}:} & 3 \\
-    \textbf{\trans{seats_label}:} & 5 \\
-    \textbf{\trans{cargo_label}:} & 300 kg \\
-    \textbf{\trans{drive_label}:} & Strom \\
-    \textbf{\trans{concealment_label}:} & 9 \\
-    \textbf{\trans{price_label}:} & 260000 \\
-    \textbf{\trans{rarity_label}:} & Selten \\
-\end{tabularx}
-
-\par\smallskip\noindent\textbf{\trans{mounts_label}}\\
-Karosserie (Panzerung, Mittel)\\
-Dach (Ausrüstung, Klein)\\
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{satellite-dish}\hspace{0.5em}}{}
+\textit{Geleit. Sie kommen an. Alles andere bleibt draußen. (Immerda)}}
+\begin{valuepanel}{6}
+    \valuetile{0}{\trans{handling_label}}
+    \valuetile{4}{\trans{speed_short}}
+    \valuetile{2}{\trans{size_label}}
+    \valuetile{20}{\trans{structure_label}}
+    \valuetile{2}{\trans{sensors_label}}
+    \valuetile{3}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{4N 2K}\iconsep
+\iconvalue{user}{5}\iconsep
+\iconvalue{box}{300~kg}\iconsep
+\iconvalue{cog}{Strom}\iconsep
+\iconvalue{eye-slash}{9}\iconsep
+\iconvalue{star}{Selten}\par
+\noindent\textbf{\trans{mounts_label}:} Karosserie (Panzerung, Mittel), Dach (Ausrüstung, Klein)\par
+}
 
 
-\subsection*{Kleinwagen}
-
-\begin{pexample}
-Ein gewöhnliches Stadtauto mit vier Sitzen und kleinem Kofferraum. Es fällt nirgends auf und passt in jede Parklücke. Auf der Autobahn übernimmt ein Assistent eine Weile das Steuer.
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & 0 \\
-    \textbf{\trans{speed_label}:} & 3 \\
-    \textbf{\trans{size_label}:} & 2 \\
-    \textbf{\trans{structure_label}:} & 12 \\
-    \textbf{\trans{protection_label}:} & N N \\
-    \textbf{\trans{sensors_label}:} & 1 \\
-    \textbf{\trans{autopilot_label}:} & 2 \\
-    \textbf{\trans{seats_label}:} & 4 \\
-    \textbf{\trans{cargo_label}:} & 300 kg \\
-    \textbf{\trans{drive_label}:} & Strom \\
-    \textbf{\trans{concealment_label}:} & 8 \\
-    \textbf{\trans{price_label}:} & 18000 \\
-    \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-\end{tabularx}
+\compacthead[\large\bfseries]{Kleinwagen \extensionicons{\faIcon{microchip}\hspace{0.3em}\faIcon{broadcast-tower}\hspace{0.3em}}}{18000}
+\entrydescription{Ein gewöhnliches Stadtauto mit vier Sitzen und kleinem Kofferraum. Es fällt nirgends auf und passt in jede Parklücke. Auf der Autobahn übernimmt ein Assistent eine Weile das Steuer.}
+\begin{valuepanel}{6}
+    \valuetile{0}{\trans{handling_label}}
+    \valuetile{3}{\trans{speed_short}}
+    \valuetile{2}{\trans{size_label}}
+    \valuetile{12}{\trans{structure_label}}
+    \valuetile{1}{\trans{sensors_label}}
+    \valuetile{2}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{2N}\iconsep
+\iconvalue{user}{4}\iconsep
+\iconvalue{box}{300~kg}\iconsep
+\iconvalue{cog}{Strom}\iconsep
+\iconvalue{eye-slash}{8}\iconsep
+\iconvalue{star}{Gewöhnlich}\par
+}
 
 
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}}{}
+\compacthead[\large\bfseries]{Limousine \extensionicons{\faIcon{microchip}\hspace{0.3em}\faIcon{broadcast-tower}\hspace{0.3em}}}{45000}
+\entrydescription{Eine große Limousine der oberen Mittelklasse, bequem auf langen Strecken und schnell genug für die Autobahn. Behörden und Agenten fahren sie meist in Schwarz, Grau oder Silber, weil so ein Wagen auf keinem Parkplatz auffällt.}
+\begin{valuepanel}{6}
+    \valuetile{0}{\trans{handling_label}}
+    \valuetile{4}{\trans{speed_short}}
+    \valuetile{2}{\trans{size_label}}
+    \valuetile{14}{\trans{structure_label}}
+    \valuetile{1}{\trans{sensors_label}}
+    \valuetile{2}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{2N}\iconsep
+\iconvalue{user}{5}\iconsep
+\iconvalue{box}{450~kg}\iconsep
+\iconvalue{cog}{Verbrenner}\iconsep
+\iconvalue{eye-slash}{8}\iconsep
+\iconvalue{star}{Gewöhnlich}\par
+}
 
 
-\subsection*{Limousine}
+\compacthead[\large\bfseries]{Pendlerwagen Heimweg \extensionicons{\faIcon{satellite-dish}\hspace{0.3em}}}{21000}
+\entrydescription{Ein kleiner weißer Wagen von Immerda, der allein fährt und mit Hildes Stimme spricht. Er holt seine Besitzer morgens vor der Haustür ab, sagt unterwegs den Bürgerwert des Tages an und sucht sich nachts selbst eine Ladesäule. Das Lenkrad lässt sich ausklappen, aber wer selbst fährt, verliert seinen Rabatt bei der Vorsorge AG.
 
-\begin{pexample}
-Eine große Limousine der oberen Mittelklasse, bequem auf langen Strecken und schnell genug für die Autobahn. Behörden und Agenten fahren sie meist in Schwarz, Grau oder Silber, weil so ein Wagen auf keinem Parkplatz auffällt.
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & 0 \\
-    \textbf{\trans{speed_label}:} & 4 \\
-    \textbf{\trans{size_label}:} & 2 \\
-    \textbf{\trans{structure_label}:} & 14 \\
-    \textbf{\trans{protection_label}:} & N N \\
-    \textbf{\trans{sensors_label}:} & 1 \\
-    \textbf{\trans{autopilot_label}:} & 2 \\
-    \textbf{\trans{seats_label}:} & 5 \\
-    \textbf{\trans{cargo_label}:} & 450 kg \\
-    \textbf{\trans{drive_label}:} & Verbrenner \\
-    \textbf{\trans{concealment_label}:} & 8 \\
-    \textbf{\trans{price_label}:} & 45000 \\
-    \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-\end{tabularx}
-
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}}{}
+\textit{Heimweg. Lehnen Sie sich zurück, Hilde fährt. (Immerda)}}
+\begin{valuepanel}{6}
+    \valuetile{0}{\trans{handling_label}}
+    \valuetile{3}{\trans{speed_short}}
+    \valuetile{2}{\trans{size_label}}
+    \valuetile{12}{\trans{structure_label}}
+    \valuetile{2}{\trans{sensors_label}}
+    \valuetile{3}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{2N}\iconsep
+\iconvalue{user}{4}\iconsep
+\iconvalue{box}{200~kg}\iconsep
+\iconvalue{cog}{Strom}\iconsep
+\iconvalue{eye-slash}{8}\iconsep
+\iconvalue{star}{Gewöhnlich}\par
+}
 
 
-\subsection*{Pendlerwagen Heimweg}
+\compacthead[\large\bfseries]{Streifenwagen des Ordnungsdienstes \extensionicons{\faIcon{satellite-dish}\hspace{0.3em}}}{48000}
+\entrydescription{Ein kantiger Elektrowagen in Weiß und Blau mit Lichtleiste, Lautsprecher und Kameras, die jedes Gesicht am Straßenrand mit dem Bürgerwert abgleichen. Hinten sitzt man hinter einem Gitter auf Kunststoff. Die Streifen des kommunalen Ordnungsdienstes fahren ihn zu zweit, und jede Fahrt zählt auf die Quote.
 
-\begin{pexample}
-Ein kleiner weißer Wagen von Immerda, der allein fährt und mit Hildes Stimme spricht. Er holt seine Besitzer morgens vor der Haustür ab, sagt unterwegs den Bürgerwert des Tages an und sucht sich nachts selbst eine Ladesäule. Das Lenkrad lässt sich ausklappen, aber wer selbst fährt, verliert seinen Rabatt bei der Vorsorge AG.
-
-\textit{Heimweg. Lehnen Sie sich zurück, Hilde fährt. (Immerda)}
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & 0 \\
-    \textbf{\trans{speed_label}:} & 3 \\
-    \textbf{\trans{size_label}:} & 2 \\
-    \textbf{\trans{structure_label}:} & 12 \\
-    \textbf{\trans{protection_label}:} & N N \\
-    \textbf{\trans{sensors_label}:} & 2 \\
-    \textbf{\trans{autopilot_label}:} & 3 \\
-    \textbf{\trans{seats_label}:} & 4 \\
-    \textbf{\trans{cargo_label}:} & 200 kg \\
-    \textbf{\trans{drive_label}:} & Strom \\
-    \textbf{\trans{concealment_label}:} & 8 \\
-    \textbf{\trans{price_label}:} & 21000 \\
-    \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-\end{tabularx}
-
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{satellite-dish}\hspace{0.5em}}{}
-
-
-\subsection*{Streifenwagen des Ordnungsdienstes}
-
-\begin{pexample}
-Ein kantiger Elektrowagen in Weiß und Blau mit Lichtleiste, Lautsprecher und Kameras, die jedes Gesicht am Straßenrand mit dem Bürgerwert abgleichen. Hinten sitzt man hinter einem Gitter auf Kunststoff. Die Streifen des kommunalen Ordnungsdienstes fahren ihn zu zweit, und jede Fahrt zählt auf die Quote.
-
-\textit{Wir sehen Sie. Zu Ihrer Sicherheit. (Kommunaler Ordnungsdienst OWL)}
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & 0 \\
-    \textbf{\trans{speed_label}:} & 4 \\
-    \textbf{\trans{size_label}:} & 2 \\
-    \textbf{\trans{structure_label}:} & 14 \\
-    \textbf{\trans{protection_label}:} & N N N \\
-    \textbf{\trans{sensors_label}:} & 3 \\
-    \textbf{\trans{autopilot_label}:} & 2 \\
-    \textbf{\trans{seats_label}:} & 4 \\
-    \textbf{\trans{cargo_label}:} & 150 kg \\
-    \textbf{\trans{drive_label}:} & Strom \\
-    \textbf{\trans{concealment_label}:} & 10 \\
-    \textbf{\trans{price_label}:} & 48000 \\
-    \textbf{\trans{rarity_label}:} & Selten \\
-\end{tabularx}
-
-\par\smallskip\noindent\textbf{\trans{mounts_label}}\\
-Dach (Ausrüstung, Klein): Sensorpaket\\
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{satellite-dish}\hspace{0.5em}}{}
+\textit{Wir sehen Sie. Zu Ihrer Sicherheit. (Kommunaler Ordnungsdienst OWL)}}
+\begin{valuepanel}{6}
+    \valuetile{0}{\trans{handling_label}}
+    \valuetile{4}{\trans{speed_short}}
+    \valuetile{2}{\trans{size_label}}
+    \valuetile{14}{\trans{structure_label}}
+    \valuetile{3}{\trans{sensors_label}}
+    \valuetile{2}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{3N}\iconsep
+\iconvalue{user}{4}\iconsep
+\iconvalue{box}{150~kg}\iconsep
+\iconvalue{cog}{Strom}\iconsep
+\iconvalue{eye-slash}{10}\iconsep
+\iconvalue{star}{Selten}\par
+\noindent\textbf{\trans{mounts_label}:} Dach (Ausrüstung, Klein: Sensorpaket)\par
+}
 
 
 \section{Motorrad}
@@ -196,94 +150,70 @@ Dach (Ausrüstung, Klein): Sensorpaket\\
 Zweiräder mit Motor. Sie sind schnell und wendig, geben Fahrer und Sozius aber keine Deckung. Größe 1.
 
 
-\subsection*{Elektromotorrad Kurier}
+\compacthead[\large\bfseries]{Elektromotorrad Kurier \extensionicons{\faIcon{satellite-dish}\hspace{0.3em}}}{7500}
+\entrydescription{Ein leises Elektromotorrad mit Gepäckbox, wie es die menschlichen Kuriere von Orinoko fahren, wo eine Drohne zu teuer wäre. Orinoko verkauft es ihnen auf Raten, die vom Lohn abgehen. Gebraucht findet man es auf den Märkten unter den Stelzen der Magnetbahn, oft noch mit Oris Gesicht auf der Box.
 
-\begin{pexample}
-Ein leises Elektromotorrad mit Gepäckbox, wie es die menschlichen Kuriere von Orinoko fahren, wo eine Drohne zu teuer wäre. Orinoko verkauft es ihnen auf Raten, die vom Lohn abgehen. Gebraucht findet man es auf den Märkten unter den Stelzen der Magnetbahn, oft noch mit Oris Gesicht auf der Box.
-
-\textit{Kurier. Schneller als jede Ausrede. (Orinoko)}
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & +2 \\
-    \textbf{\trans{speed_label}:} & 4 \\
-    \textbf{\trans{size_label}:} & 1 \\
-    \textbf{\trans{structure_label}:} & 6 \\
-    \textbf{\trans{protection_label}:} & --\\
-    \textbf{\trans{sensors_label}:} & 1 \\
-    \textbf{\trans{autopilot_label}:} & 0 \\
-    \textbf{\trans{seats_label}:} & 2 \\
-    \textbf{\trans{cargo_label}:} & 30 kg \\
-    \textbf{\trans{drive_label}:} & Strom \\
-    \textbf{\trans{concealment_label}:} & 6 \\
-    \textbf{\trans{price_label}:} & 7500 \\
-    \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-\end{tabularx}
+\textit{Kurier. Schneller als jede Ausrede. (Orinoko)}}
+\begin{valuepanel}{6}
+    \valuetile{+2}{\trans{handling_label}}
+    \valuetile{4}{\trans{speed_short}}
+    \valuetile{1}{\trans{size_label}}
+    \valuetile{6}{\trans{structure_label}}
+    \valuetile{1}{\trans{sensors_label}}
+    \valuetile{0}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{–}\iconsep
+\iconvalue{user}{2}\iconsep
+\iconvalue{box}{30~kg}\iconsep
+\iconvalue{cog}{Strom}\iconsep
+\iconvalue{eye-slash}{6}\iconsep
+\iconvalue{star}{Gewöhnlich}\par
+}
 
 
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{satellite-dish}\hspace{0.5em}}{}
+\compacthead[\large\bfseries]{Motorrad \extensionicons{\faIcon{microchip}\hspace{0.3em}\faIcon{broadcast-tower}\hspace{0.3em}}}{11000}
+\entrydescription{Ein schweres Straßenmotorrad, das durch Gassen und über den Standstreifen kommt, wo kein Auto mehr durchpasst. Fahrer und Sozius haben keine Deckung durch das Fahrzeug.}
+\begin{valuepanel}{6}
+    \valuetile{+2}{\trans{handling_label}}
+    \valuetile{4}{\trans{speed_short}}
+    \valuetile{1}{\trans{size_label}}
+    \valuetile{6}{\trans{structure_label}}
+    \valuetile{0}{\trans{sensors_label}}
+    \valuetile{0}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{–}\iconsep
+\iconvalue{user}{2}\iconsep
+\iconvalue{box}{20~kg}\iconsep
+\iconvalue{cog}{Verbrenner}\iconsep
+\iconvalue{eye-slash}{6}\iconsep
+\iconvalue{star}{Gewöhnlich}\par
+}
 
 
-\subsection*{Motorrad}
-
-\begin{pexample}
-Ein schweres Straßenmotorrad, das durch Gassen und über den Standstreifen kommt, wo kein Auto mehr durchpasst. Fahrer und Sozius haben keine Deckung durch das Fahrzeug.
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & +2 \\
-    \textbf{\trans{speed_label}:} & 4 \\
-    \textbf{\trans{size_label}:} & 1 \\
-    \textbf{\trans{structure_label}:} & 6 \\
-    \textbf{\trans{protection_label}:} & --\\
-    \textbf{\trans{sensors_label}:} & 0 \\
-    \textbf{\trans{autopilot_label}:} & 0 \\
-    \textbf{\trans{seats_label}:} & 2 \\
-    \textbf{\trans{cargo_label}:} & 20 kg \\
-    \textbf{\trans{drive_label}:} & Verbrenner \\
-    \textbf{\trans{concealment_label}:} & 6 \\
-    \textbf{\trans{price_label}:} & 11000 \\
-    \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-\end{tabularx}
-
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}}{}
-
-
-\subsection*{Schwebebrett Überflieger}
-
-\begin{pexample}
-Ein Brett aus Kohlefaser mit zwei Turbinen im Deck, die Orinoko aus seinen Lieferdrohnen übernommen hat. Man lenkt es mit Gewichtsverlagerung und dem Druck der Füße und schwebt eine Handbreit über Asphalt, Treppen und Pfützen. Die Lautsprecher im Deck koppeln sich mit der AR des Fahrers und spielen seinen Feed so laut, dass man ihn zwei Straßen weiter hört, zwischen den Liedern kommt Werbung. In Baumheide und unter den Stelzen der Magnetbahn fährt jede zweite Gang damit.
+\compacthead[\large\bfseries]{Schwebebrett Überflieger \extensionicons{\faIcon{satellite-dish}\hspace{0.3em}}}{3500}
+\entrydescription{Ein Brett aus Kohlefaser mit zwei Turbinen im Deck, die Orinoko aus seinen Lieferdrohnen übernommen hat. Man lenkt es mit Gewichtsverlagerung und dem Druck der Füße und schwebt eine Handbreit über Asphalt, Treppen und Pfützen. Die Lautsprecher im Deck koppeln sich mit der AR des Fahrers und spielen seinen Feed so laut, dass man ihn zwei Straßen weiter hört, zwischen den Liedern kommt Werbung. In Baumheide und unter den Stelzen der Magnetbahn fährt jede zweite Gang damit.
 
 Ohne Strom ist es ein schweres Brett. Wer darauf schießt, hat Mindestwurf +2 auf den Schuss und auf die nächste Probe auf Fahren, wie jeder Fahrer.
 
-\textit{Überflieger. Für alle, die nicht warten wollen. (Orinoko)}
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & +3 \\
-    \textbf{\trans{speed_label}:} & 3 \\
-    \textbf{\trans{size_label}:} & 1 \\
-    \textbf{\trans{structure_label}:} & 3 \\
-    \textbf{\trans{protection_label}:} & --\\
-    \textbf{\trans{sensors_label}:} & 0 \\
-    \textbf{\trans{autopilot_label}:} & 0 \\
-    \textbf{\trans{seats_label}:} & 1 \\
-    \textbf{\trans{cargo_label}:} & 5 kg \\
-    \textbf{\trans{drive_label}:} & Strom \\
-    \textbf{\trans{concealment_label}:} & 3 \\
-    \textbf{\trans{price_label}:} & 3500 \\
-    \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-\end{tabularx}
-
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{satellite-dish}\hspace{0.5em}}{}
+\textit{Überflieger. Für alle, die nicht warten wollen. (Orinoko)}}
+\begin{valuepanel}{6}
+    \valuetile{+3}{\trans{handling_label}}
+    \valuetile{3}{\trans{speed_short}}
+    \valuetile{1}{\trans{size_label}}
+    \valuetile{3}{\trans{structure_label}}
+    \valuetile{0}{\trans{sensors_label}}
+    \valuetile{0}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{–}\iconsep
+\iconvalue{user}{1}\iconsep
+\iconvalue{box}{5~kg}\iconsep
+\iconvalue{cog}{Strom}\iconsep
+\iconvalue{eye-slash}{3}\iconsep
+\iconvalue{star}{Gewöhnlich}\par
+}
 
 
 \section{Lieferwagen}
@@ -291,66 +221,48 @@ Ohne Strom ist es ein schweres Brett. Wer darauf schießt, hat Mindestwurf +2 au
 Kastenwagen und Transporter für Fracht und kleine Gruppen. Größe 3.
 
 
-\subsection*{Lieferwagen}
-
-\begin{pexample}
-Ein weißer Kastenwagen mit drei Sitzen vorn und einem fensterlosen Laderaum für Fracht, Werkzeug oder ein paar Leute, die nicht gesehen werden sollen. In jeder Stadt fahren Hunderte davon, und niemand merkt sich ihre Kennzeichen.
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & -1 \\
-    \textbf{\trans{speed_label}:} & 3 \\
-    \textbf{\trans{size_label}:} & 3 \\
-    \textbf{\trans{structure_label}:} & 16 \\
-    \textbf{\trans{protection_label}:} & N N N \\
-    \textbf{\trans{sensors_label}:} & 1 \\
-    \textbf{\trans{autopilot_label}:} & 2 \\
-    \textbf{\trans{seats_label}:} & 3 \\
-    \textbf{\trans{cargo_label}:} & 1200 kg \\
-    \textbf{\trans{drive_label}:} & Verbrenner \\
-    \textbf{\trans{concealment_label}:} & 10 \\
-    \textbf{\trans{price_label}:} & 35000 \\
-    \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-\end{tabularx}
-
-\par\smallskip\noindent\textbf{\trans{mounts_label}}\\
-Dach (Ausrüstung, Mittel)\\
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}}{}
+\compacthead[\large\bfseries]{Lieferwagen \extensionicons{\faIcon{microchip}\hspace{0.3em}\faIcon{broadcast-tower}\hspace{0.3em}}}{35000}
+\entrydescription{Ein weißer Kastenwagen mit drei Sitzen vorn und einem fensterlosen Laderaum für Fracht, Werkzeug oder ein paar Leute, die nicht gesehen werden sollen. In jeder Stadt fahren Hunderte davon, und niemand merkt sich ihre Kennzeichen.}
+\begin{valuepanel}{6}
+    \valuetile{-1}{\trans{handling_label}}
+    \valuetile{3}{\trans{speed_short}}
+    \valuetile{3}{\trans{size_label}}
+    \valuetile{16}{\trans{structure_label}}
+    \valuetile{1}{\trans{sensors_label}}
+    \valuetile{2}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{3N}\iconsep
+\iconvalue{user}{3}\iconsep
+\iconvalue{box}{1200~kg}\iconsep
+\iconvalue{cog}{Verbrenner}\iconsep
+\iconvalue{eye-slash}{10}\iconsep
+\iconvalue{star}{Gewöhnlich}\par
+\noindent\textbf{\trans{mounts_label}:} Dach (Ausrüstung, Mittel)\par
+}
 
 
-\subsection*{Orinoko-Lieferwagen}
+\compacthead[\large\bfseries]{Orinoko-Lieferwagen \extensionicons{\faIcon{satellite-dish}\hspace{0.3em}}}{38000}
+\entrydescription{Ein orangefarbener Kastenwagen ohne Fahrer, der durch die Wohnviertel rollt und an jeder Ecke Lieferdrohnen aus der Dachluke startet. Vorn gibt es einen Notsitz für einen Techniker. Runner mögen ihn, weil niemand einen Lieferwagen von Orinoko anhält. In Herford fehlen deshalb jeden Monat ein paar, und Orinoko verbucht sie als Schwund.
 
-\begin{pexample}
-Ein orangefarbener Kastenwagen ohne Fahrer, der durch die Wohnviertel rollt und an jeder Ecke Lieferdrohnen aus der Dachluke startet. Vorn gibt es einen Notsitz für einen Techniker. Runner mögen ihn, weil niemand einen Lieferwagen von Orinoko anhält. In Herford fehlen deshalb jeden Monat ein paar, und Orinoko verbucht sie als Schwund.
-
-\textit{Geliefert wird immer. (Orinoko)}
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & -1 \\
-    \textbf{\trans{speed_label}:} & 3 \\
-    \textbf{\trans{size_label}:} & 3 \\
-    \textbf{\trans{structure_label}:} & 16 \\
-    \textbf{\trans{protection_label}:} & N N N \\
-    \textbf{\trans{sensors_label}:} & 2 \\
-    \textbf{\trans{autopilot_label}:} & 3 \\
-    \textbf{\trans{seats_label}:} & 1 \\
-    \textbf{\trans{cargo_label}:} & 1200 kg \\
-    \textbf{\trans{drive_label}:} & Strom \\
-    \textbf{\trans{concealment_label}:} & 10 \\
-    \textbf{\trans{price_label}:} & 38000 \\
-    \textbf{\trans{rarity_label}:} & Außergewöhnlich \\
-\end{tabularx}
-
-\par\smallskip\noindent\textbf{\trans{mounts_label}}\\
-Dachluke (Ausrüstung, Mittel)\\
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{satellite-dish}\hspace{0.5em}}{}
+\textit{Geliefert wird immer. (Orinoko)}}
+\begin{valuepanel}{6}
+    \valuetile{-1}{\trans{handling_label}}
+    \valuetile{3}{\trans{speed_short}}
+    \valuetile{3}{\trans{size_label}}
+    \valuetile{16}{\trans{structure_label}}
+    \valuetile{2}{\trans{sensors_label}}
+    \valuetile{3}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{3N}\iconsep
+\iconvalue{user}{1}\iconsep
+\iconvalue{box}{1200~kg}\iconsep
+\iconvalue{cog}{Strom}\iconsep
+\iconvalue{eye-slash}{10}\iconsep
+\iconvalue{star}{Außergewöhnlich}\par
+\noindent\textbf{\trans{mounts_label}:} Dachluke (Ausrüstung, Mittel)\par
+}
 
 
 \section{Lastwagen}
@@ -358,34 +270,25 @@ Dachluke (Ausrüstung, Mittel)\\
 Lastwagen und Sattelzüge für schwere Fracht. Größe 4.
 
 
-\subsection*{Lastwagen}
-
-\begin{pexample}
-Ein Sattelzug mit Auflieger für bis zu zwanzig Tonnen Fracht. Auf der Autobahn hält er mit, in der Stadt kommt er kaum um die Ecke. Rammt er ein Auto, so trifft er es mit Wucht 2.
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & -2 \\
-    \textbf{\trans{speed_label}:} & 2 \\
-    \textbf{\trans{size_label}:} & 4 \\
-    \textbf{\trans{structure_label}:} & 30 \\
-    \textbf{\trans{protection_label}:} & N N N N \\
-    \textbf{\trans{sensors_label}:} & 1 \\
-    \textbf{\trans{autopilot_label}:} & 1 \\
-    \textbf{\trans{seats_label}:} & 2 \\
-    \textbf{\trans{cargo_label}:} & 20000 kg \\
-    \textbf{\trans{drive_label}:} & Verbrenner \\
-    \textbf{\trans{concealment_label}:} & 12 \\
-    \textbf{\trans{price_label}:} & 110000 \\
-    \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-\end{tabularx}
-
-\par\smallskip\noindent\textbf{\trans{mounts_label}}\\
-Heck (Ausrüstung, Mittel)\\
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}}{}
+\compacthead[\large\bfseries]{Lastwagen \extensionicons{\faIcon{microchip}\hspace{0.3em}\faIcon{broadcast-tower}\hspace{0.3em}}}{110000}
+\entrydescription{Ein Sattelzug mit Auflieger für bis zu zwanzig Tonnen Fracht. Auf der Autobahn hält er mit, in der Stadt kommt er kaum um die Ecke. Rammt er ein Auto, so trifft er es mit Wucht 2.}
+\begin{valuepanel}{6}
+    \valuetile{-2}{\trans{handling_label}}
+    \valuetile{2}{\trans{speed_short}}
+    \valuetile{4}{\trans{size_label}}
+    \valuetile{30}{\trans{structure_label}}
+    \valuetile{1}{\trans{sensors_label}}
+    \valuetile{1}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{4N}\iconsep
+\iconvalue{user}{2}\iconsep
+\iconvalue{box}{20000~kg}\iconsep
+\iconvalue{cog}{Verbrenner}\iconsep
+\iconvalue{eye-slash}{12}\iconsep
+\iconvalue{star}{Gewöhnlich}\par
+\noindent\textbf{\trans{mounts_label}:} Heck (Ausrüstung, Mittel)\par
+}
 
 
 \section{Arbeitsmaschine}
@@ -393,37 +296,27 @@ Heck (Ausrüstung, Mittel)\\
 Traktoren, Mähdrescher, Bagger und Kräne. Sie sind langsam und schwer und meist nicht für die Straße gebaut.
 
 
-\subsection*{Gepanzerter Mähdrescher}
+\compacthead[\large\bfseries]{Gepanzerter Mähdrescher \extensionicons{\faIcon{satellite-dish}\hspace{0.3em}}}{1200000}
+\entrydescription{Ein grüngoldener Mähdrescher der Erntedank AG, so breit wie eine Dorfstraße, mit Stahlplatten über Kabine und Korntank, Kameras an jeder Ecke und Scheinwerfern für die Nachternte. Er fährt ohne Fahrer in der Kolonne und meldet alles, was ihm in den Weg kommt, als Erntefehler. Seit Saboteure die Kolonnen angreifen, sitzt auf dem Kabinendach oft ein Waffenturm. In der Kabine ist ein Sitz für einen Mechaniker, der selten mitfährt.
 
-\begin{pexample}
-Ein grüngoldener Mähdrescher der Erntedank AG, so breit wie eine Dorfstraße, mit Stahlplatten über Kabine und Korntank, Kameras an jeder Ecke und Scheinwerfern für die Nachternte. Er fährt ohne Fahrer in der Kolonne und meldet alles, was ihm in den Weg kommt, als Erntefehler. Seit Saboteure die Kolonnen angreifen, sitzt auf dem Kabinendach oft ein Waffenturm. In der Kabine ist ein Sitz für einen Mechaniker, der selten mitfährt.
-
-\textit{Erntedank. Damit Ihr Acker in guten Händen bleibt. (Erntedank AG)}
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & -2 \\
-    \textbf{\trans{speed_label}:} & 2 \\
-    \textbf{\trans{size_label}:} & 5 \\
-    \textbf{\trans{structure_label}:} & 45 \\
-    \textbf{\trans{protection_label}:} & N N N N N K K K \\
-    \textbf{\trans{sensors_label}:} & 3 \\
-    \textbf{\trans{autopilot_label}:} & 4 \\
-    \textbf{\trans{seats_label}:} & 1 \\
-    \textbf{\trans{cargo_label}:} & 9000 kg \\
-    \textbf{\trans{drive_label}:} & Wasserstoff \\
-    \textbf{\trans{concealment_label}:} & 25 \\
-    \textbf{\trans{price_label}:} & 1200000 \\
-    \textbf{\trans{rarity_label}:} & Selten \\
-\end{tabularx}
-
-\par\smallskip\noindent\textbf{\trans{mounts_label}}\\
-Kabinendach (Waffe, Groß): Waffenturm HM-60\\
-Heck (Ausrüstung, Mittel)\\
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{satellite-dish}\hspace{0.5em}}{}
+\textit{Erntedank. Damit Ihr Acker in guten Händen bleibt. (Erntedank AG)}}
+\begin{valuepanel}{6}
+    \valuetile{-2}{\trans{handling_label}}
+    \valuetile{2}{\trans{speed_short}}
+    \valuetile{5}{\trans{size_label}}
+    \valuetile{45}{\trans{structure_label}}
+    \valuetile{3}{\trans{sensors_label}}
+    \valuetile{4}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{5N 3K}\iconsep
+\iconvalue{user}{1}\iconsep
+\iconvalue{box}{9000~kg}\iconsep
+\iconvalue{cog}{Wasserstoff}\iconsep
+\iconvalue{eye-slash}{25}\iconsep
+\iconvalue{star}{Selten}\par
+\noindent\textbf{\trans{mounts_label}:} Kabinendach (Waffe, Groß: Waffenturm HM-60), Heck (Ausrüstung, Mittel)\par
+}
 
 
 \section{Militärfahrzeug}
@@ -431,39 +324,28 @@ Heck (Ausrüstung, Mittel)\\
 Panzer, Schützenpanzer und gepanzerte Transporter mit Stationen für die Besatzung. Größe 5.
 
 
-\subsection*{Schützenpanzer der Sternwacht}
+\compacthead[\large\bfseries]{Schützenpanzer der Sternwacht \extensionicons{\faIcon{satellite-dish}\hspace{0.3em}}}{4500000}
+\entrydescription{Ein graublauer Kettenpanzer mit Waffenturm und einer Heckklappe, hinter der sechs Soldaten in Exoskeletten sitzen. In OWL sieht man ihn auf Tiefladern Richtung Paderborn, auf Plakaten der Sternwacht und bei Paraden in Detmold. Ins Feld rückt er hier nur aus, wenn Heldmetall etwas für wichtig genug hält, und dann fährt er über Zäune, Autos und Barrikaden.
 
-\begin{pexample}
-Ein graublauer Kettenpanzer mit Waffenturm und einer Heckklappe, hinter der sechs Soldaten in Exoskeletten sitzen. In OWL sieht man ihn auf Tiefladern Richtung Paderborn, auf Plakaten der Sternwacht und bei Paraden in Detmold. Ins Feld rückt er hier nur aus, wenn Heldmetall etwas für wichtig genug hält, und dann fährt er über Zäune, Autos und Barrikaden.
-
-\textit{Heldmetall. Im Auftrag der Europäischen Union.}
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & -1 \\
-    \textbf{\trans{speed_label}:} & 3 \\
-    \textbf{\trans{size_label}:} & 5 \\
-    \textbf{\trans{structure_label}:} & 60 \\
-    \textbf{\trans{protection_label}:} & N N N N N N K K K K F F \\
-    \textbf{\trans{sensors_label}:} & 4 \\
-    \textbf{\trans{autopilot_label}:} & 2 \\
-    \textbf{\trans{seats_label}:} & 9 \\
-    \textbf{\trans{cargo_label}:} & 1000 kg \\
-    \textbf{\trans{drive_label}:} & Wasserstoff \\
-    \textbf{\trans{concealment_label}:} & 30 \\
-    \textbf{\trans{price_label}:} & 4500000 \\
-    \textbf{\trans{rarity_label}:} & Selten \\
-\end{tabularx}
-
-\par\smallskip\noindent\textbf{\trans{mounts_label}}\\
-Turm (Waffe, Groß): Waffenturm HM-60\\
-Heck (Waffe, Mittel)\\
-Wanne (Panzerung, Groß)\\
-\par\smallskip\noindent\textbf{\trans{stations_label}:} Steuer, Geschütz, Sensoren\par
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{satellite-dish}\hspace{0.5em}}{}
+\textit{Heldmetall. Im Auftrag der Europäischen Union.}}
+\begin{valuepanel}{6}
+    \valuetile{-1}{\trans{handling_label}}
+    \valuetile{3}{\trans{speed_short}}
+    \valuetile{5}{\trans{size_label}}
+    \valuetile{60}{\trans{structure_label}}
+    \valuetile{4}{\trans{sensors_label}}
+    \valuetile{2}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{6N 4K 2F}\iconsep
+\iconvalue{user}{9}\iconsep
+\iconvalue{box}{1000~kg}\iconsep
+\iconvalue{cog}{Wasserstoff}\iconsep
+\iconvalue{eye-slash}{30}\iconsep
+\iconvalue{star}{Selten}\par
+\noindent\textbf{\trans{mounts_label}:} Turm (Waffe, Groß: Waffenturm HM-60), Heck (Waffe, Mittel), Wanne (Panzerung, Groß)\par
+\noindent\textbf{\trans{stations_label}:} Steuer, Geschütz, Sensoren\par
+}
 
 
 \section{Schienenfahrzeug}
@@ -471,64 +353,48 @@ Wanne (Panzerung, Groß)\\
 Lokomotiven, Züge und Magnetbahnen. Sie fahren nur, wo Gleise oder Stelzen liegen, und sind eher Schauplatz als Fluchtfahrzeug.
 
 
-\subsection*{Dampflok mit Zug}
-
-\begin{pexample}
-Eine schwarze Dampflokomotive mit Tender und einer Reihe von Personen- und Güterwagen. Auf der Lok steht der Lokführer an der Station Steuer und der Heizer an der Station Maschine, der Kohle nachlegt und den Druck hält. Bei einem Überfall reitet man neben dem Zug her, kämpft auf den Dächern der Wagen oder hängt Wagen ab.
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & -3 \\
-    \textbf{\trans{speed_label}:} & 3 \\
-    \textbf{\trans{size_label}:} & 5 \\
-    \textbf{\trans{structure_label}:} & 60 \\
-    \textbf{\trans{protection_label}:} & N N N N \\
-    \textbf{\trans{sensors_label}:} & 0 \\
-    \textbf{\trans{autopilot_label}:} & 0 \\
-    \textbf{\trans{seats_label}:} & 200 \\
-    \textbf{\trans{cargo_label}:} & 50000 kg \\
-    \textbf{\trans{drive_label}:} & Verbrenner \\
-    \textbf{\trans{concealment_label}:} & 30 \\
-    \textbf{\trans{price_label}:} & 60000 \\
-    \textbf{\trans{rarity_label}:} & Außergewöhnlich \\
-\end{tabularx}
-
-\par\smallskip\noindent\textbf{\trans{stations_label}:} Steuer, Maschine\par
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}}{}
+\compacthead[\large\bfseries]{Dampflok mit Zug \extensionicons{\faIcon{umbrella}\hspace{0.3em}\faIcon{flag}\hspace{0.3em}}}{60000}
+\entrydescription{Eine schwarze Dampflokomotive mit Tender und einer Reihe von Personen- und Güterwagen. Auf der Lok steht der Lokführer an der Station Steuer und der Heizer an der Station Maschine, der Kohle nachlegt und den Druck hält. Bei einem Überfall reitet man neben dem Zug her, kämpft auf den Dächern der Wagen oder hängt Wagen ab.}
+\begin{valuepanel}{6}
+    \valuetile{-3}{\trans{handling_label}}
+    \valuetile{3}{\trans{speed_short}}
+    \valuetile{5}{\trans{size_label}}
+    \valuetile{60}{\trans{structure_label}}
+    \valuetile{0}{\trans{sensors_label}}
+    \valuetile{0}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{4N}\iconsep
+\iconvalue{user}{200}\iconsep
+\iconvalue{box}{50000~kg}\iconsep
+\iconvalue{cog}{Verbrenner}\iconsep
+\iconvalue{eye-slash}{30}\iconsep
+\iconvalue{star}{Außergewöhnlich}\par
+\noindent\textbf{\trans{stations_label}:} Steuer, Maschine\par
+}
 
 
-\subsection*{Magnetbahn der Pünktlich AG}
+\compacthead[\large\bfseries]{Magnetbahn der Pünktlich AG \extensionicons{\faIcon{satellite-dish}\hspace{0.3em}}}{30000000}
+\entrydescription{Ein roter Zug aus vier Wagen, der auf Betonstelzen über den alten Autobahnen zwischen den Städten von OWL schwebt. Er fährt allein, ein Zugbegleiter läuft mit und prüft Sterne und Fahrkarten. Sitzplätze gibt es ab drei Sternen, die anderen stehen. Für Runner ist die Bahn meist ein Schauplatz: eine Verfolgung über die Dächer der Wagen, ein Treffen im letzten Abteil, ein Paket, das an der falschen Haltestelle aussteigen soll.
 
-\begin{pexample}
-Ein roter Zug aus vier Wagen, der auf Betonstelzen über den alten Autobahnen zwischen den Städten von OWL schwebt. Er fährt allein, ein Zugbegleiter läuft mit und prüft Sterne und Fahrkarten. Sitzplätze gibt es ab drei Sternen, die anderen stehen. Für Runner ist die Bahn meist ein Schauplatz: eine Verfolgung über die Dächer der Wagen, ein Treffen im letzten Abteil, ein Paket, das an der falschen Haltestelle aussteigen soll.
-
-\textit{Wir kommen an. (Pünktlich AG)}
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & -3 \\
-    \textbf{\trans{speed_label}:} & 5 \\
-    \textbf{\trans{size_label}:} & 5 \\
-    \textbf{\trans{structure_label}:} & 80 \\
-    \textbf{\trans{protection_label}:} & N N N N \\
-    \textbf{\trans{sensors_label}:} & 3 \\
-    \textbf{\trans{autopilot_label}:} & 6 \\
-    \textbf{\trans{seats_label}:} & 400 \\
-    \textbf{\trans{cargo_label}:} & 20000 kg \\
-    \textbf{\trans{drive_label}:} & Strom \\
-    \textbf{\trans{concealment_label}:} & 30 \\
-    \textbf{\trans{price_label}:} & 30000000 \\
-    \textbf{\trans{rarity_label}:} & Selten \\
-\end{tabularx}
-
-\par\smallskip\noindent\textbf{\trans{stations_label}:} Steuer, Sensoren\par
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{satellite-dish}\hspace{0.5em}}{}
+\textit{Wir kommen an. (Pünktlich AG)}}
+\begin{valuepanel}{6}
+    \valuetile{-3}{\trans{handling_label}}
+    \valuetile{5}{\trans{speed_short}}
+    \valuetile{5}{\trans{size_label}}
+    \valuetile{80}{\trans{structure_label}}
+    \valuetile{3}{\trans{sensors_label}}
+    \valuetile{6}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{4N}\iconsep
+\iconvalue{user}{400}\iconsep
+\iconvalue{box}{20000~kg}\iconsep
+\iconvalue{cog}{Strom}\iconsep
+\iconvalue{eye-slash}{30}\iconsep
+\iconvalue{star}{Selten}\par
+\noindent\textbf{\trans{stations_label}:} Steuer, Sensoren\par
+}
 
 
 \section{Kutsche und Fuhrwerk}
@@ -536,88 +402,64 @@ Ein roter Zug aus vier Wagen, der auf Betonstelzen über den alten Autobahnen zw
 Wagen, die Pferde oder Ochsen ziehen. Die Zugtiere bestimmen das Tempo und brauchen Futter statt Treibstoff, bei Schüssen und Feuer können sie durchgehen.
 
 
-\subsection*{Kutsche mit zwei Pferden}
-
-\begin{pexample}
-Eine geschlossene Kutsche für vier Fahrgäste mit dem Kutscher auf dem Bock und Gepäck auf dem Dach. Die Pferde kennen den Weg und laufen eine Weile allein weiter, wenn der Kutscher fällt. Bei Schüssen und Feuer gehen sie leicht durch.
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & -1 \\
-    \textbf{\trans{speed_label}:} & 2 \\
-    \textbf{\trans{size_label}:} & 2 \\
-    \textbf{\trans{structure_label}:} & 10 \\
-    \textbf{\trans{protection_label}:} & N \\
-    \textbf{\trans{sensors_label}:} & 0 \\
-    \textbf{\trans{autopilot_label}:} & 1 \\
-    \textbf{\trans{seats_label}:} & 4 \\
-    \textbf{\trans{cargo_label}:} & 200 kg \\
-    \textbf{\trans{drive_label}:} & Muskelkraft und Zugtiere \\
-    \textbf{\trans{concealment_label}:} & 8 \\
-    \textbf{\trans{price_label}:} & 600 \\
-    \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-\end{tabularx}
+\compacthead[\large\bfseries]{Kutsche mit zwei Pferden \extensionicons{\faIcon{umbrella}\hspace{0.3em}\faIcon{flag}\hspace{0.3em}}}{600}
+\entrydescription{Eine geschlossene Kutsche für vier Fahrgäste mit dem Kutscher auf dem Bock und Gepäck auf dem Dach. Die Pferde kennen den Weg und laufen eine Weile allein weiter, wenn der Kutscher fällt. Bei Schüssen und Feuer gehen sie leicht durch.}
+\begin{valuepanel}{6}
+    \valuetile{-1}{\trans{handling_label}}
+    \valuetile{2}{\trans{speed_short}}
+    \valuetile{2}{\trans{size_label}}
+    \valuetile{10}{\trans{structure_label}}
+    \valuetile{0}{\trans{sensors_label}}
+    \valuetile{1}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{1N}\iconsep
+\iconvalue{user}{4}\iconsep
+\iconvalue{box}{200~kg}\iconsep
+\iconvalue{cog}{Muskelkraft und Zugtiere}\iconsep
+\iconvalue{eye-slash}{8}\iconsep
+\iconvalue{star}{Gewöhnlich}\par
+}
 
 
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}}{}
+\compacthead[\large\bfseries]{Ochsenkarren \extensionicons{\faIcon{eye}\hspace{0.3em}\faIcon{chess-rook}\hspace{0.3em}\faIcon{umbrella}\hspace{0.3em}\faIcon{flag}\hspace{0.3em}}}{150}
+\entrydescription{Ein zweirädriger Karren aus Holz, den ein Ochsengespann zieht. Er ist langsam, trägt aber mehr als ein Pferdewagen und kommt auch über schlammige Wege. Ochsen gehen seltener durch als Pferde, deshalb würfelt der Fuhrmann bei Lärm und Feuer mit einem Bonuswürfel.}
+\begin{valuepanel}{6}
+    \valuetile{-2}{\trans{handling_label}}
+    \valuetile{1}{\trans{speed_short}}
+    \valuetile{2}{\trans{size_label}}
+    \valuetile{8}{\trans{structure_label}}
+    \valuetile{0}{\trans{sensors_label}}
+    \valuetile{1}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{1N}\iconsep
+\iconvalue{user}{2}\iconsep
+\iconvalue{box}{800~kg}\iconsep
+\iconvalue{cog}{Muskelkraft und Zugtiere}\iconsep
+\iconvalue{eye-slash}{8}\iconsep
+\iconvalue{star}{Gewöhnlich}\par
+}
 
 
-\subsection*{Ochsenkarren}
-
-\begin{pexample}
-Ein zweirädriger Karren aus Holz, den ein Ochsengespann zieht. Er ist langsam, trägt aber mehr als ein Pferdewagen und kommt auch über schlammige Wege. Ochsen gehen seltener durch als Pferde, deshalb würfelt der Fuhrmann bei Lärm und Feuer mit einem Bonuswürfel.
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & -2 \\
-    \textbf{\trans{speed_label}:} & 1 \\
-    \textbf{\trans{size_label}:} & 2 \\
-    \textbf{\trans{structure_label}:} & 8 \\
-    \textbf{\trans{protection_label}:} & N \\
-    \textbf{\trans{sensors_label}:} & 0 \\
-    \textbf{\trans{autopilot_label}:} & 1 \\
-    \textbf{\trans{seats_label}:} & 2 \\
-    \textbf{\trans{cargo_label}:} & 800 kg \\
-    \textbf{\trans{drive_label}:} & Muskelkraft und Zugtiere \\
-    \textbf{\trans{concealment_label}:} & 8 \\
-    \textbf{\trans{price_label}:} & 150 \\
-    \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-\end{tabularx}
-
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{eye}\hspace{0.5em}\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}}{}
-
-
-\subsection*{Planwagen}
-
-\begin{pexample}
-Ein vierrädriger Wagen mit einer Plane über Holzbögen, gezogen von vier Pferden. Händler und Gaukler fahren damit über Land, Siedler mit der ganzen Familie, und unter die Plane passen bis zu anderthalb Tonnen Ware.
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & -2 \\
-    \textbf{\trans{speed_label}:} & 2 \\
-    \textbf{\trans{size_label}:} & 3 \\
-    \textbf{\trans{structure_label}:} & 14 \\
-    \textbf{\trans{protection_label}:} & N \\
-    \textbf{\trans{sensors_label}:} & 0 \\
-    \textbf{\trans{autopilot_label}:} & 1 \\
-    \textbf{\trans{seats_label}:} & 3 \\
-    \textbf{\trans{cargo_label}:} & 1500 kg \\
-    \textbf{\trans{drive_label}:} & Muskelkraft und Zugtiere \\
-    \textbf{\trans{concealment_label}:} & 10 \\
-    \textbf{\trans{price_label}:} & 400 \\
-    \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-\end{tabularx}
-
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}}{}
+\compacthead[\large\bfseries]{Planwagen \extensionicons{\faIcon{chess-rook}\hspace{0.3em}\faIcon{umbrella}\hspace{0.3em}\faIcon{flag}\hspace{0.3em}}}{400}
+\entrydescription{Ein vierrädriger Wagen mit einer Plane über Holzbögen, gezogen von vier Pferden. Händler und Gaukler fahren damit über Land, Siedler mit der ganzen Familie, und unter die Plane passen bis zu anderthalb Tonnen Ware.}
+\begin{valuepanel}{6}
+    \valuetile{-2}{\trans{handling_label}}
+    \valuetile{2}{\trans{speed_short}}
+    \valuetile{3}{\trans{size_label}}
+    \valuetile{14}{\trans{structure_label}}
+    \valuetile{0}{\trans{sensors_label}}
+    \valuetile{1}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{1N}\iconsep
+\iconvalue{user}{3}\iconsep
+\iconvalue{box}{1500~kg}\iconsep
+\iconvalue{cog}{Muskelkraft und Zugtiere}\iconsep
+\iconvalue{eye-slash}{10}\iconsep
+\iconvalue{star}{Gewöhnlich}\par
+}
 
 
 \section{Drohne}
@@ -625,127 +467,92 @@ Ein vierrädriger Wagen mit einer Plane über Holzbögen, gezogen von vier Pferd
 Unbemannte Fluggeräte. Sie handeln mit ihrem Autopiloten oder werden über das Netz gesteuert, und ein Kabelpilot klinkt sich über die Datenbuchse ein.
 
 
-\subsection*{Kameradrohne Augenzeuge}
+\compacthead[\large\bfseries]{Kameradrohne Augenzeuge \extensionicons{\faIcon{satellite-dish}\hspace{0.3em}}}{700}
+\entrydescription{Eine handgroße Drohne von WeKnow, die ihrem Besitzer folgt und alles in den Feed stellt, was sie sieht. WeKnow verkauft sie günstig, denn nach den Nutzungsbedingungen gehört jedes Bild auch WeKnow. Runner nehmen sie zum Auskundschaften und schalten vorher den Upload ab, wenn sie wissen, wie.
 
-\begin{pexample}
-Eine handgroße Drohne von WeKnow, die ihrem Besitzer folgt und alles in den Feed stellt, was sie sieht. WeKnow verkauft sie günstig, denn nach den Nutzungsbedingungen gehört jedes Bild auch WeKnow. Runner nehmen sie zum Auskundschaften und schalten vorher den Upload ab, wenn sie wissen, wie.
-
-\textit{Augenzeuge. Ihr Leben verdient Zuschauer. (WeKnow)}
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & +2 \\
-    \textbf{\trans{speed_label}:} & 4 \\
-    \textbf{\trans{size_label}:} & 1 \\
-    \textbf{\trans{structure_label}:} & 2 \\
-    \textbf{\trans{protection_label}:} & --\\
-    \textbf{\trans{sensors_label}:} & 4 \\
-    \textbf{\trans{autopilot_label}:} & 3 \\
-    \textbf{\trans{seats_label}:} & 0 \\
-    \textbf{\trans{cargo_label}:} & 1 kg \\
-    \textbf{\trans{drive_label}:} & Strom \\
-    \textbf{\trans{concealment_label}:} & 2 \\
-    \textbf{\trans{price_label}:} & 700 \\
-    \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-\end{tabularx}
+\textit{Augenzeuge. Ihr Leben verdient Zuschauer. (WeKnow)}}
+\begin{valuepanel}{6}
+    \valuetile{+2}{\trans{handling_label}}
+    \valuetile{4}{\trans{speed_short}}
+    \valuetile{1}{\trans{size_label}}
+    \valuetile{2}{\trans{structure_label}}
+    \valuetile{4}{\trans{sensors_label}}
+    \valuetile{3}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{–}\iconsep
+\iconvalue{user}{0}\iconsep
+\iconvalue{box}{1~kg}\iconsep
+\iconvalue{cog}{Strom}\iconsep
+\iconvalue{eye-slash}{2}\iconsep
+\iconvalue{star}{Gewöhnlich}\par
+}
 
 
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{satellite-dish}\hspace{0.5em}}{}
+\compacthead[\large\bfseries]{Kampfdrohne \extensionicons{\faIcon{microchip}\hspace{0.3em}\faIcon{broadcast-tower}\hspace{0.3em}}}{400000}
+\entrydescription{Ein unbemanntes Flugzeug, kaum größer als ein Kleinwagen, mit Kameras im Bug und Aufhängungen unter Rumpf und Flügeln. Es fliegt tief und schnell und wird aus der Ferne gesteuert, oft von jemandem, der Hunderte Kilometer entfernt sitzt. Ein Störsender zwingt es zur Landung, und wer in die Funkverbindung eindringt, kann es übernehmen.}
+\begin{valuepanel}{6}
+    \valuetile{+1}{\trans{handling_label}}
+    \valuetile{5}{\trans{speed_short}}
+    \valuetile{2}{\trans{size_label}}
+    \valuetile{10}{\trans{structure_label}}
+    \valuetile{4}{\trans{sensors_label}}
+    \valuetile{4}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{3N 1K}\iconsep
+\iconvalue{user}{0}\iconsep
+\iconvalue{box}{100~kg}\iconsep
+\iconvalue{cog}{Verbrenner}\iconsep
+\iconvalue{eye-slash}{10}\iconsep
+\iconvalue{star}{Selten}\par
+\noindent\textbf{\trans{mounts_label}:} Rumpf (Waffe, Mittel: Lafette mit Maschinengewehr), Flügel (Waffe, Mittel)\par
+}
 
 
-\subsection*{Kampfdrohne}
+\compacthead[\large\bfseries]{Orinoko-Lieferdrohne \extensionicons{\faIcon{satellite-dish}\hspace{0.3em}}}{1200}
+\entrydescription{Ein orangefarbener Kasten mit vier Propellern und Oris lachendem Gesicht auf beiden Seiten. Die Drohne trägt ein Paket bis fünf Kilo, fliegt ihre Strecke allein und meldet jede Abweichung an den Drohnenhafen in Herford. Eine gekaperte Lieferdrohne sieht niemand zweimal an, bis Orinoko den Verlust bemerkt und sie aus der Ferne abschaltet.
 
-\begin{pexample}
-Ein unbemanntes Flugzeug, kaum größer als ein Kleinwagen, mit Kameras im Bug und Aufhängungen unter Rumpf und Flügeln. Es fliegt tief und schnell und wird aus der Ferne gesteuert, oft von jemandem, der Hunderte Kilometer entfernt sitzt. Ein Störsender zwingt es zur Landung, und wer in die Funkverbindung eindringt, kann es übernehmen.
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & +1 \\
-    \textbf{\trans{speed_label}:} & 5 \\
-    \textbf{\trans{size_label}:} & 2 \\
-    \textbf{\trans{structure_label}:} & 10 \\
-    \textbf{\trans{protection_label}:} & N N N K \\
-    \textbf{\trans{sensors_label}:} & 4 \\
-    \textbf{\trans{autopilot_label}:} & 4 \\
-    \textbf{\trans{seats_label}:} & 0 \\
-    \textbf{\trans{cargo_label}:} & 100 kg \\
-    \textbf{\trans{drive_label}:} & Verbrenner \\
-    \textbf{\trans{concealment_label}:} & 10 \\
-    \textbf{\trans{price_label}:} & 400000 \\
-    \textbf{\trans{rarity_label}:} & Selten \\
-\end{tabularx}
-
-\par\smallskip\noindent\textbf{\trans{mounts_label}}\\
-Rumpf (Waffe, Mittel): Lafette mit Maschinengewehr\\
-Flügel (Waffe, Mittel)\\
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}}{}
+\textit{Orinoko. Ori bringt's.}}
+\begin{valuepanel}{6}
+    \valuetile{+1}{\trans{handling_label}}
+    \valuetile{3}{\trans{speed_short}}
+    \valuetile{1}{\trans{size_label}}
+    \valuetile{3}{\trans{structure_label}}
+    \valuetile{2}{\trans{sensors_label}}
+    \valuetile{3}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{–}\iconsep
+\iconvalue{user}{0}\iconsep
+\iconvalue{box}{5~kg}\iconsep
+\iconvalue{cog}{Strom}\iconsep
+\iconvalue{eye-slash}{4}\iconsep
+\iconvalue{star}{Gewöhnlich}\par
+}
 
 
-\subsection*{Orinoko-Lieferdrohne}
+\compacthead[\large\bfseries]{Sicherheitsdrohne Wachtel \extensionicons{\faIcon{satellite-dish}\hspace{0.3em}}}{6500}
+\entrydescription{Eine mattgraue Drohne der Vorsorge AG mit Suchscheinwerfer, Lautsprecher und einer Halterung für einen Elektroschocker unter dem Rumpf. Wohntürme und Premium-Viertel lassen sie über ihrem Vertragsgebiet kreisen, und bei einem Alarm ist sie meist vor dem Wagen des Sicherheitsdienstes da. Sie fliegt genau bis zur Grenze des Vertrags und keinen Meter weiter.
 
-\begin{pexample}
-Ein orangefarbener Kasten mit vier Propellern und Oris lachendem Gesicht auf beiden Seiten. Die Drohne trägt ein Paket bis fünf Kilo, fliegt ihre Strecke allein und meldet jede Abweichung an den Drohnenhafen in Herford. Eine gekaperte Lieferdrohne sieht niemand zweimal an, bis Orinoko den Verlust bemerkt und sie aus der Ferne abschaltet.
-
-\textit{Orinoko. Ori bringt's.}
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & +1 \\
-    \textbf{\trans{speed_label}:} & 3 \\
-    \textbf{\trans{size_label}:} & 1 \\
-    \textbf{\trans{structure_label}:} & 3 \\
-    \textbf{\trans{protection_label}:} & --\\
-    \textbf{\trans{sensors_label}:} & 2 \\
-    \textbf{\trans{autopilot_label}:} & 3 \\
-    \textbf{\trans{seats_label}:} & 0 \\
-    \textbf{\trans{cargo_label}:} & 5 kg \\
-    \textbf{\trans{drive_label}:} & Strom \\
-    \textbf{\trans{concealment_label}:} & 4 \\
-    \textbf{\trans{price_label}:} & 1200 \\
-    \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-\end{tabularx}
-
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{satellite-dish}\hspace{0.5em}}{}
-
-
-\subsection*{Sicherheitsdrohne Wachtel}
-
-\begin{pexample}
-Eine mattgraue Drohne der Vorsorge AG mit Suchscheinwerfer, Lautsprecher und einer Halterung für einen Elektroschocker unter dem Rumpf. Wohntürme und Premium-Viertel lassen sie über ihrem Vertragsgebiet kreisen, und bei einem Alarm ist sie meist vor dem Wagen des Sicherheitsdienstes da. Sie fliegt genau bis zur Grenze des Vertrags und keinen Meter weiter.
-
-\textit{Wir sind für Sie da. Ab vier Sternen. (Vorsorge AG)}
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & +1 \\
-    \textbf{\trans{speed_label}:} & 4 \\
-    \textbf{\trans{size_label}:} & 1 \\
-    \textbf{\trans{structure_label}:} & 6 \\
-    \textbf{\trans{protection_label}:} & N N \\
-    \textbf{\trans{sensors_label}:} & 3 \\
-    \textbf{\trans{autopilot_label}:} & 3 \\
-    \textbf{\trans{seats_label}:} & 0 \\
-    \textbf{\trans{cargo_label}:} & 0 kg \\
-    \textbf{\trans{drive_label}:} & Strom \\
-    \textbf{\trans{concealment_label}:} & 3 \\
-    \textbf{\trans{price_label}:} & 6500 \\
-    \textbf{\trans{rarity_label}:} & Außergewöhnlich \\
-\end{tabularx}
-
-\par\smallskip\noindent\textbf{\trans{mounts_label}}\\
-Unterseite (Waffe, Klein): Schockhalterung\\
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{satellite-dish}\hspace{0.5em}}{}
+\textit{Wir sind für Sie da. Ab vier Sternen. (Vorsorge AG)}}
+\begin{valuepanel}{6}
+    \valuetile{+1}{\trans{handling_label}}
+    \valuetile{4}{\trans{speed_short}}
+    \valuetile{1}{\trans{size_label}}
+    \valuetile{6}{\trans{structure_label}}
+    \valuetile{3}{\trans{sensors_label}}
+    \valuetile{3}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{2N}\iconsep
+\iconvalue{user}{0}\iconsep
+\iconvalue{box}{0~kg}\iconsep
+\iconvalue{cog}{Strom}\iconsep
+\iconvalue{eye-slash}{3}\iconsep
+\iconvalue{star}{Außergewöhnlich}\par
+\noindent\textbf{\trans{mounts_label}:} Unterseite (Waffe, Klein: Schockhalterung)\par
+}
 
 
 \section{Hubschrauber}
@@ -753,35 +560,25 @@ Unterseite (Waffe, Klein): Schockhalterung\\
 Drehflügler für Rettung, Transport und Kampf. Wer sie fliegt, braucht neben Fahren das Wissen Luftfahrt.
 
 
-\subsection*{Hubschrauber}
-
-\begin{pexample}
-Ein ziviler Hubschrauber für sechs Personen, wie ihn Rettungsdienste, Fernsehsender und Konzerne fliegen. Am Steuer braucht man neben Fahren das Wissen Luftfahrt. In die Tür lässt sich eine Lafette einhängen, an den Rumpf eine Seilwinde.
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & +1 \\
-    \textbf{\trans{speed_label}:} & 4 \\
-    \textbf{\trans{size_label}:} & 4 \\
-    \textbf{\trans{structure_label}:} & 24 \\
-    \textbf{\trans{protection_label}:} & N N \\
-    \textbf{\trans{sensors_label}:} & 2 \\
-    \textbf{\trans{autopilot_label}:} & 1 \\
-    \textbf{\trans{seats_label}:} & 6 \\
-    \textbf{\trans{cargo_label}:} & 1000 kg \\
-    \textbf{\trans{drive_label}:} & Verbrenner \\
-    \textbf{\trans{concealment_label}:} & 15 \\
-    \textbf{\trans{price_label}:} & 1800000 \\
-    \textbf{\trans{rarity_label}:} & Außergewöhnlich \\
-\end{tabularx}
-
-\par\smallskip\noindent\textbf{\trans{mounts_label}}\\
-Tür (Waffe, Mittel)\\
-Rumpf (Ausrüstung, Mittel)\\
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}}{}
+\compacthead[\large\bfseries]{Hubschrauber \extensionicons{\faIcon{microchip}\hspace{0.3em}\faIcon{broadcast-tower}\hspace{0.3em}}}{1800000}
+\entrydescription{Ein ziviler Hubschrauber für sechs Personen, wie ihn Rettungsdienste, Fernsehsender und Konzerne fliegen. Am Steuer braucht man neben Fahren das Wissen Luftfahrt. In die Tür lässt sich eine Lafette einhängen, an den Rumpf eine Seilwinde.}
+\begin{valuepanel}{6}
+    \valuetile{+1}{\trans{handling_label}}
+    \valuetile{4}{\trans{speed_short}}
+    \valuetile{4}{\trans{size_label}}
+    \valuetile{24}{\trans{structure_label}}
+    \valuetile{2}{\trans{sensors_label}}
+    \valuetile{1}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{2N}\iconsep
+\iconvalue{user}{6}\iconsep
+\iconvalue{box}{1000~kg}\iconsep
+\iconvalue{cog}{Verbrenner}\iconsep
+\iconvalue{eye-slash}{15}\iconsep
+\iconvalue{star}{Außergewöhnlich}\par
+\noindent\textbf{\trans{mounts_label}:} Tür (Waffe, Mittel), Rumpf (Ausrüstung, Mittel)\par
+}
 
 
 \section{Flugzeug}
@@ -789,35 +586,27 @@ Rumpf (Ausrüstung, Mittel)\\
 Flugzeuge vom Sportflieger bis zum Transporter. Wer sie fliegt, braucht neben Fahren das Wissen Luftfahrt.
 
 
-\subsection*{Truppentransporter der Sternwacht}
+\compacthead[\large\bfseries]{Truppentransporter der Sternwacht \extensionicons{\faIcon{satellite-dish}\hspace{0.3em}}}{85000000}
+\entrydescription{Ein graublaues Transportflugzeug mit dem Sternenkreis am Leitwerk und einem Laderaum für hundertzwanzig Rekruten in Sitzreihen ohne Fenster. Vom Flughafen Paderborn/Lippstadt starten die Transporter meist nachts nach Osten. Zurückgekommen ist mit ihnen bisher kein Rekrut. Wer an Bord will, muss über den Zaun des Flughafens oder sich melden.
 
-\begin{pexample}
-Ein graublaues Transportflugzeug mit dem Sternenkreis am Leitwerk und einem Laderaum für hundertzwanzig Rekruten in Sitzreihen ohne Fenster. Vom Flughafen Paderborn/Lippstadt starten die Transporter meist nachts nach Osten. Zurückgekommen ist mit ihnen bisher kein Rekrut. Wer an Bord will, muss über den Zaun des Flughafens oder sich melden.
-
-\textit{Die Sterne warten nicht. Melde dich heute. (Sternwacht)}
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & -2 \\
-    \textbf{\trans{speed_label}:} & 5 \\
-    \textbf{\trans{size_label}:} & 5 \\
-    \textbf{\trans{structure_label}:} & 70 \\
-    \textbf{\trans{protection_label}:} & N N N N N K K K F F \\
-    \textbf{\trans{sensors_label}:} & 4 \\
-    \textbf{\trans{autopilot_label}:} & 4 \\
-    \textbf{\trans{seats_label}:} & 120 \\
-    \textbf{\trans{cargo_label}:} & 30000 kg \\
-    \textbf{\trans{drive_label}:} & Wasserstoff \\
-    \textbf{\trans{concealment_label}:} & 40 \\
-    \textbf{\trans{price_label}:} & 85000000 \\
-    \textbf{\trans{rarity_label}:} & Selten \\
-\end{tabularx}
-
-\par\smallskip\noindent\textbf{\trans{stations_label}:} Steuer (2), Maschine, Sensoren\par
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{satellite-dish}\hspace{0.5em}}{}
+\textit{Die Sterne warten nicht. Melde dich heute. (Sternwacht)}}
+\begin{valuepanel}{6}
+    \valuetile{-2}{\trans{handling_label}}
+    \valuetile{5}{\trans{speed_short}}
+    \valuetile{5}{\trans{size_label}}
+    \valuetile{70}{\trans{structure_label}}
+    \valuetile{4}{\trans{sensors_label}}
+    \valuetile{4}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{5N 3K 2F}\iconsep
+\iconvalue{user}{120}\iconsep
+\iconvalue{box}{30000~kg}\iconsep
+\iconvalue{cog}{Wasserstoff}\iconsep
+\iconvalue{eye-slash}{40}\iconsep
+\iconvalue{star}{Selten}\par
+\noindent\textbf{\trans{stations_label}:} Steuer (2), Maschine, Sensoren\par
+}
 
 
 \section{Boot}
@@ -825,179 +614,128 @@ Ein graublaues Transportflugzeug mit dem Sternenkreis am Leitwerk und einem Lade
 Kleine Wasserfahrzeuge vom Ruderboot bis zum Schnellboot.
 
 
-\subsection*{Auslegerkanu}
-
-\begin{pexample}
-Ein schmales Kanu mit einem Schwimmer an zwei Querstangen, der es auch bei Wellengang aufrecht hält. Man paddelt es oder setzt ein kleines Segel. In Lagunen, über Riffe und zwischen nahen Inseln kommt man damit schneller voran als mit jedem Ruderboot.
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & +1 \\
-    \textbf{\trans{speed_label}:} & 2 \\
-    \textbf{\trans{size_label}:} & 1 \\
-    \textbf{\trans{structure_label}:} & 4 \\
-    \textbf{\trans{protection_label}:} & --\\
-    \textbf{\trans{sensors_label}:} & 0 \\
-    \textbf{\trans{autopilot_label}:} & 0 \\
-    \textbf{\trans{seats_label}:} & 3 \\
-    \textbf{\trans{cargo_label}:} & 150 kg \\
-    \textbf{\trans{drive_label}:} & Muskelkraft und Zugtiere \\
-    \textbf{\trans{concealment_label}:} & 50 \\
-    \textbf{\trans{price_label}:} & 150 \\
-    \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-\end{tabularx}
+\compacthead[\large\bfseries]{Auslegerkanu \extensionicons{\faIcon{eye}\hspace{0.3em}\faIcon{chess-rook}\hspace{0.3em}\faIcon{umbrella}\hspace{0.3em}\faIcon{flag}\hspace{0.3em}\faIcon{plane}\hspace{0.3em}\faIcon{microchip}\hspace{0.3em}\faIcon{broadcast-tower}\hspace{0.3em}}}{150}
+\entrydescription{Ein schmales Kanu mit einem Schwimmer an zwei Querstangen, der es auch bei Wellengang aufrecht hält. Man paddelt es oder setzt ein kleines Segel. In Lagunen, über Riffe und zwischen nahen Inseln kommt man damit schneller voran als mit jedem Ruderboot.}
+\begin{valuepanel}{6}
+    \valuetile{+1}{\trans{handling_label}}
+    \valuetile{2}{\trans{speed_short}}
+    \valuetile{1}{\trans{size_label}}
+    \valuetile{4}{\trans{structure_label}}
+    \valuetile{0}{\trans{sensors_label}}
+    \valuetile{0}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{–}\iconsep
+\iconvalue{user}{3}\iconsep
+\iconvalue{box}{150~kg}\iconsep
+\iconvalue{cog}{Muskelkraft und Zugtiere}\iconsep
+\iconvalue{eye-slash}{50}\iconsep
+\iconvalue{star}{Gewöhnlich}\par
+}
 
 
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{eye}\hspace{0.5em}\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{plane}\hspace{0.5em}\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}}{}
+\compacthead[\large\bfseries]{Barkasse \extensionicons{\faIcon{chess-rook}\hspace{0.3em}\faIcon{umbrella}\hspace{0.3em}\faIcon{flag}\hspace{0.3em}}}{900}
+\entrydescription{Das größte Beiboot eines Schiffes, zehn Meter lang, mit acht Riemen auf jeder Seite und einem Mast, den man bei gutem Wind aufstellt. Mit der Barkasse bringt man Wasser und Vorräte an Bord und landet an fremden Küsten. Nachts rudern Enterkommandos damit an ankernde Schiffe heran.}
+\begin{valuepanel}{6}
+    \valuetile{0}{\trans{handling_label}}
+    \valuetile{2}{\trans{speed_short}}
+    \valuetile{2}{\trans{size_label}}
+    \valuetile{8}{\trans{structure_label}}
+    \valuetile{0}{\trans{sensors_label}}
+    \valuetile{0}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{1N}\iconsep
+\iconvalue{user}{16}\iconsep
+\iconvalue{box}{1500~kg}\iconsep
+\iconvalue{cog}{Muskelkraft und Zugtiere}\iconsep
+\iconvalue{eye-slash}{40}\iconsep
+\iconvalue{star}{Gewöhnlich}\par
+\noindent\textbf{\trans{mounts_label}:} Bug (Waffe, Klein: Drehbasse auf der Reling)\par
+}
 
 
-\subsection*{Barkasse}
-
-\begin{pexample}
-Das größte Beiboot eines Schiffes, zehn Meter lang, mit acht Riemen auf jeder Seite und einem Mast, den man bei gutem Wind aufstellt. Mit der Barkasse bringt man Wasser und Vorräte an Bord und landet an fremden Küsten. Nachts rudern Enterkommandos damit an ankernde Schiffe heran.
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & 0 \\
-    \textbf{\trans{speed_label}:} & 2 \\
-    \textbf{\trans{size_label}:} & 2 \\
-    \textbf{\trans{structure_label}:} & 8 \\
-    \textbf{\trans{protection_label}:} & N \\
-    \textbf{\trans{sensors_label}:} & 0 \\
-    \textbf{\trans{autopilot_label}:} & 0 \\
-    \textbf{\trans{seats_label}:} & 16 \\
-    \textbf{\trans{cargo_label}:} & 1500 kg \\
-    \textbf{\trans{drive_label}:} & Muskelkraft und Zugtiere \\
-    \textbf{\trans{concealment_label}:} & 40 \\
-    \textbf{\trans{price_label}:} & 900 \\
-    \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-\end{tabularx}
-
-\par\smallskip\noindent\textbf{\trans{mounts_label}}\\
-Bug (Waffe, Klein): Drehbasse auf der Reling\\
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}}{}
+\compacthead[\large\bfseries]{Doppelrumpfkanu \extensionicons{\faIcon{eye}\hspace{0.3em}\faIcon{chess-rook}\hspace{0.3em}\faIcon{umbrella}\hspace{0.3em}}}{6000}
+\entrydescription{Zwei lange Rümpfe aus ausgehöhlten Stämmen, verbunden durch eine Plattform mit einer Hütte, darüber zwei Masten mit Krebsscherensegeln aus geflochtenen Pandanusblättern. Mit solchen Kanus besiedelten die Seefahrer der Südsee Inseln über Tausende Meilen offenes Meer. Gesteuert wird nach Sternen, Wellen, Wolken und Vögeln, wofür man das Wissen Seefahrt braucht.}
+\begin{valuepanel}{6}
+    \valuetile{0}{\trans{handling_label}}
+    \valuetile{3}{\trans{speed_short}}
+    \valuetile{4}{\trans{size_label}}
+    \valuetile{30}{\trans{structure_label}}
+    \valuetile{1}{\trans{sensors_label}}
+    \valuetile{0}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{1N}\iconsep
+\iconvalue{user}{30}\iconsep
+\iconvalue{box}{8000~kg}\iconsep
+\iconvalue{cog}{Wind}\iconsep
+\iconvalue{eye-slash}{20}\iconsep
+\iconvalue{star}{Außergewöhnlich}\par
+\noindent\textbf{\trans{mounts_label}:} Plattform (Ausrüstung, Mittel)\par
+\noindent\textbf{\trans{stations_label}:} Steuer\par
+}
 
 
-\subsection*{Doppelrumpfkanu}
-
-\begin{pexample}
-Zwei lange Rümpfe aus ausgehöhlten Stämmen, verbunden durch eine Plattform mit einer Hütte, darüber zwei Masten mit Krebsscherensegeln aus geflochtenen Pandanusblättern. Mit solchen Kanus besiedelten die Seefahrer der Südsee Inseln über Tausende Meilen offenes Meer. Gesteuert wird nach Sternen, Wellen, Wolken und Vögeln, wofür man das Wissen Seefahrt braucht.
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & 0 \\
-    \textbf{\trans{speed_label}:} & 3 \\
-    \textbf{\trans{size_label}:} & 4 \\
-    \textbf{\trans{structure_label}:} & 30 \\
-    \textbf{\trans{protection_label}:} & N \\
-    \textbf{\trans{sensors_label}:} & 1 \\
-    \textbf{\trans{autopilot_label}:} & 0 \\
-    \textbf{\trans{seats_label}:} & 30 \\
-    \textbf{\trans{cargo_label}:} & 8000 kg \\
-    \textbf{\trans{drive_label}:} & Wind \\
-    \textbf{\trans{concealment_label}:} & 20 \\
-    \textbf{\trans{price_label}:} & 6000 \\
-    \textbf{\trans{rarity_label}:} & Außergewöhnlich \\
-\end{tabularx}
-
-\par\smallskip\noindent\textbf{\trans{mounts_label}}\\
-Plattform (Ausrüstung, Mittel)\\
-\par\smallskip\noindent\textbf{\trans{stations_label}:} Steuer\par
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{eye}\hspace{0.5em}\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}}{}
+\compacthead[\large\bfseries]{Floß \extensionicons{\faIcon{cube}\hspace{0.3em}}}{30}
+\entrydescription{Ein paar Stämme oder Fässer, mit Seilen zusammengebunden, dazu ein Stecken zum Staken oder ein Ruder. Ein Floß treibt mehr, als es fährt, aber es geht nicht unter, und Schiffbrüchige bauen es aus dem, was die Wellen an den Strand werfen.}
+\begin{valuepanel}{6}
+    \valuetile{-2}{\trans{handling_label}}
+    \valuetile{1}{\trans{speed_short}}
+    \valuetile{2}{\trans{size_label}}
+    \valuetile{6}{\trans{structure_label}}
+    \valuetile{0}{\trans{sensors_label}}
+    \valuetile{0}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{–}\iconsep
+\iconvalue{user}{6}\iconsep
+\iconvalue{box}{1000~kg}\iconsep
+\iconvalue{cog}{Muskelkraft und Zugtiere}\iconsep
+\iconvalue{eye-slash}{30}\iconsep
+\iconvalue{star}{Gewöhnlich}\par
+}
 
 
-\subsection*{Floß}
-
-\begin{pexample}
-Ein paar Stämme oder Fässer, mit Seilen zusammengebunden, dazu ein Stecken zum Staken oder ein Ruder. Ein Floß treibt mehr, als es fährt, aber es geht nicht unter, und Schiffbrüchige bauen es aus dem, was die Wellen an den Strand werfen.
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & -2 \\
-    \textbf{\trans{speed_label}:} & 1 \\
-    \textbf{\trans{size_label}:} & 2 \\
-    \textbf{\trans{structure_label}:} & 6 \\
-    \textbf{\trans{protection_label}:} & --\\
-    \textbf{\trans{sensors_label}:} & 0 \\
-    \textbf{\trans{autopilot_label}:} & 0 \\
-    \textbf{\trans{seats_label}:} & 6 \\
-    \textbf{\trans{cargo_label}:} & 1000 kg \\
-    \textbf{\trans{drive_label}:} & Muskelkraft und Zugtiere \\
-    \textbf{\trans{concealment_label}:} & 30 \\
-    \textbf{\trans{price_label}:} & 30 \\
-    \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-\end{tabularx}
+\compacthead[\large\bfseries]{Ruderboot \extensionicons{\faIcon{eye}\hspace{0.3em}\faIcon{chess-rook}\hspace{0.3em}\faIcon{umbrella}\hspace{0.3em}\faIcon{flag}\hspace{0.3em}\faIcon{plane}\hspace{0.3em}\faIcon{microchip}\hspace{0.3em}\faIcon{broadcast-tower}\hspace{0.3em}}}{300}
+\entrydescription{Ein Holzboot mit zwei Ruderbänken für vier Leute. Es kommt in flaches Wasser, wo kein Schiff hinkommt, und lässt sich am Ufer ins Schilf ziehen.}
+\begin{valuepanel}{6}
+    \valuetile{0}{\trans{handling_label}}
+    \valuetile{1}{\trans{speed_short}}
+    \valuetile{1}{\trans{size_label}}
+    \valuetile{5}{\trans{structure_label}}
+    \valuetile{0}{\trans{sensors_label}}
+    \valuetile{0}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{–}\iconsep
+\iconvalue{user}{4}\iconsep
+\iconvalue{box}{300~kg}\iconsep
+\iconvalue{cog}{Muskelkraft und Zugtiere}\iconsep
+\iconvalue{eye-slash}{5}\iconsep
+\iconvalue{star}{Gewöhnlich}\par
+}
 
 
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{cube}\hspace{0.5em}}{}
-
-
-\subsection*{Ruderboot}
-
-\begin{pexample}
-Ein Holzboot mit zwei Ruderbänken für vier Leute. Es kommt in flaches Wasser, wo kein Schiff hinkommt, und lässt sich am Ufer ins Schilf ziehen.
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & 0 \\
-    \textbf{\trans{speed_label}:} & 1 \\
-    \textbf{\trans{size_label}:} & 1 \\
-    \textbf{\trans{structure_label}:} & 5 \\
-    \textbf{\trans{protection_label}:} & --\\
-    \textbf{\trans{sensors_label}:} & 0 \\
-    \textbf{\trans{autopilot_label}:} & 0 \\
-    \textbf{\trans{seats_label}:} & 4 \\
-    \textbf{\trans{cargo_label}:} & 300 kg \\
-    \textbf{\trans{drive_label}:} & Muskelkraft und Zugtiere \\
-    \textbf{\trans{concealment_label}:} & 5 \\
-    \textbf{\trans{price_label}:} & 300 \\
-    \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-\end{tabularx}
-
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{eye}\hspace{0.5em}\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{plane}\hspace{0.5em}\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}}{}
-
-
-\subsection*{Schnellboot}
-
-\begin{pexample}
-Ein flaches Motorboot mit zwei starken Außenbordern, schnell genug, um den meisten Booten der Küstenwache davonzufahren. Schmuggler fahren es und die Küstenwache auch, am Bug ist Platz für eine schwere Lafette.
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & +1 \\
-    \textbf{\trans{speed_label}:} & 5 \\
-    \textbf{\trans{size_label}:} & 3 \\
-    \textbf{\trans{structure_label}:} & 18 \\
-    \textbf{\trans{protection_label}:} & N N \\
-    \textbf{\trans{sensors_label}:} & 1 \\
-    \textbf{\trans{autopilot_label}:} & 0 \\
-    \textbf{\trans{seats_label}:} & 6 \\
-    \textbf{\trans{cargo_label}:} & 500 kg \\
-    \textbf{\trans{drive_label}:} & Verbrenner \\
-    \textbf{\trans{concealment_label}:} & 12 \\
-    \textbf{\trans{price_label}:} & 220000 \\
-    \textbf{\trans{rarity_label}:} & Außergewöhnlich \\
-\end{tabularx}
-
-\par\smallskip\noindent\textbf{\trans{mounts_label}}\\
-Bug (Waffe, Groß)\\
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}}{}
+\compacthead[\large\bfseries]{Schnellboot \extensionicons{\faIcon{microchip}\hspace{0.3em}\faIcon{broadcast-tower}\hspace{0.3em}}}{220000}
+\entrydescription{Ein flaches Motorboot mit zwei starken Außenbordern, schnell genug, um den meisten Booten der Küstenwache davonzufahren. Schmuggler fahren es und die Küstenwache auch, am Bug ist Platz für eine schwere Lafette.}
+\begin{valuepanel}{6}
+    \valuetile{+1}{\trans{handling_label}}
+    \valuetile{5}{\trans{speed_short}}
+    \valuetile{3}{\trans{size_label}}
+    \valuetile{18}{\trans{structure_label}}
+    \valuetile{1}{\trans{sensors_label}}
+    \valuetile{0}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{2N}\iconsep
+\iconvalue{user}{6}\iconsep
+\iconvalue{box}{500~kg}\iconsep
+\iconvalue{cog}{Verbrenner}\iconsep
+\iconvalue{eye-slash}{12}\iconsep
+\iconvalue{star}{Außergewöhnlich}\par
+\noindent\textbf{\trans{mounts_label}:} Bug (Waffe, Groß)\par
+}
 
 
 \section{Schiff}
@@ -1005,363 +743,246 @@ Bug (Waffe, Groß)\\
 Große Wasserfahrzeuge mit Segeln, Rudern oder Maschine und mit Stationen für die Besatzung. Wer steuert, braucht das Wissen Seefahrt. Größe 3 bis 5, von der Slup bis zum Linienschiff.
 
 
-\subsection*{Brigg}
-
-\begin{pexample}
-Die Brigg hat zwei Masten mit Rahsegeln, ein Deck mit zehn bis achtzehn Geschützen und eine Mannschaft von achtzig. Sie ist das Arbeitspferd der Meere und fährt für die Marine, für Händler und für Piraten. Ihr Tempo zwischen 1 und 3 bestimmt die Spielleitung nach dem Wind.
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & -1 \\
-    \textbf{\trans{speed_label}:} & 3 \\
-    \textbf{\trans{size_label}:} & 4 \\
-    \textbf{\trans{structure_label}:} & 40 \\
-    \textbf{\trans{protection_label}:} & N N N \\
-    \textbf{\trans{sensors_label}:} & 1 \\
-    \textbf{\trans{autopilot_label}:} & 0 \\
-    \textbf{\trans{seats_label}:} & 80 \\
-    \textbf{\trans{cargo_label}:} & 150000 kg \\
-    \textbf{\trans{drive_label}:} & Wind \\
-    \textbf{\trans{concealment_label}:} & 15 \\
-    \textbf{\trans{price_label}:} & 30000 \\
-    \textbf{\trans{rarity_label}:} & Außergewöhnlich \\
-\end{tabularx}
-
-\par\smallskip\noindent\textbf{\trans{mounts_label}}\\
-Backbord (Waffe, Mittel): Karronadendeck\\
-Steuerbord (Waffe, Mittel): Karronadendeck\\
-Bug (Waffe, Klein): Drehbasse auf der Reling\\
-\par\smallskip\noindent\textbf{\trans{stations_label}:} Steuer, Geschütz (2), Sensoren\par
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{umbrella}\hspace{0.5em}}{}
-
-
-\subsection*{Fregatte}
-
-\begin{pexample}
-Das schnellste Kriegsschiff mit voller Breitseite: drei Masten, ein Kanonendeck mit dreißig bis vierzig Kanonen und ein Ausguck, der weit sieht. Fregatten jagen Piraten und begleiten Konvois, oft bringen sie auch Befehle der Admiralität in ferne Häfen. Je nach Wind setzt die Spielleitung ihr Tempo zwischen 1 und 3.
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & -1 \\
-    \textbf{\trans{speed_label}:} & 3 \\
-    \textbf{\trans{size_label}:} & 5 \\
-    \textbf{\trans{structure_label}:} & 70 \\
-    \textbf{\trans{protection_label}:} & N N N N \\
-    \textbf{\trans{sensors_label}:} & 2 \\
-    \textbf{\trans{autopilot_label}:} & 0 \\
-    \textbf{\trans{seats_label}:} & 250 \\
-    \textbf{\trans{cargo_label}:} & 200000 kg \\
-    \textbf{\trans{drive_label}:} & Wind \\
-    \textbf{\trans{concealment_label}:} & 10 \\
-    \textbf{\trans{price_label}:} & 150000 \\
-    \textbf{\trans{rarity_label}:} & Selten \\
-\end{tabularx}
-
-\par\smallskip\noindent\textbf{\trans{mounts_label}}\\
-Backbord (Waffe, Groß): Kanonendeck\\
-Steuerbord (Waffe, Groß): Kanonendeck\\
-Bug (Waffe, Mittel): Jagdgeschütz\\
-\par\smallskip\noindent\textbf{\trans{stations_label}:} Steuer, Geschütz (2), Maschine, Sensoren\par
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{umbrella}\hspace{0.5em}}{}
-
-
-\subsection*{Galeere}
-
-\begin{pexample}
-Ein langes, flaches Schiff, gerudert von zweihundert Leuten auf zwei oder drei Bänken übereinander, mit einem Rammsporn am Bug und einem Segel für die Reise. Der Wind ist ihr egal, sie fährt immer mit Tempo 2. An der Station Maschine steht der Rudermeister, der den Takt schlägt.
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & 0 \\
-    \textbf{\trans{speed_label}:} & 2 \\
-    \textbf{\trans{size_label}:} & 4 \\
-    \textbf{\trans{structure_label}:} & 40 \\
-    \textbf{\trans{protection_label}:} & N N \\
-    \textbf{\trans{sensors_label}:} & 0 \\
-    \textbf{\trans{autopilot_label}:} & 0 \\
-    \textbf{\trans{seats_label}:} & 200 \\
-    \textbf{\trans{cargo_label}:} & 20000 kg \\
-    \textbf{\trans{drive_label}:} & Muskelkraft und Zugtiere \\
-    \textbf{\trans{concealment_label}:} & 15 \\
-    \textbf{\trans{price_label}:} & 25000 \\
-    \textbf{\trans{rarity_label}:} & Außergewöhnlich \\
-\end{tabularx}
-
-\par\smallskip\noindent\textbf{\trans{mounts_label}}\\
-Bug (Panzerung, Mittel): Rammsporn\\
-Deck (Waffe, Mittel)\\
-\par\smallskip\noindent\textbf{\trans{stations_label}:} Steuer, Maschine\par
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{eye}\hspace{0.5em}\faIcon{chess-rook}\hspace{0.5em}}{}
-
-
-\subsection*{Galeone}
-
-\begin{pexample}
-Ein hochbordiges Schiff mit hohem Achterkastell und Vorderkastell, gebaut für lange Reisen und schwere Ladung. In den Laderäumen der Silberflotten liegen Barren, Münzen und Gewürze, deshalb hat es jeder Pirat auf eine Galeone abgesehen. Voll beladen liegt sie tief im Wasser und braucht lange für eine Wende.
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & -3 \\
-    \textbf{\trans{speed_label}:} & 2 \\
-    \textbf{\trans{size_label}:} & 5 \\
-    \textbf{\trans{structure_label}:} & 80 \\
-    \textbf{\trans{protection_label}:} & N N N N \\
-    \textbf{\trans{sensors_label}:} & 1 \\
-    \textbf{\trans{autopilot_label}:} & 0 \\
-    \textbf{\trans{seats_label}:} & 200 \\
-    \textbf{\trans{cargo_label}:} & 600000 kg \\
-    \textbf{\trans{drive_label}:} & Wind \\
-    \textbf{\trans{concealment_label}:} & 5 \\
-    \textbf{\trans{price_label}:} & 120000 \\
-    \textbf{\trans{rarity_label}:} & Außergewöhnlich \\
-\end{tabularx}
-
-\par\smallskip\noindent\textbf{\trans{mounts_label}}\\
-Backbord (Waffe, Groß): Kanonendeck\\
-Steuerbord (Waffe, Groß): Kanonendeck\\
-Heck (Waffe, Klein): Drehbasse auf der Reling\\
-\par\smallskip\noindent\textbf{\trans{stations_label}:} Steuer, Geschütz (2), Maschine, Sensoren\par
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}}{}
-
-
-\subsection*{Linienschiff}
-
-\begin{pexample}
-Mit drei Masten, über siebzig Kanonen auf zwei Decks und sechshundert Leuten an Bord ist das Linienschiff die Faust der Marine. Es wendet langsam und segelt schwer, eine volle Breitseite von ihm übersteht aber kein anderes Schiff. Sein Tempo hängt vom Wind ab und liegt zwischen 1 und 3, die Spielleitung legt es fest. Am Steuer braucht man das Wissen Seefahrt.
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & -3 \\
-    \textbf{\trans{speed_label}:} & 2 \\
-    \textbf{\trans{size_label}:} & 5 \\
-    \textbf{\trans{structure_label}:} & 100 \\
-    \textbf{\trans{protection_label}:} & N N N N N \\
-    \textbf{\trans{sensors_label}:} & 1 \\
-    \textbf{\trans{autopilot_label}:} & 0 \\
-    \textbf{\trans{seats_label}:} & 600 \\
-    \textbf{\trans{cargo_label}:} & 500000 kg \\
-    \textbf{\trans{drive_label}:} & Wind \\
-    \textbf{\trans{concealment_label}:} & 5 \\
-    \textbf{\trans{price_label}:} & 400000 \\
-    \textbf{\trans{rarity_label}:} & Selten \\
-\end{tabularx}
-
-\par\smallskip\noindent\textbf{\trans{mounts_label}}\\
-Backbord unten (Waffe, Groß): Kanonendeck\\
-Backbord oben (Waffe, Groß): Kanonendeck\\
-Steuerbord unten (Waffe, Groß): Kanonendeck\\
-Steuerbord oben (Waffe, Groß): Kanonendeck\\
-Bug (Waffe, Mittel): Jagdgeschütz\\
-\par\smallskip\noindent\textbf{\trans{stations_label}:} Steuer, Geschütz (4), Maschine, Sensoren\par
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{umbrella}\hspace{0.5em}}{}
-
-
-\subsection*{Ostindienfahrer}
-
-\begin{pexample}
-Das große Schiff einer Handelskompanie hat aufgemalte Stückpforten, damit es von Weitem wie ein Kriegsschiff aussieht. Echte Geschütze hat es nur wenige, der Laderaum ist alles: Tee, Seide, Porzellan, Pfeffer. Eine Mannschaft, die es kapert und bis in einen Hafen bringt, ist reich.
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & -2 \\
-    \textbf{\trans{speed_label}:} & 2 \\
-    \textbf{\trans{size_label}:} & 5 \\
-    \textbf{\trans{structure_label}:} & 60 \\
-    \textbf{\trans{protection_label}:} & N N N \\
-    \textbf{\trans{sensors_label}:} & 1 \\
-    \textbf{\trans{autopilot_label}:} & 0 \\
-    \textbf{\trans{seats_label}:} & 120 \\
-    \textbf{\trans{cargo_label}:} & 800000 kg \\
-    \textbf{\trans{drive_label}:} & Wind \\
-    \textbf{\trans{concealment_label}:} & 5 \\
-    \textbf{\trans{price_label}:} & 60000 \\
-    \textbf{\trans{rarity_label}:} & Außergewöhnlich \\
-\end{tabularx}
-
-\par\smallskip\noindent\textbf{\trans{mounts_label}}\\
-Backbord (Waffe, Mittel): Karronadendeck\\
-Steuerbord (Waffe, Mittel): Karronadendeck\\
-Laderaum (Ausrüstung, Groß)\\
-\par\smallskip\noindent\textbf{\trans{stations_label}:} Steuer, Geschütz (2), Maschine, Sensoren\par
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{umbrella}\hspace{0.5em}}{}
-
-
-\subsection*{Panzerschiff}
-
-\begin{pexample}
-Das Panzerschiff hat einen Rumpf aus Eisen und fährt mit Dampfmaschinen, dazu kommen zwei drehbare Geschütztürme und ein Rammsporn am Bug. Kugeln, die eine Fregatte versenken, prallen von seiner Panzerung ab, und seit es Panzerschiffe gibt, baut keine Marine mehr hölzerne Kriegsschiffe.
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & -2 \\
-    \textbf{\trans{speed_label}:} & 3 \\
-    \textbf{\trans{size_label}:} & 5 \\
-    \textbf{\trans{structure_label}:} & 90 \\
-    \textbf{\trans{protection_label}:} & N N N N N N K K \\
-    \textbf{\trans{sensors_label}:} & 2 \\
-    \textbf{\trans{autopilot_label}:} & 0 \\
-    \textbf{\trans{seats_label}:} & 250 \\
-    \textbf{\trans{cargo_label}:} & 50000 kg \\
-    \textbf{\trans{drive_label}:} & Verbrenner \\
-    \textbf{\trans{concealment_label}:} & 5 \\
-    \textbf{\trans{price_label}:} & 800000 \\
-    \textbf{\trans{rarity_label}:} & Selten \\
-\end{tabularx}
-
-\par\smallskip\noindent\textbf{\trans{mounts_label}}\\
-Vorderer Turm (Waffe, Groß): Jagdgeschütz\\
-Achterer Turm (Waffe, Groß): Jagdgeschütz\\
-Bug (Panzerung, Groß): Rammsporn\\
-\par\smallskip\noindent\textbf{\trans{stations_label}:} Steuer, Geschütz (2), Maschine, Sensoren\par
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}}{}
-
-
-\subsection*{Raddampfer}
-
-\begin{pexample}
-Ein Schiff mit einer Dampfmaschine, zwei großen Schaufelrädern an den Seiten und einem hohen Schornstein, aus dem schwarzer Rauch steigt. Der Raddampfer fährt gegen den Wind und bei Flaute, solange die Kohle reicht. An der Station Maschine steht ein Heizer, ohne ihn und ohne Kohle bleibt der Dampfer liegen.
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & -2 \\
-    \textbf{\trans{speed_label}:} & 3 \\
-    \textbf{\trans{size_label}:} & 5 \\
-    \textbf{\trans{structure_label}:} & 50 \\
-    \textbf{\trans{protection_label}:} & N N N \\
-    \textbf{\trans{sensors_label}:} & 1 \\
-    \textbf{\trans{autopilot_label}:} & 0 \\
-    \textbf{\trans{seats_label}:} & 300 \\
-    \textbf{\trans{cargo_label}:} & 100000 kg \\
-    \textbf{\trans{drive_label}:} & Verbrenner \\
-    \textbf{\trans{concealment_label}:} & 5 \\
-    \textbf{\trans{price_label}:} & 90000 \\
-    \textbf{\trans{rarity_label}:} & Außergewöhnlich \\
-\end{tabularx}
-
-\par\smallskip\noindent\textbf{\trans{mounts_label}}\\
-Bug (Waffe, Mittel)\\
-\par\smallskip\noindent\textbf{\trans{stations_label}:} Steuer, Maschine\par
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}}{}
-
-
-\subsection*{Schoner}
-
-\begin{pexample}
-Zwei Masten mit Schratsegeln, die hoch am Wind segeln, und eine kleine Mannschaft, die nicht viel Lohn kostet. Schoner sind schnell und wendig und deshalb bei Schmugglern, Kurieren und Piraten beliebt. Wie schnell ein Schoner ist, hängt vom Wind ab, die Spielleitung setzt sein Tempo zwischen 1 und 3.
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & 0 \\
-    \textbf{\trans{speed_label}:} & 3 \\
-    \textbf{\trans{size_label}:} & 4 \\
-    \textbf{\trans{structure_label}:} & 30 \\
-    \textbf{\trans{protection_label}:} & N N \\
-    \textbf{\trans{sensors_label}:} & 1 \\
-    \textbf{\trans{autopilot_label}:} & 0 \\
-    \textbf{\trans{seats_label}:} & 30 \\
-    \textbf{\trans{cargo_label}:} & 100000 kg \\
-    \textbf{\trans{drive_label}:} & Wind \\
-    \textbf{\trans{concealment_label}:} & 20 \\
-    \textbf{\trans{price_label}:} & 18000 \\
-    \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-\end{tabularx}
-
-\par\smallskip\noindent\textbf{\trans{mounts_label}}\\
-Deck (Waffe, Mittel): Karronadendeck\\
-Reling (Waffe, Klein): Drehbasse auf der Reling\\
-\par\smallskip\noindent\textbf{\trans{stations_label}:} Steuer, Geschütz\par
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}}{}
-
-
-\subsection*{Segelschiff}
-
-\begin{pexample}
-Ein Segelschiff mit zwei oder drei Masten, Platz für vierzig Leute Besatzung und Passagiere und einem Laderaum für zweihundert Tonnen. Das Tempo hängt vom Wind ab, die Spielleitung setzt es zwischen 1 und 3. Am Steuer braucht man das Wissen Seefahrt, der Ausguck ist die Station Sensoren, und der Schiffszimmermann steht an der Station Maschine. An beiden Seiten ist Platz für Geschütze.
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & -2 \\
-    \textbf{\trans{speed_label}:} & 2 \\
-    \textbf{\trans{size_label}:} & 5 \\
-    \textbf{\trans{structure_label}:} & 60 \\
-    \textbf{\trans{protection_label}:} & N N N N \\
-    \textbf{\trans{sensors_label}:} & 1 \\
-    \textbf{\trans{autopilot_label}:} & 0 \\
-    \textbf{\trans{seats_label}:} & 40 \\
-    \textbf{\trans{cargo_label}:} & 200000 kg \\
-    \textbf{\trans{drive_label}:} & Wind \\
-    \textbf{\trans{concealment_label}:} & 20 \\
-    \textbf{\trans{price_label}:} & 40000 \\
-    \textbf{\trans{rarity_label}:} & Außergewöhnlich \\
-\end{tabularx}
-
-\par\smallskip\noindent\textbf{\trans{mounts_label}}\\
-Backbord (Waffe, Groß): Kanonendeck\\
-Steuerbord (Waffe, Groß): Drehbasse auf der Reling\\
-\par\smallskip\noindent\textbf{\trans{stations_label}:} Steuer, Geschütz (2), Maschine, Sensoren\par
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}}{}
-
-
-\subsection*{Slup}
-
-\begin{pexample}
-Ein einziger Mast mit großem Gaffelsegel und Klüver, ein flacher Rumpf und Platz für zwanzig Leute. Die Slup läuft in Buchten ein, die für große Schiffe zu seicht sind, und ist das klassische Schiff der Piraten in der Karibik. Ihr Tempo legt die Spielleitung nach dem Wind fest, zwischen 1 und 3.
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & +1 \\
-    \textbf{\trans{speed_label}:} & 3 \\
-    \textbf{\trans{size_label}:} & 3 \\
-    \textbf{\trans{structure_label}:} & 20 \\
-    \textbf{\trans{protection_label}:} & N N \\
-    \textbf{\trans{sensors_label}:} & 1 \\
-    \textbf{\trans{autopilot_label}:} & 0 \\
-    \textbf{\trans{seats_label}:} & 20 \\
-    \textbf{\trans{cargo_label}:} & 30000 kg \\
-    \textbf{\trans{drive_label}:} & Wind \\
-    \textbf{\trans{concealment_label}:} & 25 \\
-    \textbf{\trans{price_label}:} & 8000 \\
-    \textbf{\trans{rarity_label}:} & Gewöhnlich \\
-\end{tabularx}
-
-\par\smallskip\noindent\textbf{\trans{mounts_label}}\\
-Deck (Waffe, Mittel): Jagdgeschütz\\
-Reling (Waffe, Klein): Drehbasse auf der Reling\\
-\par\smallskip\noindent\textbf{\trans{stations_label}:} Steuer, Geschütz\par
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{umbrella}\hspace{0.5em}}{}
+\compacthead[\large\bfseries]{Brigg \extensionicons{\faIcon{umbrella}\hspace{0.3em}}}{30000}
+\entrydescription{Die Brigg hat zwei Masten mit Rahsegeln, ein Deck mit zehn bis achtzehn Geschützen und eine Mannschaft von achtzig. Sie ist das Arbeitspferd der Meere und fährt für die Marine, für Händler und für Piraten. Ihr Tempo zwischen 1 und 3 bestimmt die Spielleitung nach dem Wind.}
+\begin{valuepanel}{6}
+    \valuetile{-1}{\trans{handling_label}}
+    \valuetile{3}{\trans{speed_short}}
+    \valuetile{4}{\trans{size_label}}
+    \valuetile{40}{\trans{structure_label}}
+    \valuetile{1}{\trans{sensors_label}}
+    \valuetile{0}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{3N}\iconsep
+\iconvalue{user}{80}\iconsep
+\iconvalue{box}{150000~kg}\iconsep
+\iconvalue{cog}{Wind}\iconsep
+\iconvalue{eye-slash}{15}\iconsep
+\iconvalue{star}{Außergewöhnlich}\par
+\noindent\textbf{\trans{mounts_label}:} Backbord (Waffe, Mittel: Karronadendeck), Steuerbord (Waffe, Mittel: Karronadendeck), Bug (Waffe, Klein: Drehbasse auf der Reling)\par
+\noindent\textbf{\trans{stations_label}:} Steuer, Geschütz (2), Sensoren\par
+}
+
+
+\compacthead[\large\bfseries]{Fregatte \extensionicons{\faIcon{umbrella}\hspace{0.3em}}}{150000}
+\entrydescription{Das schnellste Kriegsschiff mit voller Breitseite: drei Masten, ein Kanonendeck mit dreißig bis vierzig Kanonen und ein Ausguck, der weit sieht. Fregatten jagen Piraten und begleiten Konvois, oft bringen sie auch Befehle der Admiralität in ferne Häfen. Je nach Wind setzt die Spielleitung ihr Tempo zwischen 1 und 3.}
+\begin{valuepanel}{6}
+    \valuetile{-1}{\trans{handling_label}}
+    \valuetile{3}{\trans{speed_short}}
+    \valuetile{5}{\trans{size_label}}
+    \valuetile{70}{\trans{structure_label}}
+    \valuetile{2}{\trans{sensors_label}}
+    \valuetile{0}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{4N}\iconsep
+\iconvalue{user}{250}\iconsep
+\iconvalue{box}{200000~kg}\iconsep
+\iconvalue{cog}{Wind}\iconsep
+\iconvalue{eye-slash}{10}\iconsep
+\iconvalue{star}{Selten}\par
+\noindent\textbf{\trans{mounts_label}:} Backbord (Waffe, Groß: Kanonendeck), Steuerbord (Waffe, Groß: Kanonendeck), Bug (Waffe, Mittel: Jagdgeschütz)\par
+\noindent\textbf{\trans{stations_label}:} Steuer, Geschütz (2), Maschine, Sensoren\par
+}
+
+
+\compacthead[\large\bfseries]{Galeere \extensionicons{\faIcon{eye}\hspace{0.3em}\faIcon{chess-rook}\hspace{0.3em}}}{25000}
+\entrydescription{Ein langes, flaches Schiff, gerudert von zweihundert Leuten auf zwei oder drei Bänken übereinander, mit einem Rammsporn am Bug und einem Segel für die Reise. Der Wind ist ihr egal, sie fährt immer mit Tempo 2. An der Station Maschine steht der Rudermeister, der den Takt schlägt.}
+\begin{valuepanel}{6}
+    \valuetile{0}{\trans{handling_label}}
+    \valuetile{2}{\trans{speed_short}}
+    \valuetile{4}{\trans{size_label}}
+    \valuetile{40}{\trans{structure_label}}
+    \valuetile{0}{\trans{sensors_label}}
+    \valuetile{0}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{2N}\iconsep
+\iconvalue{user}{200}\iconsep
+\iconvalue{box}{20000~kg}\iconsep
+\iconvalue{cog}{Muskelkraft und Zugtiere}\iconsep
+\iconvalue{eye-slash}{15}\iconsep
+\iconvalue{star}{Außergewöhnlich}\par
+\noindent\textbf{\trans{mounts_label}:} Bug (Panzerung, Mittel: Rammsporn), Deck (Waffe, Mittel)\par
+\noindent\textbf{\trans{stations_label}:} Steuer, Maschine\par
+}
+
+
+\compacthead[\large\bfseries]{Galeone \extensionicons{\faIcon{chess-rook}\hspace{0.3em}\faIcon{umbrella}\hspace{0.3em}}}{120000}
+\entrydescription{Ein hochbordiges Schiff mit hohem Achterkastell und Vorderkastell, gebaut für lange Reisen und schwere Ladung. In den Laderäumen der Silberflotten liegen Barren, Münzen und Gewürze, deshalb hat es jeder Pirat auf eine Galeone abgesehen. Voll beladen liegt sie tief im Wasser und braucht lange für eine Wende.}
+\begin{valuepanel}{6}
+    \valuetile{-3}{\trans{handling_label}}
+    \valuetile{2}{\trans{speed_short}}
+    \valuetile{5}{\trans{size_label}}
+    \valuetile{80}{\trans{structure_label}}
+    \valuetile{1}{\trans{sensors_label}}
+    \valuetile{0}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{4N}\iconsep
+\iconvalue{user}{200}\iconsep
+\iconvalue{box}{600000~kg}\iconsep
+\iconvalue{cog}{Wind}\iconsep
+\iconvalue{eye-slash}{5}\iconsep
+\iconvalue{star}{Außergewöhnlich}\par
+\noindent\textbf{\trans{mounts_label}:} Backbord (Waffe, Groß: Kanonendeck), Steuerbord (Waffe, Groß: Kanonendeck), Heck (Waffe, Klein: Drehbasse auf der Reling)\par
+\noindent\textbf{\trans{stations_label}:} Steuer, Geschütz (2), Maschine, Sensoren\par
+}
+
+
+\compacthead[\large\bfseries]{Linienschiff \extensionicons{\faIcon{umbrella}\hspace{0.3em}}}{400000}
+\entrydescription{Mit drei Masten, über siebzig Kanonen auf zwei Decks und sechshundert Leuten an Bord ist das Linienschiff die Faust der Marine. Es wendet langsam und segelt schwer, eine volle Breitseite von ihm übersteht aber kein anderes Schiff. Sein Tempo hängt vom Wind ab und liegt zwischen 1 und 3, die Spielleitung legt es fest. Am Steuer braucht man das Wissen Seefahrt.}
+\begin{valuepanel}{6}
+    \valuetile{-3}{\trans{handling_label}}
+    \valuetile{2}{\trans{speed_short}}
+    \valuetile{5}{\trans{size_label}}
+    \valuetile{100}{\trans{structure_label}}
+    \valuetile{1}{\trans{sensors_label}}
+    \valuetile{0}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{5N}\iconsep
+\iconvalue{user}{600}\iconsep
+\iconvalue{box}{500000~kg}\iconsep
+\iconvalue{cog}{Wind}\iconsep
+\iconvalue{eye-slash}{5}\iconsep
+\iconvalue{star}{Selten}\par
+\noindent\textbf{\trans{mounts_label}:} Backbord unten (Waffe, Groß: Kanonendeck), Backbord oben (Waffe, Groß: Kanonendeck), Steuerbord unten (Waffe, Groß: Kanonendeck), Steuerbord oben (Waffe, Groß: Kanonendeck), Bug (Waffe, Mittel: Jagdgeschütz)\par
+\noindent\textbf{\trans{stations_label}:} Steuer, Geschütz (4), Maschine, Sensoren\par
+}
+
+
+\compacthead[\large\bfseries]{Ostindienfahrer \extensionicons{\faIcon{umbrella}\hspace{0.3em}}}{60000}
+\entrydescription{Das große Schiff einer Handelskompanie hat aufgemalte Stückpforten, damit es von Weitem wie ein Kriegsschiff aussieht. Echte Geschütze hat es nur wenige, der Laderaum ist alles: Tee, Seide, Porzellan, Pfeffer. Eine Mannschaft, die es kapert und bis in einen Hafen bringt, ist reich.}
+\begin{valuepanel}{6}
+    \valuetile{-2}{\trans{handling_label}}
+    \valuetile{2}{\trans{speed_short}}
+    \valuetile{5}{\trans{size_label}}
+    \valuetile{60}{\trans{structure_label}}
+    \valuetile{1}{\trans{sensors_label}}
+    \valuetile{0}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{3N}\iconsep
+\iconvalue{user}{120}\iconsep
+\iconvalue{box}{800000~kg}\iconsep
+\iconvalue{cog}{Wind}\iconsep
+\iconvalue{eye-slash}{5}\iconsep
+\iconvalue{star}{Außergewöhnlich}\par
+\noindent\textbf{\trans{mounts_label}:} Backbord (Waffe, Mittel: Karronadendeck), Steuerbord (Waffe, Mittel: Karronadendeck), Laderaum (Ausrüstung, Groß)\par
+\noindent\textbf{\trans{stations_label}:} Steuer, Geschütz (2), Maschine, Sensoren\par
+}
+
+
+\compacthead[\large\bfseries]{Panzerschiff \extensionicons{\faIcon{umbrella}\hspace{0.3em}\faIcon{flag}\hspace{0.3em}}}{800000}
+\entrydescription{Das Panzerschiff hat einen Rumpf aus Eisen und fährt mit Dampfmaschinen, dazu kommen zwei drehbare Geschütztürme und ein Rammsporn am Bug. Kugeln, die eine Fregatte versenken, prallen von seiner Panzerung ab, und seit es Panzerschiffe gibt, baut keine Marine mehr hölzerne Kriegsschiffe.}
+\begin{valuepanel}{6}
+    \valuetile{-2}{\trans{handling_label}}
+    \valuetile{3}{\trans{speed_short}}
+    \valuetile{5}{\trans{size_label}}
+    \valuetile{90}{\trans{structure_label}}
+    \valuetile{2}{\trans{sensors_label}}
+    \valuetile{0}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{6N 2K}\iconsep
+\iconvalue{user}{250}\iconsep
+\iconvalue{box}{50000~kg}\iconsep
+\iconvalue{cog}{Verbrenner}\iconsep
+\iconvalue{eye-slash}{5}\iconsep
+\iconvalue{star}{Selten}\par
+\noindent\textbf{\trans{mounts_label}:} Vorderer Turm (Waffe, Groß: Jagdgeschütz), Achterer Turm (Waffe, Groß: Jagdgeschütz), Bug (Panzerung, Groß: Rammsporn)\par
+\noindent\textbf{\trans{stations_label}:} Steuer, Geschütz (2), Maschine, Sensoren\par
+}
+
+
+\compacthead[\large\bfseries]{Raddampfer \extensionicons{\faIcon{umbrella}\hspace{0.3em}\faIcon{flag}\hspace{0.3em}}}{90000}
+\entrydescription{Ein Schiff mit einer Dampfmaschine, zwei großen Schaufelrädern an den Seiten und einem hohen Schornstein, aus dem schwarzer Rauch steigt. Der Raddampfer fährt gegen den Wind und bei Flaute, solange die Kohle reicht. An der Station Maschine steht ein Heizer, ohne ihn und ohne Kohle bleibt der Dampfer liegen.}
+\begin{valuepanel}{6}
+    \valuetile{-2}{\trans{handling_label}}
+    \valuetile{3}{\trans{speed_short}}
+    \valuetile{5}{\trans{size_label}}
+    \valuetile{50}{\trans{structure_label}}
+    \valuetile{1}{\trans{sensors_label}}
+    \valuetile{0}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{3N}\iconsep
+\iconvalue{user}{300}\iconsep
+\iconvalue{box}{100000~kg}\iconsep
+\iconvalue{cog}{Verbrenner}\iconsep
+\iconvalue{eye-slash}{5}\iconsep
+\iconvalue{star}{Außergewöhnlich}\par
+\noindent\textbf{\trans{mounts_label}:} Bug (Waffe, Mittel)\par
+\noindent\textbf{\trans{stations_label}:} Steuer, Maschine\par
+}
+
+
+\compacthead[\large\bfseries]{Schoner \extensionicons{\faIcon{umbrella}\hspace{0.3em}\faIcon{flag}\hspace{0.3em}}}{18000}
+\entrydescription{Zwei Masten mit Schratsegeln, die hoch am Wind segeln, und eine kleine Mannschaft, die nicht viel Lohn kostet. Schoner sind schnell und wendig und deshalb bei Schmugglern, Kurieren und Piraten beliebt. Wie schnell ein Schoner ist, hängt vom Wind ab, die Spielleitung setzt sein Tempo zwischen 1 und 3.}
+\begin{valuepanel}{6}
+    \valuetile{0}{\trans{handling_label}}
+    \valuetile{3}{\trans{speed_short}}
+    \valuetile{4}{\trans{size_label}}
+    \valuetile{30}{\trans{structure_label}}
+    \valuetile{1}{\trans{sensors_label}}
+    \valuetile{0}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{2N}\iconsep
+\iconvalue{user}{30}\iconsep
+\iconvalue{box}{100000~kg}\iconsep
+\iconvalue{cog}{Wind}\iconsep
+\iconvalue{eye-slash}{20}\iconsep
+\iconvalue{star}{Gewöhnlich}\par
+\noindent\textbf{\trans{mounts_label}:} Deck (Waffe, Mittel: Karronadendeck), Reling (Waffe, Klein: Drehbasse auf der Reling)\par
+\noindent\textbf{\trans{stations_label}:} Steuer, Geschütz\par
+}
+
+
+\compacthead[\large\bfseries]{Segelschiff \extensionicons{\faIcon{chess-rook}\hspace{0.3em}\faIcon{umbrella}\hspace{0.3em}\faIcon{flag}\hspace{0.3em}}}{40000}
+\entrydescription{Ein Segelschiff mit zwei oder drei Masten, Platz für vierzig Leute Besatzung und Passagiere und einem Laderaum für zweihundert Tonnen. Das Tempo hängt vom Wind ab, die Spielleitung setzt es zwischen 1 und 3. Am Steuer braucht man das Wissen Seefahrt, der Ausguck ist die Station Sensoren, und der Schiffszimmermann steht an der Station Maschine. An beiden Seiten ist Platz für Geschütze.}
+\begin{valuepanel}{6}
+    \valuetile{-2}{\trans{handling_label}}
+    \valuetile{2}{\trans{speed_short}}
+    \valuetile{5}{\trans{size_label}}
+    \valuetile{60}{\trans{structure_label}}
+    \valuetile{1}{\trans{sensors_label}}
+    \valuetile{0}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{4N}\iconsep
+\iconvalue{user}{40}\iconsep
+\iconvalue{box}{200000~kg}\iconsep
+\iconvalue{cog}{Wind}\iconsep
+\iconvalue{eye-slash}{20}\iconsep
+\iconvalue{star}{Außergewöhnlich}\par
+\noindent\textbf{\trans{mounts_label}:} Backbord (Waffe, Groß: Kanonendeck), Steuerbord (Waffe, Groß: Drehbasse auf der Reling)\par
+\noindent\textbf{\trans{stations_label}:} Steuer, Geschütz (2), Maschine, Sensoren\par
+}
+
+
+\compacthead[\large\bfseries]{Slup \extensionicons{\faIcon{umbrella}\hspace{0.3em}}}{8000}
+\entrydescription{Ein einziger Mast mit großem Gaffelsegel und Klüver, ein flacher Rumpf und Platz für zwanzig Leute. Die Slup läuft in Buchten ein, die für große Schiffe zu seicht sind, und ist das klassische Schiff der Piraten in der Karibik. Ihr Tempo legt die Spielleitung nach dem Wind fest, zwischen 1 und 3.}
+\begin{valuepanel}{6}
+    \valuetile{+1}{\trans{handling_label}}
+    \valuetile{3}{\trans{speed_short}}
+    \valuetile{3}{\trans{size_label}}
+    \valuetile{20}{\trans{structure_label}}
+    \valuetile{1}{\trans{sensors_label}}
+    \valuetile{0}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{2N}\iconsep
+\iconvalue{user}{20}\iconsep
+\iconvalue{box}{30000~kg}\iconsep
+\iconvalue{cog}{Wind}\iconsep
+\iconvalue{eye-slash}{25}\iconsep
+\iconvalue{star}{Gewöhnlich}\par
+\noindent\textbf{\trans{mounts_label}:} Deck (Waffe, Mittel: Jagdgeschütz), Reling (Waffe, Klein: Drehbasse auf der Reling)\par
+\noindent\textbf{\trans{stations_label}:} Steuer, Geschütz\par
+}
 
 
 \section{Raumschiff}
@@ -1369,105 +990,72 @@ Reling (Waffe, Klein): Drehbasse auf der Reling\\
 Vom einsitzigen Raumjäger bis zum Frachter. Wer steuert, braucht das Wissen Astronomie. Große Schiffe haben Stationen und Schilde.
 
 
-\subsection*{Frachter}
-
-\begin{pexample}
-Ein klobiges Frachtschiff mit vier Ladebuchten, einer kleinen Brücke und Kojen für zwölf Leute. Zwei Geschütztürme halten Piraten auf Abstand, mehr Bewaffnung erlaubt die Handelslizenz nicht. In der Antriebssektion ist Platz für einen Sprungantrieb, ohne den kein Frachter zwischen den Sternen fliegt.
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & -2 \\
-    \textbf{\trans{speed_label}:} & 4 \\
-    \textbf{\trans{size_label}:} & 5 \\
-    \textbf{\trans{structure_label}:} & 120 \\
-    \textbf{\trans{protection_label}:} & N N N N N K K \\
-    \textbf{\trans{shields_label}:} & 10 \\
-    \textbf{\trans{sensors_label}:} & 3 \\
-    \textbf{\trans{autopilot_label}:} & 3 \\
-    \textbf{\trans{seats_label}:} & 12 \\
-    \textbf{\trans{cargo_label}:} & 500000 kg \\
-    \textbf{\trans{drive_label}:} & Reaktor \\
-    \textbf{\trans{concealment_label}:} & 40 \\
-    \textbf{\trans{price_label}:} & 25000000 \\
-    \textbf{\trans{rarity_label}:} & Selten \\
-\end{tabularx}
-
-\par\smallskip\noindent\textbf{\trans{mounts_label}}\\
-Rückenturm (Waffe, Groß): Laserkanone\\
-Bauchturm (Waffe, Groß): Laserkanone\\
-Antriebssektion (Ausrüstung, Groß): Sprungantrieb\\
-Rumpf (Panzerung, Mittel): Schildgenerator\\
-\par\smallskip\noindent\textbf{\trans{stations_label}:} Steuer, Geschütz (2), Maschine (2), Sensoren\par
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{space-shuttle}\hspace{0.5em}}{}
+\compacthead[\large\bfseries]{Frachter \extensionicons{\faIcon{space-shuttle}\hspace{0.3em}}}{25000000}
+\entrydescription{Ein klobiges Frachtschiff mit vier Ladebuchten, einer kleinen Brücke und Kojen für zwölf Leute. Zwei Geschütztürme halten Piraten auf Abstand, mehr Bewaffnung erlaubt die Handelslizenz nicht. In der Antriebssektion ist Platz für einen Sprungantrieb, ohne den kein Frachter zwischen den Sternen fliegt.}
+\begin{valuepanel}{7}
+    \valuetile{-2}{\trans{handling_label}}
+    \valuetile{4}{\trans{speed_short}}
+    \valuetile{5}{\trans{size_label}}
+    \valuetile{120}{\trans{structure_label}}
+    \valuetile{10}{\trans{shields_label}}
+    \valuetile{3}{\trans{sensors_label}}
+    \valuetile{3}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{5N 2K}\iconsep
+\iconvalue{user}{12}\iconsep
+\iconvalue{box}{500000~kg}\iconsep
+\iconvalue{cog}{Reaktor}\iconsep
+\iconvalue{eye-slash}{40}\iconsep
+\iconvalue{star}{Selten}\par
+\noindent\textbf{\trans{mounts_label}:} Rückenturm (Waffe, Groß: Laserkanone), Bauchturm (Waffe, Groß: Laserkanone), Antriebssektion (Ausrüstung, Groß: Sprungantrieb), Rumpf (Panzerung, Mittel: Schildgenerator)\par
+\noindent\textbf{\trans{stations_label}:} Steuer, Geschütz (2), Maschine (2), Sensoren\par
+}
 
 
-\subsection*{Landungsboot}
-
-\begin{pexample}
-Ein gepanzertes Boot, das zwei Dutzend Soldaten oder Siedler aus dem Orbit auf einen Planeten bringt und wieder abholt. Der Hitzeschild unter dem Rumpf gibt ihm Feuerschutz, und die Heckrampe öffnet sich, bevor es ganz aufsetzt.
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & -1 \\
-    \textbf{\trans{speed_label}:} & 5 \\
-    \textbf{\trans{size_label}:} & 4 \\
-    \textbf{\trans{structure_label}:} & 40 \\
-    \textbf{\trans{protection_label}:} & N N N N K K F F \\
-    \textbf{\trans{shields_label}:} & 4 \\
-    \textbf{\trans{sensors_label}:} & 3 \\
-    \textbf{\trans{autopilot_label}:} & 2 \\
-    \textbf{\trans{seats_label}:} & 24 \\
-    \textbf{\trans{cargo_label}:} & 5000 kg \\
-    \textbf{\trans{drive_label}:} & Reaktor \\
-    \textbf{\trans{concealment_label}:} & 25 \\
-    \textbf{\trans{price_label}:} & 6000000 \\
-    \textbf{\trans{rarity_label}:} & Selten \\
-\end{tabularx}
-
-\par\smallskip\noindent\textbf{\trans{mounts_label}}\\
-Bug (Waffe, Mittel): Laserkanone\\
-Heckrampe (Waffe, Mittel)\\
-\par\smallskip\noindent\textbf{\trans{stations_label}:} Steuer, Geschütz, Sensoren\par
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{space-shuttle}\hspace{0.5em}}{}
+\compacthead[\large\bfseries]{Landungsboot \extensionicons{\faIcon{space-shuttle}\hspace{0.3em}}}{6000000}
+\entrydescription{Ein gepanzertes Boot, das zwei Dutzend Soldaten oder Siedler aus dem Orbit auf einen Planeten bringt und wieder abholt. Der Hitzeschild unter dem Rumpf gibt ihm Feuerschutz, und die Heckrampe öffnet sich, bevor es ganz aufsetzt.}
+\begin{valuepanel}{7}
+    \valuetile{-1}{\trans{handling_label}}
+    \valuetile{5}{\trans{speed_short}}
+    \valuetile{4}{\trans{size_label}}
+    \valuetile{40}{\trans{structure_label}}
+    \valuetile{4}{\trans{shields_label}}
+    \valuetile{3}{\trans{sensors_label}}
+    \valuetile{2}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{4N 2K 2F}\iconsep
+\iconvalue{user}{24}\iconsep
+\iconvalue{box}{5000~kg}\iconsep
+\iconvalue{cog}{Reaktor}\iconsep
+\iconvalue{eye-slash}{25}\iconsep
+\iconvalue{star}{Selten}\par
+\noindent\textbf{\trans{mounts_label}:} Bug (Waffe, Mittel: Laserkanone), Heckrampe (Waffe, Mittel)\par
+\noindent\textbf{\trans{stations_label}:} Steuer, Geschütz, Sensoren\par
+}
 
 
-\subsection*{Raumjäger}
-
-\begin{pexample}
-Ein einsitziger Jäger mit kurzen Flügeln, zwei Geschützen im Bug und einem Reaktor, der die Schilde speist. Er startet von Trägerschiffen und Stationen, für lange Reisen ist sein Reaktor zu klein. Seine Piloten brauchen das Wissen Astronomie.
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & +2 \\
-    \textbf{\trans{speed_label}:} & 6 \\
-    \textbf{\trans{size_label}:} & 2 \\
-    \textbf{\trans{structure_label}:} & 20 \\
-    \textbf{\trans{protection_label}:} & N N N K K \\
-    \textbf{\trans{shields_label}:} & 4 \\
-    \textbf{\trans{sensors_label}:} & 4 \\
-    \textbf{\trans{autopilot_label}:} & 2 \\
-    \textbf{\trans{seats_label}:} & 1 \\
-    \textbf{\trans{cargo_label}:} & 50 kg \\
-    \textbf{\trans{drive_label}:} & Reaktor \\
-    \textbf{\trans{concealment_label}:} & 12 \\
-    \textbf{\trans{price_label}:} & 3000000 \\
-    \textbf{\trans{rarity_label}:} & Selten \\
-\end{tabularx}
-
-\par\smallskip\noindent\textbf{\trans{mounts_label}}\\
-Bug backbord (Waffe, Mittel): Laserkanone\\
-Bug steuerbord (Waffe, Mittel): Laserkanone\\
-Rumpf (Ausrüstung, Klein)\\
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{space-shuttle}\hspace{0.5em}}{}
+\compacthead[\large\bfseries]{Raumjäger \extensionicons{\faIcon{space-shuttle}\hspace{0.3em}}}{3000000}
+\entrydescription{Ein einsitziger Jäger mit kurzen Flügeln, zwei Geschützen im Bug und einem Reaktor, der die Schilde speist. Er startet von Trägerschiffen und Stationen, für lange Reisen ist sein Reaktor zu klein. Seine Piloten brauchen das Wissen Astronomie.}
+\begin{valuepanel}{7}
+    \valuetile{+2}{\trans{handling_label}}
+    \valuetile{6}{\trans{speed_short}}
+    \valuetile{2}{\trans{size_label}}
+    \valuetile{20}{\trans{structure_label}}
+    \valuetile{4}{\trans{shields_label}}
+    \valuetile{4}{\trans{sensors_label}}
+    \valuetile{2}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{3N 2K}\iconsep
+\iconvalue{user}{1}\iconsep
+\iconvalue{box}{50~kg}\iconsep
+\iconvalue{cog}{Reaktor}\iconsep
+\iconvalue{eye-slash}{12}\iconsep
+\iconvalue{star}{Selten}\par
+\noindent\textbf{\trans{mounts_label}:} Bug backbord (Waffe, Mittel: Laserkanone), Bug steuerbord (Waffe, Mittel: Laserkanone), Rumpf (Ausrüstung, Klein)\par
+}
 
 
 \end{multicols}

@@ -1,55 +1,28 @@
+<% from "appendix/templates/_macros.tex" import table_head, entry_name, row_end, rarity %>
 \worldchapter{\trans{items_title}}{appendix-items}
 \label{ch:appendix-items}
 
-\begin{multicols}{2}
+\begin{appendixtables}
+\tablelegend{\trans{items_legend}}
+<% for category in categories %>
+<% if category.objects %>
 
-    <% for category in categories %>
-    <% if category.objects %>
-
-    \section{<< category.name|markdown_to_latex >>}
-
-    <% if category.description %>
-    << category.description|markdown_to_latex >>
-    <% endif %>
-
-    <% for object in category.objects %>
-
-    \subsection*{<< object.name|markdown_to_latex >>}
-
-    <% if object.description %>
-    << object.description|markdown_to_latex >>
-    <% endif %>
-
-    \begin{tabularx}{\columnwidth}{@{}lV@{}}
-        <% if object.weight|float %>
-        \textbf{\trans{weight_label}:} & << object.weight >> kg \\
-        <% endif %>
-        \textbf{\trans{price_label}:} & << object.price >> \\
-        \textbf{\trans{rarity_label}:} & << object.rarity >> \\
-        \textbf{\trans{concealment_label}:} & << object.concealment >> \\
-        <% if object.charges %>
-        \textbf{\trans{charges_label}:} & << object.charges >>\\
-        <% endif %>
-        <% if object.attribute or object.skill or object.knowledge %>
-        \textbf{\trans{usage_label}:} & <% if object.knowledge %><< object.knowledge >><% if object.knowledge_skill %> (<< object.knowledge_skill >>)<% endif %><% elif object.skill %><< object.skill >><% endif %><% if object.attribute and (object.skill or object.knowledge) %>, <% endif %><% if object.attribute %><< object.attribute >><% endif %>\\
-        <% endif %>
-        <% if object.dice_roll_string %>
-        \textbf{\trans{dice_label}:} & << object.dice_roll_string|replace("d", "W") if language == "de" else object.dice_roll_string >>\\
-        <% endif %>
-        <% if object.usable_in_combat %>
-        \textbf{\trans{combat_usable_label}:} & \trans{yes_label}\\
-        <% endif %>
-        <% if object.brewing_effects and world in ["phasesix", "tirakan"] %>
-        \textbf{\trans{brewing_effects_label}:} & << object.brewing_effects|join(", ") >>\\
-        <% endif %>
-    \end{tabularx}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-        <% for ext in object.extensions %><% if ext.icon is string and ext.icon != "9" %>\faIcon{<< ext.icon|fa_icon >>}\hspace{0.5em}<% endif %><% endfor %>
-    }{}
-
-    <% endfor %>
-    <% endif %>
-    <% endfor %>
-\end{multicols}
+\tablesection{<< category.name|markdown_to_latex >>}
+<% if category.description %>
+<< category.description|markdown_to_latex >>
+<% endif %>
+\begin{longtable}{@{\extracolsep{\fill}}L{62mm}L{44mm}crrrc@{}}
+<< table_head(["\\trans{item_label}", "\\trans{usage_label}", "\\trans{charges_short}", "\\trans{concealment_short}", "kg", "\\trans{price_label}", "\\trans{rarity_short}"])|trim >>
+<% for object in category.objects %>
+<% set usage = [] %>
+<% if object.knowledge %><% set _ = usage.append(object.knowledge ~ (" (" ~ object.knowledge_skill ~ ")" if object.knowledge_skill else "")) %><% elif object.skill %><% set _ = usage.append(object.skill) %><% endif %>
+<% if object.attribute %><% set _ = usage.append(object.attribute) %><% endif %>
+<% if object.dice_roll_string %><% set _ = usage.append(object.dice_roll_string|replace("d", "W") if language == "de" else object.dice_roll_string|replace("d", "D")) %><% endif %>
+<% if object.usable_in_combat %><% set _ = usage.append("\\trans{in_combat_label}") %><% endif %>
+<% if object.brewing_effects and world in ["phasesix", "tirakan"] %><% set _ = usage.append(object.brewing_effects|join(", ")) %><% endif %>
+<< entry_name(object, world, ext_icons)|trim >> & << usage|join(", ") >> & << object.charges or "–" >> & << object.concealment >> & << object.weight >> & << object.price >> & << rarity(object, language)|trim >><< row_end(object|rule_text, 7)|trim >>
+<% endfor %>
+\end{longtable}
+<% endif %>
+<% endfor %>
+\end{appendixtables}

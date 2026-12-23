@@ -1,43 +1,39 @@
-<% from "appendix/templates/_macros.tex" import extension_icons %>
+<% from "appendix/templates/_macros.tex" import icons, spell_variant %>
 \worldchapter{\trans{spells_title}}{appendix-spells}
 \label{ch:appendix-spells}
 
 \begin{multicols}{2}
+{\small\noindent\trans{spells_legend}\par\vskip0.6ex\raggedright\noindent
+\iconvalue{gem}{\trans{arcana_cost_label}}\quad
+\iconvalue{hand-paper}{\trans{actions_label}}\quad
+\iconvalue{arrows-alt-h}{\trans{range_label}}\quad
+\iconvalue{hourglass-half}{\trans{duration_label}}\quad
+\iconvalue{eye}{\trans{concentration_label}}\par}
 
 <% for category in categories %>
-
-\section{<< category.name >>}
+\section{<< category.name|markdown_to_latex >>}
 
 <% for object in category.objects %>
-
-\subsection*{<< object.name|markdown_to_latex >><% if object.is_ritual %> \hfill \small{\trans{ritual_label}}<% endif %>}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{spell_points_label}:} & << object.spell_point_cost >>\\
-    \textbf{\trans{arcana_cost_label}:} & << object.arcana_cost >>\\
-    \textbf{\trans{range_label}:} & << object.range >>\\
-    \textbf{\trans{actions_label}:} & << object.actions >>\\
-    <% if object.duration %>\textbf{\trans{duration_label}:} & << object.duration|string|replace("+", "+\\allowbreak ")|replace("*", "*\\allowbreak ") >> << object.duration_unit >>\\<% endif %>
-    \textbf{\trans{concentration_label}:} & << object.needs_concentration|value >> \\
-    <% if object.shape %>\textbf{\trans{shape_label}:} & << object.shape.name >>\\<% endif %>
-    <% if object.type %>\textbf{\trans{type_label}:} & <<object.type.name >><% endif %>\\
-    <% if object.variant %>\textbf{\trans{variant_label}:} & << object.variant.name >><% endif %>\\
-\end{tabularx}
-
+<% set line = [] %>
+<% for part in [object.type, object.variant, object.shape] %><% if part %><% set _ = line.append(part.name) %><% endif %><% endfor %>
+<% if object.is_ritual %><% set _ = line.append("\\trans{ritual_label}") %><% endif %>
+\spellhead{<< spell_variant(object.variant)|trim >>}{<< object.name|markdown_to_latex >>}{<< object.spell_point_cost >>~\trans{spell_points_short}}{<< line|join(", ") >><< icons(object.extensions, world, ext_icons)|trim("\n") >>}{%
+    \iconvalue{gem}{<< object.arcana_cost >>}\iconsep
+    \iconvalue{hand-paper}{<< object.actions >>}\iconsep
+    \iconvalue{arrows-alt-h}{<< object.range >>}%
+<% if object.duration %>
+    \iconsep\iconvalue*{hourglass-half}{<< object.duration|string|replace("+", "+\\allowbreak ")|replace("*", "*\\allowbreak ") >> << object|duration_unit >>}%
+<% endif %>
+<% if object.needs_concentration %>
+    \iconsep\iconvalue{eye}{}%
+<% endif %>
+}
 <% if object.quote %>
-\begin{quote}
-<< object.quote >>
-    \begin{flushright}
-    -- << object.quote_author >>
-    \end{flushright}
-\end{quote}
+\templatequote{<< object.quote|markdown_to_latex >>}{<< (object.quote_author or "")|markdown_to_latex >>}
 <% endif %>
 
-<< object.rules|markdown_to_latex >>
-
-\wbif{phasesix}{\par<< extension_icons(object.extensions, ext_icons)|trim >>}{}
+{\small << object.rules|markdown_to_latex >>\par}
 
 <% endfor %>
 <% endfor %>
-
 \end{multicols}

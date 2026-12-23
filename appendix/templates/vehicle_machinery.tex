@@ -1,3 +1,4 @@
+<% from "appendix/templates/_macros.tex" import icons, protection %>
 <# Mountable machinery, rendered right after vehicles.tex in the same appendix chapter (no chapter page of its own). #>
 \begin{multicols}{2}
 
@@ -11,38 +12,19 @@
 
 <% for object in category.objects %>
 
-\subsubsection*{<< object.name|markdown_to_latex >>}
-
-<% if object.description %>
-\begin{pexample}
-<< object.description|markdown_to_latex >>
-\end{pexample}
-<% endif %>
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{size_label}:} & << object.size_label|markdown_to_latex >> \\
-<% if object.weapon %>
-    \textbf{\trans{weapon_label}:} & << object.weapon|markdown_to_latex >> \\
-<% endif %>
-<% if object.item %>
-    \textbf{\trans{item_label}:} & << object.item|markdown_to_latex >> \\
-<% endif %>
+<% set values = ["\\trans{size_label} \\textbf{" ~ object.size_label|markdown_to_latex ~ "}"] %>
+<% if object.weapon %><% set _ = values.append("\\trans{weapon_label} \\textbf{" ~ object.weapon|markdown_to_latex ~ "}") %><% endif %>
+<% if object.item %><% set _ = values.append("\\trans{item_label} \\textbf{" ~ object.item|markdown_to_latex ~ "}") %><% endif %>
 <% for key in ["handling", "speed", "size", "structure", "sensors", "shields"] %>
-<% if object.modifiers[key] %>
-    \textbf{\trans{<< "vehicle_size" if key == "size" else key >>_label}:} & << "%+d"|format(object.modifiers[key]) >> \\
-<% endif %>
+<% if object.modifiers[key] %><% set _ = values.append("\\trans{" ~ ("vehicle_size" if key == "size" else key) ~ "_label}~\\textbf{" ~ "%+d"|format(object.modifiers[key]) ~ "}") %><% endif %>
 <% endfor %>
-<% if object.protections %>
-    \textbf{\trans{protection_label}:} & <% for protection in object.protections %><% for i in range(protection.value) %><< protection.letter >> <% endfor %><% endfor %>\\
+<% if object.protections %><% set _ = values.append("\\trans{protection_label} \\textbf{" ~ protection(object.protections)|trim ~ "}") %><% endif %>
+<% set _ = values.append("\\trans{rarity_label} \\textbf{" ~ object.rarity|markdown_to_latex ~ "}") %>
+\compacthead{<< object.name|markdown_to_latex >><< icons(object.extensions, world, ext_icons)|trim("\n") >>}{<< object.price >>}
+<% if object.description %>
+\entrydescription{<< object.description|markdown_to_latex >>}\nobreak
 <% endif %>
-    \textbf{\trans{price_label}:} & << object.price >> \\
-    \textbf{\trans{rarity_label}:} & << object.rarity|markdown_to_latex >> \\
-\end{tabularx}
-
-\wbif{phasesix}{
-    \vspace{3mm}
-    <% for ext in object.extensions %>\faIcon{<< ext.icon|fa_icon >>}\hspace{0.5em}<% endfor %>
-}{}
+{\small\raggedright\noindent << values|join(", ") >>\par}
 
 <% endfor %>
 <% endif %>

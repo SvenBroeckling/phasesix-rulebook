@@ -7,13 +7,17 @@
 % \pagebleed (set in main-online.tex and main-print.tex) enlarges the page on
 % every side. Full-page images fill it, everything else keeps its distance to
 % the trimmed A4 page.
+% Tirakan and NEXUS need wider margins, their backgrounds reach further into the page.
+\newlength{\textsidemargin}\newlength{\texttopmargin}\newlength{\textbottommargin}
+\setlength{\textsidemargin}{26mm}\setlength{\texttopmargin}{28mm}\setlength{\textbottommargin}{29mm}
+\wbif{tirakan,nexus}{\global\textsidemargin=30mm\global\texttopmargin=34mm\global\textbottommargin=31mm}{}
 \usepackage[
   paperwidth=\dimexpr210mm+2\dimexpr\pagebleed\relax\relax,
   paperheight=\dimexpr297mm+2\dimexpr\pagebleed\relax\relax,
-  left=\dimexpr3cm+\pagebleed\relax,
-  right=\dimexpr3cm+\pagebleed\relax,
-  top=\dimexpr3.5cm+\pagebleed\relax,
-  bottom=\dimexpr3.5cm+\pagebleed\relax
+  left=\dimexpr\textsidemargin+\pagebleed\relax,
+  right=\dimexpr\textsidemargin+\pagebleed\relax,
+  top=\dimexpr\texttopmargin+\pagebleed\relax,
+  bottom=\dimexpr\textbottommargin+\pagebleed\relax
 ]{geometry}
 \directlua{
   local bleed = tex.sp("\pagebleed") / 65781.76
@@ -29,6 +33,7 @@
 \usepackage{eso-pic}
 \usepackage{tikz}
 \usepackage{booktabs}
+\usepackage{longtable}
 \usepackage{multicol}
 \usepackage{amsmath}
 \usepackage{fontawesome5}
@@ -51,6 +56,7 @@
 
 \input{utils/environments}
 \input{utils/charactersheetpages}
+\input{utils/appendix}
 
 \usetikzlibrary{calc, shapes.geometric}
 \input{utils/headings}
@@ -64,30 +70,21 @@
 \wbif{tirakan}{\renewcommand{\@pnumwidth}{2.2em}}{}
 \makeatother
 
-\DeclareNewLayer[
-  foreground,
-  oddpage,
-  % Position the layer box itself
-  hoffset=\dimexpr\paperwidth-50pt-\pagebleed\relax,
-  voffset=\dimexpr70pt+\pagebleed\relax,
-  width=0pt, % Set width to 0, so content aligns to the right
-  contents={%
-    \makebox[0pt][r]{% Position content flush right within the layer box
-      \normalfont\Huge\color{pagenumbercolor}\thepage%
-    }%
-  }
-]{pagenumber.odd}
-
-\DeclareNewLayer[
-  foreground,
-  evenpage,
-  % Position the layer box itself
-  hoffset=\dimexpr50pt+\pagebleed\relax,
-  voffset=\dimexpr70pt+\pagebleed\relax,
-  contents={%
-    \normalfont\Huge\color{pagenumbercolor}\thepage%
-  }
-]{pagenumber.even}
+% Page number: white on a small plate in the colours of the headings, below the
+% text at the outer edge, so that no background image can hide it.
+\newcommand{\pagenumberplate}{%
+  \begin{tikzpicture}[baseline=(n.base)]
+    \node[fill=headingcolor, text=white, inner xsep=2.2mm, inner ysep=0pt, minimum width=12mm,
+      minimum height=7.5mm, font=\titlefont\fontsize{14}{14}\selectfont] (n) {\thepage};
+    \draw[headingaccent, line width=0.8pt] ([yshift=-0.9mm]n.north west) -- ([yshift=-0.9mm]n.north east);
+  \end{tikzpicture}}
+% 8 mm from the trimmed edge, the printer asks for at least 3 mm.
+\newlength{\plateside}\setlength{\plateside}{8mm}
+\newlength{\platey}\setlength{\platey}{\dimexpr\paperheight-\pagebleed-19.5mm\relax}
+\DeclareNewLayer[foreground, oddpage, hoffset=\dimexpr\paperwidth-\pagebleed-\plateside\relax,
+  voffset=\platey, width=0pt, contents={\makebox[0pt][r]{\pagenumberplate}}]{pagenumber.odd}
+\DeclareNewLayer[foreground, evenpage, hoffset=\dimexpr\pagebleed+\plateside\relax,
+  voffset=\platey, contents={\pagenumberplate}]{pagenumber.even}
 
 \clearpairofpagestyles
 \automark[chapter]{section}
@@ -109,6 +106,8 @@
     bookmarksopen=true,
     bookmarksnumbered=true
 }
+% Links are dark in print, colours would only make them harder to read there.
+\mediaonline{}{\hypersetup{linkcolor=primarytext, citecolor=primarytext, urlcolor=primarytext}}
 
 \newlist{denseitemize}{itemize}{1}
 \setlist[denseitemize]{label=\textbullet,noitemsep,wide=0pt}
@@ -167,7 +166,11 @@
     \includecontent{chapters/vehicles_\lang}
 }
 
+% The appendices are reference material and set smaller and tighter.
 \appendix
+\changefontsizes[11.4pt]{9.5pt}
+\RedeclareSectionCommand[beforeskip=1.6ex plus .6ex minus .3ex,afterskip=.5ex plus .1ex]{subsection}
+\setlength{\parskip}{.35\baselineskip plus 1pt}
 
 \includecontent{appendix/latex/templates_\wbidentifier_\lang}
 \includecontent{appendix/latex/weapons_\wbidentifier_\lang}

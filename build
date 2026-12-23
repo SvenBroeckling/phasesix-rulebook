@@ -49,6 +49,11 @@ APPENDIX_WORLDS = {
 }
 ALL_WORLDS = ["tirakan", "nexus", "phasesix", "sternlos"]
 
+# Rule sentences of weapons, armour, weapon modifications and items, by object type,
+# language and name. The appendix prints only the rules, not the descriptions, and
+# phasesix.org has no separate field for them yet. A "rules" field in the data wins.
+APPENDIX_RULES = "appendix/rules.json"
+
 # World books whose world filter on phasesix.org has a different name.
 # ?world=project2070 returns what a character of the world Sternlos can use.
 API_WORLDS = {
@@ -832,7 +837,45 @@ def update_appendix_images():
         )
 
 
+def untranslated_rules(german, english, name=""):
+    """Names of the entries whose English rule text is the German one.
+
+    phasesix.org may fall back to German where the English text is missing. Both
+    dumps list the same entries in the same order.
+    """
+    if isinstance(german, dict) and isinstance(english, dict):
+        name = english.get("name") or english.get("ingredient") or name
+        for key, value in german.items():
+            if key in ("rules", "ingredient_rules"):
+                if value and value == english.get(key):
+                    yield name
+            else:
+                yield from untranslated_rules(value, english.get(key), name)
+    elif isinstance(german, list) and isinstance(english, list):
+        for pair in zip(german, english):
+            yield from untranslated_rules(*pair, name)
+
+
+def warn_untranslated_rules():
+    for obj in APPENDIX_OBJECTS:
+        names = set()
+        for world in APPENDIX_WORLDS.get(obj, ALL_WORLDS):
+            dumps = []
+            for language in ("de", "en"):
+                with open(f"appendix/json/{obj}_{world}_{language}.json") as f:
+                    dumps.append(json.load(f))
+            names.update(untranslated_rules(*dumps))
+        if names:
+            print(
+                f"Warning: {obj}: English rules are the same as the German ones: "
+                + ", ".join(sorted(names))
+            )
+
+
 def render_appendix():
+    with open(APPENDIX_RULES) as f:
+        collected_rules = json.load(f)
+
     def render(template, obj, language, world):
         with open(f"appendix/json/{obj}_{world}_{language}.json", "r") as f:
             data = json.load(f)
@@ -853,6 +896,7 @@ def render_appendix():
         environment.filters["fa_icon"] = fa_icon
         environment.filters["value"] = latex_value
         environment.filters["lineage_groups"] = lineage_groups
+        environment.filters["duration_unit"] = duration_unit
 
         def image_path(item):
             # None if this book shows no images here or "./build -u" has not
@@ -862,6 +906,11 @@ def render_appendix():
             path = appendix_image_path(item["image"], obj)
             return path if os.path.exists(path) else None
 
+        def rule_text(item):
+            rules = collected_rules.get(obj, {}).get(language, {})
+            return item.get("rules") or rules.get(item["name"], "")
+
+        environment.filters["rule_text"] = rule_text
         environment.filters["image_path"] = image_path
         environment.filters["image_credits"] = lambda categories: image_credits(
             categories, image_path
@@ -908,6 +957,7 @@ def render_appendix():
         render_job,
         lambda job: f"{job[0]} {job[2]} {job[1]}",
     )
+    warn_untranslated_rules()
 
 
 # Icon names from the API that fontawesome5 does not know, mapped to the fontawesome5 name.
@@ -925,6 +975,38 @@ def latex_value(value):
     if isinstance(value, bool):
         return r"\trans{yes_label}" if value else r"\trans{no_label}"
     return value
+
+
+# phasesix.org delivers the unit of a duration in the plural.
+SINGULAR_UNITS = {
+    "Sekunden": "Sekunde",
+    "Minuten": "Minute",
+    "Stunden": "Stunde",
+    "Tage": "Tag",
+    "Nächte": "Nacht",
+    "Wochen": "Woche",
+    "Monate": "Monat",
+    "Jahre": "Jahr",
+    "Runden": "Runde",
+    "Aktionen": "Aktion",
+    "seconds": "second",
+    "minutes": "minute",
+    "hours": "hour",
+    "days": "day",
+    "nights": "night",
+    "weeks": "week",
+    "months": "month",
+    "years": "year",
+    "rounds": "round",
+    "actions": "action",
+}
+
+
+def duration_unit(spell):
+    unit = spell.get("duration_unit") or ""
+    if str(spell["duration"]).strip() == "1":
+        return SINGULAR_UNITS.get(unit, unit)
+    return unit
 
 
 def lineage_groups(objects):

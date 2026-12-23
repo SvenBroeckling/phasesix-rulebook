@@ -2,6 +2,13 @@
 \label{ch:appendix-vehicles}
 
 \begin{multicols}{2}
+{\small\noindent\trans{vehicles_legend}\par\vskip0.6ex\raggedright\noindent
+\iconvalue{shield-alt}{\trans{protection_label}}\quad
+\iconvalue{user}{\trans{seats_label}}\quad
+\iconvalue{box}{\trans{cargo_label}}\quad
+\iconvalue{cog}{\trans{drive_label}}\quad
+\iconvalue{eye-slash}{\trans{concealment_label}}\quad
+\iconvalue{star}{\trans{rarity_label}}\par}
 
 
 \section{Car}
@@ -9,186 +16,133 @@
 Passenger cars for four or five people, from the small car to the armoured limousine. Size 2.
 
 
-\subsection*{Commuter Car Heimweg}
+\compacthead[\large\bfseries]{Commuter Car Heimweg}{21000}
+\entrydescription{A small white Immerda car that drives itself and talks with Hilde's voice. It picks its owners up at the front door in the morning, announces the day's Civic Score on the way and finds itself a charging point at night. The steering wheel folds out, but whoever drives themselves loses their discount with Vorsorge AG.
 
-\begin{pexample}
-A small white Immerda car that drives itself and talks with Hilde's voice. It picks its owners up at the front door in the morning, announces the day's Civic Score on the way and finds itself a charging point at night. The steering wheel folds out, but whoever drives themselves loses their discount with Vorsorge AG.
-
-\textit{Heimweg. Sit back, Hilde is driving. (Immerda)}
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & 0 \\
-    \textbf{\trans{speed_label}:} & 3 \\
-    \textbf{\trans{size_label}:} & 2 \\
-    \textbf{\trans{structure_label}:} & 12 \\
-    \textbf{\trans{protection_label}:} & N N \\
-    \textbf{\trans{sensors_label}:} & 2 \\
-    \textbf{\trans{autopilot_label}:} & 3 \\
-    \textbf{\trans{seats_label}:} & 4 \\
-    \textbf{\trans{cargo_label}:} & 200 kg \\
-    \textbf{\trans{drive_label}:} & Electric \\
-    \textbf{\trans{concealment_label}:} & 8 \\
-    \textbf{\trans{price_label}:} & 21000 \\
-    \textbf{\trans{rarity_label}:} & Common \\
-\end{tabularx}
+\textit{Heimweg. Sit back, Hilde is driving. (Immerda)}}
+\begin{valuepanel}{6}
+    \valuetile{0}{\trans{handling_label}}
+    \valuetile{3}{\trans{speed_short}}
+    \valuetile{2}{\trans{size_label}}
+    \valuetile{12}{\trans{structure_label}}
+    \valuetile{2}{\trans{sensors_label}}
+    \valuetile{3}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{2N}\iconsep
+\iconvalue{user}{4}\iconsep
+\iconvalue{box}{200~kg}\iconsep
+\iconvalue{cog}{Electric}\iconsep
+\iconvalue{eye-slash}{8}\iconsep
+\iconvalue{star}{Common}\par
+}
 
 
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{satellite-dish}\hspace{0.5em}}{}
+\compacthead[\large\bfseries]{Immerda Limousine Geleit}{260000}
+\entrydescription{A long black limousine with armoured doors, windows that show outsiders only their own reflection, and a back seat where Hilde plays quiet music. Immerda drives board members and guests from the campus to the airport in it, and other corporations buy it too. It drives itself, yet a driver from company security usually sits at the wheel, because an autopilot is easier to hack than a person.
+
+\textit{Geleit. You arrive. Everything else stays outside. (Immerda)}}
+\begin{valuepanel}{6}
+    \valuetile{0}{\trans{handling_label}}
+    \valuetile{4}{\trans{speed_short}}
+    \valuetile{2}{\trans{size_label}}
+    \valuetile{20}{\trans{structure_label}}
+    \valuetile{2}{\trans{sensors_label}}
+    \valuetile{3}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{4N 2C}\iconsep
+\iconvalue{user}{5}\iconsep
+\iconvalue{box}{300~kg}\iconsep
+\iconvalue{cog}{Electric}\iconsep
+\iconvalue{eye-slash}{9}\iconsep
+\iconvalue{star}{Rare}\par
+\noindent\textbf{\trans{mounts_label}:} body (Armor, Medium), roof (Equipment, Small)\par
+}
 
 
-\subsection*{Immerda Limousine Geleit}
-
-\begin{pexample}
-A long black limousine with armoured doors, windows that show outsiders only their own reflection, and a back seat where Hilde plays quiet music. Immerda drives board members and guests from the campus to the airport in it, and other corporations buy it too. It drives itself, yet a driver from company security usually sits at the wheel, because an autopilot is easier to hack than a person.
-
-\textit{Geleit. You arrive. Everything else stays outside. (Immerda)}
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & 0 \\
-    \textbf{\trans{speed_label}:} & 4 \\
-    \textbf{\trans{size_label}:} & 2 \\
-    \textbf{\trans{structure_label}:} & 20 \\
-    \textbf{\trans{protection_label}:} & N N N N C C \\
-    \textbf{\trans{sensors_label}:} & 2 \\
-    \textbf{\trans{autopilot_label}:} & 3 \\
-    \textbf{\trans{seats_label}:} & 5 \\
-    \textbf{\trans{cargo_label}:} & 300 kg \\
-    \textbf{\trans{drive_label}:} & Electric \\
-    \textbf{\trans{concealment_label}:} & 9 \\
-    \textbf{\trans{price_label}:} & 260000 \\
-    \textbf{\trans{rarity_label}:} & Rare \\
-\end{tabularx}
-
-\par\smallskip\noindent\textbf{\trans{mounts_label}}\\
-body (Armor, Medium)\\
-roof (Equipment, Small)\\
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{satellite-dish}\hspace{0.5em}}{}
+\compacthead[\large\bfseries]{Off-Road Vehicle}{55000}
+\entrydescription{A tall four-wheel-drive car with plenty of ground clearance and a front that takes a deer fence. On forest tracks, fields and snow, where other cars get stuck, the game master does not raise its minimum roll. Its roof can carry a heavy gun mount.}
+\begin{valuepanel}{6}
+    \valuetile{0}{\trans{handling_label}}
+    \valuetile{3}{\trans{speed_short}}
+    \valuetile{2}{\trans{size_label}}
+    \valuetile{16}{\trans{structure_label}}
+    \valuetile{1}{\trans{sensors_label}}
+    \valuetile{1}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{3N}\iconsep
+\iconvalue{user}{5}\iconsep
+\iconvalue{box}{600~kg}\iconsep
+\iconvalue{cog}{Combustion engine}\iconsep
+\iconvalue{eye-slash}{9}\iconsep
+\iconvalue{star}{Common}\par
+\noindent\textbf{\trans{mounts_label}:} roof (Weapon, Large), front (Equipment, Medium)\par
+}
 
 
-\subsection*{Off-Road Vehicle}
+\compacthead[\large\bfseries]{Ordnungsdienst Patrol Car}{48000}
+\entrydescription{An angular electric car in white and blue with a light bar, a loudspeaker and cameras that check every face by the roadside against the Civic Score. In the back you sit on a plastic seat behind a grille. The patrols of the municipal Ordnungsdienst drive it in pairs, and every trip counts towards the quota.
 
-\begin{pexample}
-A tall four-wheel-drive car with plenty of ground clearance and a front that takes a deer fence. On forest tracks, fields and snow, where other cars get stuck, the game master does not raise its minimum roll. Its roof can carry a heavy gun mount.
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & 0 \\
-    \textbf{\trans{speed_label}:} & 3 \\
-    \textbf{\trans{size_label}:} & 2 \\
-    \textbf{\trans{structure_label}:} & 16 \\
-    \textbf{\trans{protection_label}:} & N N N \\
-    \textbf{\trans{sensors_label}:} & 1 \\
-    \textbf{\trans{autopilot_label}:} & 1 \\
-    \textbf{\trans{seats_label}:} & 5 \\
-    \textbf{\trans{cargo_label}:} & 600 kg \\
-    \textbf{\trans{drive_label}:} & Combustion engine \\
-    \textbf{\trans{concealment_label}:} & 9 \\
-    \textbf{\trans{price_label}:} & 55000 \\
-    \textbf{\trans{rarity_label}:} & Common \\
-\end{tabularx}
-
-\par\smallskip\noindent\textbf{\trans{mounts_label}}\\
-roof (Weapon, Large)\\
-front (Equipment, Medium)\\
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}}{}
+\textit{Wir sehen Sie. Zu Ihrer Sicherheit. (Kommunaler Ordnungsdienst OWL)}}
+\begin{valuepanel}{6}
+    \valuetile{0}{\trans{handling_label}}
+    \valuetile{4}{\trans{speed_short}}
+    \valuetile{2}{\trans{size_label}}
+    \valuetile{14}{\trans{structure_label}}
+    \valuetile{3}{\trans{sensors_label}}
+    \valuetile{2}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{3N}\iconsep
+\iconvalue{user}{4}\iconsep
+\iconvalue{box}{150~kg}\iconsep
+\iconvalue{cog}{Electric}\iconsep
+\iconvalue{eye-slash}{10}\iconsep
+\iconvalue{star}{Rare}\par
+\noindent\textbf{\trans{mounts_label}:} roof (Equipment, Small: Sensor suite)\par
+}
 
 
-\subsection*{Ordnungsdienst Patrol Car}
-
-\begin{pexample}
-An angular electric car in white and blue with a light bar, a loudspeaker and cameras that check every face by the roadside against the Civic Score. In the back you sit on a plastic seat behind a grille. The patrols of the municipal Ordnungsdienst drive it in pairs, and every trip counts towards the quota.
-
-\textit{Wir sehen Sie. Zu Ihrer Sicherheit. (Kommunaler Ordnungsdienst OWL)}
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & 0 \\
-    \textbf{\trans{speed_label}:} & 4 \\
-    \textbf{\trans{size_label}:} & 2 \\
-    \textbf{\trans{structure_label}:} & 14 \\
-    \textbf{\trans{protection_label}:} & N N N \\
-    \textbf{\trans{sensors_label}:} & 3 \\
-    \textbf{\trans{autopilot_label}:} & 2 \\
-    \textbf{\trans{seats_label}:} & 4 \\
-    \textbf{\trans{cargo_label}:} & 150 kg \\
-    \textbf{\trans{drive_label}:} & Electric \\
-    \textbf{\trans{concealment_label}:} & 10 \\
-    \textbf{\trans{price_label}:} & 48000 \\
-    \textbf{\trans{rarity_label}:} & Rare \\
-\end{tabularx}
-
-\par\smallskip\noindent\textbf{\trans{mounts_label}}\\
-roof (Equipment, Small): Sensor suite\\
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{satellite-dish}\hspace{0.5em}}{}
+\compacthead[\large\bfseries]{Saloon}{45000}
+\entrydescription{A large upper mid-range saloon, comfortable on long trips and fast enough for the motorway. Authorities and agents mostly drive it in black, grey or silver, because nobody notices a car like that in a car park.}
+\begin{valuepanel}{6}
+    \valuetile{0}{\trans{handling_label}}
+    \valuetile{4}{\trans{speed_short}}
+    \valuetile{2}{\trans{size_label}}
+    \valuetile{14}{\trans{structure_label}}
+    \valuetile{1}{\trans{sensors_label}}
+    \valuetile{2}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{2N}\iconsep
+\iconvalue{user}{5}\iconsep
+\iconvalue{box}{450~kg}\iconsep
+\iconvalue{cog}{Combustion engine}\iconsep
+\iconvalue{eye-slash}{8}\iconsep
+\iconvalue{star}{Common}\par
+}
 
 
-\subsection*{Saloon}
-
-\begin{pexample}
-A large upper mid-range saloon, comfortable on long trips and fast enough for the motorway. Authorities and agents mostly drive it in black, grey or silver, because nobody notices a car like that in a car park.
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & 0 \\
-    \textbf{\trans{speed_label}:} & 4 \\
-    \textbf{\trans{size_label}:} & 2 \\
-    \textbf{\trans{structure_label}:} & 14 \\
-    \textbf{\trans{protection_label}:} & N N \\
-    \textbf{\trans{sensors_label}:} & 1 \\
-    \textbf{\trans{autopilot_label}:} & 2 \\
-    \textbf{\trans{seats_label}:} & 5 \\
-    \textbf{\trans{cargo_label}:} & 450 kg \\
-    \textbf{\trans{drive_label}:} & Combustion engine \\
-    \textbf{\trans{concealment_label}:} & 8 \\
-    \textbf{\trans{price_label}:} & 45000 \\
-    \textbf{\trans{rarity_label}:} & Common \\
-\end{tabularx}
-
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}}{}
-
-
-\subsection*{Small Car}
-
-\begin{pexample}
-An ordinary city car with four seats and a small boot. Nobody notices it, and it fits into any parking space. On the motorway an assistant takes the wheel for a while.
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & 0 \\
-    \textbf{\trans{speed_label}:} & 3 \\
-    \textbf{\trans{size_label}:} & 2 \\
-    \textbf{\trans{structure_label}:} & 12 \\
-    \textbf{\trans{protection_label}:} & N N \\
-    \textbf{\trans{sensors_label}:} & 1 \\
-    \textbf{\trans{autopilot_label}:} & 2 \\
-    \textbf{\trans{seats_label}:} & 4 \\
-    \textbf{\trans{cargo_label}:} & 300 kg \\
-    \textbf{\trans{drive_label}:} & Electric \\
-    \textbf{\trans{concealment_label}:} & 8 \\
-    \textbf{\trans{price_label}:} & 18000 \\
-    \textbf{\trans{rarity_label}:} & Common \\
-\end{tabularx}
-
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}}{}
+\compacthead[\large\bfseries]{Small Car}{18000}
+\entrydescription{An ordinary city car with four seats and a small boot. Nobody notices it, and it fits into any parking space. On the motorway an assistant takes the wheel for a while.}
+\begin{valuepanel}{6}
+    \valuetile{0}{\trans{handling_label}}
+    \valuetile{3}{\trans{speed_short}}
+    \valuetile{2}{\trans{size_label}}
+    \valuetile{12}{\trans{structure_label}}
+    \valuetile{1}{\trans{sensors_label}}
+    \valuetile{2}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{2N}\iconsep
+\iconvalue{user}{4}\iconsep
+\iconvalue{box}{300~kg}\iconsep
+\iconvalue{cog}{Electric}\iconsep
+\iconvalue{eye-slash}{8}\iconsep
+\iconvalue{star}{Common}\par
+}
 
 
 \section{Motorbike}
@@ -196,94 +150,70 @@ An ordinary city car with four seats and a small boot. Nobody notices it, and it
 Two wheels and an engine. They are fast and nimble but give rider and pillion no cover. Size 1.
 
 
-\subsection*{Electric Motorbike Kurier}
+\compacthead[\large\bfseries]{Electric Motorbike Kurier}{7500}
+\entrydescription{A quiet electric motorbike with a luggage box, as ridden by Orinoko's human couriers where a drone would cost too much. Orinoko sells it to them in instalments taken from their wages. Second-hand, it turns up at the markets under the maglev pylons, often still with Ori's face on the box.
 
-\begin{pexample}
-A quiet electric motorbike with a luggage box, as ridden by Orinoko's human couriers where a drone would cost too much. Orinoko sells it to them in instalments taken from their wages. Second-hand, it turns up at the markets under the maglev pylons, often still with Ori's face on the box.
-
-\textit{Kurier. Faster than any excuse. (Orinoko)}
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & +2 \\
-    \textbf{\trans{speed_label}:} & 4 \\
-    \textbf{\trans{size_label}:} & 1 \\
-    \textbf{\trans{structure_label}:} & 6 \\
-    \textbf{\trans{protection_label}:} & --\\
-    \textbf{\trans{sensors_label}:} & 1 \\
-    \textbf{\trans{autopilot_label}:} & 0 \\
-    \textbf{\trans{seats_label}:} & 2 \\
-    \textbf{\trans{cargo_label}:} & 30 kg \\
-    \textbf{\trans{drive_label}:} & Electric \\
-    \textbf{\trans{concealment_label}:} & 6 \\
-    \textbf{\trans{price_label}:} & 7500 \\
-    \textbf{\trans{rarity_label}:} & Common \\
-\end{tabularx}
+\textit{Kurier. Faster than any excuse. (Orinoko)}}
+\begin{valuepanel}{6}
+    \valuetile{+2}{\trans{handling_label}}
+    \valuetile{4}{\trans{speed_short}}
+    \valuetile{1}{\trans{size_label}}
+    \valuetile{6}{\trans{structure_label}}
+    \valuetile{1}{\trans{sensors_label}}
+    \valuetile{0}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{–}\iconsep
+\iconvalue{user}{2}\iconsep
+\iconvalue{box}{30~kg}\iconsep
+\iconvalue{cog}{Electric}\iconsep
+\iconvalue{eye-slash}{6}\iconsep
+\iconvalue{star}{Common}\par
+}
 
 
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{satellite-dish}\hspace{0.5em}}{}
-
-
-\subsection*{Hoverboard Überflieger}
-
-\begin{pexample}
-A carbon-fibre board with two turbines in the deck, which Orinoko took over from its delivery drones. You steer it by shifting your weight and the pressure of your feet, and it floats a hand's breadth above tarmac, stairs and puddles. The speakers in the deck pair with the rider's AR and play their Feed loud enough to hear two streets away, with ads between the songs. In Baumheide and under the stilts of the maglev, every other gang rides one.
+\compacthead[\large\bfseries]{Hoverboard Überflieger}{3500}
+\entrydescription{A carbon-fibre board with two turbines in the deck, which Orinoko took over from its delivery drones. You steer it by shifting your weight and the pressure of your feet, and it floats a hand's breadth above tarmac, stairs and puddles. The speakers in the deck pair with the rider's AR and play their Feed loud enough to hear two streets away, with ads between the songs. In Baumheide and under the stilts of the maglev, every other gang rides one.
 
 Without power it is a heavy plank. Shooting from it increases the minimum roll by 2 for the shot and for the next roll on Driving, as for any driver.
 
-\textit{Überflieger. For everyone who won't wait. (Orinoko)}
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & +3 \\
-    \textbf{\trans{speed_label}:} & 3 \\
-    \textbf{\trans{size_label}:} & 1 \\
-    \textbf{\trans{structure_label}:} & 3 \\
-    \textbf{\trans{protection_label}:} & --\\
-    \textbf{\trans{sensors_label}:} & 0 \\
-    \textbf{\trans{autopilot_label}:} & 0 \\
-    \textbf{\trans{seats_label}:} & 1 \\
-    \textbf{\trans{cargo_label}:} & 5 kg \\
-    \textbf{\trans{drive_label}:} & Electric \\
-    \textbf{\trans{concealment_label}:} & 3 \\
-    \textbf{\trans{price_label}:} & 3500 \\
-    \textbf{\trans{rarity_label}:} & Common \\
-\end{tabularx}
-
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{satellite-dish}\hspace{0.5em}}{}
+\textit{Überflieger. For everyone who won't wait. (Orinoko)}}
+\begin{valuepanel}{6}
+    \valuetile{+3}{\trans{handling_label}}
+    \valuetile{3}{\trans{speed_short}}
+    \valuetile{1}{\trans{size_label}}
+    \valuetile{3}{\trans{structure_label}}
+    \valuetile{0}{\trans{sensors_label}}
+    \valuetile{0}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{–}\iconsep
+\iconvalue{user}{1}\iconsep
+\iconvalue{box}{5~kg}\iconsep
+\iconvalue{cog}{Electric}\iconsep
+\iconvalue{eye-slash}{3}\iconsep
+\iconvalue{star}{Common}\par
+}
 
 
-\subsection*{Motorbike}
-
-\begin{pexample}
-A heavy road bike that gets through alleys and along the hard shoulder where no car fits any more. Rider and pillion get no cover from the vehicle.
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & +2 \\
-    \textbf{\trans{speed_label}:} & 4 \\
-    \textbf{\trans{size_label}:} & 1 \\
-    \textbf{\trans{structure_label}:} & 6 \\
-    \textbf{\trans{protection_label}:} & --\\
-    \textbf{\trans{sensors_label}:} & 0 \\
-    \textbf{\trans{autopilot_label}:} & 0 \\
-    \textbf{\trans{seats_label}:} & 2 \\
-    \textbf{\trans{cargo_label}:} & 20 kg \\
-    \textbf{\trans{drive_label}:} & Combustion engine \\
-    \textbf{\trans{concealment_label}:} & 6 \\
-    \textbf{\trans{price_label}:} & 11000 \\
-    \textbf{\trans{rarity_label}:} & Common \\
-\end{tabularx}
-
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}}{}
+\compacthead[\large\bfseries]{Motorbike}{11000}
+\entrydescription{A heavy road bike that gets through alleys and along the hard shoulder where no car fits any more. Rider and pillion get no cover from the vehicle.}
+\begin{valuepanel}{6}
+    \valuetile{+2}{\trans{handling_label}}
+    \valuetile{4}{\trans{speed_short}}
+    \valuetile{1}{\trans{size_label}}
+    \valuetile{6}{\trans{structure_label}}
+    \valuetile{0}{\trans{sensors_label}}
+    \valuetile{0}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{–}\iconsep
+\iconvalue{user}{2}\iconsep
+\iconvalue{box}{20~kg}\iconsep
+\iconvalue{cog}{Combustion engine}\iconsep
+\iconvalue{eye-slash}{6}\iconsep
+\iconvalue{star}{Common}\par
+}
 
 
 \section{Van}
@@ -291,66 +221,48 @@ A heavy road bike that gets through alleys and along the hard shoulder where no 
 Panel vans and transporters for cargo and small groups. Size 3.
 
 
-\subsection*{Orinoko Delivery Van}
+\compacthead[\large\bfseries]{Orinoko Delivery Van}{38000}
+\entrydescription{An orange panel van without a driver that rolls through residential districts and launches delivery drones from its roof hatch at every corner. Up front there is a jump seat for a technician. Runners like it because nobody stops an Orinoko van. That is why a few go missing in Herford every month, and Orinoko books them as shrinkage.
 
-\begin{pexample}
-An orange panel van without a driver that rolls through residential districts and launches delivery drones from its roof hatch at every corner. Up front there is a jump seat for a technician. Runners like it because nobody stops an Orinoko van. That is why a few go missing in Herford every month, and Orinoko books them as shrinkage.
-
-\textit{Geliefert wird immer. (Orinoko)}
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & -1 \\
-    \textbf{\trans{speed_label}:} & 3 \\
-    \textbf{\trans{size_label}:} & 3 \\
-    \textbf{\trans{structure_label}:} & 16 \\
-    \textbf{\trans{protection_label}:} & N N N \\
-    \textbf{\trans{sensors_label}:} & 2 \\
-    \textbf{\trans{autopilot_label}:} & 3 \\
-    \textbf{\trans{seats_label}:} & 1 \\
-    \textbf{\trans{cargo_label}:} & 1200 kg \\
-    \textbf{\trans{drive_label}:} & Electric \\
-    \textbf{\trans{concealment_label}:} & 10 \\
-    \textbf{\trans{price_label}:} & 38000 \\
-    \textbf{\trans{rarity_label}:} & Uncommon \\
-\end{tabularx}
-
-\par\smallskip\noindent\textbf{\trans{mounts_label}}\\
-roof hatch (Equipment, Medium)\\
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{satellite-dish}\hspace{0.5em}}{}
+\textit{Geliefert wird immer. (Orinoko)}}
+\begin{valuepanel}{6}
+    \valuetile{-1}{\trans{handling_label}}
+    \valuetile{3}{\trans{speed_short}}
+    \valuetile{3}{\trans{size_label}}
+    \valuetile{16}{\trans{structure_label}}
+    \valuetile{2}{\trans{sensors_label}}
+    \valuetile{3}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{3N}\iconsep
+\iconvalue{user}{1}\iconsep
+\iconvalue{box}{1200~kg}\iconsep
+\iconvalue{cog}{Electric}\iconsep
+\iconvalue{eye-slash}{10}\iconsep
+\iconvalue{star}{Uncommon}\par
+\noindent\textbf{\trans{mounts_label}:} roof hatch (Equipment, Medium)\par
+}
 
 
-\subsection*{Van}
-
-\begin{pexample}
-A white panel van with three seats up front and a windowless load space for cargo, tools or a few people who should not be seen. Hundreds of them drive through every city, and nobody remembers their number plates.
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & -1 \\
-    \textbf{\trans{speed_label}:} & 3 \\
-    \textbf{\trans{size_label}:} & 3 \\
-    \textbf{\trans{structure_label}:} & 16 \\
-    \textbf{\trans{protection_label}:} & N N N \\
-    \textbf{\trans{sensors_label}:} & 1 \\
-    \textbf{\trans{autopilot_label}:} & 2 \\
-    \textbf{\trans{seats_label}:} & 3 \\
-    \textbf{\trans{cargo_label}:} & 1200 kg \\
-    \textbf{\trans{drive_label}:} & Combustion engine \\
-    \textbf{\trans{concealment_label}:} & 10 \\
-    \textbf{\trans{price_label}:} & 35000 \\
-    \textbf{\trans{rarity_label}:} & Common \\
-\end{tabularx}
-
-\par\smallskip\noindent\textbf{\trans{mounts_label}}\\
-roof (Equipment, Medium)\\
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}}{}
+\compacthead[\large\bfseries]{Van}{35000}
+\entrydescription{A white panel van with three seats up front and a windowless load space for cargo, tools or a few people who should not be seen. Hundreds of them drive through every city, and nobody remembers their number plates.}
+\begin{valuepanel}{6}
+    \valuetile{-1}{\trans{handling_label}}
+    \valuetile{3}{\trans{speed_short}}
+    \valuetile{3}{\trans{size_label}}
+    \valuetile{16}{\trans{structure_label}}
+    \valuetile{1}{\trans{sensors_label}}
+    \valuetile{2}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{3N}\iconsep
+\iconvalue{user}{3}\iconsep
+\iconvalue{box}{1200~kg}\iconsep
+\iconvalue{cog}{Combustion engine}\iconsep
+\iconvalue{eye-slash}{10}\iconsep
+\iconvalue{star}{Common}\par
+\noindent\textbf{\trans{mounts_label}:} roof (Equipment, Medium)\par
+}
 
 
 \section{Lorry}
@@ -358,34 +270,25 @@ roof (Equipment, Medium)\\
 Lorries and articulated lorries for heavy cargo. Size 4.
 
 
-\subsection*{Lorry}
-
-\begin{pexample}
-An articulated lorry with a trailer for up to twenty tonnes of cargo. It keeps up on the motorway and barely gets round corners in town. When it rams a car, it hits it with force 2.
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & -2 \\
-    \textbf{\trans{speed_label}:} & 2 \\
-    \textbf{\trans{size_label}:} & 4 \\
-    \textbf{\trans{structure_label}:} & 30 \\
-    \textbf{\trans{protection_label}:} & N N N N \\
-    \textbf{\trans{sensors_label}:} & 1 \\
-    \textbf{\trans{autopilot_label}:} & 1 \\
-    \textbf{\trans{seats_label}:} & 2 \\
-    \textbf{\trans{cargo_label}:} & 20000 kg \\
-    \textbf{\trans{drive_label}:} & Combustion engine \\
-    \textbf{\trans{concealment_label}:} & 12 \\
-    \textbf{\trans{price_label}:} & 110000 \\
-    \textbf{\trans{rarity_label}:} & Common \\
-\end{tabularx}
-
-\par\smallskip\noindent\textbf{\trans{mounts_label}}\\
-rear (Equipment, Medium)\\
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}}{}
+\compacthead[\large\bfseries]{Lorry}{110000}
+\entrydescription{An articulated lorry with a trailer for up to twenty tonnes of cargo. It keeps up on the motorway and barely gets round corners in town. When it rams a car, it hits it with force 2.}
+\begin{valuepanel}{6}
+    \valuetile{-2}{\trans{handling_label}}
+    \valuetile{2}{\trans{speed_short}}
+    \valuetile{4}{\trans{size_label}}
+    \valuetile{30}{\trans{structure_label}}
+    \valuetile{1}{\trans{sensors_label}}
+    \valuetile{1}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{4N}\iconsep
+\iconvalue{user}{2}\iconsep
+\iconvalue{box}{20000~kg}\iconsep
+\iconvalue{cog}{Combustion engine}\iconsep
+\iconvalue{eye-slash}{12}\iconsep
+\iconvalue{star}{Common}\par
+\noindent\textbf{\trans{mounts_label}:} rear (Equipment, Medium)\par
+}
 
 
 \section{Work machine}
@@ -393,37 +296,27 @@ rear (Equipment, Medium)\\
 Tractors, combine harvesters, excavators and cranes. They are slow and heavy and mostly not built for the road.
 
 
-\subsection*{Armoured Combine Harvester}
+\compacthead[\large\bfseries]{Armoured Combine Harvester}{1200000}
+\entrydescription{A green and gold Erntedank AG combine harvester as wide as a village street, with steel plates over cab and grain tank, cameras on every corner and floodlights for the night harvest. It drives without a driver in the column and reports anything in its way as a harvesting error. Since saboteurs began attacking the columns, a turret often sits on the cab roof. In the cab there is a seat for a mechanic who rarely rides along.
 
-\begin{pexample}
-A green and gold Erntedank AG combine harvester as wide as a village street, with steel plates over cab and grain tank, cameras on every corner and floodlights for the night harvest. It drives without a driver in the column and reports anything in its way as a harvesting error. Since saboteurs began attacking the columns, a turret often sits on the cab roof. In the cab there is a seat for a mechanic who rarely rides along.
-
-\textit{Erntedank. Damit Ihr Acker in guten Händen bleibt. (Erntedank AG)}
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & -2 \\
-    \textbf{\trans{speed_label}:} & 2 \\
-    \textbf{\trans{size_label}:} & 5 \\
-    \textbf{\trans{structure_label}:} & 45 \\
-    \textbf{\trans{protection_label}:} & N N N N N C C C \\
-    \textbf{\trans{sensors_label}:} & 3 \\
-    \textbf{\trans{autopilot_label}:} & 4 \\
-    \textbf{\trans{seats_label}:} & 1 \\
-    \textbf{\trans{cargo_label}:} & 9000 kg \\
-    \textbf{\trans{drive_label}:} & Hydrogen \\
-    \textbf{\trans{concealment_label}:} & 25 \\
-    \textbf{\trans{price_label}:} & 1200000 \\
-    \textbf{\trans{rarity_label}:} & Rare \\
-\end{tabularx}
-
-\par\smallskip\noindent\textbf{\trans{mounts_label}}\\
-cab roof (Weapon, Large): HM-60 turret\\
-rear (Equipment, Medium)\\
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{satellite-dish}\hspace{0.5em}}{}
+\textit{Erntedank. Damit Ihr Acker in guten Händen bleibt. (Erntedank AG)}}
+\begin{valuepanel}{6}
+    \valuetile{-2}{\trans{handling_label}}
+    \valuetile{2}{\trans{speed_short}}
+    \valuetile{5}{\trans{size_label}}
+    \valuetile{45}{\trans{structure_label}}
+    \valuetile{3}{\trans{sensors_label}}
+    \valuetile{4}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{5N 3C}\iconsep
+\iconvalue{user}{1}\iconsep
+\iconvalue{box}{9000~kg}\iconsep
+\iconvalue{cog}{Hydrogen}\iconsep
+\iconvalue{eye-slash}{25}\iconsep
+\iconvalue{star}{Rare}\par
+\noindent\textbf{\trans{mounts_label}:} cab roof (Weapon, Large: HM-60 turret), rear (Equipment, Medium)\par
+}
 
 
 \section{Military vehicle}
@@ -431,39 +324,28 @@ rear (Equipment, Medium)\\
 Tanks, infantry fighting vehicles and armoured transports with stations for the crew. Size 5.
 
 
-\subsection*{Sternwacht Infantry Fighting Vehicle}
+\compacthead[\large\bfseries]{Sternwacht Infantry Fighting Vehicle}{4500000}
+\entrydescription{A grey-blue tracked vehicle with a turret and a rear hatch behind which six soldiers in exoskeletons sit. In OWL you see it on low loaders heading for Paderborn, on Sternwacht posters and at parades in Detmold. It only goes into action here when Heldmetall considers something important enough, and then it drives over fences, cars and barricades.
 
-\begin{pexample}
-A grey-blue tracked vehicle with a turret and a rear hatch behind which six soldiers in exoskeletons sit. In OWL you see it on low loaders heading for Paderborn, on Sternwacht posters and at parades in Detmold. It only goes into action here when Heldmetall considers something important enough, and then it drives over fences, cars and barricades.
-
-\textit{Heldmetall. Im Auftrag der Europäischen Union.}
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & -1 \\
-    \textbf{\trans{speed_label}:} & 3 \\
-    \textbf{\trans{size_label}:} & 5 \\
-    \textbf{\trans{structure_label}:} & 60 \\
-    \textbf{\trans{protection_label}:} & N N N N N N C C C C F F \\
-    \textbf{\trans{sensors_label}:} & 4 \\
-    \textbf{\trans{autopilot_label}:} & 2 \\
-    \textbf{\trans{seats_label}:} & 9 \\
-    \textbf{\trans{cargo_label}:} & 1000 kg \\
-    \textbf{\trans{drive_label}:} & Hydrogen \\
-    \textbf{\trans{concealment_label}:} & 30 \\
-    \textbf{\trans{price_label}:} & 4500000 \\
-    \textbf{\trans{rarity_label}:} & Rare \\
-\end{tabularx}
-
-\par\smallskip\noindent\textbf{\trans{mounts_label}}\\
-turret (Weapon, Large): HM-60 turret\\
-rear (Weapon, Medium)\\
-hull (Armor, Large)\\
-\par\smallskip\noindent\textbf{\trans{stations_label}:} Steering, Gunnery, Sensors\par
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{satellite-dish}\hspace{0.5em}}{}
+\textit{Heldmetall. Im Auftrag der Europäischen Union.}}
+\begin{valuepanel}{6}
+    \valuetile{-1}{\trans{handling_label}}
+    \valuetile{3}{\trans{speed_short}}
+    \valuetile{5}{\trans{size_label}}
+    \valuetile{60}{\trans{structure_label}}
+    \valuetile{4}{\trans{sensors_label}}
+    \valuetile{2}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{6N 4C 2F}\iconsep
+\iconvalue{user}{9}\iconsep
+\iconvalue{box}{1000~kg}\iconsep
+\iconvalue{cog}{Hydrogen}\iconsep
+\iconvalue{eye-slash}{30}\iconsep
+\iconvalue{star}{Rare}\par
+\noindent\textbf{\trans{mounts_label}:} turret (Weapon, Large: HM-60 turret), rear (Weapon, Medium), hull (Armor, Large)\par
+\noindent\textbf{\trans{stations_label}:} Steering, Gunnery, Sensors\par
+}
 
 
 \section{Rail vehicle}
@@ -471,35 +353,27 @@ hull (Armor, Large)\\
 Locomotives, trains and maglevs. They only run where there are rails or pylons and are more a setting than a getaway vehicle.
 
 
-\subsection*{Pünktlich AG Maglev}
+\compacthead[\large\bfseries]{Pünktlich AG Maglev}{30000000}
+\entrydescription{A red train of four cars that floats on concrete pylons above the old motorways between the cities of OWL. It drives itself, and a conductor walks the train checking stars and tickets. Seats are for three stars and up, everyone else stands. For runners the train is mostly a setting: a chase across the roofs of the cars, a meeting in the last compartment, a parcel that is meant to get off at the wrong stop.
 
-\begin{pexample}
-A red train of four cars that floats on concrete pylons above the old motorways between the cities of OWL. It drives itself, and a conductor walks the train checking stars and tickets. Seats are for three stars and up, everyone else stands. For runners the train is mostly a setting: a chase across the roofs of the cars, a meeting in the last compartment, a parcel that is meant to get off at the wrong stop.
-
-\textit{Wir kommen an. (Pünktlich AG)}
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & -3 \\
-    \textbf{\trans{speed_label}:} & 5 \\
-    \textbf{\trans{size_label}:} & 5 \\
-    \textbf{\trans{structure_label}:} & 80 \\
-    \textbf{\trans{protection_label}:} & N N N N \\
-    \textbf{\trans{sensors_label}:} & 3 \\
-    \textbf{\trans{autopilot_label}:} & 6 \\
-    \textbf{\trans{seats_label}:} & 400 \\
-    \textbf{\trans{cargo_label}:} & 20000 kg \\
-    \textbf{\trans{drive_label}:} & Electric \\
-    \textbf{\trans{concealment_label}:} & 30 \\
-    \textbf{\trans{price_label}:} & 30000000 \\
-    \textbf{\trans{rarity_label}:} & Rare \\
-\end{tabularx}
-
-\par\smallskip\noindent\textbf{\trans{stations_label}:} Steering, Sensors\par
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{satellite-dish}\hspace{0.5em}}{}
+\textit{Wir kommen an. (Pünktlich AG)}}
+\begin{valuepanel}{6}
+    \valuetile{-3}{\trans{handling_label}}
+    \valuetile{5}{\trans{speed_short}}
+    \valuetile{5}{\trans{size_label}}
+    \valuetile{80}{\trans{structure_label}}
+    \valuetile{3}{\trans{sensors_label}}
+    \valuetile{6}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{4N}\iconsep
+\iconvalue{user}{400}\iconsep
+\iconvalue{box}{20000~kg}\iconsep
+\iconvalue{cog}{Electric}\iconsep
+\iconvalue{eye-slash}{30}\iconsep
+\iconvalue{star}{Rare}\par
+\noindent\textbf{\trans{stations_label}:} Steering, Sensors\par
+}
 
 
 \section{Drone}
@@ -507,127 +381,92 @@ A red train of four cars that floats on concrete pylons above the old motorways 
 Unmanned aircraft. They act with their autopilot or are controlled over the net, and a wire pilot jacks in through a datajack.
 
 
-\subsection*{Camera Drone Augenzeuge}
+\compacthead[\large\bfseries]{Camera Drone Augenzeuge}{700}
+\entrydescription{A hand-sized WeKnow drone that follows its owner and posts everything it sees to the Feed. WeKnow sells it cheaply, since under the terms of use every picture also belongs to WeKnow. Runners use it for scouting and switch off the upload first, if they know how.
 
-\begin{pexample}
-A hand-sized WeKnow drone that follows its owner and posts everything it sees to the Feed. WeKnow sells it cheaply, since under the terms of use every picture also belongs to WeKnow. Runners use it for scouting and switch off the upload first, if they know how.
-
-\textit{Augenzeuge. Your life deserves an audience. (WeKnow)}
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & +2 \\
-    \textbf{\trans{speed_label}:} & 4 \\
-    \textbf{\trans{size_label}:} & 1 \\
-    \textbf{\trans{structure_label}:} & 2 \\
-    \textbf{\trans{protection_label}:} & --\\
-    \textbf{\trans{sensors_label}:} & 4 \\
-    \textbf{\trans{autopilot_label}:} & 3 \\
-    \textbf{\trans{seats_label}:} & 0 \\
-    \textbf{\trans{cargo_label}:} & 1 kg \\
-    \textbf{\trans{drive_label}:} & Electric \\
-    \textbf{\trans{concealment_label}:} & 2 \\
-    \textbf{\trans{price_label}:} & 700 \\
-    \textbf{\trans{rarity_label}:} & Common \\
-\end{tabularx}
+\textit{Augenzeuge. Your life deserves an audience. (WeKnow)}}
+\begin{valuepanel}{6}
+    \valuetile{+2}{\trans{handling_label}}
+    \valuetile{4}{\trans{speed_short}}
+    \valuetile{1}{\trans{size_label}}
+    \valuetile{2}{\trans{structure_label}}
+    \valuetile{4}{\trans{sensors_label}}
+    \valuetile{3}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{–}\iconsep
+\iconvalue{user}{0}\iconsep
+\iconvalue{box}{1~kg}\iconsep
+\iconvalue{cog}{Electric}\iconsep
+\iconvalue{eye-slash}{2}\iconsep
+\iconvalue{star}{Common}\par
+}
 
 
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{satellite-dish}\hspace{0.5em}}{}
+\compacthead[\large\bfseries]{Combat Drone}{400000}
+\entrydescription{An unmanned aircraft hardly bigger than a small car, with cameras in the nose and hardpoints under the fuselage and wings. It flies low and fast and is controlled remotely, often by someone hundreds of kilometres away. A jammer forces it to land, and anyone who breaks into the radio link can take it over.}
+\begin{valuepanel}{6}
+    \valuetile{+1}{\trans{handling_label}}
+    \valuetile{5}{\trans{speed_short}}
+    \valuetile{2}{\trans{size_label}}
+    \valuetile{10}{\trans{structure_label}}
+    \valuetile{4}{\trans{sensors_label}}
+    \valuetile{4}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{3N 1C}\iconsep
+\iconvalue{user}{0}\iconsep
+\iconvalue{box}{100~kg}\iconsep
+\iconvalue{cog}{Combustion engine}\iconsep
+\iconvalue{eye-slash}{10}\iconsep
+\iconvalue{star}{Rare}\par
+\noindent\textbf{\trans{mounts_label}:} fuselage (Weapon, Medium: Machine gun mount), wings (Weapon, Medium)\par
+}
 
 
-\subsection*{Combat Drone}
+\compacthead[\large\bfseries]{Orinoko Delivery Drone}{1200}
+\entrydescription{An orange box with four rotors and Ori's smiling face on both sides. The drone carries a parcel of up to five kilos, flies its route on its own and reports every deviation to the drone port in Herford. Nobody looks twice at a hijacked delivery drone, until Orinoko notices the loss and shuts it down remotely.
 
-\begin{pexample}
-An unmanned aircraft hardly bigger than a small car, with cameras in the nose and hardpoints under the fuselage and wings. It flies low and fast and is controlled remotely, often by someone hundreds of kilometres away. A jammer forces it to land, and anyone who breaks into the radio link can take it over.
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & +1 \\
-    \textbf{\trans{speed_label}:} & 5 \\
-    \textbf{\trans{size_label}:} & 2 \\
-    \textbf{\trans{structure_label}:} & 10 \\
-    \textbf{\trans{protection_label}:} & N N N C \\
-    \textbf{\trans{sensors_label}:} & 4 \\
-    \textbf{\trans{autopilot_label}:} & 4 \\
-    \textbf{\trans{seats_label}:} & 0 \\
-    \textbf{\trans{cargo_label}:} & 100 kg \\
-    \textbf{\trans{drive_label}:} & Combustion engine \\
-    \textbf{\trans{concealment_label}:} & 10 \\
-    \textbf{\trans{price_label}:} & 400000 \\
-    \textbf{\trans{rarity_label}:} & Rare \\
-\end{tabularx}
-
-\par\smallskip\noindent\textbf{\trans{mounts_label}}\\
-fuselage (Weapon, Medium): Machine gun mount\\
-wings (Weapon, Medium)\\
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}}{}
+\textit{Orinoko. Ori bringt's.}}
+\begin{valuepanel}{6}
+    \valuetile{+1}{\trans{handling_label}}
+    \valuetile{3}{\trans{speed_short}}
+    \valuetile{1}{\trans{size_label}}
+    \valuetile{3}{\trans{structure_label}}
+    \valuetile{2}{\trans{sensors_label}}
+    \valuetile{3}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{–}\iconsep
+\iconvalue{user}{0}\iconsep
+\iconvalue{box}{5~kg}\iconsep
+\iconvalue{cog}{Electric}\iconsep
+\iconvalue{eye-slash}{4}\iconsep
+\iconvalue{star}{Common}\par
+}
 
 
-\subsection*{Orinoko Delivery Drone}
+\compacthead[\large\bfseries]{Security Drone Wachtel}{6500}
+\entrydescription{A matt grey Vorsorge AG drone with a searchlight, a loudspeaker and a mount for a taser under its body. Residential towers and premium districts have it circle over their contract area, and when an alarm goes off it usually arrives before the security car. It flies exactly to the edge of the contract and not a metre further.
 
-\begin{pexample}
-An orange box with four rotors and Ori's smiling face on both sides. The drone carries a parcel of up to five kilos, flies its route on its own and reports every deviation to the drone port in Herford. Nobody looks twice at a hijacked delivery drone, until Orinoko notices the loss and shuts it down remotely.
-
-\textit{Orinoko. Ori bringt's.}
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & +1 \\
-    \textbf{\trans{speed_label}:} & 3 \\
-    \textbf{\trans{size_label}:} & 1 \\
-    \textbf{\trans{structure_label}:} & 3 \\
-    \textbf{\trans{protection_label}:} & --\\
-    \textbf{\trans{sensors_label}:} & 2 \\
-    \textbf{\trans{autopilot_label}:} & 3 \\
-    \textbf{\trans{seats_label}:} & 0 \\
-    \textbf{\trans{cargo_label}:} & 5 kg \\
-    \textbf{\trans{drive_label}:} & Electric \\
-    \textbf{\trans{concealment_label}:} & 4 \\
-    \textbf{\trans{price_label}:} & 1200 \\
-    \textbf{\trans{rarity_label}:} & Common \\
-\end{tabularx}
-
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{satellite-dish}\hspace{0.5em}}{}
-
-
-\subsection*{Security Drone Wachtel}
-
-\begin{pexample}
-A matt grey Vorsorge AG drone with a searchlight, a loudspeaker and a mount for a taser under its body. Residential towers and premium districts have it circle over their contract area, and when an alarm goes off it usually arrives before the security car. It flies exactly to the edge of the contract and not a metre further.
-
-\textit{Wir sind für Sie da. From four stars up. (Vorsorge AG)}
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & +1 \\
-    \textbf{\trans{speed_label}:} & 4 \\
-    \textbf{\trans{size_label}:} & 1 \\
-    \textbf{\trans{structure_label}:} & 6 \\
-    \textbf{\trans{protection_label}:} & N N \\
-    \textbf{\trans{sensors_label}:} & 3 \\
-    \textbf{\trans{autopilot_label}:} & 3 \\
-    \textbf{\trans{seats_label}:} & 0 \\
-    \textbf{\trans{cargo_label}:} & 0 kg \\
-    \textbf{\trans{drive_label}:} & Electric \\
-    \textbf{\trans{concealment_label}:} & 3 \\
-    \textbf{\trans{price_label}:} & 6500 \\
-    \textbf{\trans{rarity_label}:} & Uncommon \\
-\end{tabularx}
-
-\par\smallskip\noindent\textbf{\trans{mounts_label}}\\
-underside (Weapon, Small): Taser mount\\
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{satellite-dish}\hspace{0.5em}}{}
+\textit{Wir sind für Sie da. From four stars up. (Vorsorge AG)}}
+\begin{valuepanel}{6}
+    \valuetile{+1}{\trans{handling_label}}
+    \valuetile{4}{\trans{speed_short}}
+    \valuetile{1}{\trans{size_label}}
+    \valuetile{6}{\trans{structure_label}}
+    \valuetile{3}{\trans{sensors_label}}
+    \valuetile{3}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{2N}\iconsep
+\iconvalue{user}{0}\iconsep
+\iconvalue{box}{0~kg}\iconsep
+\iconvalue{cog}{Electric}\iconsep
+\iconvalue{eye-slash}{3}\iconsep
+\iconvalue{star}{Uncommon}\par
+\noindent\textbf{\trans{mounts_label}:} underside (Weapon, Small: Taser mount)\par
+}
 
 
 \section{Helicopter}
@@ -635,35 +474,25 @@ underside (Weapon, Small): Taser mount\\
 Rotorcraft for rescue, transport and combat. Flying one takes the knowledge Aeronautics as well as Driving.
 
 
-\subsection*{Helicopter}
-
-\begin{pexample}
-A civilian helicopter for six people, as flown by rescue services, TV stations and corporations. Flying it takes the knowledge Aeronautics as well as Driving. A gun mount can be hooked into the door and a winch onto the fuselage.
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & +1 \\
-    \textbf{\trans{speed_label}:} & 4 \\
-    \textbf{\trans{size_label}:} & 4 \\
-    \textbf{\trans{structure_label}:} & 24 \\
-    \textbf{\trans{protection_label}:} & N N \\
-    \textbf{\trans{sensors_label}:} & 2 \\
-    \textbf{\trans{autopilot_label}:} & 1 \\
-    \textbf{\trans{seats_label}:} & 6 \\
-    \textbf{\trans{cargo_label}:} & 1000 kg \\
-    \textbf{\trans{drive_label}:} & Combustion engine \\
-    \textbf{\trans{concealment_label}:} & 15 \\
-    \textbf{\trans{price_label}:} & 1800000 \\
-    \textbf{\trans{rarity_label}:} & Uncommon \\
-\end{tabularx}
-
-\par\smallskip\noindent\textbf{\trans{mounts_label}}\\
-door (Weapon, Medium)\\
-fuselage (Equipment, Medium)\\
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}}{}
+\compacthead[\large\bfseries]{Helicopter}{1800000}
+\entrydescription{A civilian helicopter for six people, as flown by rescue services, TV stations and corporations. Flying it takes the knowledge Aeronautics as well as Driving. A gun mount can be hooked into the door and a winch onto the fuselage.}
+\begin{valuepanel}{6}
+    \valuetile{+1}{\trans{handling_label}}
+    \valuetile{4}{\trans{speed_short}}
+    \valuetile{4}{\trans{size_label}}
+    \valuetile{24}{\trans{structure_label}}
+    \valuetile{2}{\trans{sensors_label}}
+    \valuetile{1}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{2N}\iconsep
+\iconvalue{user}{6}\iconsep
+\iconvalue{box}{1000~kg}\iconsep
+\iconvalue{cog}{Combustion engine}\iconsep
+\iconvalue{eye-slash}{15}\iconsep
+\iconvalue{star}{Uncommon}\par
+\noindent\textbf{\trans{mounts_label}:} door (Weapon, Medium), fuselage (Equipment, Medium)\par
+}
 
 
 \section{Aircraft}
@@ -671,35 +500,27 @@ fuselage (Equipment, Medium)\\
 Aeroplanes from the light aircraft to the transport. Flying one takes the knowledge Aeronautics as well as Driving.
 
 
-\subsection*{Sternwacht Troop Transport}
+\compacthead[\large\bfseries]{Sternwacht Troop Transport}{85000000}
+\entrydescription{A grey-blue transport aircraft with the circle of stars on its tail and a hold for a hundred and twenty recruits in rows of seats without windows. The transports take off from Paderborn/Lippstadt airport for the east, mostly at night. No recruit has come back with them so far. Whoever wants on board has to get over the airport fence or enlist.
 
-\begin{pexample}
-A grey-blue transport aircraft with the circle of stars on its tail and a hold for a hundred and twenty recruits in rows of seats without windows. The transports take off from Paderborn/Lippstadt airport for the east, mostly at night. No recruit has come back with them so far. Whoever wants on board has to get over the airport fence or enlist.
-
-\textit{Die Sterne warten nicht. Melde dich heute. (Sternwacht)}
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & -2 \\
-    \textbf{\trans{speed_label}:} & 5 \\
-    \textbf{\trans{size_label}:} & 5 \\
-    \textbf{\trans{structure_label}:} & 70 \\
-    \textbf{\trans{protection_label}:} & N N N N N C C C F F \\
-    \textbf{\trans{sensors_label}:} & 4 \\
-    \textbf{\trans{autopilot_label}:} & 4 \\
-    \textbf{\trans{seats_label}:} & 120 \\
-    \textbf{\trans{cargo_label}:} & 30000 kg \\
-    \textbf{\trans{drive_label}:} & Hydrogen \\
-    \textbf{\trans{concealment_label}:} & 40 \\
-    \textbf{\trans{price_label}:} & 85000000 \\
-    \textbf{\trans{rarity_label}:} & Rare \\
-\end{tabularx}
-
-\par\smallskip\noindent\textbf{\trans{stations_label}:} Steering (2), Engineering, Sensors\par
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{satellite-dish}\hspace{0.5em}}{}
+\textit{Die Sterne warten nicht. Melde dich heute. (Sternwacht)}}
+\begin{valuepanel}{6}
+    \valuetile{-2}{\trans{handling_label}}
+    \valuetile{5}{\trans{speed_short}}
+    \valuetile{5}{\trans{size_label}}
+    \valuetile{70}{\trans{structure_label}}
+    \valuetile{4}{\trans{sensors_label}}
+    \valuetile{4}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{5N 3C 2F}\iconsep
+\iconvalue{user}{120}\iconsep
+\iconvalue{box}{30000~kg}\iconsep
+\iconvalue{cog}{Hydrogen}\iconsep
+\iconvalue{eye-slash}{40}\iconsep
+\iconvalue{star}{Rare}\par
+\noindent\textbf{\trans{stations_label}:} Steering (2), Engineering, Sensors\par
+}
 
 
 \section{Boat}
@@ -707,118 +528,85 @@ A grey-blue transport aircraft with the circle of stars on its tail and a hold f
 Small craft from the rowing boat to the speedboat.
 
 
-\subsection*{Outrigger Canoe}
-
-\begin{pexample}
-A narrow canoe with a float on two crossbars that keeps it upright even in a swell. It is paddled or rigged with a small sail. In lagoons, over reefs and between nearby islands it moves faster than any rowing boat.
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & +1 \\
-    \textbf{\trans{speed_label}:} & 2 \\
-    \textbf{\trans{size_label}:} & 1 \\
-    \textbf{\trans{structure_label}:} & 4 \\
-    \textbf{\trans{protection_label}:} & --\\
-    \textbf{\trans{sensors_label}:} & 0 \\
-    \textbf{\trans{autopilot_label}:} & 0 \\
-    \textbf{\trans{seats_label}:} & 3 \\
-    \textbf{\trans{cargo_label}:} & 150 kg \\
-    \textbf{\trans{drive_label}:} & Muscle power and draught animals \\
-    \textbf{\trans{concealment_label}:} & 50 \\
-    \textbf{\trans{price_label}:} & 150 \\
-    \textbf{\trans{rarity_label}:} & Common \\
-\end{tabularx}
+\compacthead[\large\bfseries]{Outrigger Canoe}{150}
+\entrydescription{A narrow canoe with a float on two crossbars that keeps it upright even in a swell. It is paddled or rigged with a small sail. In lagoons, over reefs and between nearby islands it moves faster than any rowing boat.}
+\begin{valuepanel}{6}
+    \valuetile{+1}{\trans{handling_label}}
+    \valuetile{2}{\trans{speed_short}}
+    \valuetile{1}{\trans{size_label}}
+    \valuetile{4}{\trans{structure_label}}
+    \valuetile{0}{\trans{sensors_label}}
+    \valuetile{0}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{–}\iconsep
+\iconvalue{user}{3}\iconsep
+\iconvalue{box}{150~kg}\iconsep
+\iconvalue{cog}{Muscle power and draught animals}\iconsep
+\iconvalue{eye-slash}{50}\iconsep
+\iconvalue{star}{Common}\par
+}
 
 
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{eye}\hspace{0.5em}\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{plane}\hspace{0.5em}\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}}{}
+\compacthead[\large\bfseries]{Raft}{30}
+\entrydescription{A few logs or barrels lashed together with rope, plus a pole for punting or an oar. A raft drifts more than it sails, but it does not sink, and castaways build it from whatever the waves throw onto the beach.}
+\begin{valuepanel}{6}
+    \valuetile{-2}{\trans{handling_label}}
+    \valuetile{1}{\trans{speed_short}}
+    \valuetile{2}{\trans{size_label}}
+    \valuetile{6}{\trans{structure_label}}
+    \valuetile{0}{\trans{sensors_label}}
+    \valuetile{0}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{–}\iconsep
+\iconvalue{user}{6}\iconsep
+\iconvalue{box}{1000~kg}\iconsep
+\iconvalue{cog}{Muscle power and draught animals}\iconsep
+\iconvalue{eye-slash}{30}\iconsep
+\iconvalue{star}{Common}\par
+}
 
 
-\subsection*{Raft}
-
-\begin{pexample}
-A few logs or barrels lashed together with rope, plus a pole for punting or an oar. A raft drifts more than it sails, but it does not sink, and castaways build it from whatever the waves throw onto the beach.
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & -2 \\
-    \textbf{\trans{speed_label}:} & 1 \\
-    \textbf{\trans{size_label}:} & 2 \\
-    \textbf{\trans{structure_label}:} & 6 \\
-    \textbf{\trans{protection_label}:} & --\\
-    \textbf{\trans{sensors_label}:} & 0 \\
-    \textbf{\trans{autopilot_label}:} & 0 \\
-    \textbf{\trans{seats_label}:} & 6 \\
-    \textbf{\trans{cargo_label}:} & 1000 kg \\
-    \textbf{\trans{drive_label}:} & Muscle power and draught animals \\
-    \textbf{\trans{concealment_label}:} & 30 \\
-    \textbf{\trans{price_label}:} & 30 \\
-    \textbf{\trans{rarity_label}:} & Common \\
-\end{tabularx}
+\compacthead[\large\bfseries]{Rowing Boat}{300}
+\entrydescription{A wooden boat with two rowing benches for four people. It gets into shallow water where no ship can go and can be pulled into the reeds on the bank.}
+\begin{valuepanel}{6}
+    \valuetile{0}{\trans{handling_label}}
+    \valuetile{1}{\trans{speed_short}}
+    \valuetile{1}{\trans{size_label}}
+    \valuetile{5}{\trans{structure_label}}
+    \valuetile{0}{\trans{sensors_label}}
+    \valuetile{0}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{–}\iconsep
+\iconvalue{user}{4}\iconsep
+\iconvalue{box}{300~kg}\iconsep
+\iconvalue{cog}{Muscle power and draught animals}\iconsep
+\iconvalue{eye-slash}{5}\iconsep
+\iconvalue{star}{Common}\par
+}
 
 
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{cube}\hspace{0.5em}}{}
-
-
-\subsection*{Rowing Boat}
-
-\begin{pexample}
-A wooden boat with two rowing benches for four people. It gets into shallow water where no ship can go and can be pulled into the reeds on the bank.
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & 0 \\
-    \textbf{\trans{speed_label}:} & 1 \\
-    \textbf{\trans{size_label}:} & 1 \\
-    \textbf{\trans{structure_label}:} & 5 \\
-    \textbf{\trans{protection_label}:} & --\\
-    \textbf{\trans{sensors_label}:} & 0 \\
-    \textbf{\trans{autopilot_label}:} & 0 \\
-    \textbf{\trans{seats_label}:} & 4 \\
-    \textbf{\trans{cargo_label}:} & 300 kg \\
-    \textbf{\trans{drive_label}:} & Muscle power and draught animals \\
-    \textbf{\trans{concealment_label}:} & 5 \\
-    \textbf{\trans{price_label}:} & 300 \\
-    \textbf{\trans{rarity_label}:} & Common \\
-\end{tabularx}
-
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{eye}\hspace{0.5em}\faIcon{chess-rook}\hspace{0.5em}\faIcon{umbrella}\hspace{0.5em}\faIcon{flag}\hspace{0.5em}\faIcon{plane}\hspace{0.5em}\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}}{}
-
-
-\subsection*{Speedboat}
-
-\begin{pexample}
-A low motorboat with two powerful outboards, fast enough to outrun most coastguard boats. Smugglers use it and so does the coastguard. The bow has room for a heavy gun mount.
-\end{pexample}
-
-\begin{tabularx}{\columnwidth}{@{}lV@{}}
-    \textbf{\trans{handling_label}:} & +1 \\
-    \textbf{\trans{speed_label}:} & 5 \\
-    \textbf{\trans{size_label}:} & 3 \\
-    \textbf{\trans{structure_label}:} & 18 \\
-    \textbf{\trans{protection_label}:} & N N \\
-    \textbf{\trans{sensors_label}:} & 1 \\
-    \textbf{\trans{autopilot_label}:} & 0 \\
-    \textbf{\trans{seats_label}:} & 6 \\
-    \textbf{\trans{cargo_label}:} & 500 kg \\
-    \textbf{\trans{drive_label}:} & Combustion engine \\
-    \textbf{\trans{concealment_label}:} & 12 \\
-    \textbf{\trans{price_label}:} & 220000 \\
-    \textbf{\trans{rarity_label}:} & Uncommon \\
-\end{tabularx}
-
-\par\smallskip\noindent\textbf{\trans{mounts_label}}\\
-bow (Weapon, Large)\\
-
-\wbif{phasesix}{
-    \vspace{3mm}
-\faIcon{microchip}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}}{}
+\compacthead[\large\bfseries]{Speedboat}{220000}
+\entrydescription{A low motorboat with two powerful outboards, fast enough to outrun most coastguard boats. Smugglers use it and so does the coastguard. The bow has room for a heavy gun mount.}
+\begin{valuepanel}{6}
+    \valuetile{+1}{\trans{handling_label}}
+    \valuetile{5}{\trans{speed_short}}
+    \valuetile{3}{\trans{size_label}}
+    \valuetile{18}{\trans{structure_label}}
+    \valuetile{1}{\trans{sensors_label}}
+    \valuetile{0}{\trans{autopilot_label}}
+\end{valuepanel}
+{\small\raggedright\noindent
+\iconvalue{shield-alt}{2N}\iconsep
+\iconvalue{user}{6}\iconsep
+\iconvalue{box}{500~kg}\iconsep
+\iconvalue{cog}{Combustion engine}\iconsep
+\iconvalue{eye-slash}{12}\iconsep
+\iconvalue{star}{Uncommon}\par
+\noindent\textbf{\trans{mounts_label}:} bow (Weapon, Large)\par
+}
 
 
 \end{multicols}

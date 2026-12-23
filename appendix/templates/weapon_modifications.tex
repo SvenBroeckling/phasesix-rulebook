@@ -1,44 +1,23 @@
+<% from "appendix/templates/_macros.tex" import table_head, entry_name, row_end %>
 \worldchapter{\trans{weapon_modifications_title}}{appendix-weaponmodifications}
 \label{ch:appendix-weaponmodifications}
 
-\begin{multicols}{2}
+\begin{appendixtables}
+<% for category in categories %>
+<% if category.objects %>
 
-    <% for category in categories %>
-    <% if category.objects %>
-    \section{<< category.name|markdown_to_latex >>}
-
-    <% if category.description %>
-    << category.description|markdown_to_latex >>
-    <% endif %>
-
-    <% for object in category.objects %>
-
-    \subsection*{<< object.name|markdown_to_latex >>}
-
-    <% if object.description %>
-    \begin{pexample}
-    << object.description|markdown_to_latex >>
-    \end{pexample}
-    <% endif %>
-
-    <% if object.rules %>
-    << object.rules|markdown_to_latex >>
-    <% endif %>
-
-    \begin{tabularx}{\columnwidth}{@{}lV@{}}
-        \textbf{\trans{price_label}:} & << object.price >> \\
-    <% for keyword in object.keywords %>
-        \textbf{<< keyword.name >>} & << keyword.value >>\\
-    <% endfor %>
-    \end{tabularx}
-
-    \wbif{phasesix}{
-        \vspace{3mm}
-        <% for ext in object.extensions %>\faIcon{<< ext.icon|fa_icon >>}\hspace{0.5em}<% endfor %>
-    }{}
-
-
-    <% endfor %>
-    <% endif %>
-    <% endfor %>
-\end{multicols}
+\tablesection{<< category.name|markdown_to_latex >>}
+<% if category.description %>
+<< category.description|markdown_to_latex >>
+<% endif %>
+\begin{longtable}{@{\extracolsep{\fill}}L{62mm}L{75mm}r@{}}
+<< table_head(["\\trans{modification_label}", "\\trans{effect_label}", "\\trans{price_label}"])|trim >>
+<% for object in category.objects %>
+<% set values = [] %>
+<% for keyword in object.keywords %><% set _ = values.append(keyword.name ~ " " ~ keyword.value) %><% endfor %>
+<< entry_name(object, world, ext_icons)|trim >> & << values|join(", ") >> & << object.price >><< row_end(object|rule_text, 3)|trim >>
+<% endfor %>
+\end{longtable}
+<% endif %>
+<% endfor %>
+\end{appendixtables}
