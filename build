@@ -77,7 +77,7 @@ OWN_IMAGE_CREDITS = ["FLUX.3 klein"]
 # them. "./build -u" downloads the images, shrinks them and stores them in the
 # repository, because LaTeX runs without network access.
 APPENDIX_IMAGES = {
-    "templates": ["sternlos"],
+    "templates": ["sternlos", "tirakan", "nexus"],
 }
 APPENDIX_IMAGE_DIR = "images/appendix"
 # Printed 45 mm wide, this is 300 dpi.
