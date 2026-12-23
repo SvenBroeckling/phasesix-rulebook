@@ -55,6 +55,16 @@ API_WORLDS = {
     "sternlos": "project2070",
 }
 
+# Spine width of the A4 hardcover of online-druck.biz in mm: width per page and
+# thickness of the boards, by paper (coated matt, g/m²) and binding. Fitted to the
+# widths of their configurator for 296 to 700 pages, off by at most 0.1 mm.
+SPINE_FORMULAS = {
+    ("135", "glued"): (0.0570, 4.53),
+    ("135", "sewn"): (0.0627, 4.61),
+    ("115", "glued"): (0.0484, 4.58),
+    ("115", "sewn"): (0.0533, 4.64),
+}
+
 # Colour profile that online-druck.biz asks for (ISO Coated v2, FOGRA39). It is
 # downloaded from the ECI once and not committed.
 PRESS_PROFILE = "icc/ISOcoated_v2_eci.icc"
@@ -150,7 +160,9 @@ def main():
                     for id, language, media in variants
                     if media == "print"
                 ],
-                lambda variant, report: build_press_files(tex, *variant, report),
+                lambda variant, report: build_press_files(
+                    tex, *variant, args.paper, args.binding, report
+                ),
                 lambda variant: " ".join(variant),
                 max_workers=8,
             )
@@ -560,14 +572,13 @@ def run_latex_passes(jobname, command, passes, report, after_pass=None):
     return f"{total} pages"
 
 
-def spine_width(pages):
+def spine_width(pages, paper, binding):
     """Spine width in mm of the A4 hardcover of online-druck.biz.
 
-    Fitted to the widths their configurator gives for 292 to 696 pages, sewn
-    binding and 115 g/m² coated matt paper (off by less than 0.1 mm). Check the
-    width against the specification sheet of the actual order.
+    Check the width against the configurator before ordering.
     """
-    return round(0.0533 * pages + 4.64, 1)
+    per_page, boards = SPINE_FORMULAS[paper, binding]
+    return round(per_page * pages + boards, 1)
 
 
 def get_press_profile():
@@ -582,12 +593,12 @@ def get_press_profile():
         f.write(profile)
 
 
-def build_press_files(tex, id, language, report):
+def build_press_files(tex, id, language, paper, binding, report):
     rulebook = f"output/{id}_{language}_print.pdf"
     pages = output_page_count(f"logs/{id}_{language}_print.lualatex-3.log")
     if not pages or not os.path.exists(rulebook):
         raise JobFailed(f"{rulebook} missing, build it first")
-    spine = spine_width(pages)
+    spine = spine_width(pages, paper, binding)
 
     os.makedirs("output/press", exist_ok=True)
     jobname = f"cover_{id}_{language}"
@@ -1123,6 +1134,18 @@ def parse_arguments():
         "book block and hardcover jacket as PDF/X-4 in CMYK. Needs the medium print",
         action="store_true",
         default=False,
+    )
+    parser.add_argument(
+        "--paper",
+        help="Paper weight in g/m² for the spine width of --press",
+        choices=["115", "135"],
+        default="135",
+    )
+    parser.add_argument(
+        "--binding",
+        help="Binding for the spine width of --press",
+        choices=["glued", "sewn"],
+        default="glued",
     )
     parser.add_argument(
         "-p",

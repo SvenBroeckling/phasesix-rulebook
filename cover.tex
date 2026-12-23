@@ -32,10 +32,12 @@
   margin=0mm
 ]{geometry}
 \newcommand{\spineangle}{\directlua{tex.sprint(LANG == 'de' and 90 or -90)}}
+\newsavebox{\coverimage}
 \pagestyle{empty}
 
 \begin{document}
 \frenchspacing
+\sbox{\coverimage}{\includegraphics[height=\paperheight]{images/\wbidentifier-cover}}%
 \edef\spinerotation{\spineangle}%
 \begin{tikzpicture}[remember picture, overlay]
     \coordinate (back) at ([xshift=\foldin+0.5\boardwidth]current page.west);
@@ -44,8 +46,13 @@
 
     % The picture is anchored on the right, so that the front stays in place
     % when the spine width changes.
+    % An image that is too narrow for the spine is enlarged to the full width.
     \node[anchor=east, inner sep=0pt] at (current page.east) {%
-        \includegraphics[height=\paperheight]{images/\wbidentifier-cover}};
+        \ifdim\wd\coverimage<\paperwidth
+            \includegraphics[width=\paperwidth]{images/\wbidentifier-cover}%
+        \else
+            \usebox{\coverimage}%
+        \fi};
     \fill[black, opacity=0.4] (current page.south west) rectangle (current page.north east);
 
     % Front cover, same design as utils/titlepage.tex

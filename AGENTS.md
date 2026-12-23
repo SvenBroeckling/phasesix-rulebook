@@ -111,13 +111,13 @@ LuaLaTeX reads `--lang=` and `--identifier=` from the process `arg` table inside
 
 ### Print files
 
-The target is the A4 hardcover of [online-druck.biz](https://www.online-druck.biz/buecher-hardcover-din-a4.html): sewn binding, 115 g/m² coated matt paper, printed in colour throughout.
+The target is the A4 hardcover of [online-druck.biz](https://www.online-druck.biz/buecher-hardcover.html): glued binding, 135 g/m² coated matt paper, straight spine, printed in colour throughout. `--paper 115` and `--binding sewn` select the other variants whose spine width is known.
 
 - `\pagebleed` is 3 mm in `main-print.tex` and 0 mm in `main-online.tex`. It enlarges the page on every side. Full-page images fill the whole page, so size them with `\paperwidth` and `\paperheight`. Anything placed at a fixed distance from the page edge has to add `\pagebleed`. The trimmed A4 page is stored as TrimBox.
-- The page count has to be a multiple of four, otherwise the printer's configurator rejects it.
-- `cover.tex` is 470 mm plus the spine wide and 341 mm high: two boards of 216x303 mm, the spine between them and 19 mm to fold in on every side. `spine_width()` in `build` calculates the spine from the page count. It only holds for the paper and binding above, so compare it with the specification sheet of the actual order.
+- The page count is filled up to a multiple of four, because the configurator rejects anything else for the sewn binding. With glued binding and 135 g/m² it charges about three times as much for 296, 364, 412 and 432 pages and gives a wider spine, so `document-body.tex` adds four more empty pages there. Only some page counts were checked, so there may be more of these.
+- `cover.tex` is 470 mm plus the spine wide and 341 mm high: two boards of 216x303 mm, the spine between them and 19 mm to fold in on every side. `spine_width()` in `build` calculates the spine from the page count with the values in `SPINE_FORMULAS`, so it changes with every new page. Compare it with the spine width the configurator shows for the actual order. Keep text and logos 10 mm away from the edges of the boards and 2 mm from the edges of the spine.
 - The back cover shows the subtitle, the text from `chapters/blurb_{lang}.tex`, a QR code, the web address, the licence and a white field for the ISBN bar code. A new world book needs a text there and an image `images/{world}-cover.jpg`.
-- `images/{world}-cover.jpg` (341 mm high at 300 dpi, 500 mm wide, 515 mm for phasesix with its thicker spine) continues the title image to the left across spine and back cover. `cover.tex` anchors it on the right, so the front stays in place when the spine changes. The back is already darkened in the file, and the 40 % black layer is added on top.
+- `images/{world}-cover.jpg` (341 mm high at 300 dpi, 500 mm wide, 515 mm for phasesix with its thicker spine) continues the title image to the left across spine and back cover. `cover.tex` anchors it on the right, so the front stays in place when the spine changes, and enlarges it if it is too narrow. The back is already darkened in the file, and the 40 % black layer is added on top.
 - Body text (`primarytext`) is defined as gray, so that it is printed with black ink only. Colours in RGB become four-colour mixes, which is wrong for small text.
 
 ### Look and feel (`utils/`)

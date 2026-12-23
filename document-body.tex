@@ -197,10 +197,18 @@
 
 \printindex
 
-% The printer binds sheets of four pages, so fill up the last one.
+% The printer binds sheets of four pages, so fill up the last one. For a few page
+% counts the configurator of online-druck.biz switches to a production that costs
+% three times as much and has a wider spine, so skip those as well (glued, 135 g/m²).
+\directlua{
+  local expensive = {[296] = true, [364] = true, [412] = true, [432] = true}
+  function print_needs_page(n)
+    return (math.fmod(n, 4) > 0 or expensive[n]) and 1 or 0
+  end
+}
 \mediaonline{}{%
     \clearpage
-    \loop\ifnum\directlua{tex.sprint(math.fmod(\the\ReadonlyShipoutCounter, 4))}>0
+    \loop\ifnum\directlua{tex.sprint(print_needs_page(\the\ReadonlyShipoutCounter))}>0
         \thispagestyle{empty}\null\clearpage
     \repeat
 }
