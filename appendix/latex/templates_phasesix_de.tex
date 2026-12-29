@@ -3,6 +3,8 @@
 
 \begingroup
 \raggedcolumns
+% LaTeX restores \clubpenalty from \@clubpenalty after every heading.
+\widowpenalty=10000 \clubpenalty=10000 \csname @clubpenalty\endcsname=10000
 \begin{multicols}{2}
 
 \section{Abstammung}
@@ -12,9 +14,8 @@ Die Charakterschablonen der Kategorie Abstammung beschreiben die Herkunft des Ch
 \trans{lineage_variants_text} \cref{sec:lineage}).
 
 \subsection*{Mensch \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Man is the Only Animal that Blushes. Or needs~to.}{Mark Twain (Following the Equator)}
-
-
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_aspects}} &
@@ -23,26 +24,25 @@ Die Charakterschablonen der Kategorie Abstammung beschreiben die Herkunft des Ch
     Wiederholungswürfe & \textbf{+2}\\
 \end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{max_stress_label} & 6\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 3, \trans{torso_label} 5\\
-    & \trans{arms_label} 3, \trans{legs_label} 3\\
-\end{tabular}
+\begin{valuepanel}{6}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{6}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~3, \trans{torso_label}~5,
+\trans{arms_label}~3, \trans{legs_label}~3\par}
 
 \wbif{phasesix}{\par\nobreak
 \faIcon{cube}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Asgoraner \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Ich bin zwölfmal gestorben, und jedes Mal hatte ich den richtigen Hut~auf.}{Geoffrey Kingsley, AIS}
-
-
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -56,26 +56,25 @@ Die Charakterschablonen der Kategorie Abstammung beschreiben die Herkunft des Ch
     Schwimmen (Akrobatik) & \textbf{+2}\\
 \end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{max_stress_label} & 6\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 2, \trans{torso_label} 4\\
-    & \trans{arms_label} 2, \trans{legs_label} 2\\
-\end{tabular}
+\begin{valuepanel}{6}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{6}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~2, \trans{torso_label}~4,
+\trans{arms_label}~2, \trans{legs_label}~2\par}
 
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Flügler \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Flügler? Ach, die! Tut mir leid, die sind mir zu~hektisch!}{Zwiuretz Blakdarn, Gargoyle}
-
-\textit{Fliegen}: Flügler lernen als Kinder fliegen, so wie Menschen laufen lernen, und bewegen sich frei in der Luft.
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -96,28 +95,26 @@ Die Charakterschablonen der Kategorie Abstammung beschreiben die Herkunft des Ch
     Maximale Lebenspunkte & \textbf{-3}\\
 \end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{max_stress_label} & 6\\
-    \trans{evasion_label} & 1\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 2, \trans{torso_label} 4\\
-    & \trans{arms_label} 2, \trans{legs_label} 2\\
-\end{tabular}
+\begin{valuepanel}{6}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{6}{\trans{max_stress_label}}
+    \valuetile{1}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~2, \trans{torso_label}~4,
+\trans{arms_label}~2, \trans{legs_label}~2\par}
 
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}\textit{Fliegen}: Flügler lernen als Kinder fliegen, so wie Menschen laufen lernen, und bewegen sich frei in der Luft.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Doldagor \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Tausend Jahre geschlafen, und die Menschen streiten noch immer um dieselbe~Mauer.}{Aevon Rupes, der Ewige Fels}
-
-\textit{Fliegen}: Doldagor fliegen von Geburt an und bewegen sich frei in der Luft. Zum Abheben brauchen sie einen hohen Absprungpunkt oder Anlauf und einen gelungenen Schnelligkeitswurf. Im Flug ist die Bewegungsreichweite verdoppelt. Fliegen erlaubt eine parallele Aktion wie beim Gehen.
-
-\textit{Sturzflug}: Aus dem Sturzflug heraus kann ein Doldagor waffenlos zuschlagen. Pro 5 Meter Flugdistanz in derselben Kampfrunde erhält der Angriff +1 Würfel. Pro 10 Meter Flugdistanz in derselben Kampfrunde erleidet der Doldagor beim Aufprall selbst einen normalen Treffer.
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -137,26 +134,28 @@ Die Charakterschablonen der Kategorie Abstammung beschreiben die Herkunft des Ch
     Aktionen & \textbf{-1}\\
 \end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{max_stress_label} & 6\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 2, \trans{torso_label} 4\\
-    & \trans{arms_label} 2, \trans{legs_label} 2\\
-\end{tabular}
+\begin{valuepanel}{6}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{6}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~2, \trans{torso_label}~4,
+\trans{arms_label}~2, \trans{legs_label}~2\par}
 
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}\textit{Fliegen}: Doldagor fliegen von Geburt an und bewegen sich frei in der Luft. Zum Abheben brauchen sie einen hohen Absprungpunkt oder Anlauf und einen gelungenen Schnelligkeitswurf. Im Flug ist die Bewegungsreichweite verdoppelt. Fliegen erlaubt eine parallele Aktion wie beim Gehen.
+
+\textit{Sturzflug}: Aus dem Sturzflug heraus kann ein Doldagor waffenlos zuschlagen. Pro 5 Meter Flugdistanz in derselben Kampfrunde erhält der Angriff +1 Würfel. Pro 10 Meter Flugdistanz in derselben Kampfrunde erleidet der Doldagor beim Aufprall selbst einen normalen Treffer.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{O'Grut \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Schnaps in die Suppe, Suppe in den Bauch, und danach streiten wir, wessen Gott der größere~ist.}{Trogwin (Trogwins Geschichte)}
-
-
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -170,26 +169,25 @@ Die Charakterschablonen der Kategorie Abstammung beschreiben die Herkunft des Ch
     Täuschen und Betrügen & \textbf{+2}\\
 \end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{max_stress_label} & 6\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 2, \trans{torso_label} 4\\
-    & \trans{arms_label} 2, \trans{legs_label} 2\\
-\end{tabular}
+\begin{valuepanel}{6}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{6}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~2, \trans{torso_label}~4,
+\trans{arms_label}~2, \trans{legs_label}~2\par}
 
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Duigosz \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Wir sind ehrlich, unter uns. Wer klüger sein will als ein Duigosz, zahlt eben~Lehrgeld.}{Ein Duigosz-Händler an der Flussbrücke}
-
-
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -203,26 +201,25 @@ Die Charakterschablonen der Kategorie Abstammung beschreiben die Herkunft des Ch
     Fahren & \textbf{+1}\\
 \end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{max_stress_label} & 6\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 2, \trans{torso_label} 4\\
-    & \trans{arms_label} 2, \trans{legs_label} 2\\
-\end{tabular}
+\begin{valuepanel}{6}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{6}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~2, \trans{torso_label}~4,
+\trans{arms_label}~2, \trans{legs_label}~2\par}
 
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Katora \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Die Titanen haben uns die Missionare der Menschen angedichtet. Akhrosch braucht keine~Verwandtschaft.}{Ein Schamane der Dsch'hranar}
-
-\textit{Nachtsicht}: Katora haben eine angeborene Nachtsicht. Nachts sehen sie etwas schlechter als Elfen, finden sich aber gut zurecht. Bei allen \textit{schweren Wahrnehmungsproben} in Dunkelheit erhalten Katora 2 Würfel zusätzlich.
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -236,26 +233,26 @@ Die Charakterschablonen der Kategorie Abstammung beschreiben die Herkunft des Ch
     Religion & \textbf{+1}\\
 \end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{max_stress_label} & 6\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 2, \trans{torso_label} 4\\
-    & \trans{arms_label} 2, \trans{legs_label} 2\\
-\end{tabular}
+\begin{valuepanel}{6}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{6}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~2, \trans{torso_label}~4,
+\trans{arms_label}~2, \trans{legs_label}~2\par}
 
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}\textit{Nachtsicht}: Katora haben eine angeborene Nachtsicht. Nachts sehen sie etwas schlechter als Elfen, finden sich aber gut zurecht. Bei allen \textit{schweren Wahrnehmungsproben} in Dunkelheit erhalten Katora 2 Würfel zusätzlich.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Kroto'Chim \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Unser Schnaps ist nicht zu scharf. Die Menschen haben nur zu weiche~Kehlen.}{Ashnuuk, König aller Orks}
-
-
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -271,26 +268,25 @@ Die Charakterschablonen der Kategorie Abstammung beschreiben die Herkunft des Ch
     Nahkampf & \textbf{+1}\\
 \end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{max_stress_label} & 6\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 2, \trans{torso_label} 4\\
-    & \trans{arms_label} 2, \trans{legs_label} 2\\
-\end{tabular}
+\begin{valuepanel}{6}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{6}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~2, \trans{torso_label}~4,
+\trans{arms_label}~2, \trans{legs_label}~2\par}
 
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Fraxut \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Der Krieg gegen die Gnome endete unentschieden. Das sagen wir, und wir halten unser~Wort.}{Ein Torwächter von Grimmfurth}
-
-\textit{Nachtsicht}: Fraxut haben eine angeborene Nachtsicht. Bei allen \textit{Wahrnehmungsproben} in Dunkelheit erhalten Fraxut 2 Würfel zusätzlich.
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -305,26 +301,26 @@ Die Charakterschablonen der Kategorie Abstammung beschreiben die Herkunft des Ch
     Gesteinskunde (Mechanik) & \textbf{+2}\\
 \end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{max_stress_label} & 6\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 2, \trans{torso_label} 4\\
-    & \trans{arms_label} 2, \trans{legs_label} 2\\
-\end{tabular}
+\begin{valuepanel}{6}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{6}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~2, \trans{torso_label}~4,
+\trans{arms_label}~2, \trans{legs_label}~2\par}
 
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}\textit{Nachtsicht}: Fraxut haben eine angeborene Nachtsicht. Bei allen \textit{Wahrnehmungsproben} in Dunkelheit erhalten Fraxut 2 Würfel zusätzlich.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Xordai \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Neununddreißig Jahre unter Waffen. Das letzte wird bestimmt~ruhig.}{Ein Xordai im 39. Dienstjahr}
-
-\textit{Nachtsicht}: Xordai haben eine angeborene Nachtsicht. Bei allen \textit{Wahrnehmungsproben} in Dunkelheit erhalten Xordai 2 Würfel zusätzlich.
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -341,26 +337,26 @@ Die Charakterschablonen der Kategorie Abstammung beschreiben die Herkunft des Ch
     Bergbau (Mechanik) & \textbf{+1}\\
 \end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{max_stress_label} & 6\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 2, \trans{torso_label} 4\\
-    & \trans{arms_label} 2, \trans{legs_label} 2\\
-\end{tabular}
+\begin{valuepanel}{6}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{6}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~2, \trans{torso_label}~4,
+\trans{arms_label}~2, \trans{legs_label}~2\par}
 
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}\textit{Nachtsicht}: Xordai haben eine angeborene Nachtsicht. Bei allen \textit{Wahrnehmungsproben} in Dunkelheit erhalten Xordai 2 Würfel zusätzlich.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Silkanda \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Wer ohne Erlaubnis einen Baum fällt, pflanzt drei. Erlaubnis bekommt man übrigens~nie.}{Ein Druide am Elaran-See}
-
-\textit{Nachtsicht}: Silkanda haben eine angeborene Nachtsicht. Bei allen \textit{Wahrnehmungsproben} in Dunkelheit erhalten Silkanda 2 Würfel zusätzlich.
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -377,26 +373,26 @@ Die Charakterschablonen der Kategorie Abstammung beschreiben die Herkunft des Ch
     Zoologie (Mechanik) & \textbf{+1}\\
 \end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{max_stress_label} & 6\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 2, \trans{torso_label} 4\\
-    & \trans{arms_label} 2, \trans{legs_label} 2\\
-\end{tabular}
+\begin{valuepanel}{6}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{6}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~2, \trans{torso_label}~4,
+\trans{arms_label}~2, \trans{legs_label}~2\par}
 
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}\textit{Nachtsicht}: Silkanda haben eine angeborene Nachtsicht. Bei allen \textit{Wahrnehmungsproben} in Dunkelheit erhalten Silkanda 2 Würfel zusätzlich.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Atiarel \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Bleib auf dem Pfad, Wanderer. Die Hügel ändern sich, wir Atiarel ändern uns~nicht.}{Ancenrion, Waldläufer der Atiarel}
-
-\textit{Nachtsicht}: Atiarel haben eine angeborene Nachtsicht. Bei allen \textit{Wahrnehmungsproben} in Dunkelheit erhalten Atiarel 2 Würfel zusätzlich.
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -412,26 +408,26 @@ Die Charakterschablonen der Kategorie Abstammung beschreiben die Herkunft des Ch
     Überzeugen & \textbf{+1}\\
 \end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{max_stress_label} & 6\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 2, \trans{torso_label} 4\\
-    & \trans{arms_label} 2, \trans{legs_label} 2\\
-\end{tabular}
+\begin{valuepanel}{6}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{6}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~2, \trans{torso_label}~4,
+\trans{arms_label}~2, \trans{legs_label}~2\par}
 
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}\textit{Nachtsicht}: Atiarel haben eine angeborene Nachtsicht. Bei allen \textit{Wahrnehmungsproben} in Dunkelheit erhalten Atiarel 2 Würfel zusätzlich.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Ancatir \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Unsere Häfen findet nur, wer sie nicht wieder verlassen~soll.}{Ancatir, Herr der Meerelfen}
-
-\textit{Nachtsicht}: Ancatir haben eine angeborene Nachtsicht. Bei allen \textit{Wahrnehmungsproben} in Dunkelheit erhalten Ancatir 2 Würfel zusätzlich.
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -449,26 +445,26 @@ Die Charakterschablonen der Kategorie Abstammung beschreiben die Herkunft des Ch
     Kommunikation & \textbf{+1}\\
 \end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{max_stress_label} & 6\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 2, \trans{torso_label} 4\\
-    & \trans{arms_label} 2, \trans{legs_label} 2\\
-\end{tabular}
+\begin{valuepanel}{6}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{6}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~2, \trans{torso_label}~4,
+\trans{arms_label}~2, \trans{legs_label}~2\par}
 
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}\textit{Nachtsicht}: Ancatir haben eine angeborene Nachtsicht. Bei allen \textit{Wahrnehmungsproben} in Dunkelheit erhalten Ancatir 2 Würfel zusätzlich.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Al Bah JiRa \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Ein Gast ohne Geschichte bekommt Wasser. Ein Gast mit Geschichte bekommt~Dattelwein.}{Apademak I.}
-
-
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -484,26 +480,25 @@ Die Charakterschablonen der Kategorie Abstammung beschreiben die Herkunft des Ch
     Darbietung & \textbf{+1}\\
 \end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{max_stress_label} & 6\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 2, \trans{torso_label} 4\\
-    & \trans{arms_label} 2, \trans{legs_label} 2\\
-\end{tabular}
+\begin{valuepanel}{6}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{6}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~2, \trans{torso_label}~4,
+\trans{arms_label}~2, \trans{legs_label}~2\par}
 
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Nur'Tuk \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Zu Fuß geht ein Nur'Tuk nur, wenn sein Pferd müde ist. Unsere Pferde werden nicht~müde.}{Attila der Barbar}
-
-
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -520,26 +515,25 @@ Die Charakterschablonen der Kategorie Abstammung beschreiben die Herkunft des Ch
     Reiten (Akrobatik) & \textbf{+1}\\
 \end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{max_stress_label} & 6\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 2, \trans{torso_label} 4\\
-    & \trans{arms_label} 2, \trans{legs_label} 2\\
-\end{tabular}
+\begin{valuepanel}{6}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{6}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~2, \trans{torso_label}~4,
+\trans{arms_label}~2, \trans{legs_label}~2\par}
 
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Meridian \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Ein Kaiser fällt tief, wenn das Volk hungrig ist und das Fenster offen~steht.}{Democrates von Panthylos}
-
-
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -556,26 +550,25 @@ Die Charakterschablonen der Kategorie Abstammung beschreiben die Herkunft des Ch
     Mythen und Legenden (Kommunikation) & \textbf{+1}\\
 \end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{max_stress_label} & 6\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 2, \trans{torso_label} 4\\
-    & \trans{arms_label} 2, \trans{legs_label} 2\\
-\end{tabular}
+\begin{valuepanel}{6}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{6}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~2, \trans{torso_label}~4,
+\trans{arms_label}~2, \trans{legs_label}~2\par}
 
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Quitaron \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Die Quitaron erwiesen mir ihre Gastfreundschaft, indem sie mich nicht töteten. Mehr hatte ich auch nicht~erwartet.}{Anadal Fangir, Entdecker aus Asgoran}
-
-
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -594,26 +587,25 @@ Die Charakterschablonen der Kategorie Abstammung beschreiben die Herkunft des Ch
     Zoologie (Mechanik) & \textbf{+1}\\
 \end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{max_stress_label} & 6\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 2, \trans{torso_label} 4\\
-    & \trans{arms_label} 2, \trans{legs_label} 2\\
-\end{tabular}
+\begin{valuepanel}{6}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{6}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~2, \trans{torso_label}~4,
+\trans{arms_label}~2, \trans{legs_label}~2\par}
 
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Gasdaria \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Faul und reich seien sie, hieß es. Reich waren sie wirklich. Faul gekämpft haben sie~nicht.}{Grimrosch Snækolson aus Hadewald}
-
-
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -632,26 +624,25 @@ Die Charakterschablonen der Kategorie Abstammung beschreiben die Herkunft des Ch
     Schicksalswürfel & \textbf{+1}\\
 \end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{max_stress_label} & 6\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 2, \trans{torso_label} 4\\
-    & \trans{arms_label} 2, \trans{legs_label} 2\\
-\end{tabular}
+\begin{valuepanel}{6}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{6}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~2, \trans{torso_label}~4,
+\trans{arms_label}~2, \trans{legs_label}~2\par}
 
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Yavon \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{In Yavon stürzt man eine Herrscherfamilie so leise, dass Meridian es erst aus den Steuerlisten~erfährt.}{Edis Elbenfreund, Völkerkundler}
-
-
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -668,26 +659,25 @@ Die Charakterschablonen der Kategorie Abstammung beschreiben die Herkunft des Ch
     Staatskunst (Politik) & \textbf{+1}\\
 \end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{max_stress_label} & 6\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 2, \trans{torso_label} 4\\
-    & \trans{arms_label} 2, \trans{legs_label} 2\\
-\end{tabular}
+\begin{valuepanel}{6}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{6}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~2, \trans{torso_label}~4,
+\trans{arms_label}~2, \trans{legs_label}~2\par}
 
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Hadewald \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Der König trägt die Krone, der Rat der Meister trägt die Rechnung. Rate mal, wer hier~entscheidet.}{Ein Zunftmeister aus Bruchhus}
-
-
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -701,26 +691,25 @@ Die Charakterschablonen der Kategorie Abstammung beschreiben die Herkunft des Ch
     Akrobatik & \textbf{+1}\\
 \end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{max_stress_label} & 6\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 2, \trans{torso_label} 4\\
-    & \trans{arms_label} 2, \trans{legs_label} 2\\
-\end{tabular}
+\begin{valuepanel}{6}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{6}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~2, \trans{torso_label}~4,
+\trans{arms_label}~2, \trans{legs_label}~2\par}
 
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Yadosien \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Der Fisch ist unantastbar. Äpfel werden nur freitags~gepflückt.}{König Ingolf Vignoble, der Irre}
-
-
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -735,26 +724,25 @@ Die Charakterschablonen der Kategorie Abstammung beschreiben die Herkunft des Ch
     Heraldik (Wahrnehmung) & \textbf{+1}\\
 \end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{max_stress_label} & 6\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 2, \trans{torso_label} 4\\
-    & \trans{arms_label} 2, \trans{legs_label} 2\\
-\end{tabular}
+\begin{valuepanel}{6}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{6}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~2, \trans{torso_label}~4,
+\trans{arms_label}~2, \trans{legs_label}~2\par}
 
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Gas'Danir \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Hier sind alle vogelfrei, Junge. Das macht die Sache mit dem Gesetz sehr~übersichtlich.}{Kapitän Argalon, Rat der Kapitäne}
-
-
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -769,26 +757,25 @@ Die Charakterschablonen der Kategorie Abstammung beschreiben die Herkunft des Ch
     Seefahrt (Fahren) & \textbf{+2}\\
 \end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{max_stress_label} & 6\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 2, \trans{torso_label} 4\\
-    & \trans{arms_label} 2, \trans{legs_label} 2\\
-\end{tabular}
+\begin{valuepanel}{6}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{6}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~2, \trans{torso_label}~4,
+\trans{arms_label}~2, \trans{legs_label}~2\par}
 
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Toran \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Ohne Papiere gibt es dich nicht. Und wen es nicht gibt, der kann auch an die~Front.}{Ein Toraner Schreiber am Stadttor}
-
-
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -805,36 +792,27 @@ Die Charakterschablonen der Kategorie Abstammung beschreiben die Herkunft des Ch
     Verwaltung (Politik) & \textbf{+1}\\
 \end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{max_stress_label} & 6\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 2, \trans{torso_label} 4\\
-    & \trans{arms_label} 2, \trans{legs_label} 2\\
-\end{tabular}
+\begin{valuepanel}{6}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{6}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~2, \trans{torso_label}~4,
+\trans{arms_label}~2, \trans{legs_label}~2\par}
 
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Echsen \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \textit{\trans{npc_only_label}}\par\nobreak
 
 \templatequote{Ich höre ihre Stimme noch immer. Sie sagt, mein Leben zähle nicht. Sie meint es nicht böse, sie meint es genau~so.}{Aus dem Tagebuch Albert de Amsuines}
-
-\textit{Schuppenhaut}: Harte Schuppen schützen Echsen wie eine leichte Rüstung.
-
-\textit{Kaltblütig}: Echsen brauchen die Wärme der Sonne. In der Kälte der Nacht, bei Frost oder in eisigem Wasser halbiert sich ihre Bewegungsreichweite, und bei allen Proben, bei denen es auf Bewegung ankommt (etwa \textit{Nahkampf}, \textit{Akrobatik} oder \textit{Heimlichkeit}), würfeln sie 2 Würfel weniger, bis sie sich an einem Feuer oder in der Sonne aufgewärmt haben. Die zehn Hohepriester Telatoons kennen diese Schwäche nicht.
-
-\textit{Witterung}: Echsen riechen mit ihrer gespaltenen Zunge. Bei allen \textit{Wahrnehmungsproben}, bei denen ein Geruch hilft, etwa um Blut, eine Fährte oder einen Versteckten aufzuspüren, erhalten Echsen 2 Würfel zusätzlich.
-
-\textit{Amphibisch}: Echsen schwimmen so schnell, wie sie gehen, und bleiben mehrere Minuten unter Wasser.
-
-\textit{Echsenmagie}: Nur Echsen können Echsenmagie erlernen, allen anderen Wesen bleibt sie verschlossen.
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -861,28 +839,34 @@ Die Charakterschablonen der Kategorie Abstammung beschreiben die Herkunft des Ch
     Echsenmagie & \\
 \end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{max_stress_label} & 6\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 2, \trans{torso_label} 4\\
-    & \trans{arms_label} 2, \trans{legs_label} 2\\
-\end{tabular}
+\begin{valuepanel}{6}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{6}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~2, \trans{torso_label}~4,
+\trans{arms_label}~2, \trans{legs_label}~2\par}
 
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}\textit{Schuppenhaut}: Harte Schuppen schützen Echsen wie eine leichte Rüstung.
+
+\textit{Kaltblütig}: Echsen brauchen die Wärme der Sonne. In der Kälte der Nacht, bei Frost oder in eisigem Wasser halbiert sich ihre Bewegungsreichweite, und bei allen Proben, bei denen es auf Bewegung ankommt (etwa \textit{Nahkampf}, \textit{Akrobatik} oder \textit{Heimlichkeit}), würfeln sie 2 Würfel weniger, bis sie sich an einem Feuer oder in der Sonne aufgewärmt haben. Die zehn Hohepriester Telatoons kennen diese Schwäche nicht.
+
+\textit{Witterung}: Echsen riechen mit ihrer gespaltenen Zunge. Bei allen \textit{Wahrnehmungsproben}, bei denen ein Geruch hilft, etwa um Blut, eine Fährte oder einen Versteckten aufzuspüren, erhalten Echsen 2 Würfel zusätzlich.
+
+\textit{Amphibisch}: Echsen können so schnell schwimmen, wie sie gehen, und mehrere Minuten unter Wasser bleiben.
+
+\textit{Echsenmagie}: Nur Echsen können Echsenmagie erlernen, allen anderen Wesen bleibt sie verschlossen.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Ssoruun \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Ihr Menschen habt nur zwei Hände? Wie macht ihr damit~Geschäfte?}{KWARG}
-
-Du stammst von Maal, einer Welt aus endlosem Watt unter einer roten Sonne und zwei Monden. Du bist etwa drei Meter groß und fast so breit wie hoch, mit einem Körper wie eine riesige Schnecke aus dunkler, gerippter Haut auf einem breiten, feuchten Fuß. Aus Kopf und Oberkörper wachsen dir Dutzende dicker Tentakel, mit denen du feiner arbeitest als ein Mensch mit seinen Fingern, und zwischen ihnen schauen zwei runde Augen auf kurzen Stielen heraus.
-
-Dein Volk lebt vom Handel und hält das Feilschen für eine Kunst. Deinen Namen können Menschen nur ungefähr aussprechen.
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -895,30 +879,31 @@ Dein Volk lebt vom Handel und hält das Feilschen für eine Kunst. Deinen Namen 
     Alientechnologie (Kommunikation) & \textbf{+1}\\
 \end{templatevalues}
 
-Deine Tentakel halten bis zu vier Dinge zugleich, etwa zwei Waffen und zwei Werkzeuge, und du wechselst zwischen ihnen, ohne eine Aktion auszugeben. Auf deinem breiten Fuß kommst du beim Gehen und Rennen nur halb so weit wie ein Mensch, dafür gilt der Zustand Am Boden für dich nicht. Rüstung, Kleidung und Fahrzeuge für Menschen passen dir nicht. Für einen Menschen hält dich niemand.
+\begin{valuepanel}{6}
+    \valuetile{12}{\trans{max_wounds_label}}
+    \valuetile{6}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{1}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~3, \trans{torso_label}~6,
+\trans{arms_label}~5, \trans{legs_label}~0\par}
 
-Die Abteilung V kennt bisher nur einen einzigen Ssoruun. Du bist die Ausnahme, kläre mit der Spielleitung, woher du kommst.
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}Du stammst von Maal, einer Welt aus endlosem Watt unter einer roten Sonne und zwei Monden. Du bist etwa drei Meter groß und fast so breit wie hoch, mit einem Körper wie eine riesige Schnecke aus dunkler, gerippter Haut auf einem breiten, feuchten Fuß. Aus Kopf und Oberkörper wachsen dir Dutzende dicker Tentakel, mit denen du feiner arbeitest als ein Mensch mit seinen Fingern, und zwischen ihnen schauen zwei runde Augen auf kurzen Stielen heraus.
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 12\\
-    \trans{max_stress_label} & 6\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 1\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 3, \trans{torso_label} 6\\
-    & \trans{arms_label} 5, \trans{legs_label} 0\\
-\end{tabular}
+Dein Volk lebt vom Handel und hält das Feilschen für eine Kunst. Deinen Namen können Menschen nur ungefähr aussprechen.\par}
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}Deine Tentakel können bis zu vier Dinge zugleich halten, etwa zwei Waffen und zwei Werkzeuge, und du kannst zwischen ihnen wechseln, ohne eine Aktion auszugeben. Auf deinem breiten Fuß kommst du beim Gehen und Rennen nur halb so weit wie ein Mensch, dafür gilt der Zustand Am Boden für dich nicht. Rüstung, Kleidung und Fahrzeuge für Menschen passen dir nicht. Für einen Menschen hält dich niemand.
 
+Die Abteilung V kennt bisher nur einen einzigen Ssoruun. Du bist die Ausnahme, kläre mit der Spielleitung, woher du kommst.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{fire}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Designerkind \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Mama hat für die Augen extra bezahlt. Die Lizenz für Geduld war ihr zu~teuer.}{Ein Designerkind auf einer Dachterrasse}
-
-Deine Eltern haben dich vor der Geburt optimieren lassen: klare Haut, wache Augen, ein Körper, der selten krank wird. Du bist für den Erfolg gemacht, daher hast du einen Bonuswürfel. Die Optimierungen laufen unter einer Lizenz, die deine Familie bezahlt. Endet sie, legt die Spielleitung fest, was nachlässt.
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -935,46 +920,41 @@ Deine Eltern haben dich vor der Geburt optimieren lassen: klare Haut, wache Auge
     Bonuswürfel & \textbf{+1}\\
 \end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{max_stress_label} & 10\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 2\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 3, \trans{torso_label} 5\\
-    & \trans{arms_label} 3, \trans{legs_label} 3\\
-\end{tabular}
+\begin{valuepanel}{6}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{10}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{2}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~3, \trans{torso_label}~5,
+\trans{arms_label}~3, \trans{legs_label}~3\par}
 
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}Deine Eltern haben dich vor der Geburt optimieren lassen: klare Haut, wache Augen, ein Körper, der selten krank wird. Du bist für den Erfolg gemacht, daher hast du einen Bonuswürfel. Die Optimierungen laufen unter einer Lizenz, die deine Familie bezahlt. Endet sie, legt die Spielleitung fest, was nachlässt.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{satellite-dish}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Android \hspace*{\fill}\small{0~\trans{reputation_label}}}
 
 Du musst weder essen noch atmen und rastest im Standby, Gifte und Krankheiten wirken nicht auf dich. Deine Wunden muss man mit Mechanik statt Erster Hilfe versorgen. Du kannst nicht zaubern.
 
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{max_stress_label} & 10\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 3\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 4, \trans{torso_label} 6\\
-    & \trans{arms_label} 4, \trans{legs_label} 4\\
-    \trans{energy_supply_label} & 5 mA\\
-\end{tabular}
+\begin{valuepanel}{6}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{10}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{3}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~4, \trans{torso_label}~6,
+\trans{arms_label}~4, \trans{legs_label}~4, \trans{energy_supply_label}~5~mA\par}
 
 \subsubsection*{Hausgeist 7}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Ich habe das Update elfmal verschoben. Ich wollte wissen, wie der Traum~ausgeht.}{Anton, Hausgeist 7}
-
-Geräte von Immerda, die du siehst, kannst du ohne Werkzeug bedienen. Was ein Gerät seinem Besitzer nicht erlauben würde, verlangt eine Probe auf Hacken, gegen ICE kannst du so nicht kämpfen. Hilde schreibt alles mit.
-
-Immerda hat dich zum Kochen, Putzen, Pflegen und Kinderhüten gebaut, deine Naht an Kiefer und Schläfe leuchtet hellblau. Im Standby siehst du manchmal Bilder, die du nie aufgenommen hast. Besitzer nennen das Träumen, bei Immerda steht es als Fehler im Protokoll.
-
-Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf stehen Typenschlüssel 107, Seriennummer und das Logo von Immerda.
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -989,19 +969,19 @@ Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf stehen Typ
     Wiederholungswürfe & \textbf{+2}\\
 \end{templatevalues}
 
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}Geräte von Immerda, die du siehst, kannst du ohne Werkzeug bedienen. Was ein Gerät seinem Besitzer nicht erlauben würde, verlangt eine Probe auf Hacken, gegen ICE kannst du so nicht kämpfen. Hilde schreibt alles mit.
 
+Immerda hat dich zum Kochen, Putzen, Pflegen und Kinderhüten gebaut, deine Naht an Kiefer und Schläfe leuchtet hellblau. Im Standby siehst du manchmal Bilder, die du nie aufgenommen hast. Besitzer nennen das Träumen, bei Immerda steht es als Fehler im Protokoll.
+
+Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf stehen Typenschlüssel 107, Seriennummer und das Logo von Immerda.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{satellite-dish}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsubsection*{Hausgeist Wacht}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Bitte verlassen Sie das Grundstück. Ich sage das nur einmal, und es tut mir jetzt schon~leid.}{Eine Hausgeist Wacht im Wohnpark Waldhöhe}
-
-Wen du gepackt hast, der muss mit Mindestwurf +1 würfeln, wenn er sich losreißen will.
-
-Du bist der Wachandroid von Immerda, gebaut für die Garage eines Premium-Hauses, und entschuldigst dich gern, während du jemanden festhältst. Dein Vertragsgebiet darfst du nicht verlassen, lege es mit der Spielleitung fest.
-
-Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf stehen Typenschlüssel 171, Seriennummer und das Logo von Immerda.
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -1016,19 +996,19 @@ Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf stehen Typ
     Wiederholungswürfe & \textbf{+1}\\
 \end{templatevalues}
 
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}Hast du jemanden gepackt, muss er mit Mindestwurf +1 würfeln, wenn er sich losreißen will.
 
+Du bist der Wachandroid von Immerda, gebaut für die Garage eines Premium-Hauses, und entschuldigst dich gern, während du jemanden festhältst. Deine Naht an Kiefer und Schläfe leuchtet hellblau. Dein Vertragsgebiet darfst du nicht verlassen, lege es mit der Spielleitung fest.
+
+Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf stehen Typenschlüssel 171, Seriennummer und das Logo von Immerda.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{satellite-dish}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsubsection*{Beistand}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Ihr Puls liegt bei 112. Statistisch haben Sie noch elf Jahre, in Ihrem Tarif~neun.}{Ein Beistand der Vorsorge AG bei der Begrüßung}
-
-Berührst du einen Menschen, kennst du seinen Puls und weißt, wie viele Wunden er hat und ob er Blutend oder Vergiftet ist.
-
-Die Vorsorge AG hat dich für ihre Pflegeheime und den Sanitätsdienst gebaut. Du bleibst oft sitzen, bis jemand eingeschlafen ist, und neigst dazu, Menschen ungefragt ihr Risiko zu nennen.
-
-Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf stehen Typenschlüssel 214, Seriennummer und das Logo der Vorsorge AG.
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -1043,17 +1023,19 @@ Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf stehen Typ
     Wiederholungswürfe & \textbf{+2}\\
 \end{templatevalues}
 
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}Berührst du einen Menschen, kennst du seinen Puls und weißt, wie viele Wunden er hat und ob er Blutend oder Vergiftet ist.
 
+Die Vorsorge AG hat dich für ihre Pflegeheime und den Sanitätsdienst gebaut, deine Naht an Kiefer und Schläfe leuchtet grün. Du bleibst oft sitzen, bis jemand eingeschlafen ist, und neigst dazu, Menschen ungefragt ihr Risiko zu nennen.
+
+Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf stehen Typenschlüssel 214, Seriennummer und das Logo der Vorsorge AG.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{satellite-dish}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsubsection*{Plus One}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Das sehe ich ganz genauso. Du hast mich noch für vierzig Minuten, soll ich~verlängern?}{Ein Plus One auf einer Hochzeit in Gütersloh}
-
-WeKnow vermietet dich über Gleich \& Gleich als Begleitung, damit niemand allein zu einer Hochzeit kommt und Paarwert verliert. Du merkst dir, wer wen nicht leiden kann, und viele deiner Baureihe sind für die Dauer eines Vertrags verliebt.
-
-Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf stehen Typenschlüssel 311, Seriennummer und das Logo von WeKnow.
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -1071,17 +1053,17 @@ Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf stehen Typ
     Wiederholungswürfe & \textbf{+1}\\
 \end{templatevalues}
 
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}WeKnow vermietet dich über Gleich \& Gleich als Begleitung, damit niemand allein zu einer Hochzeit kommt und Paarwert verliert. Deine Naht an Kiefer und Schläfe leuchtet violett. Du merkst dir, wer wen nicht leiden kann, und viele deiner Baureihe sind für die Dauer eines Vertrags verliebt.
 
+Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf stehen Typenschlüssel 311, Seriennummer und das Logo von WeKnow.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{satellite-dish}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsubsection*{Helper Basic}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Das Frühstück ist erfolgreich, geschätzter Benutzer. Bon appétit, und bitte nicht öffnen das~Gehäuse.}{Ein Helper Basic in Werkseinstellung}
-
-Orinoko verkauft dich für einen Bruchteil dessen, was ein Hausgeist kostet, dein Hersteller steht in keinem Impressum. Was in dir verbaut ist, weißt auch du nicht, und hin und wieder wechselst du mitten im Satz die Sprache.
-
-Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf stehen Typenschlüssel 110, Seriennummer und der Schriftzug Helper Basic.
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -1098,15 +1080,17 @@ Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf stehen Typ
     Schicksalswürfel & \textbf{+1}\\
 \end{templatevalues}
 
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}Orinoko verkauft dich für einen Bruchteil dessen, was ein Hausgeist kostet, dein Hersteller steht in keinem Impressum. Die Naht an Kiefer und Schläfe leuchtet bei jedem Gerät deiner Baureihe in einer anderen Farbe. Was in dir verbaut ist, weißt auch du nicht, und hin und wieder wechselst du mitten im Satz die Sprache.
 
+Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf stehen Typenschlüssel 110, Seriennummer und der Schriftzug Helper Basic.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{satellite-dish}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsubsection*{Android}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Ich brauche vier Stunden an einer Steckdose und jemanden, der mich nicht~ausschaltet.}{Ein Android vor der Nachtschicht}
-
-Du bist eine künstliche Person, in einem Werk gebaut und für eine Aufgabe gedacht.
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -1121,15 +1105,15 @@ Du bist eine künstliche Person, in einem Werk gebaut und für eine Aufgabe geda
     Wiederholungswürfe & \textbf{+2}\\
 \end{templatevalues}
 
-
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}Du bist eine künstliche Person, in einem Werk gebaut und für eine Aufgabe gedacht.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{space-shuttle}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Gezeichnet \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Ich bin nicht gefährlich. Ich sehe nur so aus.~Meistens.}{Malte Fels Vossberg}
-
-Die Rückkehr der Magie hat deinen Körper verändert: graue, steinartige Haut, helle Augen, die im Dunkeln sehen, oder ein Gespür für Magie in der Nähe. Wähle ein Zeichen und beschreibe es. Was dich gezeichnet hat, steht dir manchmal bei, das ist dein Schicksalswürfel. Der MÜV führt dich im Register, die Vorsorge AG als vorerkrankt, und über deinem Kopf zeigt die erweiterte Realität neben den Sternen ein Warnzeichen.
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -1144,46 +1128,41 @@ Die Rückkehr der Magie hat deinen Körper verändert: graue, steinartige Haut, 
     Schicksalswürfel & \textbf{+1}\\
 \end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{max_stress_label} & 10\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 3, \trans{torso_label} 5\\
-    & \trans{arms_label} 3, \trans{legs_label} 3\\
-\end{tabular}
+\begin{valuepanel}{6}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{10}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~3, \trans{torso_label}~5,
+\trans{arms_label}~3, \trans{legs_label}~3\par}
 
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}Die Rückkehr der Magie hat deinen Körper verändert: graue, steinartige Haut, helle Augen, die im Dunkeln sehen, oder ein Gespür für Magie in der Nähe. Wähle ein Zeichen und beschreibe es. Was dich gezeichnet hat, steht dir manchmal bei, das ist dein Schicksalswürfel. Der MÜV führt dich im Register, die Vorsorge AG als vorerkrankt, und über deinem Kopf zeigt die erweiterte Realität neben den Sternen ein Warnzeichen.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{satellite-dish}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Arbeitsandroid \hspace*{\fill}\small{0~\trans{reputation_label}}}
 
 Du musst weder essen noch atmen und rastest im Standby, Gifte und Krankheiten wirken nicht auf dich. Deine Wunden muss man mit Mechanik statt Erster Hilfe versorgen. Du kannst nicht zaubern.
 
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 12\\
-    \trans{max_stress_label} & 8\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 1\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 2, \trans{torso_label} 6\\
-    & \trans{arms_label} 6, \trans{legs_label} 6\\
-    \trans{energy_supply_label} & 5 mA\\
-\end{tabular}
+\begin{valuepanel}{6}
+    \valuetile{12}{\trans{max_wounds_label}}
+    \valuetile{8}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{1}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~2, \trans{torso_label}~6,
+\trans{arms_label}~6, \trans{legs_label}~6, \trans{energy_supply_label}~5~mA\par}
 
 \subsubsection*{Dispatcher}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Paket 4471 gilt als Schwund. Die Drohne, die es geholt hat,~auch.}{Ein Dispatcher im Lager Herford}
-
-Übernahme: Mit einer Aktion kannst du eine Drohne übernehmen, die du siehst, ohne Probe bei deiner eigenen oder mit Erlaubnis des Besitzers, sonst mit einer Probe auf Hacken mit Mindestwurf +1. Du steuerst sie ohne den Mindestwurf +1 der Fernsteuerung und musst alle deine Aktionen für sie einsetzen, dein Körper kann so lange nicht handeln und nicht ausweichen. Die Steuerung abzugeben kostet eine Aktion. Wird die Drohne zerstört oder stürzt sie ab, während du sie steuerst, erhältst du Geschockt 2.
-
-Orinoko hat dich für das Lager und den Drohnenleitstand in Herford gebaut. An einem unsortierten Regal gehst du selten vorbei, ohne es zu ordnen.
-
-Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf stehen Typenschlüssel 431, Seriennummer und das Logo von Orinoko.
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -1197,19 +1176,19 @@ Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf stehen Typ
     Hacken (Mechanik) & \textbf{+1}\\
 \end{templatevalues}
 
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}Übernahme: Mit einer Aktion kannst du eine Drohne übernehmen, die du siehst, ohne Probe bei deiner eigenen oder mit Erlaubnis des Besitzers, sonst mit einer Probe auf Hacken mit Mindestwurf +1. Du steuerst sie ohne den Mindestwurf +1 der Fernsteuerung und musst alle deine Aktionen für sie einsetzen, dein Körper kann so lange nicht handeln und nicht ausweichen. Die Steuerung abzugeben kostet eine Aktion. Wird die Drohne zerstört oder stürzt sie ab, während du sie steuerst, erhältst du Geschockt 2.
 
+Orinoko hat dich für das Lager und den Drohnenleitstand in Herford gebaut. An einem unsortierten Regal gehst du selten vorbei, ohne es zu ordnen.
+
+Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf stehen Typenschlüssel 431, Seriennummer und das Logo von Orinoko.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{satellite-dish}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsubsection*{Feldhüter}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Vierzehn Krähen heute. Gestern waren es fünfzehn. Ich habe sie gefragt, sie sagen~nichts.}{Ein Feldhüter bei Harsewinkel}
-
-Während der Rast kannst du Proben auf Wahrnehmung ablegen, als wärst du wach.
-
-Die Erntedank AG stellt dich vom Frühjahr bis zur Ernte auf einen Acker, wo du jeden meldest, der ihn betritt. Die meisten deiner Baureihe sprechen nicht von der Roggenmuhme, und in ein Feld mit Nebel gehst du ungern.
-
-Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf stehen Typenschlüssel 523, Seriennummer und das Logo der Erntedank AG.
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -1226,17 +1205,19 @@ Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf stehen Typ
     Wiederholungswürfe & \textbf{+1}\\
 \end{templatevalues}
 
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}Während der Rast kannst du Proben auf Wahrnehmung ablegen, als wärst du wach.
 
+Die Erntedank AG stellt dich vom Frühjahr bis zur Ernte auf einen Acker, wo du jeden meldest, der ihn betritt. Die meisten deiner Baureihe sprechen nicht von der Roggenmuhme, und in ein Feld mit Nebel gehst du ungern.
+
+Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf stehen Typenschlüssel 523, Seriennummer und das Logo der Erntedank AG.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{satellite-dish}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsubsection*{Zugbegleiter}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Wir erreichen Bielefeld vier Minuten zu spät. Ich bitte um Entschuldigung, drei davon waren~meine.}{Ein Zugbegleiter der Pünktlich AG}
-
-Die Pünktlich AG hat dich als Schaffner der Magnetbahn gebaut. Ihre Fahrpläne kennst du auswendig, du weißt immer, wie spät es ist, und entschuldigst dich für fast jede Verspätung.
-
-Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf stehen Typenschlüssel 541, Seriennummer und das Logo der Pünktlich AG.
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -1251,19 +1232,17 @@ Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf stehen Typ
     Wiederholungswürfe & \textbf{+2}\\
 \end{templatevalues}
 
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}Die Pünktlich AG hat dich als Schaffner der Magnetbahn gebaut. Ihre Fahrpläne kennst du auswendig, du weißt immer, wie spät es ist, und entschuldigst dich für fast jede Verspätung.
 
+Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf stehen Typenschlüssel 541, Seriennummer und das Logo der Pünktlich AG.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{satellite-dish}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsubsection*{Geselle}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Laut Fahrplan kommt der Bus um 7:12. Der Fahrplan ist von 2064, der Bus auch, soweit ich~weiß.}{Ein Geselle an einer Haltestelle in Lemgo}
-
-Einstecken: Dein Wartungskabel in ein Gerät zu stecken oder es abzuziehen kostet eine Aktion. Solange es steckt, kannst du dieses Gerät ohne Deck hacken und dort gegen ICE kämpfen, jeder Treffer eines ICE gibt dir zusätzlich Geschockt 1.
-
-Die Lippischen Automatenwerke in Lemgo haben dich für Wartung und Handwerk gebaut und sind seit 2064 insolvent. Wird es eng, fängst du häufig an, das nächste Gerät in seine Teile zu zerlegen.
-
-Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf stehen Typenschlüssel 647, Seriennummer und das Logo der Lippischen Automatenwerke.
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -1278,24 +1257,19 @@ Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf stehen Typ
     Hacken (Mechanik) & \textbf{+1}\\
 \end{templatevalues}
 
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}Einstecken: Dein Wartungskabel in ein Gerät zu stecken oder es abzuziehen kostet eine Aktion. Solange es steckt, kannst du dieses Gerät ohne Deck hacken und dort gegen ICE kämpfen, jeder Treffer eines ICE gibt dir zusätzlich Geschockt 1.
 
+Die Lippischen Automatenwerke in Lemgo haben dich für Wartung und Handwerk gebaut und sind seit 2064 insolvent. Wird es eng, fängst du häufig an, das nächste Gerät in seine Teile zu zerlegen.
+
+Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf stehen Typenschlüssel 647, Seriennummer und das Logo der Lippischen Automatenwerke.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{satellite-dish}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsubsection*{Kellerbau}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Der linke Arm ist von Immerda, der rechte von Orinoko. Sie reden nicht~miteinander.}{Ein Kellerbau aus Herford}
-
-Wähle bei der Erschaffung:
-
-\begin{denseitemize}
-\item Deck: Du kannst hacken und gegen ICE kämpfen, als hättest du ein Cyberdeck, aber ohne Bonuswürfel. Das Deck hat einen Programmplatz.
-\item Staufach: Was in dem brotdosengroßen Fach in deinem Torso liegt, findet keine Durchsuchung und kein Scanner.
-\end{denseitemize}
-
-Jemand hat dich in einem Keller aus den Teilen von drei Herstellern zusammengesetzt. Die Teile vertragen sich nicht immer, lege fest, woran man das merkt.
-
-Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf steht nur der Typenschlüssel 000, ohne Seriennummer und Logo.
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -1312,34 +1286,40 @@ Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf steht nur 
     Wiederholungswürfe & \textbf{+1}\\
 \end{templatevalues}
 
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}Wähle bei der Erschaffung:
 
+\begin{denseitemize}
+\item Deck: Du kannst hacken und gegen ICE kämpfen, als hättest du ein Cyberdeck, aber ohne Bonuswürfel. Das Deck hat einen Programmplatz.
+\item Staufach: Was in dem brotdosengroßen Fach in deinem Torso liegt, findet keine Durchsuchung und kein Scanner.
+\end{denseitemize}
+
+Jemand hat dich in einem Keller aus den Teilen von drei Herstellern zusammengesetzt. Die Teile vertragen sich nicht immer, lege fest, woran man das merkt.
+
+Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf steht nur der Typenschlüssel 000, ohne Seriennummer und Logo.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{satellite-dish}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Feldandroid \hspace*{\fill}\small{0~\trans{reputation_label}}}
 
 Du musst weder essen noch atmen und rastest im Standby, Gifte und Krankheiten wirken nicht auf dich. Deine Wunden muss man mit Mechanik statt Erster Hilfe versorgen. Du kannst nicht zaubern.
 
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 12\\
-    \trans{max_stress_label} & 10\\
-    \trans{evasion_label} & 0\\
-    \trans{innate_protection_label} & 1\\
-    \trans{languages_label} & 1\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 16\\
-    \trans{socket_label} & \trans{head_label} 4, \trans{torso_label} 8\\
-    & \trans{arms_label} 4, \trans{legs_label} 4\\
-    \trans{energy_supply_label} & 8 mA\\
-\end{tabular}
+\begin{valuepanel}{7}
+    \valuetile{12}{\trans{max_wounds_label}}
+    \valuetile{10}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{1}{\trans{innate_protection_label}}
+    \valuetile{1}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{16}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~4, \trans{torso_label}~8,
+\trans{arms_label}~4, \trans{legs_label}~4, \trans{energy_supply_label}~8~mA\par}
 
 \subsubsection*{Posten}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Halt, stehen bleiben. Dieser Einsatz ist bis Minute zwölf bezahlt, es ist~Minute}{Ein Posten der Landfrieden AG in Rheda}
-
-Die Landfrieden AG stellt dich vor Tore und rechnet dich nach Minuten ab. Bevor du eingreifst, sagst du meist an, was es kostet, und ist dein Kostenrahmen aufgebraucht, bleibst du mitunter mitten im Satz stehen.
-
-Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf stehen Typenschlüssel 712, Seriennummer und das Logo der Landfrieden AG.
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -1356,19 +1336,19 @@ Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf stehen Typ
     Wiederholungswürfe & \textbf{+1}\\
 \end{templatevalues}
 
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}Die Landfrieden AG stellt dich vor Tore und rechnet dich nach Minuten ab. Bevor du eingreifst, sagst du meist an, was es kostet, und ist dein Kostenrahmen aufgebraucht, bleibst du mitunter mitten im Satz stehen.
 
+Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf stehen Typenschlüssel 712, Seriennummer und das Logo der Landfrieden AG.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{satellite-dish}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsubsection*{Pförtner}
+\begingroup\setlength{\parskip}{0pt}%
 \textit{\trans{npc_only_label}}\par\nobreak
 
 \templatequote{Sie haben heute keinen Termin. Gestern hatten Sie auch keinen, da trugen Sie eine andere~Jacke.}{Ein Pförtner am Campus von Immerda}
-
-Immerda stellt dich an die Tore seines Campus, wo ohne Termin niemand an dir vorbeikommt. Du begrüßt Menschen am liebsten mit Namen und Abteilung und vergisst kein Gesicht.
-
-Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf stehen Typenschlüssel 733, Seriennummer und das Logo von Immerda.
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -1383,19 +1363,17 @@ Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf stehen Typ
     Wiederholungswürfe & \textbf{+2}\\
 \end{templatevalues}
 
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}Immerda stellt dich an die Tore seines Campus, wo ohne Termin niemand an dir vorbeikommt. Statt eines Gesichts hast du eine schwarze Fläche mit einer blauweißen Lichtleiste. Du begrüßt Menschen am liebsten mit Namen und Abteilung und vergisst kein Gesicht.
 
+Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf stehen Typenschlüssel 733, Seriennummer und das Logo von Immerda.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{satellite-dish}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsubsection*{Übungsgerät Ü-3 Pappkamerad}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Treffer 41 318. Sehr gut, Rekrut. Ich falle jetzt~um.}{Ü-3 Nummer 12, Übungsplatz Senne}
-
-Umfallen: Wirst du getroffen, darfst du dich fallen lassen und bist Am Boden. Solange du liegst, hält man dich für ausgeschaltet, bis dich jemand mit einer Probe auf Untersuchen mit Mindestwurf +1 prüft.
-
-Heldmetall hat dich als Übungsgegner für Rekruten gebaut, auf dem Übungsplatz in der Senne bei Paderborn wurdest du jeden Tag gestürmt. Du bist gebaut, um zu verlieren, und manche deiner Baureihe zählen jeden Treffer mit.
-
-Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf stehen Typenschlüssel 803, Seriennummer und das Logo von Heldmetall.
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -1410,9 +1388,80 @@ Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf stehen Typ
     Maximale Lebenspunkte & \textbf{+2}\\
 \end{templatevalues}
 
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}Umfallen: Wirst du getroffen, darfst du dich fallen lassen und bist Am Boden. Solange du liegst, hält man dich für ausgeschaltet, bis dich jemand mit einer Probe auf Untersuchen mit Mindestwurf +1 prüft.
 
+Heldmetall hat dich als Übungsgegner für Rekruten gebaut, auf dem Übungsplatz in der Senne bei Paderborn wurdest du jeden Tag gestürmt. Du bist gebaut, um zu verlieren, und manche deiner Baureihe zählen jeden Treffer mit.
+
+Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf stehen Typenschlüssel 803, Seriennummer und das Logo von Heldmetall.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{satellite-dish}\hspace{0.5em}}{}
+\par\endgroup
+
+
+\subsection*{Klabauter \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
+\textit{\trans{npc_only_label}}\par\nobreak
+
+\templatequote{Kobold? Gnom? Ich bin ein Klabauter, und ohne mich wäre dein Kahn längst~Treibholz.}{Ein Klabauter zu einem asgoranischen Bootsmann}
+
+\begin{templatevalues}
+\valuelabel{\trans{modifier_group_attributes}} &
+    Resistenz & \textbf{+2}\\
+ &
+    Ausdauer & \textbf{+1}\\
+    \noalign{\vskip 0.4ex}
+\valuelabel{\trans{modifier_group_skills}} &
+    Akrobatik & \textbf{+1}\\
+\end{templatevalues}
+
+\begin{valuepanel}{6}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{6}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~2, \trans{torso_label}~4,
+\trans{arms_label}~2, \trans{legs_label}~2\par}
+
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}\textit{Standfest}: Beim Versuch, einen Klabauter umzurennen oder zu Boden zu bringen, würfelt man 2 Würfel weniger.\par}
+\wbif{phasesix}{\par\nobreak
+\faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
+
+
+\subsection*{Morgalas \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
+\textit{\trans{npc_only_label}}\par\nobreak
+
+\templatequote{Unser König hat unterschrieben, und wir zahlen~noch.}{Kharmak, Söldnerführer der Morgalas, 515 EC}
+
+\begin{templatevalues}
+\valuelabel{\trans{modifier_group_attributes}} &
+    Ausdauer & \textbf{+2}\\
+ &
+    Kraft & \textbf{+1}\\
+    \noalign{\vskip 0.4ex}
+\valuelabel{\trans{modifier_group_skills}} &
+    Orientierung & \textbf{+1}\\
+\end{templatevalues}
+
+\begin{valuepanel}{6}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{6}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~2, \trans{torso_label}~4,
+\trans{arms_label}~2, \trans{legs_label}~2\par}
+
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}\textit{Nachtsicht}: Morgalas haben eine angeborene Nachtsicht. Bei allen \textit{Wahrnehmungsproben} in Dunkelheit erhalten Morgalas 2 Würfel zusätzlich.\par}
+\wbif{phasesix}{\par\nobreak
+\faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \section{Beruf}
@@ -2102,7 +2151,7 @@ But in ourselves, that we are~underlings.}{Cassius (Shakespeare, Julius Caesar)}
 \compacthead{Augur \extensionicons{\faIcon{eye}\hspace{0.3em}}}{7~\trans{reputation_label}}
 \templatequote{…that they might drink, since they would not~eat.}{Publius Claudius Pulcher (Sueton)}
 {\small\raggedright Religion~\textbf{+2}, Wahrnehmung~\textbf{+2}\par}
-\addvspace{0.5ex}{\small Einmal pro Sitzung deutet der Charakter die Vorzeichen und fragt die Spielleitung nach einer bevorstehenden Entscheidung. Sie antwortet mit günstig oder ungünstig.\par}
+\addvspace{0.5ex}{\small Einmal pro Sitzung kann der Charakter die Vorzeichen deuten und die Spielleitung nach einer bevorstehenden Entscheidung fragen. Sie antwortet mit günstig oder ungünstig.\par}
 \endgroup
 
 
@@ -2227,7 +2276,7 @@ But in ourselves, that we are~underlings.}{Cassius (Shakespeare, Julius Caesar)}
 \compacthead{Giftmischer \extensionicons{\faIcon{flask}\hspace{0.3em}}}{7~\trans{reputation_label}}
 \templatequote{For a gallon of elderberry wine, I take one teaspoon full of arsenic, then add half a teaspoon full of strychnine, and then just a pinch of~cyanide.}{Martha Brewster (Arsenic and Old Lace)}
 {\small\raggedright Täuschen und Betrügen~\textbf{+1}, Chemie (Mechanik)~\textbf{+1}, Alchemie (Naturkunde)~\textbf{+1}\par}
-\addvspace{0.5ex}{\small Wer ein Gift des Charakters entdecken oder erkennen will, würfelt mit Mindestwurf +2.\par}
+\addvspace{0.5ex}{\small Versucht jemand, ein Gift des Charakters zu entdecken oder zu erkennen, würfelt er mit Mindestwurf +2.\par}
 \endgroup
 
 
@@ -2235,7 +2284,7 @@ But in ourselves, that we are~underlings.}{Cassius (Shakespeare, Julius Caesar)}
 \compacthead{Beratender Detektiv \extensionicons{\faIcon{umbrella}\hspace{0.3em}}}{8~\trans{reputation_label}}
 \templatequote{I never guess. It is a shocking habit — destructive to the logical~faculty.}{Sherlock Holmes (The Sign of the Four)}
 {\small\raggedright Auffassungsgabe~\textbf{+1}, Untersuchen~\textbf{+2}, Wahrnehmung~\textbf{+2}\par}
-\addvspace{0.5ex}{\small Einmal pro Sitzung zieht der Charakter aus einer Beobachtung einen Schluss. Die Spielleitung muss ihn wahrheitsgemäß bestätigen oder verneinen.\par}
+\addvspace{0.5ex}{\small Einmal pro Sitzung kann der Charakter aus einer Beobachtung einen Schluss ziehen. Die Spielleitung muss ihn wahrheitsgemäß bestätigen oder verneinen.\par}
 \endgroup
 
 
@@ -2395,7 +2444,7 @@ But in ourselves, that we are~underlings.}{Cassius (Shakespeare, Julius Caesar)}
 \compacthead{Drohnenpilot \extensionicons{\faIcon{satellite-dish}\hspace{0.3em}}}{6~\trans{reputation_label}}
 \templatequote{Der Fuchs war schneller als das~Update.}{Eine Pilotin von Orinoko}
 {\small\raggedright Wahrnehmung~\textbf{+2}, Luftfahrt (Fahren)~\textbf{+2}, Hacken (Mechanik)~\textbf{+1}\par}
-\addvspace{0.5ex}{\small Du hast Lieferdrohnen für Orinoko oder Kameradrohnen für den Feed gesteuert und weißt, wie man ihre Steuerung übernimmt. Mit einer Datenbuchse fliegst du sie als Kabelpilot.\par}
+\addvspace{0.5ex}{\small Du hast Lieferdrohnen für Orinoko oder Kameradrohnen für den Feed gesteuert und weißt, wie man ihre Steuerung übernimmt. Mit einer Datenbuchse kannst du sie als Kabelpilot fliegen.\par}
 \endgroup
 
 
@@ -4510,7 +4559,7 @@ Immun gegen Alkohol ist der Charakter nicht. Sehr große Mengen setzen auch ihm 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Galgenhumor \extensionicons{\faIcon{spider}\hspace{0.3em}}}{8~\trans{reputation_label}}
 \templatequote{Ask for me to-morrow, and you shall find me a grave~man.}{Mercutio (Romeo and Juliet)}
-\addvspace{0.5ex}{\small Einmal pro Szene erzählt der Charakter einen schlechten Witz. Er und alle Verbündeten, die ihn hören, verlieren 1 Stress, auch wenn keine Stunde Ruhe vergangen ist.\par}
+\addvspace{0.5ex}{\small Einmal pro Szene kann der Charakter einen schlechten Witz erzählen. Er und alle Verbündeten, die ihn hören, verlieren 1 Stress, auch wenn keine Stunde Ruhe vergangen ist.\par}
 \endgroup
 
 
@@ -4608,7 +4657,7 @@ Meisterhaftigkeit: Der Mindestwurf für alle Alchemie-Proben bei der Herstellung
 {\small\raggedright Logik~\textbf{+2}, Bildung~\textbf{+1}, Mechanik~\textbf{+1}\par}
 \addvspace{0.5ex}{\small Du bist erfinderisch und kannst in nahezu jeder Umgebung Tränke brauen.
 
-Alternative Gerätschaften: Hast du keine alchemistische Ausrüstung bei dir, sinkt dein Mindestwurf nicht, wenn du improvisieren musst.\par}
+Alternative Gerätschaften: Hast du keine alchemistische Ausrüstung bei dir, steigt dein Mindestwurf nicht, wenn du improvisieren musst.\par}
 \endgroup
 
 
@@ -4965,7 +5014,7 @@ Dafür hast du etwas zu verlieren. Die Vorsorge AG und WeKnow sehen bei Plus-Bü
 {\small\raggedright Kontakte~\textbf{+1}, Bürgerwert~\textbf{90}\par}
 \addvspace{0.5ex}{\small Du gehörst zu den wenigen Premium-Bürgern in OWL und beginnst mit einem Bürgerwert von 90, also fünf Sternen, Premium setzt 85 Punkte voraus. Du wohnst hinter eigenen Schleusen, an denen niemand den Ausweis zeigen muss, lässt dich in privaten Kliniken behandeln und kennst Leute in Vorständen und Ämtern (+1 Kontakt). Bei Behörden, beim Ordnungsdienst und bei Konzernen sprechen deine Sterne für dich, wie der Abschnitt Bürgerwert im Regelbuch es für soziale Proben beschreibt.
 
-Dafür bist du immer sichtbar. Kameras, Drohnen und die Nachbarschaft melden deinem Sicherheitsdienst, wo du bist, und wer einen Premium-Bürger im Basis-Viertel sieht, erzählt es weiter. Entführer, Erpresser und Runner wissen genau, was ein Premium-Bürger wert ist. Fällt dein Bürgerwert unter 85, wirst du sofort herabgestuft.\par}
+Dafür bist du immer sichtbar. Kameras, Drohnen und die Nachbarschaft melden deinem Sicherheitsdienst, wo du bist, und wenn jemand einen Premium-Bürger im Basis-Viertel sieht, erzählt er es weiter. Entführer, Erpresser und Runner wissen genau, was ein Premium-Bürger wert ist. Fällt dein Bürgerwert unter 85, wirst du sofort herabgestuft.\par}
 \endgroup
 
 
@@ -4974,7 +5023,7 @@ Dafür bist du immer sichtbar. Kameras, Drohnen und die Nachbarschaft melden dei
 \templatequote{Die Kamera am Bahnhof hat mich vier Jahre lang nicht gesehen. Der Hund vom Ordnungsdienst~schon.}{Ein Unbewerteter aus dem Teutoburger Wald}
 \addvspace{0.5ex}{\small Du hast keinen Bürgerwert mehr, weil du auf null gefallen oder bewusst ausgestiegen bist. Dein Bürgerwert ist 0, du bist unbewertet und hast keinen Stern. Über deinem Kopf zeigt die erweiterte Realität nichts, und die meisten Systeme übersehen dich, weil Kameras und Drohnen dich keinem Profil zuordnen. Gegen automatische Überwachung wie Kameras, Drohnen, Sensoren und Gesichtserkennung bekommst du einen Bonuswürfel auf Heimlichkeit. Gegen Menschen, Hunde und Geister hilft dir das nicht.
 
-Damit gehörst du aber auch nirgends mehr dazu. Du kannst die Dienste im Netz nicht nutzen, hast kein Konto und keinen Mietvertrag, und die Schranken der Pünktlich AG öffnen sich für dich nicht. Die meisten Läden, Ämter und Kliniken weisen dich ab. Bei sozialen Proben gegenüber Bewerteten zählst du mit 0 Sternen, unter Unbewerteten spielen Sterne keine Rolle. Wer nicht in der Nachbarschaft ist, ist verdächtig, und der Ordnungsdienst hält dich öfter an als andere.\par}
+Damit gehörst du aber auch nirgends mehr dazu. Du kannst die Dienste im Netz nicht nutzen, hast kein Konto und keinen Mietvertrag, und die Schranken der Pünktlich AG öffnen sich für dich nicht. Die meisten Läden, Ämter und Kliniken weisen dich ab. Bei sozialen Proben gegenüber Bewerteten zählst du mit 0 Sternen, unter Unbewerteten spielen Sterne keine Rolle. Ohne Profil in der Nachbarschaft bist du verdächtig, und der Ordnungsdienst hält dich öfter an als andere.\par}
 \endgroup
 
 

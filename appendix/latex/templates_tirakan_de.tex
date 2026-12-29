@@ -3,6 +3,8 @@
 
 \begingroup
 \raggedcolumns
+% LaTeX restores \clubpenalty from \@clubpenalty after every heading.
+\widowpenalty=10000 \clubpenalty=10000 \csname @clubpenalty\endcsname=10000
 \begin{multicols}{2}
 
 \section{Abstammung}
@@ -12,9 +14,8 @@ Die Charakterschablonen der Kategorie Abstammung beschreiben die Herkunft des Ch
 \trans{lineage_variants_text} \cref{sec:lineage}).
 
 \subsection*{Mensch \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Man is the Only Animal that Blushes. Or needs~to.}{Mark Twain (Following the Equator)}
-
-
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_aspects}} &
@@ -23,786 +24,878 @@ Die Charakterschablonen der Kategorie Abstammung beschreiben die Herkunft des Ch
     Wiederholungswürfe & \textbf{+2}\\
 \end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-\end{tabular}
+\begin{valuepanel}{5}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
 
 \wbif{phasesix}{\par\nobreak
 \faIcon{cube}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Asgoraner \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Ich bin zwölfmal gestorben, und jedes Mal hatte ich den richtigen Hut~auf.}{Geoffrey Kingsley, AIS}
 
-
-
-\begin{templatevalues}
-\valuelabel{\trans{modifier_group_attributes}} &
+\begin{figurevalues}{images/appendix/templates/246-asgoraner.png}
+\begin{sidevalues}
+\sidelabel{\trans{modifier_group_attributes}}
     Geschick & \textbf{+1}\\
- &
+
     Ausdauer & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_knowledge}} &
+\sidelabel{\trans{modifier_group_knowledge}}
     Seefahrt (Fahren) & \textbf{+2}\\
- &
-    Schwimmen (Akrobatik) & \textbf{+2}\\
-\end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-\end{tabular}
+    Schwimmen (Akrobatik) & \textbf{+2}\\
+\end{sidevalues}
+
+\end{figurevalues}
+\begin{valuepanel}{5}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
 
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Flügler \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Flügler? Ach, die! Tut mir leid, die sind mir zu~hektisch!}{Zwiuretz Blakdarn, Gargoyle}
 
-\textit{Fliegen}: Flügler lernen als Kinder fliegen, so wie Menschen laufen lernen, und bewegen sich frei in der Luft.
-
-\begin{templatevalues}
-\valuelabel{\trans{modifier_group_attributes}} &
+\begin{figurevalues}{images/appendix/templates/250-fluegler.png}
+\begin{sidevalues}
+\sidelabel{\trans{modifier_group_attributes}}
     Ausdauer & \textbf{+1}\\
- &
+
     Schnelligkeit & \textbf{+2}\\
     \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_skills}} &
+\sidelabel{\trans{modifier_group_skills}}
     Kommunikation & \textbf{+1}\\
- &
+
     Akrobatik & \textbf{+2}\\
     \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_aspects}} &
+\sidelabel{\trans{modifier_group_aspects}}
     Aktionen & \textbf{+1}\\
- &
+
     Ausweichen & \textbf{+1}\\
- &
+
     Maximale Lebenspunkte & \textbf{-3}\\
-\end{templatevalues}
+\end{sidevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{evasion_label} & 1\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-\end{tabular}
+\end{figurevalues}
+\begin{valuepanel}{5}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{1}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
 
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}\textit{Fliegen}: Flügler lernen als Kinder fliegen, so wie Menschen laufen lernen, und bewegen sich frei in der Luft.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Doldagor \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Tausend Jahre geschlafen, und die Menschen streiten noch immer um dieselbe~Mauer.}{Aevon Rupes, der Ewige Fels}
 
-\textit{Fliegen}: Doldagor fliegen von Geburt an und bewegen sich frei in der Luft. Zum Abheben brauchen sie einen hohen Absprungpunkt oder Anlauf und einen gelungenen Schnelligkeitswurf. Im Flug ist die Bewegungsreichweite verdoppelt. Fliegen erlaubt eine parallele Aktion wie beim Gehen.
-
-\textit{Sturzflug}: Aus dem Sturzflug heraus kann ein Doldagor waffenlos zuschlagen. Pro 5 Meter Flugdistanz in derselben Kampfrunde erhält der Angriff +1 Würfel. Pro 10 Meter Flugdistanz in derselben Kampfrunde erleidet der Doldagor beim Aufprall selbst einen normalen Treffer.
-
-\begin{templatevalues}
-\valuelabel{\trans{modifier_group_attributes}} &
+\begin{figurevalues}{images/appendix/templates/251-doldagor.png}
+\begin{sidevalues}
+\sidelabel{\trans{modifier_group_attributes}}
     Resistenz & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_skills}} &
+\sidelabel{\trans{modifier_group_skills}}
     Historie & \textbf{+2}\\
     \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_knowledge}} &
+\sidelabel{\trans{modifier_group_knowledge}}
     Altertümer (Wahrnehmung) & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_aspects}} &
+\sidelabel{\trans{modifier_group_aspects}}
     Schutz & \textbf{+1}\\
- &
+
     Maximale Lebenspunkte & \textbf{+3}\\
- &
+
     Aktionen & \textbf{-1}\\
-\end{templatevalues}
+\end{sidevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-\end{tabular}
+\end{figurevalues}
+\begin{valuepanel}{5}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
 
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}\textit{Fliegen}: Doldagor fliegen von Geburt an und bewegen sich frei in der Luft. Zum Abheben brauchen sie einen hohen Absprungpunkt oder Anlauf und einen gelungenen Schnelligkeitswurf. Im Flug ist die Bewegungsreichweite verdoppelt. Fliegen erlaubt eine parallele Aktion wie beim Gehen.
+
+\textit{Sturzflug}: Aus dem Sturzflug heraus kann ein Doldagor waffenlos zuschlagen. Pro 5 Meter Flugdistanz in derselben Kampfrunde erhält der Angriff +1 Würfel. Pro 10 Meter Flugdistanz in derselben Kampfrunde erleidet der Doldagor beim Aufprall selbst einen normalen Treffer.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{O'Grut \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Schnaps in die Suppe, Suppe in den Bauch, und danach streiten wir, wessen Gott der größere~ist.}{Trogwin (Trogwins Geschichte)}
 
-
-
-\begin{templatevalues}
-\valuelabel{\trans{modifier_group_attributes}} &
+\begin{figurevalues}{images/appendix/templates/252-ogrut.png}
+\begin{sidevalues}
+\sidelabel{\trans{modifier_group_attributes}}
     Geschick & \textbf{+1}\\
- &
+
     Resistenz & \textbf{+2}\\
     \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_skills}} &
+\sidelabel{\trans{modifier_group_skills}}
     Darbietung & \textbf{+1}\\
- &
-    Täuschen und Betrügen & \textbf{+2}\\
-\end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-\end{tabular}
+    Täuschen und Betrügen & \textbf{+2}\\
+\end{sidevalues}
+
+\end{figurevalues}
+\begin{valuepanel}{5}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
 
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Duigosz \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Wir sind ehrlich, unter uns. Wer klüger sein will als ein Duigosz, zahlt eben~Lehrgeld.}{Ein Duigosz-Händler an der Flussbrücke}
 
-
-
-\begin{templatevalues}
-\valuelabel{\trans{modifier_group_attributes}} &
+\begin{figurevalues}{images/appendix/templates/253-duigosz.png}
+\begin{sidevalues}
+\sidelabel{\trans{modifier_group_attributes}}
     Logik & \textbf{+2}\\
- &
+
     Bildung & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_skills}} &
+\sidelabel{\trans{modifier_group_skills}}
     Mechanik & \textbf{+2}\\
- &
-    Fahren & \textbf{+1}\\
-\end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-\end{tabular}
+    Fahren & \textbf{+1}\\
+\end{sidevalues}
+
+\end{figurevalues}
+\begin{valuepanel}{5}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
 
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Katora \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Die Titanen haben uns die Missionare der Menschen angedichtet. Akhrosch braucht keine~Verwandtschaft.}{Ein Schamane der Dsch'hranar}
 
-\textit{Nachtsicht}: Katora haben eine angeborene Nachtsicht. Nachts sehen sie etwas schlechter als Elfen, finden sich aber gut zurecht. Bei allen \textit{schweren Wahrnehmungsproben} in Dunkelheit erhalten Katora 2 Würfel zusätzlich.
-
-\begin{templatevalues}
-\valuelabel{\trans{modifier_group_attributes}} &
+\begin{figurevalues}{images/appendix/templates/254-katora.png}
+\begin{sidevalues}
+\sidelabel{\trans{modifier_group_attributes}}
     Kraft & \textbf{+2}\\
- &
+
     Willenskraft & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_skills}} &
+\sidelabel{\trans{modifier_group_skills}}
     Nahkampf & \textbf{+2}\\
- &
+
     Religion & \textbf{+1}\\
-\end{templatevalues}
+\end{sidevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-\end{tabular}
+\end{figurevalues}
+\begin{valuepanel}{5}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
 
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}\textit{Nachtsicht}: Katora haben eine angeborene Nachtsicht. Nachts sehen sie etwas schlechter als Elfen, finden sich aber gut zurecht. Bei allen \textit{schweren Wahrnehmungsproben} in Dunkelheit erhalten Katora 2 Würfel zusätzlich.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Kroto'Chim \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Unser Schnaps ist nicht zu scharf. Die Menschen haben nur zu weiche~Kehlen.}{Ashnuuk, König aller Orks}
 
-
-
-\begin{templatevalues}
-\valuelabel{\trans{modifier_group_attributes}} &
+\begin{figurevalues}{images/appendix/templates/255-krotochim.png}
+\begin{sidevalues}
+\sidelabel{\trans{modifier_group_attributes}}
     Schnelligkeit & \textbf{+1}\\
- &
+
     Kraft & \textbf{+1}\\
- &
+
     Resistenz & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_skills}} &
+\sidelabel{\trans{modifier_group_skills}}
     Naturkunde & \textbf{+2}\\
- &
-    Nahkampf & \textbf{+1}\\
-\end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-\end{tabular}
+    Nahkampf & \textbf{+1}\\
+\end{sidevalues}
+
+\end{figurevalues}
+\begin{valuepanel}{5}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
 
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Fraxut \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Der Krieg gegen die Gnome endete unentschieden. Das sagen wir, und wir halten unser~Wort.}{Ein Torwächter von Grimmfurth}
 
-\textit{Nachtsicht}: Fraxut haben eine angeborene Nachtsicht. Bei allen \textit{Wahrnehmungsproben} in Dunkelheit erhalten Fraxut 2 Würfel zusätzlich.
-
-\begin{templatevalues}
-\valuelabel{\trans{modifier_group_attributes}} &
+\begin{figurevalues}{images/appendix/templates/256-fraxut.png}
+\begin{sidevalues}
+\sidelabel{\trans{modifier_group_attributes}}
     Gewissenhaftigkeit & \textbf{+2}\\
- &
+
     Ausdauer & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_skills}} &
+\sidelabel{\trans{modifier_group_skills}}
     Orientierung & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_knowledge}} &
+\sidelabel{\trans{modifier_group_knowledge}}
     Gesteinskunde (Mechanik) & \textbf{+2}\\
-\end{templatevalues}
+\end{sidevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-\end{tabular}
+\end{figurevalues}
+\begin{valuepanel}{5}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
 
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}\textit{Nachtsicht}: Fraxut haben eine angeborene Nachtsicht. Bei allen \textit{Wahrnehmungsproben} in Dunkelheit erhalten Fraxut 2 Würfel zusätzlich.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Xordai \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Neununddreißig Jahre unter Waffen. Das letzte wird bestimmt~ruhig.}{Ein Xordai im 39. Dienstjahr}
 
-\textit{Nachtsicht}: Xordai haben eine angeborene Nachtsicht. Bei allen \textit{Wahrnehmungsproben} in Dunkelheit erhalten Xordai 2 Würfel zusätzlich.
-
-\begin{templatevalues}
-\valuelabel{\trans{modifier_group_attributes}} &
+\begin{figurevalues}{images/appendix/templates/257-xordai.png}
+\begin{sidevalues}
+\sidelabel{\trans{modifier_group_attributes}}
     Ausdauer & \textbf{+2}\\
- &
+
     Geschick & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_skills}} &
+\sidelabel{\trans{modifier_group_skills}}
     Mechanik & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_knowledge}} &
+\sidelabel{\trans{modifier_group_knowledge}}
     Gesteinskunde (Mechanik) & \textbf{+1}\\
- &
+
     Bergbau (Mechanik) & \textbf{+1}\\
-\end{templatevalues}
+\end{sidevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-\end{tabular}
+\end{figurevalues}
+\begin{valuepanel}{5}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
 
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}\textit{Nachtsicht}: Xordai haben eine angeborene Nachtsicht. Bei allen \textit{Wahrnehmungsproben} in Dunkelheit erhalten Xordai 2 Würfel zusätzlich.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Silkanda \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Wer ohne Erlaubnis einen Baum fällt, pflanzt drei. Erlaubnis bekommt man übrigens~nie.}{Ein Druide am Elaran-See}
 
-\textit{Nachtsicht}: Silkanda haben eine angeborene Nachtsicht. Bei allen \textit{Wahrnehmungsproben} in Dunkelheit erhalten Silkanda 2 Würfel zusätzlich.
-
-\begin{templatevalues}
-\valuelabel{\trans{modifier_group_attributes}} &
+\begin{figurevalues}{images/appendix/templates/258-silkanda.png}
+\begin{sidevalues}
+\sidelabel{\trans{modifier_group_attributes}}
     Schnelligkeit & \textbf{+1}\\
- &
+
     Geschick & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_skills}} &
+\sidelabel{\trans{modifier_group_skills}}
     Naturkunde & \textbf{+2}\\
- &
+
     Empathie & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_knowledge}} &
+\sidelabel{\trans{modifier_group_knowledge}}
     Zoologie (Mechanik) & \textbf{+1}\\
-\end{templatevalues}
+\end{sidevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-\end{tabular}
+\end{figurevalues}
+\begin{valuepanel}{5}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
 
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}\textit{Nachtsicht}: Silkanda haben eine angeborene Nachtsicht. Bei allen \textit{Wahrnehmungsproben} in Dunkelheit erhalten Silkanda 2 Würfel zusätzlich.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Atiarel \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Bleib auf dem Pfad, Wanderer. Die Hügel ändern sich, wir Atiarel ändern uns~nicht.}{Ancenrion, Waldläufer der Atiarel}
 
-\textit{Nachtsicht}: Atiarel haben eine angeborene Nachtsicht. Bei allen \textit{Wahrnehmungsproben} in Dunkelheit erhalten Atiarel 2 Würfel zusätzlich.
-
-\begin{templatevalues}
-\valuelabel{\trans{modifier_group_attributes}} &
+\begin{figurevalues}{images/appendix/templates/259-atiarel.png}
+\begin{sidevalues}
+\sidelabel{\trans{modifier_group_attributes}}
     Logik & \textbf{+1}\\
- &
+
     Charme & \textbf{+2}\\
     \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_skills}} &
+\sidelabel{\trans{modifier_group_skills}}
     Zaubern & \textbf{+1}\\
- &
+
     Magiekunde & \textbf{+1}\\
- &
+
     Überzeugen & \textbf{+1}\\
-\end{templatevalues}
+\end{sidevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-\end{tabular}
+\end{figurevalues}
+\begin{valuepanel}{5}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
 
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}\textit{Nachtsicht}: Atiarel haben eine angeborene Nachtsicht. Bei allen \textit{Wahrnehmungsproben} in Dunkelheit erhalten Atiarel 2 Würfel zusätzlich.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Ancatir \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Unsere Häfen findet nur, wer sie nicht wieder verlassen~soll.}{Ancatir, Herr der Meerelfen}
 
-\textit{Nachtsicht}: Ancatir haben eine angeborene Nachtsicht. Bei allen \textit{Wahrnehmungsproben} in Dunkelheit erhalten Ancatir 2 Würfel zusätzlich.
-
-\begin{templatevalues}
-\valuelabel{\trans{modifier_group_attributes}} &
+\begin{figurevalues}{images/appendix/templates/260-ancatir.png}
+\begin{sidevalues}
+\sidelabel{\trans{modifier_group_attributes}}
     Charme & \textbf{+2}\\
- &
+
     Geschick & \textbf{+1}\\
- &
+
     Schnelligkeit & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_skills}} &
+\sidelabel{\trans{modifier_group_skills}}
     Schießen & \textbf{+1}\\
- &
+
     Heimlichkeit & \textbf{+1}\\
- &
+
     Kommunikation & \textbf{+1}\\
-\end{templatevalues}
+\end{sidevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-\end{tabular}
+\end{figurevalues}
+\begin{valuepanel}{5}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
 
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}\textit{Nachtsicht}: Ancatir haben eine angeborene Nachtsicht. Bei allen \textit{Wahrnehmungsproben} in Dunkelheit erhalten Ancatir 2 Würfel zusätzlich.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Al Bah JiRa \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Ein Gast ohne Geschichte bekommt Wasser. Ein Gast mit Geschichte bekommt~Dattelwein.}{Apademak I.}
 
-
-
-\begin{templatevalues}
-\valuelabel{\trans{modifier_group_attributes}} &
+\begin{figurevalues}{images/appendix/templates/261-albahjira.png}
+\begin{sidevalues}
+\sidelabel{\trans{modifier_group_attributes}}
     Willenskraft & \textbf{+1}\\
- &
+
     Auffassungsgabe & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_skills}} &
+\sidelabel{\trans{modifier_group_skills}}
     Orientierung & \textbf{+2}\\
- &
-    Religion & \textbf{+1}\\
- &
-    Darbietung & \textbf{+1}\\
-\end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-\end{tabular}
+    Religion & \textbf{+1}\\
+
+    Darbietung & \textbf{+1}\\
+\end{sidevalues}
+
+\end{figurevalues}
+\begin{valuepanel}{5}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
 
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Nur'Tuk \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Zu Fuß geht ein Nur'Tuk nur, wenn sein Pferd müde ist. Unsere Pferde werden nicht~müde.}{Attila der Barbar}
 
-
-
-\begin{templatevalues}
-\valuelabel{\trans{modifier_group_attributes}} &
+\begin{figurevalues}{images/appendix/templates/262-nurtuk.png}
+\begin{sidevalues}
+\sidelabel{\trans{modifier_group_attributes}}
     Willenskraft & \textbf{+2}\\
     \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_skills}} &
+\sidelabel{\trans{modifier_group_skills}}
     Tapferkeit & \textbf{+1}\\
- &
+
     Mechanik & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_knowledge}} &
+\sidelabel{\trans{modifier_group_knowledge}}
     Zoologie (Mechanik) & \textbf{+1}\\
- &
-    Reiten (Akrobatik) & \textbf{+1}\\
-\end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-\end{tabular}
+    Reiten (Akrobatik) & \textbf{+1}\\
+\end{sidevalues}
+
+\end{figurevalues}
+\begin{valuepanel}{5}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
 
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Meridian \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Ein Kaiser fällt tief, wenn das Volk hungrig ist und das Fenster offen~steht.}{Democrates von Panthylos}
 
-
-
-\begin{templatevalues}
-\valuelabel{\trans{modifier_group_attributes}} &
+\begin{figurevalues}{images/appendix/templates/263-meridian.png}
+\begin{sidevalues}
+\sidelabel{\trans{modifier_group_attributes}}
     Logik & \textbf{+2}\\
- &
+
     Bildung & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_skills}} &
+\sidelabel{\trans{modifier_group_skills}}
     Politik & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_knowledge}} &
+\sidelabel{\trans{modifier_group_knowledge}}
     Staatskunst (Politik) & \textbf{+1}\\
- &
-    Mythen und Legenden (Kommunikation) & \textbf{+1}\\
-\end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-\end{tabular}
+    Mythen und Legenden (Kommunikation) & \textbf{+1}\\
+\end{sidevalues}
+
+\end{figurevalues}
+\begin{valuepanel}{5}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
 
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Quitaron \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Die Quitaron erwiesen mir ihre Gastfreundschaft, indem sie mich nicht töteten. Mehr hatte ich auch nicht~erwartet.}{Anadal Fangir, Entdecker aus Asgoran}
 
-
-
-\begin{templatevalues}
-\valuelabel{\trans{modifier_group_attributes}} &
+\begin{figurevalues}{images/appendix/templates/264-quitaron.png}
+\begin{sidevalues}
+\sidelabel{\trans{modifier_group_attributes}}
     Willenskraft & \textbf{+1}\\
- &
+
     Ausdauer & \textbf{+1}\\
- &
+
     Schnelligkeit & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_skills}} &
+\sidelabel{\trans{modifier_group_skills}}
     Naturkunde & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_knowledge}} &
+\sidelabel{\trans{modifier_group_knowledge}}
     Reiten (Akrobatik) & \textbf{+1}\\
- &
-    Zoologie (Mechanik) & \textbf{+1}\\
-\end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-\end{tabular}
+    Zoologie (Mechanik) & \textbf{+1}\\
+\end{sidevalues}
+
+\end{figurevalues}
+\begin{valuepanel}{5}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
 
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Gasdaria \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Faul und reich seien sie, hieß es. Reich waren sie wirklich. Faul gekämpft haben sie~nicht.}{Grimrosch Snækolson aus Hadewald}
 
-
-
-\begin{templatevalues}
-\valuelabel{\trans{modifier_group_attributes}} &
+\begin{figurevalues}{images/appendix/templates/265-gasdaria.png}
+\begin{sidevalues}
+\sidelabel{\trans{modifier_group_attributes}}
     Geschick & \textbf{+1}\\
- &
+
     Kraft & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_skills}} &
+\sidelabel{\trans{modifier_group_skills}}
     Nahkampf & \textbf{+1}\\
- &
+
     Politik & \textbf{+1}\\
- &
+
     Überzeugen & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_aspects}} &
+\sidelabel{\trans{modifier_group_aspects}}
     Schicksalswürfel & \textbf{+1}\\
-\end{templatevalues}
+\end{sidevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-\end{tabular}
+\end{figurevalues}
+\begin{valuepanel}{5}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
 
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Yavon \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{In Yavon stürzt man eine Herrscherfamilie so leise, dass Meridian es erst aus den Steuerlisten~erfährt.}{Edis Elbenfreund, Völkerkundler}
 
-
-
-\begin{templatevalues}
-\valuelabel{\trans{modifier_group_attributes}} &
+\begin{figurevalues}{images/appendix/templates/266-yavon.png}
+\begin{sidevalues}
+\sidelabel{\trans{modifier_group_attributes}}
     Willenskraft & \textbf{+1}\\
- &
+
     Auffassungsgabe & \textbf{+2}\\
     \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_skills}} &
+\sidelabel{\trans{modifier_group_skills}}
     Tapferkeit & \textbf{+1}\\
- &
+
     Überzeugen & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_knowledge}} &
+\sidelabel{\trans{modifier_group_knowledge}}
     Staatskunst (Politik) & \textbf{+1}\\
-\end{templatevalues}
+\end{sidevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-\end{tabular}
+\end{figurevalues}
+\begin{valuepanel}{5}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
 
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Hadewald \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Der König trägt die Krone, der Rat der Meister trägt die Rechnung. Rate mal, wer hier~entscheidet.}{Ein Zunftmeister aus Bruchhus}
 
-
-
-\begin{templatevalues}
-\valuelabel{\trans{modifier_group_attributes}} &
+\begin{figurevalues}{images/appendix/templates/267-hadewald.png}
+\begin{sidevalues}
+\sidelabel{\trans{modifier_group_attributes}}
     Kraft & \textbf{+2}\\
- &
+
     Geschick & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_skills}} &
+\sidelabel{\trans{modifier_group_skills}}
     Mechanik & \textbf{+2}\\
- &
-    Akrobatik & \textbf{+1}\\
-\end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-\end{tabular}
+    Akrobatik & \textbf{+1}\\
+\end{sidevalues}
+
+\end{figurevalues}
+\begin{valuepanel}{5}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
 
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Yadosien \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Der Fisch ist unantastbar. Äpfel werden nur freitags~gepflückt.}{König Ingolf Vignoble, der Irre}
 
-
-
-\begin{templatevalues}
-\valuelabel{\trans{modifier_group_attributes}} &
+\begin{figurevalues}{images/appendix/templates/268-yadosien.png}
+\begin{sidevalues}
+\sidelabel{\trans{modifier_group_attributes}}
     Charme & \textbf{+2}\\
- &
+
     Bildung & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_skills}} &
+\sidelabel{\trans{modifier_group_skills}}
     Darbietung & \textbf{+2}\\
     \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_knowledge}} &
+\sidelabel{\trans{modifier_group_knowledge}}
     Heraldik (Wahrnehmung) & \textbf{+1}\\
-\end{templatevalues}
+\end{sidevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-\end{tabular}
+\end{figurevalues}
+\begin{valuepanel}{5}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
 
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Gas'Danir \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Hier sind alle vogelfrei, Junge. Das macht die Sache mit dem Gesetz sehr~übersichtlich.}{Kapitän Argalon, Rat der Kapitäne}
 
-
-
-\begin{templatevalues}
-\valuelabel{\trans{modifier_group_attributes}} &
+\begin{figurevalues}{images/appendix/templates/269-gasdanir.png}
+\begin{sidevalues}
+\sidelabel{\trans{modifier_group_attributes}}
     Schnelligkeit & \textbf{+1}\\
- &
+
     Geschick & \textbf{+2}\\
     \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_skills}} &
+\sidelabel{\trans{modifier_group_skills}}
     Heimlichkeit & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_knowledge}} &
+\sidelabel{\trans{modifier_group_knowledge}}
     Seefahrt (Fahren) & \textbf{+2}\\
-\end{templatevalues}
+\end{sidevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-\end{tabular}
+\end{figurevalues}
+\begin{valuepanel}{5}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
 
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Toran \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Ohne Papiere gibt es dich nicht. Und wen es nicht gibt, der kann auch an die~Front.}{Ein Toraner Schreiber am Stadttor}
 
-
-
-\begin{templatevalues}
-\valuelabel{\trans{modifier_group_attributes}} &
+\begin{figurevalues}{images/appendix/templates/270-toran.png}
+\begin{sidevalues}
+\sidelabel{\trans{modifier_group_attributes}}
     Gewissenhaftigkeit & \textbf{+2}\\
- &
+
     Bildung & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_skills}} &
+\sidelabel{\trans{modifier_group_skills}}
     Schießen & \textbf{+1}\\
- &
+
     Politik & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_knowledge}} &
+\sidelabel{\trans{modifier_group_knowledge}}
     Verwaltung (Politik) & \textbf{+1}\\
-\end{templatevalues}
+\end{sidevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-\end{tabular}
+\end{figurevalues}
+\begin{valuepanel}{5}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
 
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Echsen \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \textit{\trans{npc_only_label}}\par\nobreak
 
 \templatequote{Ich höre ihre Stimme noch immer. Sie sagt, mein Leben zähle nicht. Sie meint es nicht böse, sie meint es genau~so.}{Aus dem Tagebuch Albert de Amsuines}
 
-\textit{Schuppenhaut}: Harte Schuppen schützen Echsen wie eine leichte Rüstung.
+\begin{figurevalues}{images/appendix/templates/368-echsen.png}
+\begin{sidevalues}
+\sidelabel{\trans{modifier_group_attributes}}
+    Kraft & \textbf{+1}\\
+
+    Resistenz & \textbf{+1}\\
+
+    Ausdauer & \textbf{+1}\\
+    \noalign{\vskip 0.4ex}
+\sidelabel{\trans{modifier_group_skills}}
+    Einschüchtern & \textbf{+2}\\
+
+    Nahkampf & \textbf{+1}\\
+
+    Heimlichkeit & \textbf{+1}\\
+    \noalign{\vskip 0.4ex}
+\sidelabel{\trans{modifier_group_knowledge}}
+    Schwimmen (Akrobatik) & \textbf{+2}\\
+    \noalign{\vskip 0.4ex}
+\sidelabel{\trans{modifier_group_aspects}}
+    Schutz & \textbf{+1}\\
+    \noalign{\vskip 0.4ex}
+\sidelabel{\trans{spell_origin_label}}
+    Echsenmagie & \\
+\end{sidevalues}
+
+\end{figurevalues}
+\begin{valuepanel}{5}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}\textit{Schuppenhaut}: Harte Schuppen schützen Echsen wie eine leichte Rüstung.
 
 \textit{Kaltblütig}: Echsen brauchen die Wärme der Sonne. In der Kälte der Nacht, bei Frost oder in eisigem Wasser halbiert sich ihre Bewegungsreichweite, und bei allen Proben, bei denen es auf Bewegung ankommt (etwa \textit{Nahkampf}, \textit{Akrobatik} oder \textit{Heimlichkeit}), würfeln sie 2 Würfel weniger, bis sie sich an einem Feuer oder in der Sonne aufgewärmt haben. Die zehn Hohepriester Telatoons kennen diese Schwäche nicht.
 
 \textit{Witterung}: Echsen riechen mit ihrer gespaltenen Zunge. Bei allen \textit{Wahrnehmungsproben}, bei denen ein Geruch hilft, etwa um Blut, eine Fährte oder einen Versteckten aufzuspüren, erhalten Echsen 2 Würfel zusätzlich.
 
-\textit{Amphibisch}: Echsen schwimmen so schnell, wie sie gehen, und bleiben mehrere Minuten unter Wasser.
+\textit{Amphibisch}: Echsen können so schnell schwimmen, wie sie gehen, und mehrere Minuten unter Wasser bleiben.
 
-\textit{Echsenmagie}: Nur Echsen können Echsenmagie erlernen, allen anderen Wesen bleibt sie verschlossen.
+\textit{Echsenmagie}: Nur Echsen können Echsenmagie erlernen, allen anderen Wesen bleibt sie verschlossen.\par}
+\wbif{phasesix}{\par\nobreak
+\faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
+
+
+\subsection*{Klabauter \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
+\textit{\trans{npc_only_label}}\par\nobreak
+
+\templatequote{Kobold? Gnom? Ich bin ein Klabauter, und ohne mich wäre dein Kahn längst~Treibholz.}{Ein Klabauter zu einem asgoranischen Bootsmann}
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
-    Kraft & \textbf{+1}\\
- &
-    Resistenz & \textbf{+1}\\
+    Resistenz & \textbf{+2}\\
  &
     Ausdauer & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
 \valuelabel{\trans{modifier_group_skills}} &
-    Einschüchtern & \textbf{+2}\\
- &
-    Nahkampf & \textbf{+1}\\
- &
-    Heimlichkeit & \textbf{+1}\\
-    \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_knowledge}} &
-    Schwimmen (Akrobatik) & \textbf{+2}\\
-    \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_aspects}} &
-    Schutz & \textbf{+1}\\
-    \noalign{\vskip 0.4ex}
-\valuelabel{\trans{spell_origin_label}} &
-    Echsenmagie & \\
+    Akrobatik & \textbf{+1}\\
 \end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-\end{tabular}
+\begin{valuepanel}{5}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
 
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}\textit{Standfest}: Beim Versuch, einen Klabauter umzurennen oder zu Boden zu bringen, würfelt man 2 Würfel weniger.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
+
+
+\subsection*{Morgalas \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
+\textit{\trans{npc_only_label}}\par\nobreak
+
+\templatequote{Unser König hat unterschrieben, und wir zahlen~noch.}{Kharmak, Söldnerführer der Morgalas, 515 EC}
+
+\begin{templatevalues}
+\valuelabel{\trans{modifier_group_attributes}} &
+    Ausdauer & \textbf{+2}\\
+ &
+    Kraft & \textbf{+1}\\
+    \noalign{\vskip 0.4ex}
+\valuelabel{\trans{modifier_group_skills}} &
+    Orientierung & \textbf{+1}\\
+\end{templatevalues}
+
+\begin{valuepanel}{5}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}\textit{Nachtsicht}: Morgalas haben eine angeborene Nachtsicht. Bei allen \textit{Wahrnehmungsproben} in Dunkelheit erhalten Morgalas 2 Würfel zusätzlich.\par}
+\wbif{phasesix}{\par\nobreak
+\faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \section{Beruf}
@@ -1288,7 +1381,7 @@ But in ourselves, that we are~underlings.}{Cassius (Shakespeare, Julius Caesar)}
 \compacthead{Giftmischer}{7~\trans{reputation_label}}
 \templatequote{For a gallon of elderberry wine, I take one teaspoon full of arsenic, then add half a teaspoon full of strychnine, and then just a pinch of~cyanide.}{Martha Brewster (Arsenic and Old Lace)}
 {\small\raggedright Täuschen und Betrügen~\textbf{+1}, Chemie (Mechanik)~\textbf{+1}, Alchemie (Naturkunde)~\textbf{+1}\par}
-\addvspace{0.5ex}{\small Wer ein Gift des Charakters entdecken oder erkennen will, würfelt mit Mindestwurf +2.\par}
+\addvspace{0.5ex}{\small Versucht jemand, ein Gift des Charakters zu entdecken oder zu erkennen, würfelt er mit Mindestwurf +2.\par}
 \endgroup
 
 
@@ -3033,7 +3126,7 @@ Meisterhaftigkeit: Der Mindestwurf für alle Alchemie-Proben bei der Herstellung
 {\small\raggedright Logik~\textbf{+2}, Bildung~\textbf{+1}, Mechanik~\textbf{+1}\par}
 \addvspace{0.5ex}{\small Du bist erfinderisch und kannst in nahezu jeder Umgebung Tränke brauen.
 
-Alternative Gerätschaften: Hast du keine alchemistische Ausrüstung bei dir, sinkt dein Mindestwurf nicht, wenn du improvisieren musst.\par}
+Alternative Gerätschaften: Hast du keine alchemistische Ausrüstung bei dir, steigt dein Mindestwurf nicht, wenn du improvisieren musst.\par}
 \endgroup
 
 

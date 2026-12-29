@@ -7,8 +7,8 @@
 \tablesection{Erste Hilfe}
 \begin{longtable}{@{\extracolsep{\fill}}L{62mm}L{44mm}crrrc@{}}
 \tabletitle{\trans{item_label}} & \tabletitle{\trans{usage_label}} & \tabletitle{\trans{charges_short}} & \tabletitle{\trans{concealment_short}} & \tabletitle{kg} & \tabletitle{\trans{price_label}} & \tabletitle{\trans{rarity_short}}\\\hline\noalign{\vskip0.5ex}\endhead
-\textbf{Bandagen} & Erste Hilfe, \trans{in_combat_label} & – & 0 & 0.30 & 5 & G\tablerowend
-\textbf{Notfallkoffer} & Medizin (Erste Hilfe), 1W3, \trans{in_combat_label} & 5 & 2 & 5.00 & 100 & G\tablerule{7}{Ermöglicht die Anwendung von Erster Hilfe und heilt zusätzlich 1W3 Wunden. Enthält 5 Anwendungen.}
+\textbf{Bandagen} & Erste Hilfe, \trans{in_combat_label} & – & 0 & 0.30 & 5 & G\tablerule{7}{Mit Bandagen kann man die Fertigkeit Erste Hilfe anwenden.}
+\textbf{Notfallkoffer} & Medizin (Erste Hilfe), 1W3, \trans{in_combat_label} & 5 & 2 & 5.00 & 100 & G\tablerule{7}{Mit dem Notfallkoffer kann man Erste Hilfe anwenden, und er heilt zusätzlich 1W3 Wunden.}
 \textbf{Adrenalinspritze} & 1W6+2 & – & 0 & 0.20 & 200 & G\tablerule{7}{Bei der Anwendung erzeugt die Adrenalinspritze 1W6+2 Boost.}
 \end{longtable}
 
@@ -21,13 +21,19 @@
 \tablesection{Werfbares}
 \begin{longtable}{@{\extracolsep{\fill}}L{62mm}L{44mm}crrrc@{}}
 \tabletitle{\trans{item_label}} & \tabletitle{\trans{usage_label}} & \tabletitle{\trans{charges_short}} & \tabletitle{\trans{concealment_short}} & \tabletitle{kg} & \tabletitle{\trans{price_label}} & \tabletitle{\trans{rarity_short}}\\\hline\noalign{\vskip0.5ex}\endhead
-\textbf{Blendgranate} & Werfen, 1W12, \trans{in_combat_label} & – & 1 & 0.40 & 100 & G\tablerule{7}{Kann bis zu 30 Meter weit geworfen werden. Entfernt im Radius von W6 Metern alle noch vorhandenen Aktionen von Teilnehmern am Kampf. Getroffene Teilnehmer erhalten am Anfang ihrer nächsten Kampfrunde nur die Hälfte ihrer Aktionen (abgerundet).}
-\textbf{Explosivgranate} & Werfen, 1W12, \trans{in_combat_label} & – & 1 & 0.50 & 120 & G\tablerule{7}{Kann bis zu 30 Meter weit geworfen werden. Verursacht im Radius von W6 Metern an jedem Teilnehmer am Kampf 3 Treffer mit je zwei Wunden und Durchschlag 1.}
-\textbf{Tränengasgranate} & Werfen, 1W12, \trans{in_combat_label} & – & 1 & 0.20 & 200 & A\tablerule{7}{Kann bis zu 30 Meter weit geworfen werden. Wenn die Tränengasgranate geworfen wird, entwickelt sich am Ende der Kampfrunde eine Gaswolke von W6 Metern Durchmesser. Innerhalb der Gaswolke verringern sich die Aktionen jedes Charakters auf 1 pro Runde, Wahrnehmung und Willenskraft sind um 3 verringert. Die Gaswolke bleibt 1W6+2 Runden bestehen.}
-\textbf{Giftgasgranate} & Werfen, 1W12, \trans{in_combat_label} & – & 1 & 0.20 & 350 & A\tablerule{7}{Kann bis zu 30 Meter weit geworfen werden. Wenn die Giftgasgranate geworfen wird, entwickelt sich am Ende der Kampfrunde eine Gaswolke von W6 Metern Durchmesser. Innerhalb der Gaswolke verringert sich die Anzahl der Aktionen um 1, und der Charakter erhält den Statuswert Vergiftet 2. Die Gaswolke bleibt 1W6+2 Runden bestehen.}
-\textbf{Rauchgranate} & Werfen, 1W12, \trans{in_combat_label} & – & 1 & 0.20 & 50 & G\tablerule{7}{Kann bis zu 30 Meter weit geworfen werden. Wenn die Rauchgranate geworfen wird, entwickelt sich am Ende der Kampfrunde eine Rauchwolke von 2W6 Metern Radius. Die Rauchwolke behindert jegliche Sicht und Wahrnehmung. Die Rauchwolke bleibt für 1W6+2 Runden bestehen.}
-\textbf{Molotov Cocktail} & Werfen, \trans{in_combat_label} & – & 1 & 1.00 & 20 & G\tablerule{7}{Kann bis zu 30 Meter weit geworfen werden. Verursacht im Radius von W6 Metern an jedem Teilnehmer am Kampf einen Treffer mit einer Wunde. Verursacht bei jedem Getroffenen Brennend 2. Entzündet Brennbares. Das Feuer bleibt für 1W6+2 Runden bestehen.}
-\textbf{Wurfnetz} & Werfen, \trans{in_combat_label} & – & 2 & 1.00 & 30 & G\tablerule{7}{Gelingt der Wurf auf Werfen, ist der Gegner gefangen. Um sich zu befreien, braucht er eine Aktion und einen Wurf auf Geschick. Solange er im Netz steckt, kann er sich nicht bewegen, und alle seine Aktionen sind schwere Proben.}
+\textbf{Blendgranate} & Werfen, 1W12, \trans{in_combat_label} & – & 1 & 0.40 & 100 & G\tablerule{7}{Die Blendgranate kann man bis zu 30 Meter weit werfen.
+Sie entfernt im Radius von W6 Metern alle noch vorhandenen Aktionen von Teilnehmern am Kampf. Getroffene Teilnehmer erhalten am Anfang ihrer nächsten Kampfrunde nur die Hälfte ihrer Aktionen (abgerundet).}
+\textbf{Explosivgranate} & Werfen, 1W12, \trans{in_combat_label} & – & 1 & 0.50 & 120 & G\tablerule{7}{Die Explosivgranate kann man bis zu 30 Meter weit werfen.
+Sie verursacht im Radius von W6 Metern an jedem Teilnehmer am Kampf 3 Treffer mit je zwei Wunden und Durchschlag 1.}
+\textbf{Tränengasgranate} & Werfen, 1W12, \trans{in_combat_label} & – & 1 & 0.20 & 200 & A\tablerule{7}{Die Tränengasgranate kann man bis zu 30 Meter weit werfen.
+Wenn die Tränengasgranate geworfen wird, entwickelt sich am Ende der Kampfrunde eine Gaswolke von W6 Metern Durchmesser. Innerhalb der Gaswolke verringern sich die Aktionen jedes Charakters auf 1 pro Runde, Wahrnehmung und Willenskraft sind um 3 verringert. Die Gaswolke bleibt 1W6+2 Runden bestehen.}
+\textbf{Giftgasgranate} & Werfen, 1W12, \trans{in_combat_label} & – & 1 & 0.20 & 350 & A\tablerule{7}{Die Giftgasgranate kann man bis zu 30 Meter weit werfen.
+Wenn die Giftgasgranate geworfen wird, entwickelt sich am Ende der Kampfrunde eine Gaswolke von W6 Metern Durchmesser. Innerhalb der Gaswolke verringert sich die Anzahl der Aktionen um 1, und der Charakter erhält den Statuswert Vergiftet 2. Die Gaswolke bleibt 1W6+2 Runden bestehen.}
+\textbf{Rauchgranate} & Werfen, 1W12, \trans{in_combat_label} & – & 1 & 0.20 & 50 & G\tablerule{7}{Die Rauchgranate kann man bis zu 30 Meter weit werfen.
+Wenn die Rauchgranate geworfen wird, entwickelt sich am Ende der Kampfrunde eine Rauchwolke von 2W6 Metern Radius. Die Rauchwolke behindert jegliche Sicht und Wahrnehmung. Die Rauchwolke bleibt für 1W6+2 Runden bestehen.}
+\textbf{Molotowcocktail} & Werfen, \trans{in_combat_label} & – & 1 & 1.00 & 20 & G\tablerule{7}{Den Molotov Cocktail kann man bis zu 30 Meter weit werfen.
+Er verursacht im Radius von W6 Metern an jedem Teilnehmer am Kampf einen Treffer mit einer Wunde. Jeder Getroffene ist Brennend 2, und Brennbares fängt Feuer. Das Feuer bleibt für 1W6+2 Runden bestehen.}
+\textbf{Wurfnetz} & Werfen, \trans{in_combat_label} & – & 2 & 1.00 & 30 & G\tablerule{7}{Gelingt der Wurf auf Werfen, ist der Gegner gefangen. Um sich zu befreien, braucht er eine Aktion und einen Wurf auf Geschick. Solange er im Netz steckt, kann er sich nicht bewegen, und alle seine Proben haben Mindestwurf +1.}
 \end{longtable}
 
 \tablesection{Gefäße}
@@ -46,32 +52,32 @@
 \tablesection{Werkzeuge}
 \begin{longtable}{@{\extracolsep{\fill}}L{62mm}L{44mm}crrrc@{}}
 \tabletitle{\trans{item_label}} & \tabletitle{\trans{usage_label}} & \tabletitle{\trans{charges_short}} & \tabletitle{\trans{concealment_short}} & \tabletitle{kg} & \tabletitle{\trans{price_label}} & \tabletitle{\trans{rarity_short}}\\\hline\noalign{\vskip0.5ex}\endhead
-\textbf{Omnisensor} &  & – & 2 & 0.50 & 0 & A\tablerowend
-\textbf{Externes Personenschild} &  & – & 0 & 0.20 & 0 & A\tablerowend
+\textbf{Brechstange} & Kraft & – & 1 & 1.00 & 29 & G\tablerule{7}{Proben auf das Aufbrechen haben mit der Brechstange Mindestwurf -1, leise geht es trotzdem nie.}
+\textbf{Dietriche} & Schlossknacken (Mechanik), Geschick & – & 0 & 0.20 & 30 & G\tablerule{7}{Mit einem Dietrich haben Proben auf Schlossknacken Mindestwurf -1. Das gilt nur für Charaktere, die das Wissen Schlossknacken haben.}
 \textbf{Nägel} &  & – & 0 & 0.05 & 0 & G\tablerowend
-\textbf{Kabelbinder} & Geschick & – & 0 & 0.10 & 1 & G\tablerowend
-\textbf{Chamäleonpapier} &  & – & 0 & 0.10 & 0 & S\tablerowend
-\textbf{Feuerzeug} &  & – & 0 & 0.10 & 1 & G\tablerowend
-\textbf{Kleine Pfanne} & Kochen (Wahrnehmung) & – & 2 & 1.00 & 5 & G\tablerowend
-\textbf{Messer} &  & – & 2 & 0.60 & 10 & G\tablerowend
-\textbf{Gewebeband} &  & – & 1 & 0.30 & 5 & G\tablerowend
-\textbf{Pfeife} &  & – & 0 & 0.10 & 100 & G\tablerowend
-\textbf{Papier} &  & – & 0 & 0.10 & 1 & G\tablerowend
-\textbf{Goldener Schlüssel} &  & – & 0 & 0.10 & 10 & G\tablerowend
-\textbf{Fesselseil} & Geschick & – & 1 & 1.00 & 20 & G\tablerowend
-\textbf{Kleiner Kessel} & Kochen (Wahrnehmung) & – & 2 & 1.00 & 5 & G\tablerowend
-\textbf{Ledergebundenes Notizbuch (30 Seiten, A6)} &  & – & 0 & 0.20 & 0 & G\tablerowend
-\textbf{Dietriche} & Schlossknacken (Mechanik), Geschick & – & 0 & 0.20 & 30 & G\tablerule{7}{Wer das Wissen Schloss knacken hat, würfelt mit einem Dietrich einen leichten Wurf statt eines normalen.}
-\textbf{Temporalkommunikator} &  & – & 1 & 0.50 & 0 & S\tablerowend
-\textbf{Blitzableiter} & Alientechnologie (Kommunikation) & – & 3 & 5.00 & 1000 & G\tablerowend
-\textbf{Brechstange} & Kraft & – & 1 & 1.00 & 29 & G\tablerule{7}{Mit der Brechstange ist das Aufbrechen ein leichter Wurf statt eines normalen, leise geht es trotzdem nie.}
 \textbf{Schaufel} &  & – & 3 & 1.00 & 30 & G\tablerowend
-\textbf{Flaschenzug} &  & – & 3 & 2.00 & 40 & G\tablerowend
-\textbf{Zirkel} &  & – & 0 & 0.20 & 30 & G\tablerowend
-\textbf{Improvisierter Diedrich} & Schlossknacken (Mechanik) & – & 0 & 0.01 & 0 & G\tablerowend
+\textbf{Goldener Schlüssel} &  & – & 0 & 0.10 & 10 & G\tablerowend
+\textbf{Blitzableiter} & Alientechnologie (Kommunikation) & – & 3 & 5.00 & 1000 & G\tablerowend
+\textbf{Feuerzeug} &  & – & 0 & 0.10 & 1 & G\tablerowend
+\textbf{Omnisensor} &  & – & 2 & 0.50 & 0 & A\tablerowend
+\textbf{Pfeife} &  & – & 0 & 0.10 & 100 & G\tablerowend
 \textbf{Fusionszelle} &  & 1 & 2 & 0.50 & 500 & S\tablerowend
+\textbf{Chamäleonpapier} &  & – & 0 & 0.10 & 0 & S\tablerowend
+\textbf{Papier} &  & – & 0 & 0.10 & 1 & G\tablerowend
+\textbf{Flaschenzug} &  & – & 3 & 2.00 & 40 & G\tablerowend
+\textbf{Improvisierter Diedrich} & Schlossknacken (Mechanik) & – & 0 & 0.01 & 0 & G\tablerowend
+\textbf{Temporalkommunikator} &  & – & 1 & 0.50 & 0 & S\tablerowend
+\textbf{Kleiner Kessel} & Kochen (Wahrnehmung) & – & 2 & 1.00 & 5 & G\tablerowend
+\textbf{Messer} &  & – & 2 & 0.60 & 10 & G\tablerowend
 \textbf{Hammer} &  & – & 1 & 2.00 & 30 & G\tablerowend
+\textbf{Externer Personenschild} &  & – & 0 & 0.20 & 0 & A\tablerule{7}{Der Personenschild hält den gesamten Schaden von drei Angriffen ab. Ein Angriff ohne Schaden verbraucht nichts von der Ladung. Der Schaden zählt erst nach den Deckungs- und Schutzwürfen. Eine Ladung reicht nur für einen einzigen Einsatz. Aufladen lässt sich der Personenschild nur im HQ.}
+\textbf{Kleine Pfanne} & Kochen (Wahrnehmung) & – & 2 & 1.00 & 5 & G\tablerowend
+\textbf{Gewebeband} &  & – & 1 & 0.30 & 5 & G\tablerowend
+\textbf{Ledergebundenes Notizbuch (30 Seiten, A6)} &  & – & 0 & 0.20 & 0 & G\tablerowend
 \textbf{Pinsel} &  & – & 0 & 0.10 & 5 & G\tablerowend
+\textbf{Kabelbinder} & Geschick & – & 0 & 0.10 & 1 & G\tablerowend
+\textbf{Zirkel} &  & – & 0 & 0.20 & 30 & G\tablerowend
+\textbf{Fesselseil} & Geschick & – & 1 & 1.00 & 20 & G\tablerowend
 \end{longtable}
 
 \tablesection{Lichter}
@@ -79,8 +85,8 @@
 \tabletitle{\trans{item_label}} & \tabletitle{\trans{usage_label}} & \tabletitle{\trans{charges_short}} & \tabletitle{\trans{concealment_short}} & \tabletitle{kg} & \tabletitle{\trans{price_label}} & \tabletitle{\trans{rarity_short}}\\\hline\noalign{\vskip0.5ex}\endhead
 \textbf{Taschenlampe} &  & – & 1 & 0.80 & 40 & G\tablerowend
 \textbf{Laterne} &  & – & 1 & 1.00 & 40 & G\tablerowend
-\textbf{Magnesium Fackel} &  & – & 0 & 0.20 & 15 & G\tablerowend
-\textbf{Kerze} &  & – & 0 & 0.20 & 5 & G\tablerule{7}{Brennt etwa 8 Stunden.}
+\textbf{Magnesiumfackel} &  & – & 0 & 0.20 & 15 & G\tablerowend
+\textbf{Kerze} &  & – & 0 & 0.20 & 5 & G\tablerule{7}{Die Kerze brennt etwa 8 Stunden.}
 \textbf{Sturmlaterne} &  & – & 1 & 1.00 & 60 & G\tablerowend
 \end{longtable}
 
@@ -101,8 +107,8 @@
 \textbf{Signalpfeife} &  & – & 0 & 0.03 & 17 & G\tablerowend
 \textbf{Universalkommunikator} &  & – & 1 & 0.50 & 0 & A\tablerowend
 \textbf{Intercom-Funk} &  & – & 0 & 0.10 & 250 & G\tablerowend
-\textbf{USB Stick} &  & – & 0 & 0.02 & 10 & G\tablerowend
-\textbf{Teleporter Helm} &  & 3 & 3 & 2.50 & 10 & E\tablerowend
+\textbf{USB-Stick} &  & – & 0 & 0.02 & 10 & G\tablerowend
+\textbf{Teleporterhelm} &  & 3 & 3 & 2.50 & 10 & E\tablerule{7}{Greift man durch das geöffnete Visier hinein, kann man den Teleporter auslösen. Dann öffnet sich vor dem Helm ein Kreis aus grünem Licht, so groß wie eine Tür, der in KWARGs Schiff führt. Er bleibt eine Minute offen. Die Ladung reicht für drei Sprünge, danach muss der Helm eine Nacht ruhen.}
 \textbf{Bankkarte} &  & – & 0 & 0.01 & 10 & G\tablerowend
 \end{longtable}
 
@@ -164,50 +170,50 @@ Nahrungsgegenstände zur versorgung der Hungrigen Helden und Heldinen
 \tablesection{Kuriositäten}
 \begin{longtable}{@{\extracolsep{\fill}}L{62mm}L{44mm}crrrc@{}}
 \tabletitle{\trans{item_label}} & \tabletitle{\trans{usage_label}} & \tabletitle{\trans{charges_short}} & \tabletitle{\trans{concealment_short}} & \tabletitle{kg} & \tabletitle{\trans{price_label}} & \tabletitle{\trans{rarity_short}}\\\hline\noalign{\vskip0.5ex}\endhead
-\textbf{Aglaran für Anfänger} & Bildung & – & 0 & 0.30 & 1000 & S\tablerowend
-\textbf{Brille} &  & – & 0 & 0.40 & 80 & G\tablerowend
-\textbf{Ouija Board} & Empathie & – & 1 & 1.00 & 200 & A\tablerowend
-\textbf{Jade Statue} &  & – & 1 & 1.00 & 10 & S\tablerowend
-\textbf{Kaugummi} &  & – & 0 & 0.01 & 1 & G\tablerowend
-\textbf{Phiole Regenbogenblut von Gargath} &  & 1 & 1 & 1.00 & 1000 & L\tablerowend
-\textbf{Szepter des Lichts} &  & – & 1 & 0.60 & 1000 & E\tablerowend
+\textbf{Beauty Set} &  & – & 0 & 0.26 & 19 & G\tablerowend
+\textbf{Sternenstaub} &  & – & 1 & 1.00 & 10 & S\tablerowend
+\textbf{Weihwasserflasche} & Werfen & – & 1 & 1.00 & 20 & G\tablerule{7}{Gegen Untote, Vampire und Werwölfe verursacht das Weihwasser 1W6 Treffer.}
+\textbf{Tabakdose} &  & – & 0 & 0.30 & 20 & G\tablerowend
+\textbf{Handspiegel} &  & – & 0 & 0.30 & 15 & G\tablerowend
+\textbf{Ring, Gold} &  & – & 0 & 0.10 & 60 & A\tablerowend
+\textbf{Jadestatue} &  & – & 1 & 1.00 & 10 & S\tablerowend
 \textbf{Märchenbuch} &  & – & 1 & 1.00 & 10 & G\tablerowend
 \textbf{Taschenuhr} &  & – & 0 & 0.08 & 150 & G\tablerowend
-\textbf{Arlingtonstein} & Älteres Wissen (Empathie), \trans{in_combat_label} & – & 0 & 0.10 & 1 & E\tablerowend
-\textbf{Sternenstaub} &  & – & 1 & 1.00 & 10 & S\tablerowend
-\textbf{Weihwasserflasche} & Werfen & – & 1 & 1.00 & 20 & G\tablerule{7}{Gegen Untote, Vampire und Werwölfe verursacht es 1W6 Treffer.}
-\textbf{Ring, Silber} &  & – & 0 & 0.10 & 10 & G\tablerowend
-\textbf{Stoffpuppe} &  & – & 0 & 0.30 & 10 & G\tablerowend
-\textbf{Beauty Set} &  & – & 0 & 0.26 & 19 & G\tablerowend
 \textbf{Heilige Schrift} &  & – & 1 & 1.00 & 100 & G\tablerowend
-\textbf{Handspiegel} &  & – & 0 & 0.30 & 15 & G\tablerowend
-\textbf{Goldenes Monokel} &  & – & 0 & 0.05 & 150 & G\tablerowend
-\textbf{Tabakdose} &  & – & 0 & 0.30 & 20 & G\tablerowend
-\textbf{Goldene Taschenuhr} &  & – & 0 & 0.10 & 100 & G\tablerowend
-\textbf{Kruzifix} &  & – & 0 & 0.30 & 10 & G\tablerule{7}{Hält man es einem Vampir vor, muss er auf Resistenz würfeln. Misslingt der Wurf, hat er in der folgenden Kampfrunde keine Aktionen.}
-\textbf{Geisterfalle} & Mechanik & 2 & 2 & 1.00 & 500 & S\tablerule{7}{Ein altes Gerät, das zwei Geister oder ein geisterähnliches Wesen in seiner Nähe fangen kann. Die Falle muss mit einem Wurf auf Mechanik gestellt werden und fängt dann bis zu zwei Geister. Über einen Mechanismus lassen sich die Geister wieder befreien.}
+\textbf{Stoffpuppe} &  & – & 0 & 0.30 & 10 & G\tablerowend
+\textbf{Phiole Regenbogenblut von Gargath} &  & 1 & 1 & 1.00 & 1000 & L\tablerowend
+\textbf{Brille} &  & – & 0 & 0.40 & 80 & G\tablerowend
+\textbf{Ring, Silber} &  & – & 0 & 0.10 & 10 & G\tablerowend
 \textbf{Früchtekuchen} &  & – & 0 & 0.30 & 10 & G\tablerowend
-\textbf{Haarnadel} & Schlossknacken (Mechanik), \trans{in_combat_label} & – & 0 & 0.03 & 19 & G\tablerowend
+\textbf{Goldenes Monokel} &  & – & 0 & 0.05 & 150 & G\tablerowend
 \textbf{Jonglierbälle} &  & – & 1 & 1.00 & 10 & G\tablerowend
-\textbf{Ring, Gold} &  & – & 0 & 0.10 & 60 & A\tablerowend
+\textbf{Haarnadel} & Schlossknacken (Mechanik), \trans{in_combat_label} & – & 0 & 0.03 & 19 & G\tablerowend
+\textbf{Aglaran für Anfänger} & Bildung & – & 0 & 0.30 & 1000 & S\tablerowend
+\textbf{Arlingtonstein} & Älteres Wissen (Empathie), \trans{in_combat_label} & – & 0 & 0.10 & 1 & E\tablerowend
+\textbf{Kaugummi} &  & – & 0 & 0.01 & 1 & G\tablerowend
+\textbf{Szepter des Lichts} &  & – & 1 & 0.60 & 1000 & E\tablerowend
+\textbf{Goldene Taschenuhr} &  & – & 0 & 0.10 & 100 & G\tablerowend
+\textbf{Geisterfalle} & Mechanik & 2 & 2 & 1.00 & 500 & S\tablerule{7}{Die Falle muss mit einem Wurf auf Mechanik gestellt werden und fängt dann bis zu zwei Geister. Über einen Mechanismus lassen sich die Geister wieder befreien.}
+\textbf{Kruzifix} &  & – & 0 & 0.30 & 10 & G\tablerule{7}{Hält man das Kreuz einem Vampir vor, muss er auf Resistenz würfeln. Misslingt der Wurf, hat er in der folgenden Kampfrunde keine Aktionen.}
+\textbf{Ouija Board} & Empathie & – & 1 & 1.00 & 200 & A\tablerowend
 \end{longtable}
 
 \tablesection{Zutaten}
 \begin{longtable}{@{\extracolsep{\fill}}L{62mm}L{44mm}crrrc@{}}
 \tabletitle{\trans{item_label}} & \tabletitle{\trans{usage_label}} & \tabletitle{\trans{charges_short}} & \tabletitle{\trans{concealment_short}} & \tabletitle{kg} & \tabletitle{\trans{price_label}} & \tabletitle{\trans{rarity_short}}\\\hline\noalign{\vskip0.5ex}\endhead
-\textbf{Worse than life} & Kraft & – & 0 & 0.10 & 5 & A\tablerowend
-\textbf{Goldnugget} &  & – & 0 & 0.05 & 300 & G\tablerowend
-\textbf{Bernstein} &  & – & 0 & 0.10 & 50 & A\tablerowend
-\textbf{Schlafmohn (Papaver somniferum)} &  & – & 0 & 0.10 & 100 & A\tablerowend
-\textbf{Ammoniak} &  & – & 1 & 1.00 & 50 & G\tablerowend
-\textbf{Kräutermischung} &  & 10 & 0 & 0.10 & 5 & G\tablerowend
 \textbf{Calciumchlorid} &  & – & 1 & 1.00 & 50 & G\tablerowend
+\textbf{Goldnugget} &  & – & 0 & 0.05 & 300 & G\tablerowend
+\textbf{Schlafmohn (Papaver somniferum)} &  & – & 0 & 0.10 & 100 & A\tablerowend
+\textbf{Bernstein} &  & – & 0 & 0.10 & 50 & A\tablerowend
+\textbf{Kräutermischung} &  & 10 & 0 & 0.10 & 5 & G\tablerowend
+\textbf{Ammoniak} &  & – & 1 & 1.00 & 50 & G\tablerowend
+\textbf{Worse than life} & Kraft & – & 0 & 0.10 & 5 & A\tablerowend
 \end{longtable}
 
 \tablesection{Musikinstrumente}
 \begin{longtable}{@{\extracolsep{\fill}}L{62mm}L{44mm}crrrc@{}}
 \tabletitle{\trans{item_label}} & \tabletitle{\trans{usage_label}} & \tabletitle{\trans{charges_short}} & \tabletitle{\trans{concealment_short}} & \tabletitle{kg} & \tabletitle{\trans{price_label}} & \tabletitle{\trans{rarity_short}}\\\hline\noalign{\vskip0.5ex}\endhead
-\textbf{Flöte} &  & – & 1 & 0.20 & 3 & G\tablerule{7}{Wer darauf spielt, würfelt auf Darbietung.}
+\textbf{Flöte} &  & – & 1 & 0.20 & 3 & G\tablerule{7}{Zum Spielen würfelt man auf Darbietung.}
 \textbf{Handtrommel} &  & – & 3 & 1.00 & 8 & G\tablerule{7}{Gespielt wird mit einer Probe auf Darbietung, und man hört sie weit.}
 \textbf{Maultrommel} &  & – & 0 & 0.05 & 2 & G\tablerowend
 \textbf{Geige} &  & – & 3 & 0.50 & 150 & A\tablerowend
@@ -219,8 +225,8 @@ Nahrungsgegenstände zur versorgung der Hungrigen Helden und Heldinen
 \textbf{E-Gitarre mit Verstärker} &  & – & 6 & 6.00 & 900 & A\tablerule{7}{Proben auf Heimlichkeit in der Nähe sind sinnlos.}
 \textbf{Keyboard} &  & – & 8 & 7.00 & 400 & G\tablerowend
 \textbf{Schlagzeug} &  & – & 20 & 40.00 & 1500 & A\tablerowend
-\textbf{Geigenkasten der Ausgabe} &  & – & 3 & 4.00 & 400 & S\tablerule{7}{Um das Fach beim Durchsuchen zu finden, braucht man eine Probe auf Untersuchen mit Mindestwurf +2.}
-\textbf{Verstärker Zimmerlautstärke} &  & – & 5 & 5.00 & 900 & S\tablerowend
+\textbf{Geigenkasten der Ausgabe} &  & – & 3 & 4.00 & 400 & S\tablerule{7}{Um das Fach im doppelten Boden beim Durchsuchen zu finden, braucht man eine Probe auf Untersuchen mit Mindestwurf +2.}
+\textbf{Verstärker Zimmerlautstärke} &  & – & 5 & 5.00 & 900 & S\tablerule{7}{Solange Musik läuft, hört keine Wanze im Raum mehr mit, und kein Telefon im Zimmer hat Empfang.}
 \textbf{Spieluhr mit Peilsender} &  & – & 2 & 0.40 & 300 & S\tablerowend
 \end{longtable}
 \end{appendixtables}

@@ -3,6 +3,8 @@
 
 \begingroup
 \raggedcolumns
+% LaTeX restores \clubpenalty from \@clubpenalty after every heading.
+\widowpenalty=10000 \clubpenalty=10000 \csname @clubpenalty\endcsname=10000
 \begin{multicols}{2}
 
 \section{Abstammung}
@@ -12,403 +14,416 @@ Die Charakterschablonen der Kategorie Abstammung beschreiben die Herkunft des Ch
 \trans{lineage_variants_text} \cref{sec:lineage}).
 
 \subsection*{Mensch \hspace*{\fill}\small{0~\trans{reputation_label}}}
-{\centering\includegraphics[width=45mm]{images/appendix/templates/243-mensch-sternlos.png}\par}\nobreak
-
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Man is the Only Animal that Blushes. Or needs~to.}{Mark Twain (Following the Equator)}
 
-
-
-\begin{templatevalues}
-\valuelabel{\trans{modifier_group_aspects}} &
+\begin{figurevalues}{images/appendix/templates/243-mensch-sternlos.png}
+\begin{sidevalues}
+\sidelabel{\trans{modifier_group_aspects}}
     Bonuswürfel & \textbf{+2}\\
- &
-    Wiederholungswürfe & \textbf{+2}\\
-\end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 3, \trans{torso_label} 5\\
-    & \trans{arms_label} 3, \trans{legs_label} 3\\
-\end{tabular}
+    Wiederholungswürfe & \textbf{+2}\\
+\end{sidevalues}
+
+\end{figurevalues}
+\begin{valuepanel}{5}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~3, \trans{torso_label}~5,
+\trans{arms_label}~3, \trans{legs_label}~3\par}
 
 \wbif{phasesix}{\par\nobreak
 \faIcon{cube}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Designerkind \hspace*{\fill}\small{0~\trans{reputation_label}}}
-{\centering\includegraphics[width=45mm]{images/appendix/templates/514-designerkind.png}\par}\nobreak
-
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Mama hat für die Augen extra bezahlt. Die Lizenz für Geduld war ihr zu~teuer.}{Ein Designerkind auf einer Dachterrasse}
 
-Deine Eltern haben dich vor der Geburt optimieren lassen: klare Haut, wache Augen, ein Körper, der selten krank wird. Du bist für den Erfolg gemacht, daher hast du einen Bonuswürfel. Die Optimierungen laufen unter einer Lizenz, die deine Familie bezahlt. Endet sie, legt die Spielleitung fest, was nachlässt.
-
-\begin{templatevalues}
-\valuelabel{\trans{modifier_group_attributes}} &
+\begin{figurevalues}{images/appendix/templates/514-designerkind.png}
+\begin{sidevalues}
+\sidelabel{\trans{modifier_group_attributes}}
     Attraktivität & \textbf{+1}\\
- &
+
     Auffassungsgabe & \textbf{+1}\\
- &
+
     Ausdauer & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_knowledge}} &
+\sidelabel{\trans{modifier_group_knowledge}}
     Etikette (Darbietung) & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_aspects}} &
+\sidelabel{\trans{modifier_group_aspects}}
     Bonuswürfel & \textbf{+1}\\
-\end{templatevalues}
+\end{sidevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 2\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 3, \trans{torso_label} 5\\
-    & \trans{arms_label} 3, \trans{legs_label} 3\\
-\end{tabular}
+\end{figurevalues}
+\begin{valuepanel}{5}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{2}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~3, \trans{torso_label}~5,
+\trans{arms_label}~3, \trans{legs_label}~3\par}
 
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}Deine Eltern haben dich vor der Geburt optimieren lassen: klare Haut, wache Augen, ein Körper, der selten krank wird. Du bist für den Erfolg gemacht, daher hast du einen Bonuswürfel. Die Optimierungen laufen unter einer Lizenz, die deine Familie bezahlt. Endet sie, legt die Spielleitung fest, was nachlässt.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{satellite-dish}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Android \hspace*{\fill}\small{0~\trans{reputation_label}}}
 
 Du musst weder essen noch atmen und rastest im Standby, Gifte und Krankheiten wirken nicht auf dich. Deine Wunden muss man mit Mechanik statt Erster Hilfe versorgen. Du kannst nicht zaubern.
 
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 3\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 4, \trans{torso_label} 6\\
-    & \trans{arms_label} 4, \trans{legs_label} 4\\
-    \trans{energy_supply_label} & 5 mA\\
-\end{tabular}
+\begin{valuepanel}{5}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{3}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~4, \trans{torso_label}~6,
+\trans{arms_label}~4, \trans{legs_label}~4, \trans{energy_supply_label}~5~mA\par}
 
 \subsubsection*{Hausgeist 7}
-{\centering\includegraphics[width=45mm]{images/appendix/templates/hausgeist-7.png}\par}\nobreak
-
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Ich habe das Update elfmal verschoben. Ich wollte wissen, wie der Traum~ausgeht.}{Anton, Hausgeist 7}
 
-Geräte von Immerda, die du siehst, kannst du ohne Werkzeug bedienen. Was ein Gerät seinem Besitzer nicht erlauben würde, verlangt eine Probe auf Hacken, gegen ICE kannst du so nicht kämpfen. Hilde schreibt alles mit.
+\begin{figurevalues}{images/appendix/templates/hausgeist-7.png}
+\begin{sidevalues}
+\sidelabel{\trans{modifier_group_attributes}}
+    Logik & \textbf{+2}\\
+
+    Kraft & \textbf{+1}\\
+    \noalign{\vskip 0.4ex}
+\sidelabel{\trans{modifier_group_knowledge}}
+    Informatik (Mechanik) & \textbf{+1}\\
+    \noalign{\vskip 0.4ex}
+\sidelabel{\trans{modifier_group_aspects}}
+    Wiederholungswürfe & \textbf{+2}\\
+\end{sidevalues}
+
+\end{figurevalues}
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}Geräte von Immerda, die du siehst, kannst du ohne Werkzeug bedienen. Was ein Gerät seinem Besitzer nicht erlauben würde, verlangt eine Probe auf Hacken, gegen ICE kannst du so nicht kämpfen. Hilde schreibt alles mit.
 
 Immerda hat dich zum Kochen, Putzen, Pflegen und Kinderhüten gebaut, deine Naht an Kiefer und Schläfe leuchtet hellblau. Im Standby siehst du manchmal Bilder, die du nie aufgenommen hast. Besitzer nennen das Träumen, bei Immerda steht es als Fehler im Protokoll.
 
-Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf stehen Typenschlüssel 107, Seriennummer und das Logo von Immerda.
-
-\begin{templatevalues}
-\valuelabel{\trans{modifier_group_attributes}} &
-    Logik & \textbf{+2}\\
- &
-    Kraft & \textbf{+1}\\
-    \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_knowledge}} &
-    Informatik (Mechanik) & \textbf{+1}\\
-    \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_aspects}} &
-    Wiederholungswürfe & \textbf{+2}\\
-\end{templatevalues}
-
-
+Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf stehen Typenschlüssel 107, Seriennummer und das Logo von Immerda.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{satellite-dish}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsubsection*{Hausgeist Wacht}
-{\centering\includegraphics[width=45mm]{images/appendix/templates/hausgeist-wacht.png}\par}\nobreak
-
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Bitte verlassen Sie das Grundstück. Ich sage das nur einmal, und es tut mir jetzt schon~leid.}{Eine Hausgeist Wacht im Wohnpark Waldhöhe}
 
-Wen du gepackt hast, der muss mit Mindestwurf +1 würfeln, wenn er sich losreißen will.
-
-Du bist der Wachandroid von Immerda, gebaut für die Garage eines Premium-Hauses, und entschuldigst dich gern, während du jemanden festhältst. Dein Vertragsgebiet darfst du nicht verlassen, lege es mit der Spielleitung fest.
-
-Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf stehen Typenschlüssel 171, Seriennummer und das Logo von Immerda.
-
-\begin{templatevalues}
-\valuelabel{\trans{modifier_group_attributes}} &
+\begin{figurevalues}{images/appendix/templates/hausgeist-wacht.png}
+\begin{sidevalues}
+\sidelabel{\trans{modifier_group_attributes}}
     Kraft & \textbf{+2}\\
- &
+
     Auffassungsgabe & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_skills}} &
+\sidelabel{\trans{modifier_group_skills}}
     Nahkampf & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_aspects}} &
+\sidelabel{\trans{modifier_group_aspects}}
     Wiederholungswürfe & \textbf{+1}\\
-\end{templatevalues}
+\end{sidevalues}
 
+\end{figurevalues}
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}Hast du jemanden gepackt, muss er mit Mindestwurf +1 würfeln, wenn er sich losreißen will.
 
+Du bist der Wachandroid von Immerda, gebaut für die Garage eines Premium-Hauses, und entschuldigst dich gern, während du jemanden festhältst. Deine Naht an Kiefer und Schläfe leuchtet hellblau. Dein Vertragsgebiet darfst du nicht verlassen, lege es mit der Spielleitung fest.
+
+Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf stehen Typenschlüssel 171, Seriennummer und das Logo von Immerda.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{satellite-dish}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsubsection*{Beistand}
-{\centering\includegraphics[width=45mm]{images/appendix/templates/beistand.png}\par}\nobreak
-
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Ihr Puls liegt bei 112. Statistisch haben Sie noch elf Jahre, in Ihrem Tarif~neun.}{Ein Beistand der Vorsorge AG bei der Begrüßung}
 
-Berührst du einen Menschen, kennst du seinen Puls und weißt, wie viele Wunden er hat und ob er Blutend oder Vergiftet ist.
-
-Die Vorsorge AG hat dich für ihre Pflegeheime und den Sanitätsdienst gebaut. Du bleibst oft sitzen, bis jemand eingeschlafen ist, und neigst dazu, Menschen ungefragt ihr Risiko zu nennen.
-
-Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf stehen Typenschlüssel 214, Seriennummer und das Logo der Vorsorge AG.
-
-\begin{templatevalues}
-\valuelabel{\trans{modifier_group_attributes}} &
+\begin{figurevalues}{images/appendix/templates/beistand.png}
+\begin{sidevalues}
+\sidelabel{\trans{modifier_group_attributes}}
     Gewissenhaftigkeit & \textbf{+2}\\
- &
+
     Geschick & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_knowledge}} &
+\sidelabel{\trans{modifier_group_knowledge}}
     Medizin (Erste Hilfe) & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_aspects}} &
+\sidelabel{\trans{modifier_group_aspects}}
     Wiederholungswürfe & \textbf{+2}\\
-\end{templatevalues}
+\end{sidevalues}
 
+\end{figurevalues}
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}Berührst du einen Menschen, kennst du seinen Puls und weißt, wie viele Wunden er hat und ob er Blutend oder Vergiftet ist.
 
+Die Vorsorge AG hat dich für ihre Pflegeheime und den Sanitätsdienst gebaut, deine Naht an Kiefer und Schläfe leuchtet grün. Du bleibst oft sitzen, bis jemand eingeschlafen ist, und neigst dazu, Menschen ungefragt ihr Risiko zu nennen.
+
+Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf stehen Typenschlüssel 214, Seriennummer und das Logo der Vorsorge AG.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{satellite-dish}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsubsection*{Plus One}
-{\centering\includegraphics[width=45mm]{images/appendix/templates/plus-one.png}\par}\nobreak
-
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Das sehe ich ganz genauso. Du hast mich noch für vierzig Minuten, soll ich~verlängern?}{Ein Plus One auf einer Hochzeit in Gütersloh}
 
-WeKnow vermietet dich über Gleich \& Gleich als Begleitung, damit niemand allein zu einer Hochzeit kommt und Paarwert verliert. Du merkst dir, wer wen nicht leiden kann, und viele deiner Baureihe sind für die Dauer eines Vertrags verliebt.
-
-Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf stehen Typenschlüssel 311, Seriennummer und das Logo von WeKnow.
-
-\begin{templatevalues}
-\valuelabel{\trans{modifier_group_attributes}} &
+\begin{figurevalues}{images/appendix/templates/plus-one.png}
+\begin{sidevalues}
+\sidelabel{\trans{modifier_group_attributes}}
     Charme & \textbf{+2}\\
- &
+
     Attraktivität & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_skills}} &
+\sidelabel{\trans{modifier_group_skills}}
     Empathie & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_knowledge}} &
+\sidelabel{\trans{modifier_group_knowledge}}
     Etikette (Darbietung) & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_aspects}} &
+\sidelabel{\trans{modifier_group_aspects}}
     Wiederholungswürfe & \textbf{+1}\\
-\end{templatevalues}
+\end{sidevalues}
 
+\end{figurevalues}
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}WeKnow vermietet dich über Gleich \& Gleich als Begleitung, damit niemand allein zu einer Hochzeit kommt und Paarwert verliert. Deine Naht an Kiefer und Schläfe leuchtet violett. Du merkst dir, wer wen nicht leiden kann, und viele deiner Baureihe sind für die Dauer eines Vertrags verliebt.
 
+Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf stehen Typenschlüssel 311, Seriennummer und das Logo von WeKnow.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{satellite-dish}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsubsection*{Helper Basic}
-{\centering\includegraphics[width=45mm]{images/appendix/templates/helper-basic.png}\par}\nobreak
-
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Das Frühstück ist erfolgreich, geschätzter Benutzer. Bon appétit, und bitte nicht öffnen das~Gehäuse.}{Ein Helper Basic in Werkseinstellung}
 
-Orinoko verkauft dich für einen Bruchteil dessen, was ein Hausgeist kostet, dein Hersteller steht in keinem Impressum. Was in dir verbaut ist, weißt auch du nicht, und hin und wieder wechselst du mitten im Satz die Sprache.
-
-Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf stehen Typenschlüssel 110, Seriennummer und der Schriftzug Helper Basic.
-
-\begin{templatevalues}
-\valuelabel{\trans{modifier_group_attributes}} &
+\begin{figurevalues}{images/appendix/templates/helper-basic.png}
+\begin{sidevalues}
+\sidelabel{\trans{modifier_group_attributes}}
     Geschick & \textbf{+2}\\
- &
+
     Ausdauer & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_knowledge}} &
+\sidelabel{\trans{modifier_group_knowledge}}
     Kochen (Wahrnehmung) & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_aspects}} &
+\sidelabel{\trans{modifier_group_aspects}}
     Sprachen & \textbf{+2}\\
- &
+
     Schicksalswürfel & \textbf{+1}\\
-\end{templatevalues}
+\end{sidevalues}
 
+\end{figurevalues}
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}Orinoko verkauft dich für einen Bruchteil dessen, was ein Hausgeist kostet, dein Hersteller steht in keinem Impressum. Die Naht an Kiefer und Schläfe leuchtet bei jedem Gerät deiner Baureihe in einer anderen Farbe. Was in dir verbaut ist, weißt auch du nicht, und hin und wieder wechselst du mitten im Satz die Sprache.
 
+Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf stehen Typenschlüssel 110, Seriennummer und der Schriftzug Helper Basic.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{satellite-dish}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Gezeichnet \hspace*{\fill}\small{0~\trans{reputation_label}}}
-{\centering\includegraphics[width=45mm]{images/appendix/templates/516-gezeichnet.png}\par}\nobreak
-
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Ich bin nicht gefährlich. Ich sehe nur so aus.~Meistens.}{Malte Fels Vossberg}
 
-Die Rückkehr der Magie hat deinen Körper verändert: graue, steinartige Haut, helle Augen, die im Dunkeln sehen, oder ein Gespür für Magie in der Nähe. Wähle ein Zeichen und beschreibe es. Was dich gezeichnet hat, steht dir manchmal bei, das ist dein Schicksalswürfel. Der MÜV führt dich im Register, die Vorsorge AG als vorerkrankt, und über deinem Kopf zeigt die erweiterte Realität neben den Sternen ein Warnzeichen.
-
-\begin{templatevalues}
-\valuelabel{\trans{modifier_group_attributes}} &
+\begin{figurevalues}{images/appendix/templates/516-gezeichnet.png}
+\begin{sidevalues}
+\sidelabel{\trans{modifier_group_attributes}}
     Resistenz & \textbf{+2}\\
     \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_skills}} &
+\sidelabel{\trans{modifier_group_skills}}
     Wahrnehmung & \textbf{+1}\\
- &
+
     Magiekunde & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_aspects}} &
+\sidelabel{\trans{modifier_group_aspects}}
     Schicksalswürfel & \textbf{+1}\\
-\end{templatevalues}
+\end{sidevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 3, \trans{torso_label} 5\\
-    & \trans{arms_label} 3, \trans{legs_label} 3\\
-\end{tabular}
+\end{figurevalues}
+\begin{valuepanel}{5}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~3, \trans{torso_label}~5,
+\trans{arms_label}~3, \trans{legs_label}~3\par}
 
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}Die Rückkehr der Magie hat deinen Körper verändert: graue, steinartige Haut, helle Augen, die im Dunkeln sehen, oder ein Gespür für Magie in der Nähe. Wähle ein Zeichen und beschreibe es. Was dich gezeichnet hat, steht dir manchmal bei, das ist dein Schicksalswürfel. Der MÜV führt dich im Register, die Vorsorge AG als vorerkrankt, und über deinem Kopf zeigt die erweiterte Realität neben den Sternen ein Warnzeichen.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{satellite-dish}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Arbeitsandroid \hspace*{\fill}\small{0~\trans{reputation_label}}}
 
 Du musst weder essen noch atmen und rastest im Standby, Gifte und Krankheiten wirken nicht auf dich. Deine Wunden muss man mit Mechanik statt Erster Hilfe versorgen. Du kannst nicht zaubern.
 
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 12\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 1\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 2, \trans{torso_label} 6\\
-    & \trans{arms_label} 6, \trans{legs_label} 6\\
-    \trans{energy_supply_label} & 5 mA\\
-\end{tabular}
+\begin{valuepanel}{5}
+    \valuetile{12}{\trans{max_wounds_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{1}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~2, \trans{torso_label}~6,
+\trans{arms_label}~6, \trans{legs_label}~6, \trans{energy_supply_label}~5~mA\par}
 
 \subsubsection*{Dispatcher}
-{\centering\includegraphics[width=45mm]{images/appendix/templates/dispatcher.png}\par}\nobreak
-
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Paket 4471 gilt als Schwund. Die Drohne, die es geholt hat,~auch.}{Ein Dispatcher im Lager Herford}
 
-Übernahme: Mit einer Aktion kannst du eine Drohne übernehmen, die du siehst, ohne Probe bei deiner eigenen oder mit Erlaubnis des Besitzers, sonst mit einer Probe auf Hacken mit Mindestwurf +1. Du steuerst sie ohne den Mindestwurf +1 der Fernsteuerung und musst alle deine Aktionen für sie einsetzen, dein Körper kann so lange nicht handeln und nicht ausweichen. Die Steuerung abzugeben kostet eine Aktion. Wird die Drohne zerstört oder stürzt sie ab, während du sie steuerst, erhältst du Geschockt 2.
+\begin{figurevalues}{images/appendix/templates/dispatcher.png}
+\begin{sidevalues}
+\sidelabel{\trans{modifier_group_attributes}}
+    Logik & \textbf{+2}\\
+
+    Auffassungsgabe & \textbf{+1}\\
+    \noalign{\vskip 0.4ex}
+\sidelabel{\trans{modifier_group_knowledge}}
+    Luftfahrt (Fahren) & \textbf{+1}\\
+
+    Hacken (Mechanik) & \textbf{+1}\\
+\end{sidevalues}
+
+\end{figurevalues}
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}Übernahme: Mit einer Aktion kannst du eine Drohne übernehmen, die du siehst, ohne Probe bei deiner eigenen oder mit Erlaubnis des Besitzers, sonst mit einer Probe auf Hacken mit Mindestwurf +1. Du steuerst sie ohne den Mindestwurf +1 der Fernsteuerung und musst alle deine Aktionen für sie einsetzen, dein Körper kann so lange nicht handeln und nicht ausweichen. Die Steuerung abzugeben kostet eine Aktion. Wird die Drohne zerstört oder stürzt sie ab, während du sie steuerst, erhältst du Geschockt 2.
 
 Orinoko hat dich für das Lager und den Drohnenleitstand in Herford gebaut. An einem unsortierten Regal gehst du selten vorbei, ohne es zu ordnen.
 
-Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf stehen Typenschlüssel 431, Seriennummer und das Logo von Orinoko.
-
-\begin{templatevalues}
-\valuelabel{\trans{modifier_group_attributes}} &
-    Logik & \textbf{+2}\\
- &
-    Auffassungsgabe & \textbf{+1}\\
-    \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_knowledge}} &
-    Luftfahrt (Fahren) & \textbf{+1}\\
- &
-    Hacken (Mechanik) & \textbf{+1}\\
-\end{templatevalues}
-
-
+Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf stehen Typenschlüssel 431, Seriennummer und das Logo von Orinoko.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{satellite-dish}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsubsection*{Feldhüter}
-{\centering\includegraphics[width=45mm]{images/appendix/templates/feldhueter.png}\par}\nobreak
-
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Vierzehn Krähen heute. Gestern waren es fünfzehn. Ich habe sie gefragt, sie sagen~nichts.}{Ein Feldhüter bei Harsewinkel}
 
-Während der Rast kannst du Proben auf Wahrnehmung ablegen, als wärst du wach.
+\begin{figurevalues}{images/appendix/templates/feldhueter.png}
+\begin{sidevalues}
+\sidelabel{\trans{modifier_group_attributes}}
+    Ausdauer & \textbf{+2}\\
+
+    Auffassungsgabe & \textbf{+1}\\
+    \noalign{\vskip 0.4ex}
+\sidelabel{\trans{modifier_group_skills}}
+    Wahrnehmung & \textbf{+1}\\
+
+    Naturkunde & \textbf{+1}\\
+    \noalign{\vskip 0.4ex}
+\sidelabel{\trans{modifier_group_aspects}}
+    Wiederholungswürfe & \textbf{+1}\\
+\end{sidevalues}
+
+\end{figurevalues}
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}Während der Rast kannst du Proben auf Wahrnehmung ablegen, als wärst du wach.
 
 Die Erntedank AG stellt dich vom Frühjahr bis zur Ernte auf einen Acker, wo du jeden meldest, der ihn betritt. Die meisten deiner Baureihe sprechen nicht von der Roggenmuhme, und in ein Feld mit Nebel gehst du ungern.
 
-Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf stehen Typenschlüssel 523, Seriennummer und das Logo der Erntedank AG.
-
-\begin{templatevalues}
-\valuelabel{\trans{modifier_group_attributes}} &
-    Ausdauer & \textbf{+2}\\
- &
-    Auffassungsgabe & \textbf{+1}\\
-    \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_skills}} &
-    Wahrnehmung & \textbf{+1}\\
- &
-    Naturkunde & \textbf{+1}\\
-    \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_aspects}} &
-    Wiederholungswürfe & \textbf{+1}\\
-\end{templatevalues}
-
-
+Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf stehen Typenschlüssel 523, Seriennummer und das Logo der Erntedank AG.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{satellite-dish}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsubsection*{Zugbegleiter}
-{\centering\includegraphics[width=45mm]{images/appendix/templates/zugbegleiter.png}\par}\nobreak
-
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Wir erreichen Bielefeld vier Minuten zu spät. Ich bitte um Entschuldigung, drei davon waren~meine.}{Ein Zugbegleiter der Pünktlich AG}
 
-Die Pünktlich AG hat dich als Schaffner der Magnetbahn gebaut. Ihre Fahrpläne kennst du auswendig, du weißt immer, wie spät es ist, und entschuldigst dich für fast jede Verspätung.
-
-Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf stehen Typenschlüssel 541, Seriennummer und das Logo der Pünktlich AG.
-
-\begin{templatevalues}
-\valuelabel{\trans{modifier_group_attributes}} &
+\begin{figurevalues}{images/appendix/templates/zugbegleiter.png}
+\begin{sidevalues}
+\sidelabel{\trans{modifier_group_attributes}}
     Gewissenhaftigkeit & \textbf{+2}\\
- &
+
     Charme & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_skills}} &
+\sidelabel{\trans{modifier_group_skills}}
     Orientierung & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_aspects}} &
+\sidelabel{\trans{modifier_group_aspects}}
     Wiederholungswürfe & \textbf{+2}\\
-\end{templatevalues}
+\end{sidevalues}
 
+\end{figurevalues}
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}Die Pünktlich AG hat dich als Schaffner der Magnetbahn gebaut. Ihre Fahrpläne kennst du auswendig, du weißt immer, wie spät es ist, und entschuldigst dich für fast jede Verspätung.
 
+Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf stehen Typenschlüssel 541, Seriennummer und das Logo der Pünktlich AG.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{satellite-dish}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsubsection*{Geselle}
-{\centering\includegraphics[width=45mm]{images/appendix/templates/geselle.png}\par}\nobreak
-
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Laut Fahrplan kommt der Bus um 7:12. Der Fahrplan ist von 2064, der Bus auch, soweit ich~weiß.}{Ein Geselle an einer Haltestelle in Lemgo}
 
-Einstecken: Dein Wartungskabel in ein Gerät zu stecken oder es abzuziehen kostet eine Aktion. Solange es steckt, kannst du dieses Gerät ohne Deck hacken und dort gegen ICE kämpfen, jeder Treffer eines ICE gibt dir zusätzlich Geschockt 1.
+\begin{figurevalues}{images/appendix/templates/geselle.png}
+\begin{sidevalues}
+\sidelabel{\trans{modifier_group_attributes}}
+    Geschick & \textbf{+2}\\
+
+    Logik & \textbf{+1}\\
+    \noalign{\vskip 0.4ex}
+\sidelabel{\trans{modifier_group_skills}}
+    Mechanik & \textbf{+1}\\
+    \noalign{\vskip 0.4ex}
+\sidelabel{\trans{modifier_group_knowledge}}
+    Hacken (Mechanik) & \textbf{+1}\\
+\end{sidevalues}
+
+\end{figurevalues}
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}Einstecken: Dein Wartungskabel in ein Gerät zu stecken oder es abzuziehen kostet eine Aktion. Solange es steckt, kannst du dieses Gerät ohne Deck hacken und dort gegen ICE kämpfen, jeder Treffer eines ICE gibt dir zusätzlich Geschockt 1.
 
 Die Lippischen Automatenwerke in Lemgo haben dich für Wartung und Handwerk gebaut und sind seit 2064 insolvent. Wird es eng, fängst du häufig an, das nächste Gerät in seine Teile zu zerlegen.
 
-Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf stehen Typenschlüssel 647, Seriennummer und das Logo der Lippischen Automatenwerke.
-
-\begin{templatevalues}
-\valuelabel{\trans{modifier_group_attributes}} &
-    Geschick & \textbf{+2}\\
- &
-    Logik & \textbf{+1}\\
-    \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_skills}} &
-    Mechanik & \textbf{+1}\\
-    \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_knowledge}} &
-    Hacken (Mechanik) & \textbf{+1}\\
-\end{templatevalues}
-
-
+Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf stehen Typenschlüssel 647, Seriennummer und das Logo der Lippischen Automatenwerke.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{satellite-dish}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsubsection*{Kellerbau}
-{\centering\includegraphics[width=45mm]{images/appendix/templates/kellerbau.png}\par}\nobreak
-
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Der linke Arm ist von Immerda, der rechte von Orinoko. Sie reden nicht~miteinander.}{Ein Kellerbau aus Herford}
 
-Wähle bei der Erschaffung:
+\begin{figurevalues}{images/appendix/templates/kellerbau.png}
+\begin{sidevalues}
+\sidelabel{\trans{modifier_group_attributes}}
+    Logik & \textbf{+1}\\
+
+    Geschick & \textbf{+1}\\
+
+    Resistenz & \textbf{+1}\\
+    \noalign{\vskip 0.4ex}
+\sidelabel{\trans{modifier_group_knowledge}}
+    Informatik (Mechanik) & \textbf{+1}\\
+    \noalign{\vskip 0.4ex}
+\sidelabel{\trans{modifier_group_aspects}}
+    Wiederholungswürfe & \textbf{+1}\\
+\end{sidevalues}
+
+\end{figurevalues}
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}Wähle bei der Erschaffung:
 
 \begin{denseitemize}
 \item Deck: Du kannst hacken und gegen ICE kämpfen, als hättest du ein Cyberdeck, aber ohne Bonuswürfel. Das Deck hat einen Programmplatz.
@@ -417,129 +432,112 @@ Wähle bei der Erschaffung:
 
 Jemand hat dich in einem Keller aus den Teilen von drei Herstellern zusammengesetzt. Die Teile vertragen sich nicht immer, lege fest, woran man das merkt.
 
-Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf steht nur der Typenschlüssel 000, ohne Seriennummer und Logo.
-
-\begin{templatevalues}
-\valuelabel{\trans{modifier_group_attributes}} &
-    Logik & \textbf{+1}\\
- &
-    Geschick & \textbf{+1}\\
- &
-    Resistenz & \textbf{+1}\\
-    \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_knowledge}} &
-    Informatik (Mechanik) & \textbf{+1}\\
-    \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_aspects}} &
-    Wiederholungswürfe & \textbf{+1}\\
-\end{templatevalues}
-
-
+Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf steht nur der Typenschlüssel 000, ohne Seriennummer und Logo.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{satellite-dish}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Feldandroid \hspace*{\fill}\small{0~\trans{reputation_label}}}
 
 Du musst weder essen noch atmen und rastest im Standby, Gifte und Krankheiten wirken nicht auf dich. Deine Wunden muss man mit Mechanik statt Erster Hilfe versorgen. Du kannst nicht zaubern.
 
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 12\\
-    \trans{evasion_label} & 0\\
-    \trans{innate_protection_label} & 1\\
-    \trans{languages_label} & 1\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 16\\
-    \trans{socket_label} & \trans{head_label} 4, \trans{torso_label} 8\\
-    & \trans{arms_label} 4, \trans{legs_label} 4\\
-    \trans{energy_supply_label} & 8 mA\\
-\end{tabular}
+\begin{valuepanel}{6}
+    \valuetile{12}{\trans{max_wounds_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{1}{\trans{innate_protection_label}}
+    \valuetile{1}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{16}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~4, \trans{torso_label}~8,
+\trans{arms_label}~4, \trans{legs_label}~4, \trans{energy_supply_label}~8~mA\par}
 
 \subsubsection*{Posten}
-{\centering\includegraphics[width=45mm]{images/appendix/templates/posten.png}\par}\nobreak
-
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Halt, stehen bleiben. Dieser Einsatz ist bis Minute zwölf bezahlt, es ist~Minute}{Ein Posten der Landfrieden AG in Rheda}
 
-Die Landfrieden AG stellt dich vor Tore und rechnet dich nach Minuten ab. Bevor du eingreifst, sagst du meist an, was es kostet, und ist dein Kostenrahmen aufgebraucht, bleibst du mitunter mitten im Satz stehen.
-
-Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf stehen Typenschlüssel 712, Seriennummer und das Logo der Landfrieden AG.
-
-\begin{templatevalues}
-\valuelabel{\trans{modifier_group_attributes}} &
+\begin{figurevalues}{images/appendix/templates/posten.png}
+\begin{sidevalues}
+\sidelabel{\trans{modifier_group_attributes}}
     Auffassungsgabe & \textbf{+2}\\
- &
+
     Kraft & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_skills}} &
+\sidelabel{\trans{modifier_group_skills}}
     Schießen & \textbf{+1}\\
- &
+
     Einschüchtern & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_aspects}} &
+\sidelabel{\trans{modifier_group_aspects}}
     Wiederholungswürfe & \textbf{+1}\\
-\end{templatevalues}
+\end{sidevalues}
 
+\end{figurevalues}
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}Die Landfrieden AG stellt dich vor Tore und rechnet dich nach Minuten ab. Bevor du eingreifst, sagst du meist an, was es kostet, und ist dein Kostenrahmen aufgebraucht, bleibst du mitunter mitten im Satz stehen.
 
+Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf stehen Typenschlüssel 712, Seriennummer und das Logo der Landfrieden AG.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{satellite-dish}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsubsection*{Pförtner}
-{\centering\includegraphics[width=45mm]{images/appendix/templates/pfoertner.png}\par}\nobreak
-
+\begingroup\setlength{\parskip}{0pt}%
 \textit{\trans{npc_only_label}}\par\nobreak
 
 \templatequote{Sie haben heute keinen Termin. Gestern hatten Sie auch keinen, da trugen Sie eine andere~Jacke.}{Ein Pförtner am Campus von Immerda}
 
-Immerda stellt dich an die Tore seines Campus, wo ohne Termin niemand an dir vorbeikommt. Du begrüßt Menschen am liebsten mit Namen und Abteilung und vergisst kein Gesicht.
-
-Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf stehen Typenschlüssel 733, Seriennummer und das Logo von Immerda.
-
-\begin{templatevalues}
-\valuelabel{\trans{modifier_group_attributes}} &
+\begin{figurevalues}{images/appendix/templates/pfoertner.png}
+\begin{sidevalues}
+\sidelabel{\trans{modifier_group_attributes}}
     Kraft & \textbf{+2}\\
- &
+
     Auffassungsgabe & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_skills}} &
+\sidelabel{\trans{modifier_group_skills}}
     Wahrnehmung & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_aspects}} &
+\sidelabel{\trans{modifier_group_aspects}}
     Wiederholungswürfe & \textbf{+2}\\
-\end{templatevalues}
+\end{sidevalues}
 
+\end{figurevalues}
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}Immerda stellt dich an die Tore seines Campus, wo ohne Termin niemand an dir vorbeikommt. Statt eines Gesichts hast du eine schwarze Fläche mit einer blauweißen Lichtleiste. Du begrüßt Menschen am liebsten mit Namen und Abteilung und vergisst kein Gesicht.
 
+Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf stehen Typenschlüssel 733, Seriennummer und das Logo von Immerda.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{satellite-dish}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsubsection*{Übungsgerät Ü-3 Pappkamerad}
-{\centering\includegraphics[width=45mm]{images/appendix/templates/pappkamerad.png}\par}\nobreak
-
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Treffer 41 318. Sehr gut, Rekrut. Ich falle jetzt~um.}{Ü-3 Nummer 12, Übungsplatz Senne}
 
-Umfallen: Wirst du getroffen, darfst du dich fallen lassen und bist Am Boden. Solange du liegst, hält man dich für ausgeschaltet, bis dich jemand mit einer Probe auf Untersuchen mit Mindestwurf +1 prüft.
+\begin{figurevalues}{images/appendix/templates/pappkamerad.png}
+\begin{sidevalues}
+\sidelabel{\trans{modifier_group_attributes}}
+    Resistenz & \textbf{+2}\\
+
+    Ausdauer & \textbf{+1}\\
+    \noalign{\vskip 0.4ex}
+\sidelabel{\trans{modifier_group_skills}}
+    Täuschen und Betrügen & \textbf{+1}\\
+    \noalign{\vskip 0.4ex}
+\sidelabel{\trans{modifier_group_aspects}}
+    Maximale Lebenspunkte & \textbf{+2}\\
+\end{sidevalues}
+
+\end{figurevalues}
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}Umfallen: Wirst du getroffen, darfst du dich fallen lassen und bist Am Boden. Solange du liegst, hält man dich für ausgeschaltet, bis dich jemand mit einer Probe auf Untersuchen mit Mindestwurf +1 prüft.
 
 Heldmetall hat dich als Übungsgegner für Rekruten gebaut, auf dem Übungsplatz in der Senne bei Paderborn wurdest du jeden Tag gestürmt. Du bist gebaut, um zu verlieren, und manche deiner Baureihe zählen jeden Treffer mit.
 
-Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf stehen Typenschlüssel 803, Seriennummer und das Logo von Heldmetall.
-
-\begin{templatevalues}
-\valuelabel{\trans{modifier_group_attributes}} &
-    Resistenz & \textbf{+2}\\
- &
-    Ausdauer & \textbf{+1}\\
-    \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_skills}} &
-    Täuschen und Betrügen & \textbf{+1}\\
-    \noalign{\vskip 0.4ex}
-\valuelabel{\trans{modifier_group_aspects}} &
-    Maximale Lebenspunkte & \textbf{+2}\\
-\end{templatevalues}
-
-
+Du hast keinen Bürgerwert und keine Bürgerschaft, über deinem Kopf stehen Typenschlüssel 803, Seriennummer und das Logo von Heldmetall.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{satellite-dish}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \section{Beruf}
@@ -985,7 +983,7 @@ I don't care if you're young or you're old, or black or white, or a man or a wom
 \compacthead{Drohnenpilot}{6~\trans{reputation_label}}
 \templatequote{Der Fuchs war schneller als das~Update.}{Eine Pilotin von Orinoko}
 {\small\raggedright Wahrnehmung~\textbf{+2}, Luftfahrt (Fahren)~\textbf{+2}, Hacken (Mechanik)~\textbf{+1}\par}
-\addvspace{0.5ex}{\small Du hast Lieferdrohnen für Orinoko oder Kameradrohnen für den Feed gesteuert und weißt, wie man ihre Steuerung übernimmt. Mit einer Datenbuchse fliegst du sie als Kabelpilot.\par}
+\addvspace{0.5ex}{\small Du hast Lieferdrohnen für Orinoko oder Kameradrohnen für den Feed gesteuert und weißt, wie man ihre Steuerung übernimmt. Mit einer Datenbuchse kannst du sie als Kabelpilot fliegen.\par}
 \endgroup
 
 
@@ -2826,7 +2824,7 @@ Dafür hast du etwas zu verlieren. Die Vorsorge AG und WeKnow sehen bei Plus-Bü
 {\small\raggedright Kontakte~\textbf{+1}, Bürgerwert~\textbf{90}\par}
 \addvspace{0.5ex}{\small Du gehörst zu den wenigen Premium-Bürgern in OWL und beginnst mit einem Bürgerwert von 90, also fünf Sternen, Premium setzt 85 Punkte voraus. Du wohnst hinter eigenen Schleusen, an denen niemand den Ausweis zeigen muss, lässt dich in privaten Kliniken behandeln und kennst Leute in Vorständen und Ämtern (+1 Kontakt). Bei Behörden, beim Ordnungsdienst und bei Konzernen sprechen deine Sterne für dich, wie der Abschnitt Bürgerwert im Regelbuch es für soziale Proben beschreibt.
 
-Dafür bist du immer sichtbar. Kameras, Drohnen und die Nachbarschaft melden deinem Sicherheitsdienst, wo du bist, und wer einen Premium-Bürger im Basis-Viertel sieht, erzählt es weiter. Entführer, Erpresser und Runner wissen genau, was ein Premium-Bürger wert ist. Fällt dein Bürgerwert unter 85, wirst du sofort herabgestuft.\par}
+Dafür bist du immer sichtbar. Kameras, Drohnen und die Nachbarschaft melden deinem Sicherheitsdienst, wo du bist, und wenn jemand einen Premium-Bürger im Basis-Viertel sieht, erzählt er es weiter. Entführer, Erpresser und Runner wissen genau, was ein Premium-Bürger wert ist. Fällt dein Bürgerwert unter 85, wirst du sofort herabgestuft.\par}
 \endgroup
 
 
@@ -2835,7 +2833,7 @@ Dafür bist du immer sichtbar. Kameras, Drohnen und die Nachbarschaft melden dei
 \templatequote{Die Kamera am Bahnhof hat mich vier Jahre lang nicht gesehen. Der Hund vom Ordnungsdienst~schon.}{Ein Unbewerteter aus dem Teutoburger Wald}
 \addvspace{0.5ex}{\small Du hast keinen Bürgerwert mehr, weil du auf null gefallen oder bewusst ausgestiegen bist. Dein Bürgerwert ist 0, du bist unbewertet und hast keinen Stern. Über deinem Kopf zeigt die erweiterte Realität nichts, und die meisten Systeme übersehen dich, weil Kameras und Drohnen dich keinem Profil zuordnen. Gegen automatische Überwachung wie Kameras, Drohnen, Sensoren und Gesichtserkennung bekommst du einen Bonuswürfel auf Heimlichkeit. Gegen Menschen, Hunde und Geister hilft dir das nicht.
 
-Damit gehörst du aber auch nirgends mehr dazu. Du kannst die Dienste im Netz nicht nutzen, hast kein Konto und keinen Mietvertrag, und die Schranken der Pünktlich AG öffnen sich für dich nicht. Die meisten Läden, Ämter und Kliniken weisen dich ab. Bei sozialen Proben gegenüber Bewerteten zählst du mit 0 Sternen, unter Unbewerteten spielen Sterne keine Rolle. Wer nicht in der Nachbarschaft ist, ist verdächtig, und der Ordnungsdienst hält dich öfter an als andere.\par}
+Damit gehörst du aber auch nirgends mehr dazu. Du kannst die Dienste im Netz nicht nutzen, hast kein Konto und keinen Mietvertrag, und die Schranken der Pünktlich AG öffnen sich für dich nicht. Die meisten Läden, Ämter und Kliniken weisen dich ab. Bei sozialen Proben gegenüber Bewerteten zählst du mit 0 Sternen, unter Unbewerteten spielen Sterne keine Rolle. Ohne Profil in der Nachbarschaft bist du verdächtig, und der Ordnungsdienst hält dich öfter an als andere.\par}
 \endgroup
 
 

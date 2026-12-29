@@ -3,6 +3,8 @@
 
 \begingroup
 \raggedcolumns
+% LaTeX restores \clubpenalty from \@clubpenalty after every heading.
+\widowpenalty=10000 \clubpenalty=10000 \csname @clubpenalty\endcsname=10000
 \begin{multicols}{2}
 
 \section{Lineage}
@@ -12,37 +14,35 @@ The character templates in the Lineage category describe the character's origins
 \trans{lineage_variants_text} \cref{sec:lineage}).
 
 \subsection*{Human \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Man is the Only Animal that Blushes. Or needs~to.}{Mark Twain (Following the Equator)}
-
-
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_aspects}} &
-    bonus dice & \textbf{+2}\\
+    Bonus dice & \textbf{+2}\\
  &
-    rerolls & \textbf{+2}\\
+    Rerolls & \textbf{+2}\\
 \end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{max_stress_label} & 6\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 3, \trans{torso_label} 5\\
-    & \trans{arms_label} 3, \trans{legs_label} 3\\
-\end{tabular}
+\begin{valuepanel}{6}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{6}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~3, \trans{torso_label}~5,
+\trans{arms_label}~3, \trans{legs_label}~3\par}
 
 \wbif{phasesix}{\par\nobreak
 \faIcon{cube}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Asgoran \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Ich bin zwölfmal gestorben, und jedes Mal hatte ich den richtigen Hut~auf.}{Geoffrey Kingsley, AIS}
-
-
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -56,26 +56,25 @@ The character templates in the Lineage category describe the character's origins
     Swimming (Acrobatics) & \textbf{+2}\\
 \end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{max_stress_label} & 6\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 2, \trans{torso_label} 4\\
-    & \trans{arms_label} 2, \trans{legs_label} 2\\
-\end{tabular}
+\begin{valuepanel}{6}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{6}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~2, \trans{torso_label}~4,
+\trans{arms_label}~2, \trans{legs_label}~2\par}
 
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Flit \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Flügler? Ach, die! Tut mir leid, die sind mir zu~hektisch!}{Zwiuretz Blakdarn, Gargoyle}
-
-\textit{Flying}: Flits learn to fly in childhood, just as humans learn to walk. They can move freely in the air.
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -89,35 +88,33 @@ The character templates in the Lineage category describe the character's origins
     Acrobatics & \textbf{+2}\\
     \noalign{\vskip 0.4ex}
 \valuelabel{\trans{modifier_group_aspects}} &
-    actions & \textbf{+1}\\
+    Actions & \textbf{+1}\\
  &
-    evasion & \textbf{+1}\\
+    Evasion & \textbf{+1}\\
  &
-    max health & \textbf{-3}\\
+    Max health & \textbf{-3}\\
 \end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{max_stress_label} & 6\\
-    \trans{evasion_label} & 1\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 2, \trans{torso_label} 4\\
-    & \trans{arms_label} 2, \trans{legs_label} 2\\
-\end{tabular}
+\begin{valuepanel}{6}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{6}{\trans{max_stress_label}}
+    \valuetile{1}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~2, \trans{torso_label}~4,
+\trans{arms_label}~2, \trans{legs_label}~2\par}
 
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}\textit{Flying}: Flits learn to fly in childhood, just as humans learn to walk. They can move freely in the air.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Doldagor \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Tausend Jahre geschlafen, und die Menschen streiten noch immer um dieselbe~Mauer.}{Aevon Rupes, der Ewige Fels}
-
-\textit{Flying}: Doldagor fly from birth and move freely through the air. To take off, they need a high launch point or a run-up and a successful Quickness roll. In flight their movement range is doubled. Flying allows a parallel action, as with walking.
-
-\textit{Dive}: A Doldagor can strike unarmed out of a dive. For every 5 metres of flight distance in the same combat round, the attack gets +1 die. For every 10 metres of flight distance in the same combat round, the Doldagor itself takes a normal hit on impact.
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -130,33 +127,35 @@ The character templates in the Lineage category describe the character's origins
     Ancient Relics (Perception) & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
 \valuelabel{\trans{modifier_group_aspects}} &
-    protection & \textbf{+1}\\
+    Protection & \textbf{+1}\\
  &
-    max health & \textbf{+3}\\
+    Max health & \textbf{+3}\\
  &
-    actions & \textbf{-1}\\
+    Actions & \textbf{-1}\\
 \end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{max_stress_label} & 6\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 2, \trans{torso_label} 4\\
-    & \trans{arms_label} 2, \trans{legs_label} 2\\
-\end{tabular}
+\begin{valuepanel}{6}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{6}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~2, \trans{torso_label}~4,
+\trans{arms_label}~2, \trans{legs_label}~2\par}
 
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}\textit{Flying}: Doldagor fly from birth and move freely through the air. To take off, they need a high launch point or a run-up and a successful Quickness roll. In flight their movement range is doubled. Flying allows a parallel action, as with walking.
+
+\textit{Dive}: A Doldagor can strike unarmed out of a dive. For every 5 metres of flight distance in the same combat round, the attack gets +1 die. For every 10 metres of flight distance in the same combat round, the Doldagor itself takes a normal hit on impact.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{O'Grut \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Schnaps in die Suppe, Suppe in den Bauch, und danach streiten wir, wessen Gott der größere~ist.}{Trogwin (Trogwins Geschichte)}
-
-
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -170,26 +169,25 @@ The character templates in the Lineage category describe the character's origins
     Deception & \textbf{+2}\\
 \end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{max_stress_label} & 6\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 2, \trans{torso_label} 4\\
-    & \trans{arms_label} 2, \trans{legs_label} 2\\
-\end{tabular}
+\begin{valuepanel}{6}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{6}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~2, \trans{torso_label}~4,
+\trans{arms_label}~2, \trans{legs_label}~2\par}
 
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Duigosz \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Wir sind ehrlich, unter uns. Wer klüger sein will als ein Duigosz, zahlt eben~Lehrgeld.}{Ein Duigosz-Händler an der Flussbrücke}
-
-
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -203,26 +201,25 @@ The character templates in the Lineage category describe the character's origins
     Driving & \textbf{+1}\\
 \end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{max_stress_label} & 6\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 2, \trans{torso_label} 4\\
-    & \trans{arms_label} 2, \trans{legs_label} 2\\
-\end{tabular}
+\begin{valuepanel}{6}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{6}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~2, \trans{torso_label}~4,
+\trans{arms_label}~2, \trans{legs_label}~2\par}
 
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Katora \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Die Titanen haben uns die Missionare der Menschen angedichtet. Akhrosch braucht keine~Verwandtschaft.}{Ein Schamane der Dsch'hranar}
-
-\textit{Night vision}: Katora have innate night vision. At night they see a little worse than elves but still find their way well. On all \textit{difficult Perception} rolls in darkness, Katora get 2 additional dice.
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -236,26 +233,26 @@ The character templates in the Lineage category describe the character's origins
     Religion & \textbf{+1}\\
 \end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{max_stress_label} & 6\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 2, \trans{torso_label} 4\\
-    & \trans{arms_label} 2, \trans{legs_label} 2\\
-\end{tabular}
+\begin{valuepanel}{6}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{6}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~2, \trans{torso_label}~4,
+\trans{arms_label}~2, \trans{legs_label}~2\par}
 
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}\textit{Night vision}: Katora have innate night vision. At night they see a little worse than elves but still find their way well. On all \textit{difficult Perception} rolls in darkness, Katora get 2 additional dice.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Kroto'Chim \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Unser Schnaps ist nicht zu scharf. Die Menschen haben nur zu weiche~Kehlen.}{Ashnuuk, König aller Orks}
-
-
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -271,26 +268,25 @@ The character templates in the Lineage category describe the character's origins
     Hand to Hand Combat & \textbf{+1}\\
 \end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{max_stress_label} & 6\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 2, \trans{torso_label} 4\\
-    & \trans{arms_label} 2, \trans{legs_label} 2\\
-\end{tabular}
+\begin{valuepanel}{6}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{6}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~2, \trans{torso_label}~4,
+\trans{arms_label}~2, \trans{legs_label}~2\par}
 
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Fraxut \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Der Krieg gegen die Gnome endete unentschieden. Das sagen wir, und wir halten unser~Wort.}{Ein Torwächter von Grimmfurth}
-
-\textit{Night vision}: Fraxut have innate night vision. On all \textit{Perception} rolls in darkness, Fraxut get 2 additional dice.
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -305,26 +301,26 @@ The character templates in the Lineage category describe the character's origins
     Petrography (Mechanics) & \textbf{+2}\\
 \end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{max_stress_label} & 6\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 2, \trans{torso_label} 4\\
-    & \trans{arms_label} 2, \trans{legs_label} 2\\
-\end{tabular}
+\begin{valuepanel}{6}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{6}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~2, \trans{torso_label}~4,
+\trans{arms_label}~2, \trans{legs_label}~2\par}
 
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}\textit{Night vision}: Fraxut have innate night vision. On all \textit{Perception} rolls in darkness, Fraxut get 2 additional dice.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Xordai \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Neununddreißig Jahre unter Waffen. Das letzte wird bestimmt~ruhig.}{Ein Xordai im 39. Dienstjahr}
-
-\textit{Night vision}: Xordai have innate night vision. On all \textit{Perception} rolls in darkness, Xordai get 2 additional dice.
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -341,26 +337,26 @@ The character templates in the Lineage category describe the character's origins
     Mining (Mechanics) & \textbf{+1}\\
 \end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{max_stress_label} & 6\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 2, \trans{torso_label} 4\\
-    & \trans{arms_label} 2, \trans{legs_label} 2\\
-\end{tabular}
+\begin{valuepanel}{6}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{6}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~2, \trans{torso_label}~4,
+\trans{arms_label}~2, \trans{legs_label}~2\par}
 
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}\textit{Night vision}: Xordai have innate night vision. On all \textit{Perception} rolls in darkness, Xordai get 2 additional dice.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Silkanda \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Wer ohne Erlaubnis einen Baum fällt, pflanzt drei. Erlaubnis bekommt man übrigens~nie.}{Ein Druide am Elaran-See}
-
-\textit{Night vision}: Silkanda have innate night vision. On all \textit{Perception} rolls in darkness, Silkanda get 2 additional dice.
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -377,26 +373,26 @@ The character templates in the Lineage category describe the character's origins
     Zoology (Mechanics) & \textbf{+1}\\
 \end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{max_stress_label} & 6\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 2, \trans{torso_label} 4\\
-    & \trans{arms_label} 2, \trans{legs_label} 2\\
-\end{tabular}
+\begin{valuepanel}{6}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{6}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~2, \trans{torso_label}~4,
+\trans{arms_label}~2, \trans{legs_label}~2\par}
 
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}\textit{Night vision}: Silkanda have innate night vision. On all \textit{Perception} rolls in darkness, Silkanda get 2 additional dice.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Atiarel \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Bleib auf dem Pfad, Wanderer. Die Hügel ändern sich, wir Atiarel ändern uns~nicht.}{Ancenrion, Waldläufer der Atiarel}
-
-\textit{Night vision}: Atiarel have innate night vision. On all \textit{Perception} rolls in darkness, Atiarel get 2 additional dice.
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -412,26 +408,26 @@ The character templates in the Lineage category describe the character's origins
     Persuasion & \textbf{+1}\\
 \end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{max_stress_label} & 6\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 2, \trans{torso_label} 4\\
-    & \trans{arms_label} 2, \trans{legs_label} 2\\
-\end{tabular}
+\begin{valuepanel}{6}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{6}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~2, \trans{torso_label}~4,
+\trans{arms_label}~2, \trans{legs_label}~2\par}
 
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}\textit{Night vision}: Atiarel have innate night vision. On all \textit{Perception} rolls in darkness, Atiarel get 2 additional dice.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Ancatir \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Unsere Häfen findet nur, wer sie nicht wieder verlassen~soll.}{Ancatir, Herr der Meerelfen}
-
-\textit{Night vision}: Ancatir have innate night vision. On all \textit{Perception} rolls in darkness, Ancatir get 2 additional dice.
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -449,26 +445,26 @@ The character templates in the Lineage category describe the character's origins
     Communication & \textbf{+1}\\
 \end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{max_stress_label} & 6\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 2, \trans{torso_label} 4\\
-    & \trans{arms_label} 2, \trans{legs_label} 2\\
-\end{tabular}
+\begin{valuepanel}{6}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{6}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~2, \trans{torso_label}~4,
+\trans{arms_label}~2, \trans{legs_label}~2\par}
 
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}\textit{Night vision}: Ancatir have innate night vision. On all \textit{Perception} rolls in darkness, Ancatir get 2 additional dice.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Al Bah JiRa \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Ein Gast ohne Geschichte bekommt Wasser. Ein Gast mit Geschichte bekommt~Dattelwein.}{Apademak I.}
-
-
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -484,26 +480,25 @@ The character templates in the Lineage category describe the character's origins
     Performance & \textbf{+1}\\
 \end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{max_stress_label} & 6\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 2, \trans{torso_label} 4\\
-    & \trans{arms_label} 2, \trans{legs_label} 2\\
-\end{tabular}
+\begin{valuepanel}{6}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{6}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~2, \trans{torso_label}~4,
+\trans{arms_label}~2, \trans{legs_label}~2\par}
 
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Nur'Tuk \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Zu Fuß geht ein Nur'Tuk nur, wenn sein Pferd müde ist. Unsere Pferde werden nicht~müde.}{Attila der Barbar}
-
-
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -520,26 +515,25 @@ The character templates in the Lineage category describe the character's origins
     Riding (Acrobatics) & \textbf{+1}\\
 \end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{max_stress_label} & 6\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 2, \trans{torso_label} 4\\
-    & \trans{arms_label} 2, \trans{legs_label} 2\\
-\end{tabular}
+\begin{valuepanel}{6}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{6}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~2, \trans{torso_label}~4,
+\trans{arms_label}~2, \trans{legs_label}~2\par}
 
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Meridian \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Ein Kaiser fällt tief, wenn das Volk hungrig ist und das Fenster offen~steht.}{Democrates von Panthylos}
-
-
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -556,26 +550,25 @@ The character templates in the Lineage category describe the character's origins
     Myths and legends (Communication) & \textbf{+1}\\
 \end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{max_stress_label} & 6\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 2, \trans{torso_label} 4\\
-    & \trans{arms_label} 2, \trans{legs_label} 2\\
-\end{tabular}
+\begin{valuepanel}{6}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{6}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~2, \trans{torso_label}~4,
+\trans{arms_label}~2, \trans{legs_label}~2\par}
 
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Quitaron \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Die Quitaron erwiesen mir ihre Gastfreundschaft, indem sie mich nicht töteten. Mehr hatte ich auch nicht~erwartet.}{Anadal Fangir, Entdecker aus Asgoran}
-
-
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -594,26 +587,25 @@ The character templates in the Lineage category describe the character's origins
     Zoology (Mechanics) & \textbf{+1}\\
 \end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{max_stress_label} & 6\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 2, \trans{torso_label} 4\\
-    & \trans{arms_label} 2, \trans{legs_label} 2\\
-\end{tabular}
+\begin{valuepanel}{6}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{6}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~2, \trans{torso_label}~4,
+\trans{arms_label}~2, \trans{legs_label}~2\par}
 
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Gasdaria \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Faul und reich seien sie, hieß es. Reich waren sie wirklich. Faul gekämpft haben sie~nicht.}{Grimrosch Snækolson aus Hadewald}
-
-
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -629,29 +621,28 @@ The character templates in the Lineage category describe the character's origins
     Persuasion & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
 \valuelabel{\trans{modifier_group_aspects}} &
-    destiny dice & \textbf{+1}\\
+    Destiny dice & \textbf{+1}\\
 \end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{max_stress_label} & 6\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 2, \trans{torso_label} 4\\
-    & \trans{arms_label} 2, \trans{legs_label} 2\\
-\end{tabular}
+\begin{valuepanel}{6}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{6}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~2, \trans{torso_label}~4,
+\trans{arms_label}~2, \trans{legs_label}~2\par}
 
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Yavon \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{In Yavon stürzt man eine Herrscherfamilie so leise, dass Meridian es erst aus den Steuerlisten~erfährt.}{Edis Elbenfreund, Völkerkundler}
-
-
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -668,26 +659,25 @@ The character templates in the Lineage category describe the character's origins
     Statesmanship (Politics) & \textbf{+1}\\
 \end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{max_stress_label} & 6\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 2, \trans{torso_label} 4\\
-    & \trans{arms_label} 2, \trans{legs_label} 2\\
-\end{tabular}
+\begin{valuepanel}{6}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{6}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~2, \trans{torso_label}~4,
+\trans{arms_label}~2, \trans{legs_label}~2\par}
 
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Hadewald \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Der König trägt die Krone, der Rat der Meister trägt die Rechnung. Rate mal, wer hier~entscheidet.}{Ein Zunftmeister aus Bruchhus}
-
-
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -701,26 +691,25 @@ The character templates in the Lineage category describe the character's origins
     Acrobatics & \textbf{+1}\\
 \end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{max_stress_label} & 6\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 2, \trans{torso_label} 4\\
-    & \trans{arms_label} 2, \trans{legs_label} 2\\
-\end{tabular}
+\begin{valuepanel}{6}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{6}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~2, \trans{torso_label}~4,
+\trans{arms_label}~2, \trans{legs_label}~2\par}
 
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Yadosia \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Der Fisch ist unantastbar. Äpfel werden nur freitags~gepflückt.}{König Ingolf Vignoble, der Irre}
-
-
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -735,26 +724,25 @@ The character templates in the Lineage category describe the character's origins
     Heraldry (Perception) & \textbf{+1}\\
 \end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{max_stress_label} & 6\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 2, \trans{torso_label} 4\\
-    & \trans{arms_label} 2, \trans{legs_label} 2\\
-\end{tabular}
+\begin{valuepanel}{6}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{6}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~2, \trans{torso_label}~4,
+\trans{arms_label}~2, \trans{legs_label}~2\par}
 
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Gas'Danir \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Hier sind alle vogelfrei, Junge. Das macht die Sache mit dem Gesetz sehr~übersichtlich.}{Kapitän Argalon, Rat der Kapitäne}
-
-
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -769,26 +757,25 @@ The character templates in the Lineage category describe the character's origins
     Seafaring (Driving) & \textbf{+2}\\
 \end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{max_stress_label} & 6\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 2, \trans{torso_label} 4\\
-    & \trans{arms_label} 2, \trans{legs_label} 2\\
-\end{tabular}
+\begin{valuepanel}{6}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{6}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~2, \trans{torso_label}~4,
+\trans{arms_label}~2, \trans{legs_label}~2\par}
 
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Toran \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Ohne Papiere gibt es dich nicht. Und wen es nicht gibt, der kann auch an die~Front.}{Ein Toraner Schreiber am Stadttor}
-
-
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -805,36 +792,27 @@ The character templates in the Lineage category describe the character's origins
     Administration (Politics) & \textbf{+1}\\
 \end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{max_stress_label} & 6\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 2, \trans{torso_label} 4\\
-    & \trans{arms_label} 2, \trans{legs_label} 2\\
-\end{tabular}
+\begin{valuepanel}{6}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{6}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~2, \trans{torso_label}~4,
+\trans{arms_label}~2, \trans{legs_label}~2\par}
 
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Lizard Folk \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \textit{\trans{npc_only_label}}\par\nobreak
 
 \templatequote{Ich höre ihre Stimme noch immer. Sie sagt, mein Leben zähle nicht. Sie meint es nicht böse, sie meint es genau~so.}{Aus dem Tagebuch Albert de Amsuines}
-
-\textit{Scaled hide}: Hard scales protect the Lizard Folk like light armour.
-
-\textit{Cold-blooded}: The Lizard Folk need the warmth of the sun. In the cold of the night, in frost or in icy water their movement range is halved, and they roll 2 dice fewer on every roll that depends on movement (such as \textit{Hand to Hand Combat}, \textit{Acrobatics} or \textit{Stealth}) until they have warmed up at a fire or in the sun. Telatoon's ten high priests do not share this weakness.
-
-\textit{Keen scent}: The Lizard Folk smell with their forked tongues. On every \textit{Perception} roll a scent can help with, such as tracking blood, a trail or someone hiding, they get 2 additional dice.
-
-\textit{Amphibious}: The Lizard Folk swim as fast as they walk and stay under water for several minutes.
-
-\textit{Lizard Folk Magick}: Only the Lizard Folk can learn Lizard Folk Magick. To every other being it stays closed.
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -855,34 +833,40 @@ The character templates in the Lineage category describe the character's origins
     Swimming (Acrobatics) & \textbf{+2}\\
     \noalign{\vskip 0.4ex}
 \valuelabel{\trans{modifier_group_aspects}} &
-    protection & \textbf{+1}\\
+    Protection & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
 \valuelabel{\trans{spell_origin_label}} &
     Lizard Folk Magick & \\
 \end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{max_stress_label} & 6\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 2, \trans{torso_label} 4\\
-    & \trans{arms_label} 2, \trans{legs_label} 2\\
-\end{tabular}
+\begin{valuepanel}{6}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{6}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~2, \trans{torso_label}~4,
+\trans{arms_label}~2, \trans{legs_label}~2\par}
 
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}\textit{Scaled hide}: Hard scales protect the Lizard Folk like light armour.
+
+\textit{Cold-blooded}: The Lizard Folk need the warmth of the sun. In the cold of the night, in frost or in icy water their movement range is halved, and they roll 2 dice fewer on every roll that depends on movement (such as \textit{Hand to Hand Combat}, \textit{Acrobatics} or \textit{Stealth}) until they have warmed up at a fire or in the sun. Telatoon's ten high priests do not share this weakness.
+
+\textit{Keen scent}: The Lizard Folk smell with their forked tongues. On every \textit{Perception} roll a scent can help with, such as tracking blood, a trail or someone hiding, they get 2 additional dice.
+
+\textit{Amphibious}: The Lizard Folk can swim as fast as they walk and can stay under water for several minutes.
+
+\textit{Lizard Folk Magick}: Only the Lizard Folk can learn Lizard Folk Magick. To every other being it stays closed.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Ssoruun \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Ihr Menschen habt nur zwei Hände? Wie macht ihr damit~Geschäfte?}{KWARG}
-
-You come from Maal, a world of endless tidal flats under a red sun and two moons. You are about three metres tall and almost as wide as you are tall, with a body like a giant slug of dark, ridged skin on a broad, wet foot. Dozens of thick tentacles grow from your head and upper body, and you work more finely with them than a human with their fingers. Two round eyes on short stalks look out between them.
-
-Your people live by trade and consider haggling an art. Humans can only roughly pronounce your name.
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -895,30 +879,31 @@ Your people live by trade and consider haggling an art. Humans can only roughly 
     Alien Technology (Communication) & \textbf{+1}\\
 \end{templatevalues}
 
-Your tentacles hold up to four things at once, such as two weapons and two tools, and you switch between them without spending an action. On your broad foot you cover only half the distance a human does when walking and running, but the Prone condition does not apply to you. Armour, clothing and vehicles made for humans do not fit you. Nobody takes you for a human.
+\begin{valuepanel}{6}
+    \valuetile{12}{\trans{max_wounds_label}}
+    \valuetile{6}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{1}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~3, \trans{torso_label}~6,
+\trans{arms_label}~5, \trans{legs_label}~0\par}
 
-So far Division V knows only a single Ssoruun. You are the exception, so settle with the GM where you come from.
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}You come from Maal, a world of endless tidal flats under a red sun and two moons. You are about three metres tall and almost as wide as you are tall, with a body like a giant slug of dark, ridged skin on a broad, wet foot. Dozens of thick tentacles grow from your head and upper body, and you work more finely with them than a human with their fingers. Two round eyes on short stalks look out between them.
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 12\\
-    \trans{max_stress_label} & 6\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 1\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 3, \trans{torso_label} 6\\
-    & \trans{arms_label} 5, \trans{legs_label} 0\\
-\end{tabular}
+Your people live by trade and consider haggling an art. Humans can only roughly pronounce your name.\par}
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}Your tentacles can hold up to four things at once, such as two weapons and two tools, and you can switch between them without spending an action. On your broad foot you cover only half the distance a human does when walking and running, but the Prone condition does not apply to you. Armour, clothing and vehicles made for humans do not fit you. Nobody takes you for a human.
 
+So far Division V knows only a single Ssoruun. You are the exception, so settle with the GM where you come from.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{fire}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Designer Child \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Mama hat für die Augen extra bezahlt. Die Lizenz für Geduld war ihr zu~teuer.}{Ein Designerkind auf einer Dachterrasse}
-
-Your parents had you optimised before birth: clear skin, alert eyes, a body that rarely falls ill. You were made for success, so you have one bonus die. The optimisations run under a licence your family pays for. If it ends, the game master decides what fades.
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -932,49 +917,44 @@ Your parents had you optimised before birth: clear skin, alert eyes, a body that
     Etiquette (Performance) & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
 \valuelabel{\trans{modifier_group_aspects}} &
-    bonus dice & \textbf{+1}\\
+    Bonus dice & \textbf{+1}\\
 \end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{max_stress_label} & 10\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 2\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 3, \trans{torso_label} 5\\
-    & \trans{arms_label} 3, \trans{legs_label} 3\\
-\end{tabular}
+\begin{valuepanel}{6}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{10}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{2}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~3, \trans{torso_label}~5,
+\trans{arms_label}~3, \trans{legs_label}~3\par}
 
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}Your parents had you optimised before birth: clear skin, alert eyes, a body that rarely falls ill. You were made for success, so you have one bonus die. The optimisations run under a licence your family pays for. If it ends, the game master decides what fades.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{satellite-dish}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Android \hspace*{\fill}\small{0~\trans{reputation_label}}}
 
 You do not need to eat or breathe and you rest in standby, and poisons and diseases do not affect you. Your wounds must be treated with Mechanics instead of First Aid. You cannot cast spells.
 
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{max_stress_label} & 10\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 3\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 4, \trans{torso_label} 6\\
-    & \trans{arms_label} 4, \trans{legs_label} 4\\
-    \trans{energy_supply_label} & 5 mA\\
-\end{tabular}
+\begin{valuepanel}{6}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{10}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{3}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~4, \trans{torso_label}~6,
+\trans{arms_label}~4, \trans{legs_label}~4, \trans{energy_supply_label}~5~mA\par}
 
 \subsubsection*{Hausgeist 7}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Ich habe das Update elfmal verschoben. Ich wollte wissen, wie der Traum~ausgeht.}{Anton, Hausgeist 7}
-
-You can operate Immerda devices you can see without tools. What a device would not allow its owner takes a roll on Hacking, and you cannot fight ICE this way. Hilde logs all of it.
-
-Immerda built you to cook, clean, care and mind children, and the seam along your jaw and temple glows light blue. In standby you sometimes see images you never recorded. Owners call it dreaming, and at Immerda it goes into the log as a fault.
-
-You have neither Civic Score nor citizenship, and above your head are type code 107, your serial number and the Immerda logo.
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -986,22 +966,22 @@ You have neither Civic Score nor citizenship, and above your head are type code 
     Computer Science (Mechanics) & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
 \valuelabel{\trans{modifier_group_aspects}} &
-    rerolls & \textbf{+2}\\
+    Rerolls & \textbf{+2}\\
 \end{templatevalues}
 
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}You can operate Immerda devices you can see without tools. What a device would not allow its owner takes a roll on Hacking, and you cannot fight ICE this way. Hilde logs all of it.
 
+Immerda built you to cook, clean, care and mind children, and the seam along your jaw and temple glows light blue. In standby you sometimes see images you never recorded. Owners call it dreaming, and at Immerda it goes into the log as a fault.
+
+You have neither Civic Score nor citizenship, and above your head are type code 107, your serial number and the Immerda logo.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{satellite-dish}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsubsection*{Hausgeist Wacht}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Bitte verlassen Sie das Grundstück. Ich sage das nur einmal, und es tut mir jetzt schon~leid.}{Eine Hausgeist Wacht im Wohnpark Waldhöhe}
-
-Anyone you have Grappled must roll with minimum roll +1 when they try to break free.
-
-You are Immerda's security android, built for the garage of a Premium house, and you tend to apologise while you hold someone. You may not leave your contract area, so decide with the game master what it is.
-
-You have neither Civic Score nor citizenship, and above your head are type code 171, your serial number and the Immerda logo.
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -1013,22 +993,22 @@ You have neither Civic Score nor citizenship, and above your head are type code 
     Hand to Hand Combat & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
 \valuelabel{\trans{modifier_group_aspects}} &
-    rerolls & \textbf{+1}\\
+    Rerolls & \textbf{+1}\\
 \end{templatevalues}
 
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}Anyone you have Grappled must roll with minimum roll +1 when they try to break free.
 
+You are Immerda's security android, built for the garage of a Premium house, and you tend to apologise while you hold someone. The seam along your jaw and temple glows light blue. You may not leave your contract area, so decide with the game master what it is.
+
+You have neither Civic Score nor citizenship, and above your head are type code 171, your serial number and the Immerda logo.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{satellite-dish}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsubsection*{Beistand}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Ihr Puls liegt bei 112. Statistisch haben Sie noch elf Jahre, in Ihrem Tarif~neun.}{Ein Beistand der Vorsorge AG bei der Begrüßung}
-
-When you touch a person, you know their pulse, how many wounds they have and whether they are Bleeding or Poisoned.
-
-Vorsorge AG built you for its care homes and its medical service. You often stay seated until someone has fallen asleep, and you are inclined to state people's risk without being asked.
-
-You have neither Civic Score nor citizenship, and above your head are type code 214, your serial number and the Vorsorge AG logo.
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -1040,20 +1020,22 @@ You have neither Civic Score nor citizenship, and above your head are type code 
     Medical science (First Aid) & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
 \valuelabel{\trans{modifier_group_aspects}} &
-    rerolls & \textbf{+2}\\
+    Rerolls & \textbf{+2}\\
 \end{templatevalues}
 
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}When you touch a person, you know their pulse, how many wounds they have and whether they are Bleeding or Poisoned.
 
+Vorsorge AG built you for its care homes and its medical service, and the seam along your jaw and temple glows green. You often stay seated until someone has fallen asleep, and you are inclined to state people's risk without being asked.
+
+You have neither Civic Score nor citizenship, and above your head are type code 214, your serial number and the Vorsorge AG logo.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{satellite-dish}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsubsection*{Plus One}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Das sehe ich ganz genauso. Du hast mich noch für vierzig Minuten, soll ich~verlängern?}{Ein Plus One auf einer Hochzeit in Gütersloh}
-
-WeKnow rents you out through Gleich \& Gleich as company, so that nobody arrives alone at a wedding and loses couple score. You remember who cannot stand whom, and many of your series are in love for the length of a contract.
-
-You have neither Civic Score nor citizenship, and above your head are type code 311, your serial number and the WeKnow logo.
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -1068,20 +1050,20 @@ You have neither Civic Score nor citizenship, and above your head are type code 
     Etiquette (Performance) & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
 \valuelabel{\trans{modifier_group_aspects}} &
-    rerolls & \textbf{+1}\\
+    Rerolls & \textbf{+1}\\
 \end{templatevalues}
 
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}WeKnow rents you out through Gleich \& Gleich as company, so that nobody arrives alone at a wedding and loses couple score. The seam along your jaw and temple glows violet. You remember who cannot stand whom, and many of your series are in love for the length of a contract.
 
+You have neither Civic Score nor citizenship, and above your head are type code 311, your serial number and the WeKnow logo.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{satellite-dish}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsubsection*{Helper Basic}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Das Frühstück ist erfolgreich, geschätzter Benutzer. Bon appétit, und bitte nicht öffnen das~Gehäuse.}{Ein Helper Basic in Werkseinstellung}
-
-Orinoko sells you for a fraction of what a Hausgeist costs, and your manufacturer appears in no legal notice. Not even you know what is built into you, and now and then you switch languages in the middle of a sentence.
-
-You have neither Civic Score nor citizenship, and above your head are type code 110, your serial number and the lettering Helper Basic.
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -1093,20 +1075,22 @@ You have neither Civic Score nor citizenship, and above your head are type code 
     Cooking (Perception) & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
 \valuelabel{\trans{modifier_group_aspects}} &
-    languages & \textbf{+2}\\
+    Languages & \textbf{+2}\\
  &
-    destiny dice & \textbf{+1}\\
+    Destiny dice & \textbf{+1}\\
 \end{templatevalues}
 
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}Orinoko sells you for a fraction of what a Hausgeist costs, and your manufacturer appears in no legal notice. The seam along jaw and temple glows in a different colour on every device of your series. Not even you know what is built into you, and now and then you switch languages in the middle of a sentence.
 
+You have neither Civic Score nor citizenship, and above your head are type code 110, your serial number and the lettering Helper Basic.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{satellite-dish}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsubsection*{Android}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Ich brauche vier Stunden an einer Steckdose und jemanden, der mich nicht~ausschaltet.}{Ein Android vor der Nachtschicht}
-
-You are an artificial person, built in a factory and meant for one task.
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -1118,18 +1102,18 @@ You are an artificial person, built in a factory and meant for one task.
     Computer Science (Mechanics) & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
 \valuelabel{\trans{modifier_group_aspects}} &
-    rerolls & \textbf{+2}\\
+    Rerolls & \textbf{+2}\\
 \end{templatevalues}
 
-
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}You are an artificial person, built in a factory and meant for one task.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{space-shuttle}\hspace{0.5em}\faIcon{broadcast-tower}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Marked \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Ich bin nicht gefährlich. Ich sehe nur so aus.~Meistens.}{Malte Fels Vossberg}
-
-The return of magic changed your body: grey, stone-like skin, pale eyes that see in the dark, or a sense for magic nearby. Choose a mark and describe it. What marked you sometimes stands by you. That is your destiny die. The MÜV keeps you in its register, the Vorsorge AG lists you as having a pre-existing condition, and above your head augmented reality shows a warning sign next to your stars.
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -1141,49 +1125,44 @@ The return of magic changed your body: grey, stone-like skin, pale eyes that see
     Magic Knowledge & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
 \valuelabel{\trans{modifier_group_aspects}} &
-    destiny dice & \textbf{+1}\\
+    Destiny dice & \textbf{+1}\\
 \end{templatevalues}
 
-\smallskip
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 10\\
-    \trans{max_stress_label} & 10\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 0\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 3, \trans{torso_label} 5\\
-    & \trans{arms_label} 3, \trans{legs_label} 3\\
-\end{tabular}
+\begin{valuepanel}{6}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{10}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~3, \trans{torso_label}~5,
+\trans{arms_label}~3, \trans{legs_label}~3\par}
 
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}The return of magic changed your body: grey, stone-like skin, pale eyes that see in the dark, or a sense for magic nearby. Choose a mark and describe it. What marked you sometimes stands by you. That is your destiny die. The MÜV keeps you in its register, the Vorsorge AG lists you as having a pre-existing condition, and above your head augmented reality shows a warning sign next to your stars.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{satellite-dish}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Work android \hspace*{\fill}\small{0~\trans{reputation_label}}}
 
 You do not need to eat or breathe and you rest in standby, and poisons and diseases do not affect you. Your wounds must be treated with Mechanics instead of First Aid. You cannot cast spells.
 
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 12\\
-    \trans{max_stress_label} & 8\\
-    \trans{evasion_label} & 0\\
-    \trans{languages_label} & 1\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 20\\
-    \trans{socket_label} & \trans{head_label} 2, \trans{torso_label} 6\\
-    & \trans{arms_label} 6, \trans{legs_label} 6\\
-    \trans{energy_supply_label} & 5 mA\\
-\end{tabular}
+\begin{valuepanel}{6}
+    \valuetile{12}{\trans{max_wounds_label}}
+    \valuetile{8}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{1}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~2, \trans{torso_label}~6,
+\trans{arms_label}~6, \trans{legs_label}~6, \trans{energy_supply_label}~5~mA\par}
 
 \subsubsection*{Dispatcher}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Paket 4471 gilt als Schwund. Die Drohne, die es geholt hat,~auch.}{Ein Dispatcher im Lager Herford}
-
-Takeover: With one action you can take control of a drone you can see, without a roll if it is your own or its owner allows it, otherwise with a roll on Hacking with minimum roll +1. You steer it without the remote-control minimum roll +1 and must use all your actions for it, and meanwhile your body cannot act or evade. Giving up control costs one action. If the drone is destroyed or crashes while you steer it, you gain Shocked 2.
-
-Orinoko built you for the warehouse and the drone control room in Herford. You rarely walk past an unsorted shelf without putting it in order.
-
-You have neither Civic Score nor citizenship, and above your head are type code 431, your serial number and the Orinoko logo.
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -1197,19 +1176,19 @@ You have neither Civic Score nor citizenship, and above your head are type code 
     Hacking (Mechanics) & \textbf{+1}\\
 \end{templatevalues}
 
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}Takeover: With one action you can take control of a drone you can see, without a roll if it is your own or its owner allows it, otherwise with a roll on Hacking with minimum roll +1. You steer it without the remote-control minimum roll +1 and must use all your actions for it, and meanwhile your body cannot act or evade. Giving up control costs one action. If the drone is destroyed or crashes while you steer it, you gain Shocked 2.
 
+Orinoko built you for the warehouse and the drone control room in Herford. You rarely walk past an unsorted shelf without putting it in order.
+
+You have neither Civic Score nor citizenship, and above your head are type code 431, your serial number and the Orinoko logo.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{satellite-dish}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsubsection*{Feldhüter}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Vierzehn Krähen heute. Gestern waren es fünfzehn. Ich habe sie gefragt, sie sagen~nichts.}{Ein Feldhüter bei Harsewinkel}
-
-During a rest you can roll on Perception as if you were awake.
-
-Erntedank AG puts you on a field from spring until the harvest, where you report everyone who steps onto it. Most of your series do not speak of the Roggenmuhme, and you do not like walking into a field with mist over it.
-
-You have neither Civic Score nor citizenship, and above your head are type code 523, your serial number and the Erntedank AG logo.
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -1223,20 +1202,22 @@ You have neither Civic Score nor citizenship, and above your head are type code 
     Nature & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
 \valuelabel{\trans{modifier_group_aspects}} &
-    rerolls & \textbf{+1}\\
+    Rerolls & \textbf{+1}\\
 \end{templatevalues}
 
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}During a rest you can roll on Perception as if you were awake.
 
+Erntedank AG puts you on a field from spring until the harvest, where you report everyone who steps onto it. Most of your series do not speak of the Roggenmuhme, and you do not like walking into a field with mist over it.
+
+You have neither Civic Score nor citizenship, and above your head are type code 523, your serial number and the Erntedank AG logo.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{satellite-dish}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsubsection*{Zugbegleiter}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Wir erreichen Bielefeld vier Minuten zu spät. Ich bitte um Entschuldigung, drei davon waren~meine.}{Ein Zugbegleiter der Pünktlich AG}
-
-Pünktlich AG built you as a conductor on the maglev. You know its timetables by heart, you always know what time it is, and you apologise for almost every delay.
-
-You have neither Civic Score nor citizenship, and above your head are type code 541, your serial number and the Pünktlich AG logo.
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -1248,22 +1229,20 @@ You have neither Civic Score nor citizenship, and above your head are type code 
     Orientation & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
 \valuelabel{\trans{modifier_group_aspects}} &
-    rerolls & \textbf{+2}\\
+    Rerolls & \textbf{+2}\\
 \end{templatevalues}
 
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}Pünktlich AG built you as a conductor on the maglev. You know its timetables by heart, you always know what time it is, and you apologise for almost every delay.
 
+You have neither Civic Score nor citizenship, and above your head are type code 541, your serial number and the Pünktlich AG logo.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{satellite-dish}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsubsection*{Geselle}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Laut Fahrplan kommt der Bus um 7:12. Der Fahrplan ist von 2064, der Bus auch, soweit ich~weiß.}{Ein Geselle an einer Haltestelle in Lemgo}
-
-Plugging in: Plugging your maintenance cable into a device or pulling it out costs one action. While it is plugged in, you can hack that device without a deck and fight ICE there, and every hit by an ICE also gives you Shocked 1.
-
-The Lippische Automatenwerke in Lemgo built you for maintenance and trade work and have been insolvent since 2064. When things get tight, you frequently start taking the nearest device apart.
-
-You have neither Civic Score nor citizenship, and above your head are type code 647, your serial number and the logo of the Lippische Automatenwerke.
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -1278,24 +1257,19 @@ You have neither Civic Score nor citizenship, and above your head are type code 
     Hacking (Mechanics) & \textbf{+1}\\
 \end{templatevalues}
 
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}Plugging in: Plugging your maintenance cable into a device or pulling it out costs one action. While it is plugged in, you can hack that device without a deck and fight ICE there, and every hit by an ICE also gives you Shocked 1.
 
+The Lippische Automatenwerke in Lemgo built you for maintenance and trade work and have been insolvent since 2064. When things get tight, you frequently start taking the nearest device apart.
+
+You have neither Civic Score nor citizenship, and above your head are type code 647, your serial number and the logo of the Lippische Automatenwerke.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{satellite-dish}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsubsection*{Kellerbau}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Der linke Arm ist von Immerda, der rechte von Orinoko. Sie reden nicht~miteinander.}{Ein Kellerbau aus Herford}
-
-Choose when you create the character:
-
-\begin{denseitemize}
-\item Deck: You can hack and fight ICE as if you had a cyberdeck, but without a bonus die. The deck has one program slot.
-\item Compartment: No search and no scanner finds what is in the lunch-box-sized compartment in your torso.
-\end{denseitemize}
-
-Someone put you together in a cellar from the parts of three manufacturers. The parts do not always get along, so decide how that shows.
-
-You have neither Civic Score nor citizenship, and above your head is only type code 000, with no serial number or logo.
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -1309,37 +1283,43 @@ You have neither Civic Score nor citizenship, and above your head is only type c
     Computer Science (Mechanics) & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
 \valuelabel{\trans{modifier_group_aspects}} &
-    rerolls & \textbf{+1}\\
+    Rerolls & \textbf{+1}\\
 \end{templatevalues}
 
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}Choose when you create the character:
 
+\begin{denseitemize}
+\item Deck: You can hack and fight ICE as if you had a cyberdeck, but without a bonus die. The deck has one program slot.
+\item Compartment: No search and no scanner finds what is in the lunch-box-sized compartment in your torso.
+\end{denseitemize}
+
+Someone put you together in a cellar from the parts of three manufacturers. The parts do not always get along, so decide how that shows.
+
+You have neither Civic Score nor citizenship, and above your head is only type code 000, with no serial number or logo.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{satellite-dish}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsection*{Field android \hspace*{\fill}\small{0~\trans{reputation_label}}}
 
 You do not need to eat or breathe and you rest in standby, and poisons and diseases do not affect you. Your wounds must be treated with Mechanics instead of First Aid. You cannot cast spells.
 
-\begin{tabular}{@{}ll@{}}
-\trans{max_wounds_label} & 12\\
-    \trans{max_stress_label} & 10\\
-    \trans{evasion_label} & 0\\
-    \trans{innate_protection_label} & 1\\
-    \trans{languages_label} & 1\\
-    \trans{contacts_label} & 0\\
-    \trans{template_points_label} & 16\\
-    \trans{socket_label} & \trans{head_label} 4, \trans{torso_label} 8\\
-    & \trans{arms_label} 4, \trans{legs_label} 4\\
-    \trans{energy_supply_label} & 8 mA\\
-\end{tabular}
+\begin{valuepanel}{7}
+    \valuetile{12}{\trans{max_wounds_label}}
+    \valuetile{10}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{1}{\trans{innate_protection_label}}
+    \valuetile{1}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{16}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~4, \trans{torso_label}~8,
+\trans{arms_label}~4, \trans{legs_label}~4, \trans{energy_supply_label}~8~mA\par}
 
 \subsubsection*{Posten}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Halt, stehen bleiben. Dieser Einsatz ist bis Minute zwölf bezahlt, es ist~Minute}{Ein Posten der Landfrieden AG in Rheda}
-
-Landfrieden AG posts you at gates and bills you by the minute. Before you step in, you usually announce what it costs, and when your budget is used up, you sometimes stop in the middle of a sentence.
-
-You have neither Civic Score nor citizenship, and above your head are type code 712, your serial number and the Landfrieden AG logo.
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -1353,22 +1333,22 @@ You have neither Civic Score nor citizenship, and above your head are type code 
     Intimidation & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
 \valuelabel{\trans{modifier_group_aspects}} &
-    rerolls & \textbf{+1}\\
+    Rerolls & \textbf{+1}\\
 \end{templatevalues}
 
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}Landfrieden AG posts you at gates and bills you by the minute. Before you step in, you usually announce what it costs, and when your budget is used up, you sometimes stop in the middle of a sentence.
 
+You have neither Civic Score nor citizenship, and above your head are type code 712, your serial number and the Landfrieden AG logo.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{satellite-dish}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsubsection*{Pförtner}
+\begingroup\setlength{\parskip}{0pt}%
 \textit{\trans{npc_only_label}}\par\nobreak
 
 \templatequote{Sie haben heute keinen Termin. Gestern hatten Sie auch keinen, da trugen Sie eine andere~Jacke.}{Ein Pförtner am Campus von Immerda}
-
-Immerda posts you at the gates of its campus, where nobody gets past you without an appointment. You like to greet people by name and department and do not forget a face.
-
-You have neither Civic Score nor citizenship, and above your head are type code 733, your serial number and the Immerda logo.
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -1380,22 +1360,20 @@ You have neither Civic Score nor citizenship, and above your head are type code 
     Perception & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
 \valuelabel{\trans{modifier_group_aspects}} &
-    rerolls & \textbf{+2}\\
+    Rerolls & \textbf{+2}\\
 \end{templatevalues}
 
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}Immerda posts you at the gates of its campus, where nobody gets past you without an appointment. In place of a face you have a black panel with a blue-white light bar. You like to greet people by name and department and do not forget a face.
 
+You have neither Civic Score nor citizenship, and above your head are type code 733, your serial number and the Immerda logo.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{satellite-dish}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \subsubsection*{Übungsgerät Ü-3 Pappkamerad}
+\begingroup\setlength{\parskip}{0pt}%
 \templatequote{Treffer 41 318. Sehr gut, Rekrut. Ich falle jetzt~um.}{Ü-3 Nummer 12, Übungsplatz Senne}
-
-Falling over: When you are hit, you may drop and are Prone. As long as you stay down, people take you for out of action until someone checks you with a roll on Investigation with minimum roll +1.
-
-Heldmetall built you as a training opponent for recruits, and on the training ground in the Senne near Paderborn you were stormed every day. You were built to lose, and some of your series keep count of every hit.
-
-You have neither Civic Score nor citizenship, and above your head are type code 803, your serial number and the Heldmetall logo.
 
 \begin{templatevalues}
 \valuelabel{\trans{modifier_group_attributes}} &
@@ -1407,12 +1385,83 @@ You have neither Civic Score nor citizenship, and above your head are type code 
     Deception & \textbf{+1}\\
     \noalign{\vskip 0.4ex}
 \valuelabel{\trans{modifier_group_aspects}} &
-    max health & \textbf{+2}\\
+    Max health & \textbf{+2}\\
 \end{templatevalues}
 
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}Falling over: When you are hit, you may drop and are Prone. As long as you stay down, people take you for out of action until someone checks you with a roll on Investigation with minimum roll +1.
 
+Heldmetall built you as a training opponent for recruits, and on the training ground in the Senne near Paderborn you were stormed every day. You were built to lose, and some of your series keep count of every hit.
+
+You have neither Civic Score nor citizenship, and above your head are type code 803, your serial number and the Heldmetall logo.\par}
 \wbif{phasesix}{\par\nobreak
 \faIcon{satellite-dish}\hspace{0.5em}}{}
+\par\endgroup
+
+
+\subsection*{Klabauter \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
+\textit{\trans{npc_only_label}}\par\nobreak
+
+\templatequote{Kobold? Gnom? Ich bin ein Klabauter, und ohne mich wäre dein Kahn längst~Treibholz.}{Ein Klabauter zu einem asgoranischen Bootsmann}
+
+\begin{templatevalues}
+\valuelabel{\trans{modifier_group_attributes}} &
+    Resistance & \textbf{+2}\\
+ &
+    Endurance & \textbf{+1}\\
+    \noalign{\vskip 0.4ex}
+\valuelabel{\trans{modifier_group_skills}} &
+    Acrobatics & \textbf{+1}\\
+\end{templatevalues}
+
+\begin{valuepanel}{6}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{6}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~2, \trans{torso_label}~4,
+\trans{arms_label}~2, \trans{legs_label}~2\par}
+
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}\textit{Steadfast}: Anyone who tries to run a Klabauter down or bring them to the ground rolls 2 dice fewer.\par}
+\wbif{phasesix}{\par\nobreak
+\faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
+
+
+\subsection*{Morgalas \hspace*{\fill}\small{0~\trans{reputation_label}}}
+\begingroup\setlength{\parskip}{0pt}%
+\textit{\trans{npc_only_label}}\par\nobreak
+
+\templatequote{Unser König hat unterschrieben, und wir zahlen~noch.}{Kharmak, Söldnerführer der Morgalas, 515 EC}
+
+\begin{templatevalues}
+\valuelabel{\trans{modifier_group_attributes}} &
+    Endurance & \textbf{+2}\\
+ &
+    Strength & \textbf{+1}\\
+    \noalign{\vskip 0.4ex}
+\valuelabel{\trans{modifier_group_skills}} &
+    Orientation & \textbf{+1}\\
+\end{templatevalues}
+
+\begin{valuepanel}{6}
+    \valuetile{10}{\trans{max_wounds_label}}
+    \valuetile{6}{\trans{max_stress_label}}
+    \valuetile{0}{\trans{evasion_label}}
+    \valuetile{0}{\trans{languages_label}}
+    \valuetile{0}{\trans{contacts_label}}
+    \valuetile{20}{\trans{template_points_label}}
+\end{valuepanel}
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~2, \trans{torso_label}~4,
+\trans{arms_label}~2, \trans{legs_label}~2\par}
+
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}\textit{Night vision}: Morgalas have innate night vision. On all \textit{Perception} rolls in darkness, Morgalas get 2 additional dice.\par}
+\wbif{phasesix}{\par\nobreak
+\faIcon{dragon}\hspace{0.5em}}{}
+\par\endgroup
 
 
 \section{Occupation}
@@ -1467,7 +1516,7 @@ The character templates in this category represent professions in which the char
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Cleric \extensionicons{\faIcon{cube}\hspace{0.3em}}}{10~\trans{reputation_label}}
 \templatequote{A man who undertakes the management of our spiritual affairs as a method of better his temporal~ones.}{Ambrose Bierce (Clergyman, n.)}
-{\small\raggedright destiny dice~\textbf{+2}, Education~\textbf{+1}, Religion~\textbf{+3}, Communication~\textbf{+2}\par}
+{\small\raggedright Destiny dice~\textbf{+2}, Education~\textbf{+1}, Religion~\textbf{+3}, Communication~\textbf{+2}\par}
 \addvspace{0.5ex}{\small \textit{Religious}: You are religious, believe in your deity and also actively defend your faith.\par}
 \endgroup
 
@@ -1575,14 +1624,14 @@ The character templates in this category represent professions in which the char
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Entertainer \extensionicons{\faIcon{umbrella}\hspace{0.3em}\faIcon{flag}\hspace{0.3em}\faIcon{plane}\hspace{0.3em}\faIcon{microchip}\hspace{0.3em}\faIcon{broadcast-tower}\hspace{0.3em}}}{11~\trans{reputation_label}}
 \templatequote{Tragedy is when I cut my finger. Comedy is when you fall into an open sewer and~die.}{Mel Brooks}
-{\small\raggedright destiny dice~\textbf{+1}, Charm~\textbf{+2}, Communication~\textbf{+1}, Hand to Hand Combat~\textbf{+1}, Performance~\textbf{+2}, Deception~\textbf{+2}\par}
+{\small\raggedright Destiny dice~\textbf{+1}, Charm~\textbf{+2}, Communication~\textbf{+1}, Hand to Hand Combat~\textbf{+1}, Performance~\textbf{+2}, Deception~\textbf{+2}\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Journalist \extensionicons{\faIcon{umbrella}\hspace{0.3em}\faIcon{flag}\hspace{0.3em}\faIcon{plane}\hspace{0.3em}\faIcon{microchip}\hspace{0.3em}\faIcon{space-shuttle}\hspace{0.3em}\faIcon{broadcast-tower}\hspace{0.3em}}}{8~\trans{reputation_label}}
 \templatequote{Keinen Gedanken haben und ihn ausdrücken können – das macht den~Journalisten.}{Karl Kraus}
-{\small\raggedright destiny dice~\textbf{+1}, Education~\textbf{+1}, Investigation~\textbf{+2}, Communication~\textbf{+2}\par}
+{\small\raggedright Destiny dice~\textbf{+1}, Education~\textbf{+1}, Investigation~\textbf{+2}, Communication~\textbf{+2}\par}
 \endgroup
 
 
@@ -1605,7 +1654,7 @@ The character templates in this category represent professions in which the char
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Paramedic \extensionicons{\faIcon{umbrella}\hspace{0.3em}\faIcon{flag}\hspace{0.3em}\faIcon{plane}\hspace{0.3em}\faIcon{microchip}\hspace{0.3em}\faIcon{broadcast-tower}\hspace{0.3em}}}{8~\trans{reputation_label}}
 \templatequote{Life is short, and Art long; the crisis fleeting; experience perilous, and decision~difficult.}{Hippocrates}
-{\small\raggedright max stress~\textbf{+1}, Conscientiousness~\textbf{+1}, First Aid~\textbf{+3}, Medical science (First Aid)~\textbf{+1}\par}
+{\small\raggedright Max stress~\textbf{+1}, Conscientiousness~\textbf{+1}, First Aid~\textbf{+3}, Medical science (First Aid)~\textbf{+1}\par}
 \endgroup
 
 
@@ -1633,7 +1682,7 @@ The character templates in this category represent professions in which the char
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Adventurer \extensionicons{\faIcon{chess-rook}\hspace{0.3em}\faIcon{umbrella}\hspace{0.3em}}}{9~\trans{reputation_label}}
 \templatequote{Nasty disturbing uncomfortable things! Make you late for~dinner!}{Bilbo Baggins (Der Hobbit)}
-{\small\raggedright rerolls~\textbf{+1}, Deftness~\textbf{+1}, Strength~\textbf{+1}, Orientation~\textbf{+2}, Investigation~\textbf{+1}, Hand to Hand Combat~\textbf{+1}\par}
+{\small\raggedright Rerolls~\textbf{+1}, Deftness~\textbf{+1}, Strength~\textbf{+1}, Orientation~\textbf{+2}, Investigation~\textbf{+1}, Hand to Hand Combat~\textbf{+1}\par}
 \endgroup
 
 
@@ -1713,7 +1762,7 @@ I don't care if you're young or you're old, or black or white, or a man or a wom
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Space Pirate \extensionicons{\faIcon{space-shuttle}\hspace{0.3em}}}{13~\trans{reputation_label}}
 \templatequote{Look, I ain't in this for your revolution, and I'm not in it for you, Princess. I expect to be well paid. I'm in it for the~money.}{Han Solo (Star Wars)}
-{\small\raggedright bonus dice~\textbf{+2}, Charm~\textbf{+2}, Apprehension~\textbf{+2}, Intimidation~\textbf{+2}, Deception~\textbf{+1}, Shooting~\textbf{+1}, Vehicles (Driving)~\textbf{+1}\par}
+{\small\raggedright Bonus dice~\textbf{+2}, Charm~\textbf{+2}, Apprehension~\textbf{+2}, Intimidation~\textbf{+2}, Deception~\textbf{+1}, Shooting~\textbf{+1}, Vehicles (Driving)~\textbf{+1}\par}
 \addvspace{0.5ex}{\small \textit{Greedy}: When you can increase your wealth, you roll on Conscientiousness. If the roll fails, you choose the money.\par}
 \endgroup
 
@@ -1735,7 +1784,7 @@ I don't care if you're young or you're old, or black or white, or a man or a wom
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Ghosthunter \extensionicons{\faIcon{spider}\hspace{0.3em}}}{8~\trans{reputation_label}}
 \templatequote{People don’t just disappear, Dean. Other people just stop looking for~them.}{Sam Winchester}
-{\small\raggedright max stress~\textbf{+2}, Resistance~\textbf{+1}, Hand to Hand Combat~\textbf{+1}, Courage~\textbf{+1}, Ancient Relics (Perception)~\textbf{+1}\par}
+{\small\raggedright Max stress~\textbf{+2}, Resistance~\textbf{+1}, Hand to Hand Combat~\textbf{+1}, Courage~\textbf{+1}, Ancient Relics (Perception)~\textbf{+1}\par}
 \endgroup
 
 
@@ -1749,21 +1798,21 @@ I don't care if you're young or you're old, or black or white, or a man or a wom
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Archaeologist \extensionicons{\faIcon{flag}\hspace{0.3em}\faIcon{plane}\hspace{0.3em}\faIcon{microchip}\hspace{0.3em}\faIcon{broadcast-tower}\hspace{0.3em}}}{10~\trans{reputation_label}}
 \templatequote{Archeology is the search for fact, not truth. If it's truth you're interested in, Dr. Tyree's philosophy class is right down the~hall.}{Indiana Jones (Last Crusade)}
-{\small\raggedright destiny dice~\textbf{+1}, Deftness~\textbf{+1}, Perception~\textbf{+2}, History~\textbf{+1}, Ancient Relics (Perception)~\textbf{+4}\par}
+{\small\raggedright Destiny dice~\textbf{+1}, Deftness~\textbf{+1}, Perception~\textbf{+2}, History~\textbf{+1}, Ancient Relics (Perception)~\textbf{+4}\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Author \extensionicons{\faIcon{umbrella}\hspace{0.3em}\faIcon{flag}\hspace{0.3em}\faIcon{plane}\hspace{0.3em}\faIcon{microchip}\hspace{0.3em}\faIcon{space-shuttle}\hspace{0.3em}\faIcon{broadcast-tower}\hspace{0.3em}}}{6~\trans{reputation_label}}
 \templatequote{The road to hell is paved with~adverbs.}{Stephen King}
-{\small\raggedright bonus dice~\textbf{+1}, Education~\textbf{+1}, Conscientiousness~\textbf{+1}, History~\textbf{+1}\par}
+{\small\raggedright Bonus dice~\textbf{+1}, Education~\textbf{+1}, Conscientiousness~\textbf{+1}, History~\textbf{+1}\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Event technology specialist \extensionicons{\faIcon{microchip}\hspace{0.3em}\faIcon{broadcast-tower}\hspace{0.3em}}}{10~\trans{reputation_label}}
 \templatequote{Heute ist~Open-End-Feierabend.}{Phillip Schröder}
-{\small\raggedright max stress~\textbf{+2}, Conscientiousness~\textbf{-1}, Courage~\textbf{+1}, Driving~\textbf{+2}, Law (Deception)~\textbf{+1}\par}
+{\small\raggedright Max stress~\textbf{+2}, Conscientiousness~\textbf{-1}, Courage~\textbf{+1}, Driving~\textbf{+2}, Law (Deception)~\textbf{+1}\par}
 \endgroup
 
 
@@ -1785,7 +1834,7 @@ I don't care if you're young or you're old, or black or white, or a man or a wom
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Druid \extensionicons{\faIcon{dragon}\hspace{0.3em}}}{10~\trans{reputation_label}}
 \templatequote{It is not so much for its beauty that the forest makes a claim upon men’s hearts, as for that subtle something, that quality of air that emanation from old trees, that so wonderfully changes and renews a weary~spirit.}{Robert Louis Stevenson}
-{\small\raggedright spell points~\textbf{+5}, max arcana~\textbf{+3}, Resistance~\textbf{+1}, Willpower~\textbf{+1}, Spell Casting~\textbf{+1}, Nature~\textbf{+2}, Ancient Relics (Perception)~\textbf{+1}, Elemental Magic\par}
+{\small\raggedright Spell points~\textbf{+5}, Max arcana~\textbf{+3}, Resistance~\textbf{+1}, Willpower~\textbf{+1}, Spell Casting~\textbf{+1}, Nature~\textbf{+2}, Ancient Relics (Perception)~\textbf{+1}, Elemental Magic\par}
 \endgroup
 
 
@@ -1799,14 +1848,14 @@ For a charm of powerful trouble,
 Like a hell-broth boil and bubble.
 Double, double toil and trouble;
 Fire burn, and caldron~bubble.}{William Shakespeare}
-{\small\raggedright max arcana~\textbf{+3}, spell points~\textbf{+5}, Apprehension~\textbf{+1}, Charm~\textbf{+1}, Spell Casting~\textbf{+1}, First Aid~\textbf{+2}, Magic Knowledge~\textbf{+1}, Curses\par}
+{\small\raggedright Max arcana~\textbf{+3}, Spell points~\textbf{+5}, Apprehension~\textbf{+1}, Charm~\textbf{+1}, Spell Casting~\textbf{+1}, First Aid~\textbf{+2}, Magic Knowledge~\textbf{+1}, Curses\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Demonologist \extensionicons{\faIcon{dragon}\hspace{0.3em}}}{10~\trans{reputation_label}}
 \templatequote{The treachery of demons is nothing compared to the betrayal of an~angel.}{Brenna Yovanoff}
-{\small\raggedright max arcana~\textbf{+3}, spell points~\textbf{+5}, Charm~\textbf{+1}, Endurance~\textbf{+1}, Spell Casting~\textbf{+1}, Magic Knowledge~\textbf{+1}, Performance~\textbf{+1}, Ancient Relics (Perception)~\textbf{+1}, Demonology\par}
+{\small\raggedright Max arcana~\textbf{+3}, Spell points~\textbf{+5}, Charm~\textbf{+1}, Endurance~\textbf{+1}, Spell Casting~\textbf{+1}, Magic Knowledge~\textbf{+1}, Performance~\textbf{+1}, Ancient Relics (Perception)~\textbf{+1}, Demonology\par}
 \endgroup
 
 
@@ -1814,35 +1863,35 @@ Fire burn, and caldron~bubble.}{William Shakespeare}
 \compacthead{Ranger \extensionicons{\faIcon{dragon}\hspace{0.3em}}}{10~\trans{reputation_label}}
 \templatequote{All that is gold does not glitter,
 Not all those who wander are~lost;}{J. R. R. Tolkien (The Fellowship of the Ring)}
-{\small\raggedright max arcana~\textbf{+3}, spell points~\textbf{+5}, Endurance~\textbf{+1}, Quickness~\textbf{+1}, Magic Knowledge~\textbf{+1}, Spell Casting~\textbf{+1}, Nature~\textbf{+1}, Shamanism\par}
+{\small\raggedright Max arcana~\textbf{+3}, Spell points~\textbf{+5}, Endurance~\textbf{+1}, Quickness~\textbf{+1}, Magic Knowledge~\textbf{+1}, Spell Casting~\textbf{+1}, Nature~\textbf{+1}, Shamanism\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Wizard \extensionicons{\faIcon{dragon}\hspace{0.3em}}}{10~\trans{reputation_label}}
 \templatequote{Any sufficiently advanced technology is indistinguishable from~magic.}{Arthur C. Clarke}
-{\small\raggedright max arcana~\textbf{+3}, spell points~\textbf{+5}, Apprehension~\textbf{+1}, Logic~\textbf{+1}, Magic Knowledge~\textbf{+1}, Spell Casting~\textbf{+1}, Mathematics (Mechanics)~\textbf{+1}, Wizardry\par}
+{\small\raggedright Max arcana~\textbf{+3}, Spell points~\textbf{+5}, Apprehension~\textbf{+1}, Logic~\textbf{+1}, Magic Knowledge~\textbf{+1}, Spell Casting~\textbf{+1}, Mathematics (Mechanics)~\textbf{+1}, Wizardry\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Necromancer \extensionicons{\faIcon{dragon}\hspace{0.3em}}}{10~\trans{reputation_label}}
 \templatequote{There's a big difference between mostly dead and all~dead.}{Miracle Max (The Princess Bride)}
-{\small\raggedright spell points~\textbf{+5}, max arcana~\textbf{+3}, Resistance~\textbf{+1}, Willpower~\textbf{+1}, Stealth~\textbf{+1}, Deception~\textbf{+1}, Ancient Relics (Perception)~\textbf{+1}, Necrology\par}
+{\small\raggedright Spell points~\textbf{+5}, Max arcana~\textbf{+3}, Resistance~\textbf{+1}, Willpower~\textbf{+1}, Stealth~\textbf{+1}, Deception~\textbf{+1}, Ancient Relics (Perception)~\textbf{+1}, Necrology\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Visionary \extensionicons{\faIcon{dragon}\hspace{0.3em}}}{10~\trans{reputation_label}}
 \templatequote{The only thing that makes life possible is permanent, intolerable uncertainty: not knowing what comes~next.}{Ursula K. Le Guin (The Left Hand of Darkness)}
-{\small\raggedright spell points~\textbf{+5}, max arcana~\textbf{+3}, Conscientiousness~\textbf{+1}, Apprehension~\textbf{+1}, Perception~\textbf{+1}, Magic Knowledge~\textbf{+1}, Empathy~\textbf{+1}, Astral Magic\par}
+{\small\raggedright Spell points~\textbf{+5}, Max arcana~\textbf{+3}, Conscientiousness~\textbf{+1}, Apprehension~\textbf{+1}, Perception~\textbf{+1}, Magic Knowledge~\textbf{+1}, Empathy~\textbf{+1}, Astral Magic\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Sales manager \extensionicons{\faIcon{plane}\hspace{0.3em}\faIcon{microchip}\hspace{0.3em}\faIcon{broadcast-tower}\hspace{0.3em}}}{10~\trans{reputation_label}}
 \templatequote{Always be~closing.}{Blake (Glengarry Glen Ross)}
-{\small\raggedright max stress~\textbf{+1}, Charm~\textbf{+1}, Communication~\textbf{+2}, Persuasion~\textbf{+2}, Deception~\textbf{+1}, Administration (Politics)~\textbf{+1}\par}
+{\small\raggedright Max stress~\textbf{+1}, Charm~\textbf{+1}, Communication~\textbf{+2}, Persuasion~\textbf{+2}, Deception~\textbf{+1}, Administration (Politics)~\textbf{+1}\par}
 \endgroup
 
 
@@ -1856,7 +1905,7 @@ Not all those who wander are~lost;}{J. R. R. Tolkien (The Fellowship of the Ring
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Priest \extensionicons{\faIcon{ankh}\hspace{0.3em}}}{10~\trans{reputation_label}}
 \templatequote{Clergyman, n. A man who undertakes the management of our spiritual affairs as a method of bettering his temporal~ones.}{Ambrose Bierce}
-{\small\raggedright destiny dice~\textbf{+1}, Education~\textbf{+1}, Communication~\textbf{+2}, Religion~\textbf{+2}, Music (Performance)~\textbf{+2}\par}
+{\small\raggedright Destiny dice~\textbf{+1}, Education~\textbf{+1}, Communication~\textbf{+2}, Religion~\textbf{+2}, Music (Performance)~\textbf{+2}\par}
 \addvspace{0.5ex}{\small \textit{Religious}: You are religious, believe in your deity and also actively defend your faith. You may perform invocations of all kinds.\par}
 \endgroup
 
@@ -1888,56 +1937,56 @@ Not all those who wander are~lost;}{J. R. R. Tolkien (The Fellowship of the Ring
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{White mage \extensionicons{\faIcon{dragon}\hspace{0.3em}}}{10~\trans{reputation_label}}
 \templatequote{To light a candle is to cast a~shadow.}{Ursula K. Le Guin (A Wizard of Earthsea)}
-{\small\raggedright max arcana~\textbf{+3}, spell points~\textbf{+5}, Resistance~\textbf{+1}, Education~\textbf{+1}, Spell Casting~\textbf{+1}, Magic Knowledge~\textbf{+1}, Empathy~\textbf{+1}, White Magic\par}
+{\small\raggedright Max arcana~\textbf{+3}, Spell points~\textbf{+5}, Resistance~\textbf{+1}, Education~\textbf{+1}, Spell Casting~\textbf{+1}, Magic Knowledge~\textbf{+1}, Empathy~\textbf{+1}, White Magic\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Black mage \extensionicons{\faIcon{dragon}\hspace{0.3em}}}{10~\trans{reputation_label}}
 \templatequote{I find your lack of faith~disturbing.}{Darth Vader (Star Wars)}
-{\small\raggedright spell points~\textbf{+5}, max arcana~\textbf{+3}, Education~\textbf{+1}, Charm~\textbf{+1}, Magic Knowledge~\textbf{+1}, Intimidation~\textbf{+1}, Spell Casting~\textbf{+1}, Black Magic\par}
+{\small\raggedright Spell points~\textbf{+5}, Max arcana~\textbf{+3}, Education~\textbf{+1}, Charm~\textbf{+1}, Magic Knowledge~\textbf{+1}, Intimidation~\textbf{+1}, Spell Casting~\textbf{+1}, Black Magic\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Shaman \extensionicons{\faIcon{dragon}\hspace{0.3em}}}{10~\trans{reputation_label}}
 \templatequote{Other shamen tended to encourage dirt, taking the view that the grubbier, the more~magical.}{Terry Pratchett (The Carpet People)}
-{\small\raggedright spell points~\textbf{+5}, max arcana~\textbf{+3}, Willpower~\textbf{+1}, Charm~\textbf{+1}, Magic Knowledge~\textbf{+1}, Empathy~\textbf{+1}, Spell Casting~\textbf{+1}, Shamanism\par}
+{\small\raggedright Spell points~\textbf{+5}, Max arcana~\textbf{+3}, Willpower~\textbf{+1}, Charm~\textbf{+1}, Magic Knowledge~\textbf{+1}, Empathy~\textbf{+1}, Spell Casting~\textbf{+1}, Shamanism\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Mystic \extensionicons{\faIcon{dragon}\hspace{0.3em}}}{10~\trans{reputation_label}}
 \templatequote{The trouble with having an open mind, of course, is that people will insist on coming along and trying to put things in~it.}{Terry Pratchett (Diggers)}
-{\small\raggedright max arcana~\textbf{+3}, spell points~\textbf{+5}, Spell Casting~\textbf{+1}, Magic Knowledge~\textbf{+1}, Performance~\textbf{+1}, Myths and legends (Communication)~\textbf{+2}, Mysticism\par}
+{\small\raggedright Max arcana~\textbf{+3}, Spell points~\textbf{+5}, Spell Casting~\textbf{+1}, Magic Knowledge~\textbf{+1}, Performance~\textbf{+1}, Myths and legends (Communication)~\textbf{+2}, Mysticism\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Mummy Hunter \extensionicons{\faIcon{dragon}\hspace{0.3em}}}{10~\trans{reputation_label}}
 \templatequote{Mummy, n. An ancient Egyptian, formerly in universal use among modern civilized nations as medicine, and now engaged in supplying art with an excellent~pigment.}{Ambrose Bierce}
-{\small\raggedright max arcana~\textbf{+3}, spell points~\textbf{+5}, Resistance~\textbf{+1}, Apprehension~\textbf{+1}, Spell Casting~\textbf{+1}, Magic Knowledge~\textbf{+1}, Ancient Relics (Perception)~\textbf{+1}, White Magic\par}
+{\small\raggedright Max arcana~\textbf{+3}, Spell points~\textbf{+5}, Resistance~\textbf{+1}, Apprehension~\textbf{+1}, Spell Casting~\textbf{+1}, Magic Knowledge~\textbf{+1}, Ancient Relics (Perception)~\textbf{+1}, White Magic\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Hermetic \extensionicons{\faIcon{dragon}\hspace{0.3em}}}{10~\trans{reputation_label}}
 \templatequote{Logic, n. The art of thinking and reasoning in strict accordance with the limitations and incapacities of the human~misunderstanding.}{Ambrose Bierce}
-{\small\raggedright max arcana~\textbf{+3}, spell points~\textbf{+5}, Logic~\textbf{+1}, Education~\textbf{+1}, Spell Casting~\textbf{+1}, Magic Knowledge~\textbf{+1}, Persuasion~\textbf{+1}, Hermeticism\par}
+{\small\raggedright Max arcana~\textbf{+3}, Spell points~\textbf{+5}, Logic~\textbf{+1}, Education~\textbf{+1}, Spell Casting~\textbf{+1}, Magic Knowledge~\textbf{+1}, Persuasion~\textbf{+1}, Hermeticism\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Ghost Summoner \extensionicons{\faIcon{dragon}\hspace{0.3em}}}{10~\trans{reputation_label}}
 \templatequote{Ghost, n. The outward and visible sign of an inward~fear.}{Ambrose Bierce}
-{\small\raggedright max arcana~\textbf{+3}, spell points~\textbf{+5}, Charm~\textbf{+1}, Magic Knowledge~\textbf{+1}, Spell Casting~\textbf{+1}, Empathy~\textbf{+1}, Myths and legends (Communication)~\textbf{+1}, Spirit Summoning\par}
+{\small\raggedright Max arcana~\textbf{+3}, Spell points~\textbf{+5}, Charm~\textbf{+1}, Magic Knowledge~\textbf{+1}, Spell Casting~\textbf{+1}, Empathy~\textbf{+1}, Myths and legends (Communication)~\textbf{+1}, Spirit Summoning\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Chimærologist \extensionicons{\faIcon{dragon}\hspace{0.3em}}}{10~\trans{reputation_label}}
 \templatequote{Yeah, yeah, but your scientists were so pre-occupied with whether or not they could that they didn't stop and think if they~should.}{Ian Malcolm (Jurassic Park)}
-{\small\raggedright max arcana~\textbf{+3}, spell points~\textbf{+5}, Resistance~\textbf{+1}, Strength~\textbf{+1}, Magic Knowledge~\textbf{+1}, Spell Casting~\textbf{+1}, Courage~\textbf{+1}, Chimerology\par}
+{\small\raggedright Max arcana~\textbf{+3}, Spell points~\textbf{+5}, Resistance~\textbf{+1}, Strength~\textbf{+1}, Magic Knowledge~\textbf{+1}, Spell Casting~\textbf{+1}, Courage~\textbf{+1}, Chimerology\par}
 \endgroup
 
 
@@ -1945,14 +1994,14 @@ Not all those who wander are~lost;}{J. R. R. Tolkien (The Fellowship of the Ring
 \compacthead{Astrologist \extensionicons{\faIcon{dragon}\hspace{0.3em}}}{10~\trans{reputation_label}}
 \templatequote{The fault, dear Brutus, is not in our stars,
 But in ourselves, that we are~underlings.}{Cassius (Shakespeare, Julius Caesar)}
-{\small\raggedright spell points~\textbf{+5}, max arcana~\textbf{+3}, Apprehension~\textbf{+1}, Conscientiousness~\textbf{+1}, Magic Knowledge~\textbf{+1}, Spell Casting~\textbf{+1}, Mechanics~\textbf{+1}, Astral Magic\par}
+{\small\raggedright Spell points~\textbf{+5}, Max arcana~\textbf{+3}, Apprehension~\textbf{+1}, Conscientiousness~\textbf{+1}, Magic Knowledge~\textbf{+1}, Spell Casting~\textbf{+1}, Mechanics~\textbf{+1}, Astral Magic\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Medium \extensionicons{\faIcon{cube}\hspace{0.3em}}}{8~\trans{reputation_label}}
 \templatequote{I see dead~people.}{Cole Sear (The Sixth Sense)}
-{\small\raggedright max stress~\textbf{+1}, Empathy~\textbf{+2}, Myths and legends (Communication)~\textbf{+2}\par}
+{\small\raggedright Max stress~\textbf{+1}, Empathy~\textbf{+2}, Myths and legends (Communication)~\textbf{+2}\par}
 \endgroup
 
 
@@ -1974,7 +2023,7 @@ But in ourselves, that we are~underlings.}{Cassius (Shakespeare, Julius Caesar)}
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Mechanicus \extensionicons{\faIcon{chess-rook}\hspace{0.3em}}}{10~\trans{reputation_label}}
 \templatequote{Give me the place to stand, and I shall move the~earth.}{Archimedes}
-{\small\raggedright bonus dice~\textbf{+2}, Logic~\textbf{+2}, Education~\textbf{+1}, Mechanics~\textbf{+2}, Driving~\textbf{+1}\par}
+{\small\raggedright Bonus dice~\textbf{+2}, Logic~\textbf{+2}, Education~\textbf{+1}, Mechanics~\textbf{+2}, Driving~\textbf{+1}\par}
 \endgroup
 
 
@@ -1988,21 +2037,21 @@ But in ourselves, that we are~underlings.}{Cassius (Shakespeare, Julius Caesar)}
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Outlaw \extensionicons{\faIcon{eye}\hspace{0.3em}\faIcon{chess-rook}\hspace{0.3em}\faIcon{umbrella}\hspace{0.3em}}}{12~\trans{reputation_label}}
 \templatequote{Cantabit vacuus coram latrone~viator.}{Juvenal (Satiren X)}
-{\small\raggedright destiny dice~\textbf{+1}, Endurance~\textbf{+1}, Stealth~\textbf{+2}, Hand to Hand Combat~\textbf{+1}, Shooting~\textbf{+1}, Deception~\textbf{+2}\par}
+{\small\raggedright Destiny dice~\textbf{+1}, Endurance~\textbf{+1}, Stealth~\textbf{+2}, Hand to Hand Combat~\textbf{+1}, Shooting~\textbf{+1}, Deception~\textbf{+2}\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Minstrel \extensionicons{\faIcon{eye}\hspace{0.3em}\faIcon{chess-rook}\hspace{0.3em}}}{12~\trans{reputation_label}}
 \templatequote{Foolery, sir, does walk about the orb, like the sun; it shines~everywhere.}{Feste (Twelfth Night)}
-{\small\raggedright destiny dice~\textbf{+1}, Deftness~\textbf{+2}, Charm~\textbf{+1}, Performance~\textbf{+2}, Throwing~\textbf{+1}, Communication~\textbf{+1}, Music (Performance)~\textbf{+1}\par}
+{\small\raggedright Destiny dice~\textbf{+1}, Deftness~\textbf{+2}, Charm~\textbf{+1}, Performance~\textbf{+2}, Throwing~\textbf{+1}, Communication~\textbf{+1}, Music (Performance)~\textbf{+1}\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Medicus \extensionicons{\faIcon{chess-rook}\hspace{0.3em}}}{12~\trans{reputation_label}}
 \templatequote{Medice, cura te~ipsum.}{Lukas 4,23 (Vulgata)}
-{\small\raggedright rerolls~\textbf{+1}, Conscientiousness~\textbf{+1}, First Aid~\textbf{+3}, Nature~\textbf{+2}, Medical science (First Aid)~\textbf{+2}\par}
+{\small\raggedright Rerolls~\textbf{+1}, Conscientiousness~\textbf{+1}, First Aid~\textbf{+3}, Nature~\textbf{+2}, Medical science (First Aid)~\textbf{+2}\par}
 \endgroup
 
 
@@ -2080,7 +2129,7 @@ But in ourselves, that we are~underlings.}{Cassius (Shakespeare, Julius Caesar)}
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Interpreter \extensionicons{\faIcon{cube}\hspace{0.3em}}}{5~\trans{reputation_label}}
 \templatequote{INTERPRETER, n. One who enables two persons of different languages to understand each other by repeating to each what it would have been to the interpreter's advantage for the other to have~said.}{Ambrose Bierce}
-{\small\raggedright languages~\textbf{+2}, Communication~\textbf{+1}\par}
+{\small\raggedright Languages~\textbf{+2}, Communication~\textbf{+1}\par}
 \endgroup
 
 
@@ -2102,7 +2151,7 @@ But in ourselves, that we are~underlings.}{Cassius (Shakespeare, Julius Caesar)}
 \compacthead{Augur \extensionicons{\faIcon{eye}\hspace{0.3em}}}{7~\trans{reputation_label}}
 \templatequote{…that they might drink, since they would not~eat.}{Publius Claudius Pulcher (Sueton)}
 {\small\raggedright Religion~\textbf{+2}, Perception~\textbf{+2}\par}
-\addvspace{0.5ex}{\small Once per session the character reads the omens and asks the game master about an upcoming decision. The answer is favourable or unfavourable.\par}
+\addvspace{0.5ex}{\small Once per session the character can read the omens and ask the game master about an upcoming decision. The answer is favourable or unfavourable.\par}
 \endgroup
 
 
@@ -2172,7 +2221,7 @@ But in ourselves, that we are~underlings.}{Cassius (Shakespeare, Julius Caesar)}
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Corporate Agent \extensionicons{\faIcon{space-shuttle}\hspace{0.3em}\faIcon{broadcast-tower}\hspace{0.3em}}}{8~\trans{reputation_label}}
 \templatequote{Commerce is our goal here at Tyrell. 'More human than human' is our~motto.}{Eldon Tyrell (Blade Runner)}
-{\small\raggedright contacts~\textbf{+1}, Politics~\textbf{+2}, Deception~\textbf{+2}\par}
+{\small\raggedright Contacts~\textbf{+1}, Politics~\textbf{+2}, Deception~\textbf{+2}\par}
 \endgroup
 
 
@@ -2235,7 +2284,7 @@ But in ourselves, that we are~underlings.}{Cassius (Shakespeare, Julius Caesar)}
 \compacthead{Consulting Detective \extensionicons{\faIcon{umbrella}\hspace{0.3em}}}{8~\trans{reputation_label}}
 \templatequote{I never guess. It is a shocking habit — destructive to the logical~faculty.}{Sherlock Holmes (The Sign of the Four)}
 {\small\raggedright Apprehension~\textbf{+1}, Investigation~\textbf{+2}, Perception~\textbf{+2}\par}
-\addvspace{0.5ex}{\small Once per session the character draws a conclusion from an observation. The game master must truthfully confirm or deny it.\par}
+\addvspace{0.5ex}{\small Once per session the character can draw a conclusion from an observation. The game master must truthfully confirm or deny it.\par}
 \endgroup
 
 
@@ -2256,21 +2305,21 @@ But in ourselves, that we are~underlings.}{Cassius (Shakespeare, Julius Caesar)}
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Trapper \extensionicons{\faIcon{umbrella}\hspace{0.3em}}}{7~\trans{reputation_label}}
 \templatequote{Can you skin Griz, pilgrim? – I can skin most~anything.}{Bear Claw \& Jeremiah (Jeremiah Johnson)}
-{\small\raggedright rest minimum roll~\textbf{-1}, Nature~\textbf{+2}, Stealth~\textbf{+1}\par}
+{\small\raggedright Rest minimum roll~\textbf{-1}, Nature~\textbf{+2}, Stealth~\textbf{+1}\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Missionary \extensionicons{\faIcon{umbrella}\hspace{0.3em}}}{7~\trans{reputation_label}}
 \templatequote{As if—I am quoting Richard again—they could see nothing nearer than~Africa!}{Esther Summerson (Dickens, Bleak House)}
-{\small\raggedright languages~\textbf{+1}, Willpower~\textbf{+1}, Religion~\textbf{+2}\par}
+{\small\raggedright Languages~\textbf{+1}, Willpower~\textbf{+1}, Religion~\textbf{+2}\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Expedition Leader \extensionicons{\faIcon{flag}\hspace{0.3em}}}{8~\trans{reputation_label}}
 \templatequote{Polar exploration is at once the cleanest and most isolated way of having a bad time which has been~devised.}{Apsley Cherry-Garrard}
-{\small\raggedright rest minimum roll~\textbf{-1}, Orientation~\textbf{+2}, Nature~\textbf{+1}\par}
+{\small\raggedright Rest minimum roll~\textbf{-1}, Orientation~\textbf{+2}, Nature~\textbf{+1}\par}
 \endgroup
 
 
@@ -2284,21 +2333,21 @@ But in ourselves, that we are~underlings.}{Cassius (Shakespeare, Julius Caesar)}
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Bootlegger \extensionicons{\faIcon{flag}\hspace{0.3em}}}{7~\trans{reputation_label}}
 \templatequote{Do I do business with Canadian racketeers? I don't even know what street Canada is~on.}{Al Capone}
-{\small\raggedright contacts~\textbf{+1}, Stealth~\textbf{+2}, Driving~\textbf{+1}\par}
+{\small\raggedright Contacts~\textbf{+1}, Stealth~\textbf{+2}, Driving~\textbf{+1}\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Codebreaker \extensionicons{\faIcon{flag}\hspace{0.3em}}}{8~\trans{reputation_label}}
 \templatequote{Gentlemen don't read each other's~mail.}{Henry L. Stimson}
-{\small\raggedright languages~\textbf{+1}, Logic~\textbf{+2}, Mathematics (Mechanics)~\textbf{+2}\par}
+{\small\raggedright Languages~\textbf{+1}, Logic~\textbf{+2}, Mathematics (Mechanics)~\textbf{+2}\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Double Agent \extensionicons{\faIcon{plane}\hspace{0.3em}}}{9~\trans{reputation_label}}
 \templatequote{In itself, the practice of deception is not particularly exacting; it is a matter of experience, of professional expertise, it is a facility most of us can~acquire.}{John le Carré (The Spy Who Came in from the Cold)}
-{\small\raggedright languages~\textbf{+2}, contacts~\textbf{+1}, Deception~\textbf{+2}\par}
+{\small\raggedright Languages~\textbf{+2}, Contacts~\textbf{+1}, Deception~\textbf{+2}\par}
 \addvspace{0.5ex}{\small Once per session a contact on the other side gives the character a piece of information.\par}
 \endgroup
 
@@ -2313,7 +2362,7 @@ But in ourselves, that we are~underlings.}{Cassius (Shakespeare, Julius Caesar)}
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Model \extensionicons{\faIcon{plane}\hspace{0.3em}}}{7~\trans{reputation_label}}
 \templatequote{We don't wake up for less than \$10,000 a~day.}{Linda Evangelista (Vogue, 1990)}
-{\small\raggedright contacts~\textbf{+1}, Attractiveness~\textbf{+3}\par}
+{\small\raggedright Contacts~\textbf{+1}, Attractiveness~\textbf{+3}\par}
 \endgroup
 
 
@@ -2395,14 +2444,14 @@ But in ourselves, that we are~underlings.}{Cassius (Shakespeare, Julius Caesar)}
 \compacthead{Drone Pilot \extensionicons{\faIcon{satellite-dish}\hspace{0.3em}}}{6~\trans{reputation_label}}
 \templatequote{Der Fuchs war schneller als das~Update.}{Eine Pilotin von Orinoko}
 {\small\raggedright Perception~\textbf{+2}, Aeronautics (Driving)~\textbf{+2}, Hacking (Mechanics)~\textbf{+1}\par}
-\addvspace{0.5ex}{\small You have flown delivery drones for Orinoko or camera drones for the Feed and know how to take over their controls. With a datajack you fly them as a wire pilot.\par}
+\addvspace{0.5ex}{\small You have flown delivery drones for Orinoko or camera drones for the Feed and know how to take over their controls. With a datajack you can fly them as a wire pilot.\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Fixer \extensionicons{\faIcon{satellite-dish}\hspace{0.3em}}}{7~\trans{reputation_label}}
 \templatequote{Ich vergebe meine eigenen Sterne. Du hast gerade einen~verloren.}{Henny Brockmann}
-{\small\raggedright contacts~\textbf{+2}, Deception~\textbf{+1}, Persuasion~\textbf{+1}\par}
+{\small\raggedright Contacts~\textbf{+2}, Deception~\textbf{+1}, Persuasion~\textbf{+1}\par}
 \addvspace{0.5ex}{\small You broker jobs, goods and people and usually keep a fifth. You know someone who knows someone.\par}
 \endgroup
 
@@ -2410,7 +2459,7 @@ But in ourselves, that we are~underlings.}{Cassius (Shakespeare, Julius Caesar)}
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Street Shaman \extensionicons{\faIcon{satellite-dish}\hspace{0.3em}}}{9~\trans{reputation_label}}
 \templatequote{Der Fuchs weiß, wo die Kameras~schlafen.}{Jutta Rensing}
-{\small\raggedright max arcana~\textbf{+3}, spell points~\textbf{+5}, Spell Casting~\textbf{+1}, Stealth~\textbf{+1}, Shamanism\par}
+{\small\raggedright Max arcana~\textbf{+3}, Spell points~\textbf{+5}, Spell Casting~\textbf{+1}, Stealth~\textbf{+1}, Shamanism\par}
 \addvspace{0.5ex}{\small You cast from feeling, from places and with spirits, with neither a magic licence nor a licence for your spells. The MÜV is looking for people like you.\par}
 \endgroup
 
@@ -2418,7 +2467,7 @@ But in ourselves, that we are~underlings.}{Cassius (Shakespeare, Julius Caesar)}
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Corporate Mage \extensionicons{\faIcon{satellite-dish}\hspace{0.3em}}}{9~\trans{reputation_label}}
 \templatequote{Für diesen Zauber besitze ich eine Lizenz. Für Sie leider~nicht.}{Ein Konzernmagier im Dienst des MÜV}
-{\small\raggedright max arcana~\textbf{+3}, spell points~\textbf{+5}, Spell Casting~\textbf{+1}, Etiquette (Performance)~\textbf{+1}, Hermeticism\par}
+{\small\raggedright Max arcana~\textbf{+3}, Spell points~\textbf{+5}, Spell Casting~\textbf{+1}, Etiquette (Performance)~\textbf{+1}, Hermeticism\par}
 \addvspace{0.5ex}{\small You trained at the MÜV academy, carry a magic licence and cast licensed spells on behalf of a corporation.\par}
 \endgroup
 
@@ -2426,7 +2475,7 @@ But in ourselves, that we are~underlings.}{Cassius (Shakespeare, Julius Caesar)}
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{MÜV Inspector \extensionicons{\faIcon{satellite-dish}\hspace{0.3em}}}{9~\trans{reputation_label}}
 \templatequote{Ihre Flamme brennt zwei Zentimeter zu hoch. Das gibt einen~Mangel.}{Ein Prüfer des MÜV in Detmold}
-{\small\raggedright max arcana~\textbf{+3}, spell points~\textbf{+5}, Investigation~\textbf{+1}, Law (Deception)~\textbf{+1}, Hermeticism\par}
+{\small\raggedright Max arcana~\textbf{+3}, Spell points~\textbf{+5}, Investigation~\textbf{+1}, Law (Deception)~\textbf{+1}, Hermeticism\par}
 \addvspace{0.5ex}{\small You hold the annual exam for mages, apply inspection stickers and track down the unregistered. You are certified yourself.\par}
 \endgroup
 
@@ -2434,7 +2483,7 @@ But in ourselves, that we are~underlings.}{Cassius (Shakespeare, Julius Caesar)}
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Spirit Whisperer \extensionicons{\faIcon{satellite-dish}\hspace{0.3em}}}{9~\trans{reputation_label}}
 \templatequote{Der Geist im Stadtbahntunnel will keinen Ping. Er will, dass man ihm~zuhört.}{Ein Geisterflüsterer in Bielefeld}
-{\small\raggedright max arcana~\textbf{+3}, spell points~\textbf{+5}, Spell Casting~\textbf{+1}, Perception~\textbf{+1}, Spirit Summoning\par}
+{\small\raggedright Max arcana~\textbf{+3}, Spell points~\textbf{+5}, Spell Casting~\textbf{+1}, Perception~\textbf{+1}, Spirit Summoning\par}
 \addvspace{0.5ex}{\small You speak with the spirits of the city, in underpasses, cellars and old stations. They tell you what the cameras do not see.\par}
 \endgroup
 
@@ -2442,7 +2491,7 @@ But in ourselves, that we are~underlings.}{Cassius (Shakespeare, Julius Caesar)}
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Street Healer \extensionicons{\faIcon{satellite-dish}\hspace{0.3em}}}{9~\trans{reputation_label}}
 \templatequote{Die Vorsorge AG zahlt ab vier Sternen. Ich zahle ab~null.}{Eine Straßenheilerin in Baumheide}
-{\small\raggedright max arcana~\textbf{+3}, spell points~\textbf{+5}, First Aid~\textbf{+1}, Empathy~\textbf{+1}, White Magic\par}
+{\small\raggedright Max arcana~\textbf{+3}, Spell points~\textbf{+5}, First Aid~\textbf{+1}, Empathy~\textbf{+1}, White Magic\par}
 \addvspace{0.5ex}{\small You heal in the residential towers of Basis citizens, without a magic licence or health insurance. Payment is pudding, favours or nothing at all.\par}
 \endgroup
 
@@ -2450,7 +2499,7 @@ But in ourselves, that we are~underlings.}{Cassius (Shakespeare, Julius Caesar)}
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Stage Mage \extensionicons{\faIcon{satellite-dish}\hspace{0.3em}}}{9~\trans{reputation_label}}
 \templatequote{Dieser Zaubertrick wird Ihnen präsentiert von Prof. Dr.~Süßmann.}{Ein Bühnenmagier im WeKnow Feed}
-{\small\raggedright max arcana~\textbf{+3}, spell points~\textbf{+5}, Performance~\textbf{+1}, Deception~\textbf{+1}, Wizardry\par}
+{\small\raggedright Max arcana~\textbf{+3}, Spell points~\textbf{+5}, Performance~\textbf{+1}, Deception~\textbf{+1}, Wizardry\par}
 \addvspace{0.5ex}{\small You cast for the Feed: light shows, illusions, adverts you can touch. Every spell you cast is licensed and sponsored.\par}
 \endgroup
 
@@ -2458,7 +2507,7 @@ But in ourselves, that we are~underlings.}{Cassius (Shakespeare, Julius Caesar)}
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Curse Dealer \extensionicons{\faIcon{satellite-dish}\hspace{0.3em}}}{9~\trans{reputation_label}}
 \templatequote{Der Fluch hält drei Tage. Für eine Woche brauchen Sie das~Abo.}{Ein Fluchhändler unter den Stelzen}
-{\small\raggedright max arcana~\textbf{+3}, spell points~\textbf{+5}, Intimidation~\textbf{+1}, Stealth~\textbf{+1}, Curses\par}
+{\small\raggedright Max arcana~\textbf{+3}, Spell points~\textbf{+5}, Intimidation~\textbf{+1}, Stealth~\textbf{+1}, Curses\par}
 \addvspace{0.5ex}{\small You sell curses under the counter: bad luck for a competitor, a rash for the landlord, a weekend without the Net for an ex.\par}
 \endgroup
 
@@ -2466,7 +2515,7 @@ But in ourselves, that we are~underlings.}{Cassius (Shakespeare, Julius Caesar)}
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Weather Maker \extensionicons{\faIcon{satellite-dish}\hspace{0.3em}}}{9~\trans{reputation_label}}
 \templatequote{Regen bis Donnerstag. Danach nur gegen~Vorkasse.}{Ein Wettermacher bei Harsewinkel}
-{\small\raggedright max arcana~\textbf{+3}, spell points~\textbf{+5}, Nature~\textbf{+1}, Spell Casting~\textbf{+1}, Elemental Magic\par}
+{\small\raggedright Max arcana~\textbf{+3}, Spell points~\textbf{+5}, Nature~\textbf{+1}, Spell Casting~\textbf{+1}, Elemental Magic\par}
 \addvspace{0.5ex}{\small You call rain and keep hail away, usually for the fields of the Erntedank AG, sometimes for the farmers who lease back their own land.\par}
 \endgroup
 
@@ -2474,7 +2523,7 @@ But in ourselves, that we are~underlings.}{Cassius (Shakespeare, Julius Caesar)}
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Vampire Hunter of White Magic \extensionicons{\faIcon{dragon}\hspace{0.3em}}}{10~\trans{reputation_label}}
 \templatequote{Stake through the heart, a little sunlight, it's like falling off a~log.}{Buffy Summers (Buffy the Vampire Slayer)}
-{\small\raggedright spell points~\textbf{+5}, max arcana~\textbf{+3}, Resistance~\textbf{+1}, Deftness~\textbf{+1}, Spell Casting~\textbf{+1}, Courage~\textbf{+1}, Stealth~\textbf{+1}, White Magic\par}
+{\small\raggedright Spell points~\textbf{+5}, Max arcana~\textbf{+3}, Resistance~\textbf{+1}, Deftness~\textbf{+1}, Spell Casting~\textbf{+1}, Courage~\textbf{+1}, Stealth~\textbf{+1}, White Magic\par}
 \addvspace{0.5ex}{\small You hunt vampires and other undead with stake, sunlight and the spells of White Magic.\par}
 \endgroup
 
@@ -2527,7 +2576,7 @@ Guaranteed Yield: You receive double the amount when extracting poisonous ingred
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Hermetic Alchemist \extensionicons{\faIcon{dragon}\hspace{0.3em}\faIcon{flask}\hspace{0.3em}} \faIcon{crown}}{12~\trans{reputation_label}}
 \templatequote{In der Tat ist das Ganze eins, und durch es ist das Ganze entstanden. Das Ganze ist eins. Und wenn das Ganze nicht alles enthalten würde, wäre das Ganze nicht~entstanden.}{Chymes}
-{\small\raggedright max arcana~\textbf{+2}, spell points~\textbf{+2}, Logic~\textbf{+1}, Magic Knowledge~\textbf{+2}, Alchemy (Nature)~\textbf{+2}, Hermeticism\par}
+{\small\raggedright Max arcana~\textbf{+2}, Spell points~\textbf{+2}, Logic~\textbf{+1}, Magic Knowledge~\textbf{+2}, Alchemy (Nature)~\textbf{+2}, Hermeticism\par}
 \addvspace{0.5ex}{\small You combine Hermeticism with alchemy.\par}
 \endgroup
 
@@ -2535,7 +2584,7 @@ Guaranteed Yield: You receive double the amount when extracting poisonous ingred
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Warlock \extensionicons{\faIcon{dragon}\hspace{0.3em}\faIcon{flask}\hspace{0.3em}} \faIcon{crown}}{20~\trans{reputation_label}}
 \templatequote{Stürze dich nie auf einen Vorteil, sobald er offenbar wird. Warte ab, bis du den maximalen Effekt erzielen~kannst.}{Geralt von Riva (Der Hexer, Andrzej Sapkowski)}
-{\small\raggedright actions~\textbf{+1}, Resistance~\textbf{+2}, Courage~\textbf{+1}, Alchemy (Nature)~\textbf{+2}\par}
+{\small\raggedright Actions~\textbf{+1}, Resistance~\textbf{+2}, Courage~\textbf{+1}, Alchemy (Nature)~\textbf{+2}\par}
 \addvspace{0.5ex}{\small You are aware of the dangers of substance abuse and can use its negative effects to your advantage.
 
 Resistance: You permanently get 2 bonus dice on all rolls on Resistance and against addiction. The negative effects of potions or poisons are halved (duration, wounds, exhaustion, cooldowns, etc.).\par}
@@ -2594,14 +2643,14 @@ Character templates in education represent character development through schooli
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Middle School \extensionicons{\faIcon{flag}\hspace{0.3em}\faIcon{plane}\hspace{0.3em}\faIcon{microchip}\hspace{0.3em}\faIcon{broadcast-tower}\hspace{0.3em}}}{4~\trans{reputation_label}}
 \templatequote{We don't need no education. We don't need no thought~control.}{Pink Floyd (Another Brick in the Wall)}
-{\small\raggedright destiny dice~\textbf{+1}, Resistance~\textbf{+1}, Intimidation~\textbf{+1}\par}
+{\small\raggedright Destiny dice~\textbf{+1}, Resistance~\textbf{+1}, Intimidation~\textbf{+1}\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{High School \extensionicons{\faIcon{flag}\hspace{0.3em}\faIcon{plane}\hspace{0.3em}\faIcon{microchip}\hspace{0.3em}\faIcon{broadcast-tower}\hspace{0.3em}}}{6~\trans{reputation_label}}
 \templatequote{Non vitae sed scholae~discimus.}{Seneca}
-{\small\raggedright rerolls~\textbf{+1}, Education~\textbf{+2}, Logic~\textbf{+1}\par}
+{\small\raggedright Rerolls~\textbf{+1}, Education~\textbf{+2}, Logic~\textbf{+1}\par}
 \endgroup
 
 
@@ -2648,35 +2697,35 @@ Character templates in education represent character development through schooli
 Rinnen muß der Schweiß,
 Soll das Werk den Meister loben,
 Doch der Segen kommt von~oben.}{Friedrich Schiller}
-{\small\raggedright bonus dice~\textbf{+2}, Deftness~\textbf{+1}, Mechanics~\textbf{+2}, Acrobatics~\textbf{+1}, Driving~\textbf{+1}\par}
+{\small\raggedright Bonus dice~\textbf{+2}, Deftness~\textbf{+1}, Mechanics~\textbf{+2}, Acrobatics~\textbf{+1}, Driving~\textbf{+1}\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Trivium \extensionicons{\faIcon{chess-rook}\hspace{0.3em}}}{12~\trans{reputation_label}}
 \templatequote{When I use a word, it means just what I choose it to mean — neither more nor~less.}{Humpty Dumpty (Through the Looking-Glass)}
-{\small\raggedright bonus dice~\textbf{+1}, Education~\textbf{+2}, Communication~\textbf{+3}, Rhetoric (Communication)~\textbf{+2}, Ancient Relics (Perception)~\textbf{+1}, Reading/Writing (Communication)~\textbf{+2}\par}
+{\small\raggedright Bonus dice~\textbf{+1}, Education~\textbf{+2}, Communication~\textbf{+3}, Rhetoric (Communication)~\textbf{+2}, Ancient Relics (Perception)~\textbf{+1}, Reading/Writing (Communication)~\textbf{+2}\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Quadrivium \extensionicons{\faIcon{chess-rook}\hspace{0.3em}}}{18~\trans{reputation_label}}
 \templatequote{and then the different branches of Arithmetic — Ambition, Distraction, Uglification, and~Derision.}{Mock Turtle (Alice in Wonderland)}
-{\small\raggedright destiny dice~\textbf{+2}, Education~\textbf{+2}, History~\textbf{+2}, Politics~\textbf{+1}, Mathematics (Mechanics)~\textbf{+2}, Reading/Writing (Communication)~\textbf{+2}, Astronomy (Perception)~\textbf{+2}, Music (Performance)~\textbf{+2}\par}
+{\small\raggedright Destiny dice~\textbf{+2}, Education~\textbf{+2}, History~\textbf{+2}, Politics~\textbf{+1}, Mathematics (Mechanics)~\textbf{+2}, Reading/Writing (Communication)~\textbf{+2}, Astronomy (Perception)~\textbf{+2}, Music (Performance)~\textbf{+2}\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Academic degree \extensionicons{\faIcon{eye}\hspace{0.3em}\faIcon{umbrella}\hspace{0.3em}\faIcon{flag}\hspace{0.3em}\faIcon{plane}\hspace{0.3em}\faIcon{microchip}\hspace{0.3em}\faIcon{broadcast-tower}\hspace{0.3em}}}{10~\trans{reputation_label}}
 \templatequote{I was thrown out of college for cheating on the metaphysics exam; I looked into the soul of the boy sitting next to~me.}{Woody Allen}
-{\small\raggedright bonus dice~\textbf{+1}, Conscientiousness~\textbf{+1}, Education~\textbf{+2}, Logic~\textbf{+1}, Nature~\textbf{+1}, Communication~\textbf{+2}, History~\textbf{+1}\par}
+{\small\raggedright Bonus dice~\textbf{+1}, Conscientiousness~\textbf{+1}, Education~\textbf{+2}, Logic~\textbf{+1}, Nature~\textbf{+1}, Communication~\textbf{+2}, History~\textbf{+1}\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Military academy \extensionicons{\faIcon{cube}\hspace{0.3em}}}{11~\trans{reputation_label}}
 \templatequote{Whoever said the pen is mightier than the sword obviously never encountered automatic~weapons.}{Douglas MacArthur}
-{\small\raggedright destiny dice~\textbf{+1}, Hand to Hand Combat~\textbf{+1}, Intimidation~\textbf{+1}, First Aid~\textbf{+1}, Politics~\textbf{+1}, Shooting~\textbf{+1}, Warfare (Communication)~\textbf{+2}, Reading/Writing (Communication)~\textbf{+1}, Riding (Acrobatics)~\textbf{+1}\par}
+{\small\raggedright Destiny dice~\textbf{+1}, Hand to Hand Combat~\textbf{+1}, Intimidation~\textbf{+1}, First Aid~\textbf{+1}, Politics~\textbf{+1}, Shooting~\textbf{+1}, Warfare (Communication)~\textbf{+2}, Reading/Writing (Communication)~\textbf{+1}, Riding (Acrobatics)~\textbf{+1}\par}
 \endgroup
 
 
@@ -2684,21 +2733,21 @@ Doch der Segen kommt von~oben.}{Friedrich Schiller}
 \compacthead{Arcane Study \extensionicons{\faIcon{dragon}\hspace{0.3em}}}{10~\trans{reputation_label}}
 \templatequote{A little Learning is a dang'rous Thing;
 Drink deep, or taste not the Pierian~Spring:}{Alexander Pope}
-{\small\raggedright spell points~\textbf{+5}, max arcana~\textbf{+1}, Willpower~\textbf{+1}, Logic~\textbf{+1}, Magic Knowledge~\textbf{+2}, Spell Casting~\textbf{+1}\par}
+{\small\raggedright Spell points~\textbf{+5}, Max arcana~\textbf{+1}, Willpower~\textbf{+1}, Logic~\textbf{+1}, Magic Knowledge~\textbf{+2}, Spell Casting~\textbf{+1}\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Arcane Mentor \extensionicons{\faIcon{dragon}\hspace{0.3em}}}{10~\trans{reputation_label}}
 \templatequote{Es gibt eine Art von Zauberei, die man mühsam erlernen muß: Das ist die, wie sie im Koraktor steht, Zeichen für Zeichen und Formel um Formel. Und dann gibt es eine, die wächst einem aus der Tiefe des Herzens zu: aus der Sorge um jemanden, den man lieb hat. Ich weiß, daß das schwer zu begreifen ist - aber du solltest darauf vertrauen,~Krabat.}{Otfried Preußler}
-{\small\raggedright spell points~\textbf{+15}, max arcana~\textbf{+1}, Willpower~\textbf{+1}, Magic Knowledge~\textbf{+1}, Spell Casting~\textbf{+2}\par}
+{\small\raggedright Spell points~\textbf{+15}, Max arcana~\textbf{+1}, Willpower~\textbf{+1}, Magic Knowledge~\textbf{+1}, Spell Casting~\textbf{+2}\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Arcane School \extensionicons{\faIcon{dragon}\hspace{0.3em}}}{10~\trans{reputation_label}}
 \templatequote{The senior wizards know that the proper purpose of magic is to form a social pyramid with the wizards on top of it, eating big~dinners.}{Terry Pratchett (Reaper Man)}
-{\small\raggedright max arcana~\textbf{+2}, spell points~\textbf{+10}, Education~\textbf{+1}, Magic Knowledge~\textbf{+2}, Spell Casting~\textbf{+1}\par}
+{\small\raggedright Max arcana~\textbf{+2}, Spell points~\textbf{+10}, Education~\textbf{+1}, Magic Knowledge~\textbf{+2}, Spell Casting~\textbf{+1}\par}
 \endgroup
 
 
@@ -2713,7 +2762,7 @@ Drink deep, or taste not the Pierian~Spring:}{Alexander Pope}
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Arcane meditation \extensionicons{\faIcon{magic}\hspace{0.3em}}}{6~\trans{reputation_label}}
 \templatequote{To hear, one must be~silent.}{Ursula K. Le Guin (A Wizard of Earthsea)}
-{\small\raggedright spell points~\textbf{+5}, max arcana~\textbf{+2}, Magic Knowledge~\textbf{+2}\par}
+{\small\raggedright Spell points~\textbf{+5}, Max arcana~\textbf{+2}, Magic Knowledge~\textbf{+2}\par}
 \endgroup
 
 
@@ -2741,7 +2790,7 @@ Drink deep, or taste not the Pierian~Spring:}{Alexander Pope}
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Grand Tour \extensionicons{\faIcon{umbrella}\hspace{0.3em}}}{7~\trans{reputation_label}}
 \templatequote{Wear your learning, like your watch, in a private pocket: and do not pull it out and strike it; merely to show that you have~one.}{Lord Chesterfield (Letters to His Son)}
-{\small\raggedright languages~\textbf{+2}, Education~\textbf{+1}, History~\textbf{+1}\par}
+{\small\raggedright Languages~\textbf{+2}, Education~\textbf{+1}, History~\textbf{+1}\par}
 \endgroup
 
 
@@ -2784,7 +2833,7 @@ Drink deep, or taste not the Pierian~Spring:}{Alexander Pope}
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{MÜV Academy \extensionicons{\faIcon{satellite-dish}\hspace{0.3em}}}{6~\trans{reputation_label}}
 \templatequote{Zwanzig Jahre klingen lang. Die ersten fünfzehn merkt man~kaum.}{Ein Absolvent der MÜV-Akademie}
-{\small\raggedright spell points~\textbf{+5}, Magic Knowledge~\textbf{+2}, Administration (Politics)~\textbf{+1}\par}
+{\small\raggedright Spell points~\textbf{+5}, Magic Knowledge~\textbf{+2}, Administration (Politics)~\textbf{+1}\par}
 \addvspace{0.5ex}{\small You attended the academy of the Magical Inspection Association, free of charge in exchange for a twenty-year contract. You know formulas, forms and the inspection classes of the magic licence.\par}
 \endgroup
 
@@ -2879,14 +2928,14 @@ These character templates describe the character's interests. They change select
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Esotericism \extensionicons{\faIcon{cube}\hspace{0.3em}}}{6~\trans{reputation_label}}
 \templatequote{You know what they call alternative medicine that has been proved to work?~Medicine.}{Tim Minchin (Storm)}
-{\small\raggedright destiny dice~\textbf{+1}, Logic~\textbf{-2}, Deception~\textbf{+1}, Intimidation~\textbf{+1}, Stealth~\textbf{+1}, Esoterism (Religion)~\textbf{+1}\par}
+{\small\raggedright Destiny dice~\textbf{+1}, Logic~\textbf{-2}, Deception~\textbf{+1}, Intimidation~\textbf{+1}, Stealth~\textbf{+1}, Esoterism (Religion)~\textbf{+1}\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Shooting Club \extensionicons{\faIcon{flag}\hspace{0.3em}\faIcon{plane}\hspace{0.3em}\faIcon{microchip}\hspace{0.3em}\faIcon{broadcast-tower}\hspace{0.3em}}}{3~\trans{reputation_label}}
 \templatequote{Please accept my resignation. I don't want to belong to any club that will accept people like me as a~member.}{Groucho Marx}
-{\small\raggedright bonus dice~\textbf{+1}, Attractiveness~\textbf{-1}, Shooting~\textbf{+1}\par}
+{\small\raggedright Bonus dice~\textbf{+1}, Attractiveness~\textbf{-1}, Shooting~\textbf{+1}\par}
 \endgroup
 
 
@@ -2928,7 +2977,7 @@ These character templates describe the character's interests. They change select
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Cult Membership \extensionicons{\faIcon{cube}\hspace{0.3em}}}{5~\trans{reputation_label}}
 \templatequote{Brian: You're all individuals! – Crowd: Yes! We're all~individuals!}{Monty Python's Life of Brian}
-{\small\raggedright rerolls~\textbf{+1}, destiny dice~\textbf{+1}, bonus dice~\textbf{-2}\par}
+{\small\raggedright Rerolls~\textbf{+1}, Destiny dice~\textbf{+1}, Bonus dice~\textbf{-2}\par}
 \endgroup
 
 
@@ -3005,7 +3054,7 @@ These character templates describe the character's interests. They change select
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Arcane Training \extensionicons{\faIcon{magic}\hspace{0.3em}}}{3~\trans{reputation_label}}
 \templatequote{First learn stand, then learn fly. Nature rule, Daniel-san, not~mine.}{Mr. Miyagi (The Karate Kid)}
-{\small\raggedright spell points~\textbf{+5}\par}
+{\small\raggedright Spell points~\textbf{+5}\par}
 \endgroup
 
 
@@ -3075,7 +3124,7 @@ These character templates describe the character's interests. They change select
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Genealogy \extensionicons{\faIcon{cube}\hspace{0.3em}}}{5~\trans{reputation_label}}
 \templatequote{Genealogy, n. An account of one's descent from an ancestor who did not particularly care to trace his~own.}{Ambrose Bierce}
-{\small\raggedright contacts~\textbf{+1}, History~\textbf{+2}\par}
+{\small\raggedright Contacts~\textbf{+1}, History~\textbf{+2}\par}
 \endgroup
 
 
@@ -3229,7 +3278,7 @@ These character templates outline specific traits. They modify a few of the char
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Jack of all trades \extensionicons{\faIcon{cube}\hspace{0.3em}}}{6~\trans{reputation_label}}
 \templatequote{Specialization is for~insects.}{Robert A. Heinlein}
-{\small\raggedright bonus dice~\textbf{+2}, rerolls~\textbf{+1}, Communication~\textbf{+1}\par}
+{\small\raggedright Bonus dice~\textbf{+2}, Rerolls~\textbf{+1}, Communication~\textbf{+1}\par}
 \endgroup
 
 
@@ -3250,7 +3299,7 @@ These character templates outline specific traits. They modify a few of the char
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Stalwart \extensionicons{\faIcon{cube}\hspace{0.3em}}}{4~\trans{reputation_label}}
 \templatequote{The report of my death was an~exaggeration.}{Mark Twain}
-{\small\raggedright max health~\textbf{+2}\par}
+{\small\raggedright Max health~\textbf{+2}\par}
 \endgroup
 
 
@@ -3278,7 +3327,7 @@ These character templates outline specific traits. They modify a few of the char
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Drunkard \extensionicons{\faIcon{cube}\hspace{0.3em}}}{-5~\trans{reputation_label}}
 \templatequote{To alcohol! The cause of -- and solution to -- all of life's~problems.}{Homer Simpson}
-{\small\raggedright destiny dice~\textbf{+1}, Apprehension~\textbf{-2}, Perception~\textbf{-1}\par}
+{\small\raggedright Destiny dice~\textbf{+1}, Apprehension~\textbf{-2}, Perception~\textbf{-1}\par}
 \endgroup
 
 
@@ -3342,7 +3391,7 @@ These character templates outline specific traits. They modify a few of the char
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Egoistic \extensionicons{\faIcon{cube}\hspace{0.3em}}}{2~\trans{reputation_label}}
 \templatequote{A person of low taste, more interested in himself than in~me.}{Ambrose Bierce (Egotist, n.)}
-{\small\raggedright destiny dice~\textbf{+1}, Conscientiousness~\textbf{-1}\par}
+{\small\raggedright Destiny dice~\textbf{+1}, Conscientiousness~\textbf{-1}\par}
 \endgroup
 
 
@@ -3363,7 +3412,7 @@ These character templates outline specific traits. They modify a few of the char
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Pettifogging \extensionicons{\faIcon{cube}\hspace{0.3em}}}{5~\trans{reputation_label}}
 \templatequote{It's Levi-o-sa, not~Leviosar.}{Hermine Granger (Harry Potter, Film)}
-{\small\raggedright rerolls~\textbf{+2}, Conscientiousness~\textbf{+1}\par}
+{\small\raggedright Rerolls~\textbf{+2}, Conscientiousness~\textbf{+1}\par}
 \endgroup
 
 
@@ -3391,14 +3440,14 @@ These character templates outline specific traits. They modify a few of the char
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Arcane Initiation \extensionicons{\faIcon{magic}\hspace{0.3em}}}{8~\trans{reputation_label}}
 \templatequote{It is well known that a vital ingredient of success is not knowing that what you're attempting can't be~done.}{Terry Pratchett (Equal Rites)}
-{\small\raggedright max arcana~\textbf{+1}, spell points~\textbf{+5}, Magic Knowledge~\textbf{+2}\par}
+{\small\raggedright Max arcana~\textbf{+1}, Spell points~\textbf{+5}, Magic Knowledge~\textbf{+2}\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Blood Magic \extensionicons{\faIcon{magic}\hspace{0.3em}}}{5~\trans{reputation_label}}
 \templatequote{Blut ist ein ganz besondrer~Saft.}{Mephistopheles (Goethe, Faust I)}
-{\small\raggedright spell points~\textbf{+5}, Magic Knowledge~\textbf{+1}\par}
+{\small\raggedright Spell points~\textbf{+5}, Magic Knowledge~\textbf{+1}\par}
 \addvspace{0.5ex}{\small You may spend wounds instead of arcana to cast spells.
 
 Spells you cast with blood magic cannot heal wounds.\par}
@@ -3415,7 +3464,7 @@ Spells you cast with blood magic cannot heal wounds.\par}
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Introverted \extensionicons{\faIcon{cube}\hspace{0.3em}}}{2~\trans{reputation_label}}
 \templatequote{Hell is other~people.}{Jean-Paul Sartre (Geschlossene Gesellschaft)}
-{\small\raggedright destiny dice~\textbf{+1}, Conscientiousness~\textbf{+1}, Communication~\textbf{-2}\par}
+{\small\raggedright Destiny dice~\textbf{+1}, Conscientiousness~\textbf{+1}, Communication~\textbf{-2}\par}
 \endgroup
 
 
@@ -3437,7 +3486,7 @@ Spells you cast with blood magic cannot heal wounds.\par}
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Paranoid \extensionicons{\faIcon{cube}\hspace{0.3em}}}{1~\trans{reputation_label}}
 \templatequote{Only the paranoid~survive.}{Andrew Grove}
-{\small\raggedright bonus dice~\textbf{+1}, Conscientiousness~\textbf{-2}\par}
+{\small\raggedright Bonus dice~\textbf{+1}, Conscientiousness~\textbf{-2}\par}
 \addvspace{0.5ex}{\small The character is paranoid by nature. They never fully trust anyone and are always on their guard.\par}
 \endgroup
 
@@ -3445,7 +3494,7 @@ Spells you cast with blood magic cannot heal wounds.\par}
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Brawler \extensionicons{\faIcon{cube}\hspace{0.3em}}}{6~\trans{reputation_label}}
 \templatequote{The first rule of Fight Club is: You do not talk about Fight~Club.}{Tyler Durden (Fight Club)}
-{\small\raggedright max health~\textbf{+1}, Hand to Hand Combat~\textbf{+1}\par}
+{\small\raggedright Max health~\textbf{+1}, Hand to Hand Combat~\textbf{+1}\par}
 \endgroup
 
 
@@ -3625,7 +3674,7 @@ Spells you cast with blood magic cannot heal wounds.\par}
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Hardened \extensionicons{\faIcon{cube}\hspace{0.3em}}}{5~\trans{reputation_label}}
 \templatequote{Was mich nicht umbringt, macht mich~stärker.}{Friedrich Nietzsche}
-{\small\raggedright max health~\textbf{+1}, Resistance~\textbf{+1}\par}
+{\small\raggedright Max health~\textbf{+1}, Resistance~\textbf{+1}\par}
 \endgroup
 
 
@@ -3639,14 +3688,14 @@ Spells you cast with blood magic cannot heal wounds.\par}
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Tenacious \extensionicons{\faIcon{cube}\hspace{0.3em}}}{6~\trans{reputation_label}}
 \templatequote{Just keep swimming. Just keep~swimming.}{Dory (Finding Nemo)}
-{\small\raggedright rerolls~\textbf{+1}, Willpower~\textbf{+1}\par}
+{\small\raggedright Rerolls~\textbf{+1}, Willpower~\textbf{+1}\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Unflappable \extensionicons{\faIcon{spider}\hspace{0.3em}}}{5~\trans{reputation_label}}
 \templatequote{Well, there's something you don't see every~day.}{Peter Venkman (Ghostbusters)}
-{\small\raggedright max stress~\textbf{+2}\par}
+{\small\raggedright Max stress~\textbf{+2}\par}
 \endgroup
 
 
@@ -3754,7 +3803,7 @@ Talents are specific character abilities. The templates refer to narrowly define
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Leader \extensionicons{\faIcon{cube}\hspace{0.3em}}}{5~\trans{reputation_label}}
 \templatequote{By leadership we mean the art of getting someone else to do something that you want done because he wants to do~it.}{Dwight D. Eisenhower}
-{\small\raggedright bonus dice~\textbf{+1}, Endurance~\textbf{+1}, Apprehension~\textbf{+1}\par}
+{\small\raggedright Bonus dice~\textbf{+1}, Endurance~\textbf{+1}, Apprehension~\textbf{+1}\par}
 \addvspace{0.5ex}{\small In every combat round the character may pass one action to a friendly character instead of using it.\par}
 \endgroup
 
@@ -3819,7 +3868,7 @@ Talents are specific character abilities. The templates refer to narrowly define
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Accomplished Sleeper \extensionicons{\faIcon{cube}\hspace{0.3em}}}{3~\trans{reputation_label}}
 \templatequote{Sleep is death without the~responsibility.}{Fran Lebowitz (Metropolitan Life)}
-{\small\raggedright rest minimum roll~\textbf{-1}, Conscientiousness~\textbf{+1}\par}
+{\small\raggedright Rest minimum roll~\textbf{-1}, Conscientiousness~\textbf{+1}\par}
 \endgroup
 
 
@@ -3834,7 +3883,7 @@ Talents are specific character abilities. The templates refer to narrowly define
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Trickster \extensionicons{\faIcon{cube}\hspace{0.3em}}}{8~\trans{reputation_label}}
 \templatequote{Like it? Well I don't see why I oughtn't to like it. Does a boy get a chance to whitewash a fence every~day?}{Tom Sawyer (Mark Twain)}
-{\small\raggedright rerolls~\textbf{+1}\par}
+{\small\raggedright Rerolls~\textbf{+1}\par}
 \addvspace{0.5ex}{\small The character can make a person within sight spend one of their own rerolls on a roll that was just made. To do this, the character spends a bonus die or a destiny die.\par}
 \endgroup
 
@@ -3873,14 +3922,14 @@ Only the highest pattern counts for a roll. So 5, 4, 3, 3, 3, 2, 1 is a large st
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Masterful Fighter \extensionicons{\faIcon{cube}\hspace{0.3em}} \faIcon{crown}}{30~\trans{reputation_label}}
 \templatequote{Everyone has a plan until they’ve been~hit.}{Joe Lewis}
-{\small\raggedright actions~\textbf{+1}\par}
+{\small\raggedright Actions~\textbf{+1}\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Lucid dreaming \extensionicons{\faIcon{spider}\hspace{0.3em}}}{5~\trans{reputation_label}}
 \templatequote{I dreamed I was a butterfly, flitting around in the sky; then I awoke. Now I wonder: Am I a man who dreamt of being a butterfly, or am I a butterfly dreaming that I am a~man?}{Zhuangzi}
-{\small\raggedright max stress~\textbf{+1}, Willpower~\textbf{+2}\par}
+{\small\raggedright Max stress~\textbf{+1}, Willpower~\textbf{+2}\par}
 \endgroup
 
 
@@ -3951,21 +4000,21 @@ They may parry attacks with the shield under the Parry melee attacks rule and us
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Nimble \extensionicons{\faIcon{cube}\hspace{0.3em}}}{11~\trans{reputation_label}}
 \templatequote{Knowing where the trap is—that's the first step in evading~it.}{Frank Herbert, Dune}
-{\small\raggedright evasion~\textbf{+2}, Quickness~\textbf{+1}\par}
+{\small\raggedright Evasion~\textbf{+2}, Quickness~\textbf{+1}\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Magically gifted \extensionicons{\faIcon{magic}\hspace{0.3em}}}{4~\trans{reputation_label}}
 \templatequote{Scientists have calculated that the chances of something so patently absurd actually existing are millions to one. But magicians have calculated that million-to-one chances crop up nine times out of~ten}{Terry Pratchett}
-{\small\raggedright max arcana~\textbf{+2}\par}
+{\small\raggedright Max arcana~\textbf{+2}\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Deep concentration \extensionicons{\faIcon{magic}\hspace{0.3em}}}{6~\trans{reputation_label}}
 \templatequote{All the unhappiness of men arises from one single fact, that they cannot stay quietly in their own~chamber.}{Blaise Pascal}
-{\small\raggedright max arcana~\textbf{+3}\par}
+{\small\raggedright Max arcana~\textbf{+3}\par}
 \endgroup
 
 
@@ -3993,7 +4042,7 @@ They may parry attacks with the shield under the Parry melee attacks rule and us
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Masterly Presence \extensionicons{\faIcon{cube}\hspace{0.3em}} \faIcon{crown}}{40~\trans{reputation_label}}
 \templatequote{Ah, mastery... what a profoundly satisfying feeling when one finally gets on top of a new set of skills... and then sees the light under the new door those skills can open, even as another door is~closing.}{Gail Sheehy}
-{\small\raggedright minimum roll~\textbf{-1}\par}
+{\small\raggedright Minimum roll~\textbf{-1}\par}
 \addvspace{0.5ex}{\small The character's minimum roll is reduced by 1.\par}
 \endgroup
 
@@ -4074,7 +4123,7 @@ Without a success the character stumbles and counts as \textit{Prone}. With one 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{One with the Magic \extensionicons{\faIcon{magic}\hspace{0.3em}}}{10~\trans{reputation_label}}
 \templatequote{Luminous beings are we, not this crude~matter.}{Yoda (The Empire Strikes Back)}
-{\small\raggedright spell points~\textbf{+15}\par}
+{\small\raggedright Spell points~\textbf{+15}\par}
 \endgroup
 
 
@@ -4089,7 +4138,7 @@ Roll on \textbf{Magic Knowledge} and regain half of your successes as arcana.\pa
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Arcane Mastery \extensionicons{\faIcon{magic}\hspace{0.3em}} \faIcon{crown}}{40~\trans{reputation_label}}
 \templatequote{And the truth is that as a man's real power grows and his knowledge widens, ever the way he can follow grows narrower: until at last he chooses nothing, but does only and wholly what he must~do...}{The Master Summoner (A Wizard of Earthsea)}
-{\small\raggedright max arcana~\textbf{+4}, spell points~\textbf{+50}\par}
+{\small\raggedright Max arcana~\textbf{+4}, Spell points~\textbf{+50}\par}
 \endgroup
 
 
@@ -4124,91 +4173,91 @@ Roll on \textbf{Magic Knowledge} and regain half of your successes as arcana.\pa
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Wizardry \extensionicons{\faIcon{magic}\hspace{0.3em}}}{7~\trans{reputation_label}}
 \templatequote{Do not meddle in the affairs of wizards, for they are subtle and quick to~anger.}{Gildor (The Fellowship of the Ring)}
-{\small\raggedright spell points~\textbf{+5}, Wizardry\par}
+{\small\raggedright Spell points~\textbf{+5}, Wizardry\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{White Magic \extensionicons{\faIcon{magic}\hspace{0.3em}}}{7~\trans{reputation_label}}
 \templatequote{Aye tell you, girl, a white magician is just a black magician with a good~housekeeper.}{Terry Pratchett, Equal Rites}
-{\small\raggedright spell points~\textbf{+7}, White Magic\par}
+{\small\raggedright Spell points~\textbf{+7}, White Magic\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Black Magic \extensionicons{\faIcon{magic}\hspace{0.3em}}}{7~\trans{reputation_label}}
 \templatequote{Wer mit Ungeheuern kämpft, mag zusehn, dass er nicht dabei zum Ungeheuer wird. Und wenn du lange in einen Abgrund blickst, blickt der Abgrund auch in dich~hinein.}{Friedrich Nietzsche}
-{\small\raggedright spell points~\textbf{+5}, Black Magic\par}
+{\small\raggedright Spell points~\textbf{+5}, Black Magic\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Elemental Magic \extensionicons{\faIcon{magic}\hspace{0.3em}}}{7~\trans{reputation_label}}
 \templatequote{Some men just want to watch the world~burn.}{Alfred (The Dark Knight)}
-{\small\raggedright spell points~\textbf{+5}, Elemental Magic\par}
+{\small\raggedright Spell points~\textbf{+5}, Elemental Magic\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Shamanism \extensionicons{\faIcon{magic}\hspace{0.3em}}}{7~\trans{reputation_label}}
 \templatequote{There are more things in heaven and earth, Horatio, than are dreamt of in your~philosophy.}{Hamlet}
-{\small\raggedright spell points~\textbf{+7}, Shamanism\par}
+{\small\raggedright Spell points~\textbf{+7}, Shamanism\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Sanguine Magic \extensionicons{\faIcon{magic}\hspace{0.3em}}}{7~\trans{reputation_label}}
 \templatequote{It wasn't blood in general he couldn't stand the sight of, it was just his blood in particular that was so~upsetting.}{Terry Pratchett, Sourcery}
-{\small\raggedright spell points~\textbf{+5}, Sanguine Magic\par}
+{\small\raggedright Spell points~\textbf{+5}, Sanguine Magic\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Necrology \extensionicons{\faIcon{magic}\hspace{0.3em}}}{7~\trans{reputation_label}}
 \templatequote{It just so happens that your friend here is only mostly dead. There's a big difference between mostly dead and all~dead.}{Miracle Max (The Princess Bride)}
-{\small\raggedright spell points~\textbf{+5}, Necrology\par}
+{\small\raggedright Spell points~\textbf{+5}, Necrology\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Mysticism \extensionicons{\faIcon{magic}\hspace{0.3em}}}{7~\trans{reputation_label}}
 \templatequote{Wovon man nicht sprechen kann, darüber muß man~schweigen.}{Ludwig Wittgenstein}
-{\small\raggedright spell points~\textbf{+5}, Mysticism\par}
+{\small\raggedright Spell points~\textbf{+5}, Mysticism\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Hermeticism \extensionicons{\faIcon{magic}\hspace{0.3em}}}{7~\trans{reputation_label}}
 \templatequote{Three may keep a Secret, if two of them are~dead.}{Benjamin Franklin, Poor Richard's Almanack}
-{\small\raggedright spell points~\textbf{+5}, Hermeticism\par}
+{\small\raggedright Spell points~\textbf{+5}, Hermeticism\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Spirit Summoning \extensionicons{\faIcon{magic}\hspace{0.3em}}}{7~\trans{reputation_label}}
 \templatequote{Glendower: I can call spirits from the vasty deep. Hotspur: Why, so can I, or so can any man; but will they come, when you do call for~them?}{Shakespeare, Henry IV, Part 1}
-{\small\raggedright spell points~\textbf{+5}, Spirit Summoning\par}
+{\small\raggedright Spell points~\textbf{+5}, Spirit Summoning\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Demonology \extensionicons{\faIcon{magic}\hspace{0.3em}}}{7~\trans{reputation_label}}
 \templatequote{Demons were like genies or philosophy professors—if you didn't word things exactly right, they delighted in giving you absolutely accurate and completely misleading~answers.}{Terry Pratchett, Wyrd Sisters}
-{\small\raggedright spell points~\textbf{+5}, Demonology\par}
+{\small\raggedright Spell points~\textbf{+5}, Demonology\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Astral Magic \extensionicons{\faIcon{magic}\hspace{0.3em}}}{7~\trans{reputation_label}}
 \templatequote{We are all in the gutter, but some of us are looking at the~stars.}{Lord Darlington (Lady Windermere's Fan)}
-{\small\raggedright spell points~\textbf{+5}, Astral Magic\par}
+{\small\raggedright Spell points~\textbf{+5}, Astral Magic\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Chimerology \extensionicons{\faIcon{magic}\hspace{0.3em}}}{7~\trans{reputation_label}}
 \templatequote{Not to go on all-fours; that is the Law. Are we not~Men?}{H. G. Wells, The Island of Doctor Moreau}
-{\small\raggedright spell points~\textbf{+5}, Chimerology\par}
+{\small\raggedright Spell points~\textbf{+5}, Chimerology\par}
 \endgroup
 
 
@@ -4222,7 +4271,7 @@ Roll on \textbf{Magic Knowledge} and regain half of your successes as arcana.\pa
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Arcane natural talent \extensionicons{\faIcon{magic}\hspace{0.3em}}}{6~\trans{reputation_label}}
 \templatequote{Some are born great, some achieve greatness, and some have greatness thrust upon~'em.}{Malvolio (Twelfth Night)}
-{\small\raggedright spell points~\textbf{+5}, max arcana~\textbf{+2}\par}
+{\small\raggedright Spell points~\textbf{+5}, Max arcana~\textbf{+2}\par}
 \endgroup
 
 
@@ -4236,7 +4285,7 @@ Roll on \textbf{Magic Knowledge} and regain half of your successes as arcana.\pa
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Curses \extensionicons{\faIcon{magic}\hspace{0.3em}}}{7~\trans{reputation_label}}
 \templatequote{Curses are like young chickens, they always come home to~roost.}{Robert Southey}
-{\small\raggedright spell points~\textbf{+7}, Curses\par}
+{\small\raggedright Spell points~\textbf{+7}, Curses\par}
 \endgroup
 
 
@@ -4278,7 +4327,7 @@ Roll on \textbf{Magic Knowledge} and regain half of your successes as arcana.\pa
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Evasion \extensionicons{\faIcon{cube}\hspace{0.3em}}}{7~\trans{reputation_label}}
 \templatequote{If you can dodge a wrench, you can dodge a~ball.}{Patches O'Houlihan (DodgeBall)}
-{\small\raggedright evasion~\textbf{+2}\par}
+{\small\raggedright Evasion~\textbf{+2}\par}
 \endgroup
 
 
@@ -4417,77 +4466,77 @@ The character is not immune to alcohol. Very large amounts still affect them too
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Gifted Linguist \extensionicons{\faIcon{cube}\hspace{0.3em}}}{4~\trans{reputation_label}}
 \templatequote{In Paris they just simply opened their eyes and stared when we spoke to them in French! We never did succeed in making those idiots understand their own~language.}{Mark Twain}
-{\small\raggedright languages~\textbf{+2}\par}
+{\small\raggedright Languages~\textbf{+2}\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Well Connected \extensionicons{\faIcon{cube}\hspace{0.3em}}}{4~\trans{reputation_label}}
 \templatequote{Someday, and that day may never come, I'll call upon you to do a service for~me.}{Vito Corleone (The Godfather)}
-{\small\raggedright contacts~\textbf{+2}\par}
+{\small\raggedright Contacts~\textbf{+2}\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Constitution of a Bear \extensionicons{\faIcon{cube}\hspace{0.3em}}}{6~\trans{reputation_label}}
 \templatequote{For I am a Bear of Very Little Brain, and long words Bother~me.}{Winnie-the-Pooh (A. A. Milne)}
-{\small\raggedright max health~\textbf{+2}, Endurance~\textbf{+1}\par}
+{\small\raggedright Max health~\textbf{+2}, Endurance~\textbf{+1}\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Fast Healer \extensionicons{\faIcon{cube}\hspace{0.3em}}}{5~\trans{reputation_label}}
 \templatequote{I'm not dead! … I'm getting~better.}{Monty Python and the Holy Grail}
-{\small\raggedright rest minimum roll~\textbf{-1}, max health~\textbf{+1}\par}
+{\small\raggedright Rest minimum roll~\textbf{-1}, Max health~\textbf{+1}\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Instinct \extensionicons{\faIcon{cube}\hspace{0.3em}}}{5~\trans{reputation_label}}
 \templatequote{That's 'cause you looked it up in a book. Next time, look it up in your~gut.}{Stephen Colbert}
-{\small\raggedright bonus dice~\textbf{+1}\par}
+{\small\raggedright Bonus dice~\textbf{+1}\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Second Attempt \extensionicons{\faIcon{cube}\hspace{0.3em}}}{4~\trans{reputation_label}}
 \templatequote{Ever tried. Ever failed. No matter. Try again. Fail again. Fail~better.}{Samuel Beckett}
-{\small\raggedright rerolls~\textbf{+1}\par}
+{\small\raggedright Rerolls~\textbf{+1}\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Iron Skin \extensionicons{\faIcon{cube}\hspace{0.3em}} \faIcon{crown}}{40~\trans{reputation_label}}
 \templatequote{'Tis but a~scratch.}{The Black Knight (Monty Python and the Holy Grail)}
-{\small\raggedright protection~\textbf{+1}\par}
+{\small\raggedright Protection~\textbf{+1}\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Battle-Hardened \extensionicons{\faIcon{cube}\hspace{0.3em}} \faIcon{crown}}{40~\trans{reputation_label}}
 \templatequote{It's not the years, honey. It's the~mileage.}{Indiana Jones (Raiders of the Lost Ark)}
-{\small\raggedright protection~\textbf{+1}\par}
+{\small\raggedright Protection~\textbf{+1}\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Steady Nerves \extensionicons{\faIcon{spider}\hspace{0.3em}}}{4~\trans{reputation_label}}
 \templatequote{A martini. Shaken, not~stirred.}{James Bond (Goldfinger)}
-{\small\raggedright max stress~\textbf{+1}, Willpower~\textbf{+1}\par}
+{\small\raggedright Max stress~\textbf{+1}, Willpower~\textbf{+1}\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Cool Head \extensionicons{\faIcon{cube}\hspace{0.3em}}}{6~\trans{reputation_label}}
 \templatequote{DON'T~PANIC}{Douglas Adams (The Hitchhiker's Guide)}
-{\small\raggedright bonus dice~\textbf{+1}, Courage~\textbf{+1}\par}
+{\small\raggedright Bonus dice~\textbf{+1}, Courage~\textbf{+1}\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Inner Calm \extensionicons{\faIcon{spider}\hspace{0.3em}} \faIcon{crown}}{25~\trans{reputation_label}}
 \templatequote{Yeah, well, the Dude~abides.}{The Dude (The Big Lebowski)}
-{\small\raggedright base stress~\textbf{-1}, max stress~\textbf{+1}\par}
+{\small\raggedright Base stress~\textbf{-1}, Max stress~\textbf{+1}\par}
 \endgroup
 
 
@@ -4509,7 +4558,7 @@ The character is not immune to alcohol. Very large amounts still affect them too
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Gallows Humour \extensionicons{\faIcon{spider}\hspace{0.3em}}}{8~\trans{reputation_label}}
 \templatequote{Ask for me to-morrow, and you shall find me a grave~man.}{Mercutio (Romeo and Juliet)}
-\addvspace{0.5ex}{\small Once per scene the character tells a bad joke. They and every ally who hears it lose 1 stress, even if no hour of rest has passed.\par}
+\addvspace{0.5ex}{\small Once per scene the character can tell a bad joke. They and every ally who hears it lose 1 stress, even if no hour of rest has passed.\par}
 \endgroup
 
 
@@ -4582,7 +4631,7 @@ The character is not immune to alcohol. Very large amounts still affect them too
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Rune Magic \extensionicons{\faIcon{dragon}\hspace{0.3em}}}{7~\trans{reputation_label}}
 \templatequote{Die Runen sind keine Werkzeuge, sie~sind.}{Ein Runenleger der Mogowar}
-{\small\raggedright spell points~\textbf{+5}, Rune Magic\par}
+{\small\raggedright Spell points~\textbf{+5}, Rune Magic\par}
 \endgroup
 
 
@@ -4607,7 +4656,7 @@ Mastery: The minimum roll for all Alchemy rolls when crafting potions at a still
 {\small\raggedright Logic~\textbf{+2}, Education~\textbf{+1}, Mechanics~\textbf{+1}\par}
 \addvspace{0.5ex}{\small You're resourceful and can brew potions in almost any setting.
 
-Alternative Equipment: If you don't have alchemical equipment with you, your minimum roll doesn't decrease when you have to improvise.\par}
+Alternative Equipment: If you don't have alchemical equipment with you, your minimum roll doesn't increase when you have to improvise.\par}
 \endgroup
 
 
@@ -4625,14 +4674,14 @@ These templates describe the character's living conditions.
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Orphan \extensionicons{\faIcon{cube}\hspace{0.3em}}}{4~\trans{reputation_label}}
 \templatequote{Please, sir, I want some~more.}{Oliver Twist (Charles Dickens)}
-{\small\raggedright destiny dice~\textbf{+1}, Resistance~\textbf{+1}\par}
+{\small\raggedright Destiny dice~\textbf{+1}, Resistance~\textbf{+1}\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Wanted \extensionicons{\faIcon{cube}\hspace{0.3em}}}{4~\trans{reputation_label}}
 \templatequote{Who are those~guys?}{Butch Cassidy}
-{\small\raggedright destiny dice~\textbf{+1}, Conscientiousness~\textbf{+1}\par}
+{\small\raggedright Destiny dice~\textbf{+1}, Conscientiousness~\textbf{+1}\par}
 \addvspace{0.5ex}{\small \textit{Rival}: You have a rival. Someone is competing with you, whether at work or to the death.\par}
 \endgroup
 
@@ -4647,21 +4696,21 @@ These templates describe the character's living conditions.
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Loss of a family member \extensionicons{\faIcon{cube}\hspace{0.3em}}}{5~\trans{reputation_label}}
 \templatequote{No one is finally dead until the ripples they cause in the world die~away.}{Terry Pratchett (Reaper Man)}
-{\small\raggedright destiny dice~\textbf{+1}, Courage~\textbf{+2}\par}
+{\small\raggedright Destiny dice~\textbf{+1}, Courage~\textbf{+2}\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Aristocratic \extensionicons{\faIcon{chess-rook}\hspace{0.3em}}}{9~\trans{reputation_label}}
 \templatequote{You have been at the trouble of being born, and nothing~more.}{Figaro (Beaumarchais)}
-{\small\raggedright max health~\textbf{+1}, Hand to Hand Combat~\textbf{+1}, Deception~\textbf{+1}, Communication~\textbf{+2}, Reading/Writing (Communication)~\textbf{+2}\par}
+{\small\raggedright Max health~\textbf{+1}, Hand to Hand Combat~\textbf{+1}, Deception~\textbf{+1}, Communication~\textbf{+2}, Reading/Writing (Communication)~\textbf{+2}\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Loss of a limb \extensionicons{\faIcon{cube}\hspace{0.3em}}}{1~\trans{reputation_label}}
 \templatequote{You know, Foley, I have only one eye,— I have a right to be blind sometimes … I really do not see the~signal!}{Horatio Nelson}
-{\small\raggedright destiny dice~\textbf{+1}, Attractiveness~\textbf{-1}, Deftness~\textbf{-1}\par}
+{\small\raggedright Destiny dice~\textbf{+1}, Attractiveness~\textbf{-1}, Deftness~\textbf{-1}\par}
 \endgroup
 
 
@@ -4719,7 +4768,7 @@ These templates describe the character's living conditions.
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Widower \extensionicons{\faIcon{cube}\hspace{0.3em}}}{5~\trans{reputation_label}}
 \templatequote{'Tis better to have loved and lost / Than never to have loved at~all.}{Alfred Tennyson (In Memoriam A.H.H.)}
-{\small\raggedright bonus dice~\textbf{+1}, Courage~\textbf{+2}\par}
+{\small\raggedright Bonus dice~\textbf{+1}, Courage~\textbf{+2}\par}
 \endgroup
 
 
@@ -4741,21 +4790,21 @@ So kann er was~verzählen;}{Matthias Claudius}
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Vampire \extensionicons{\faIcon{spider}\hspace{0.3em}}}{4~\trans{reputation_label}}
 \templatequote{I never drink...~wine.}{Count Dracula (Dracula, 1931)}
-{\small\raggedright destiny dice~\textbf{+2}, Attractiveness~\textbf{-1}, Resistance~\textbf{+1}\par}
+{\small\raggedright Destiny dice~\textbf{+2}, Attractiveness~\textbf{-1}, Resistance~\textbf{+1}\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Magical Encounter \extensionicons{\faIcon{magic}\hspace{0.3em}}}{5~\trans{reputation_label}}
 \templatequote{The universe is full of magical things patiently waiting for our wits to grow~sharper.}{Eden Phillpotts}
-{\small\raggedright spell points~\textbf{+5}\par}
+{\small\raggedright Spell points~\textbf{+5}\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Barkskin \extensionicons{\faIcon{dragon}\hspace{0.3em}}}{3~\trans{reputation_label}}
 \templatequote{Do not be hasty, that is my~motto.}{Treebeard (Tolkien, The Two Towers)}
-{\small\raggedright protection~\textbf{+1}, Quickness~\textbf{-1}\par}
+{\small\raggedright Protection~\textbf{+1}, Quickness~\textbf{-1}\par}
 \endgroup
 
 
@@ -4769,7 +4818,7 @@ So kann er was~verzählen;}{Matthias Claudius}
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Undead Vampire \extensionicons{\faIcon{spider}\hspace{0.3em}}}{8~\trans{reputation_label}}
 \templatequote{Listen to them. Children of the night. What music they~make.}{Count Dracula (Dracula, 1931)}
-{\small\raggedright max health~\textbf{+2}, Ancient Relics (Perception)~\textbf{+2}\par}
+{\small\raggedright Max health~\textbf{+2}, Ancient Relics (Perception)~\textbf{+2}\par}
 \addvspace{0.5ex}{\small \textit{Vampire}: You are undead. When you die, you crumble into a pile of dust, and a drop of blood can revive you from it every time. In direct sunlight you take one direct wound per hour.\par}
 \endgroup
 
@@ -4777,42 +4826,42 @@ So kann er was~verzählen;}{Matthias Claudius}
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Blessed \extensionicons{\faIcon{ankh}\hspace{0.3em}}}{60~\trans{reputation_label}}
 \templatequote{Blessed is the man who expects nothing, for he shall never be~disappointed.}{Alexander Pope}
-{\small\raggedright minimum roll~\textbf{-1}, destiny dice~\textbf{+2}\par}
+{\small\raggedright Minimum roll~\textbf{-1}, Destiny dice~\textbf{+2}\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Councillor \extensionicons{\faIcon{cube}\hspace{0.3em}}}{5~\trans{reputation_label}}
 \templatequote{'Controversial' only means 'this will lose you votes'. 'Courageous' means 'this will lose you the~election'!}{Sir Humphrey Appleby (Yes, Minister)}
-{\small\raggedright contacts~\textbf{+1}, Politics~\textbf{+2}\par}
+{\small\raggedright Contacts~\textbf{+1}, Politics~\textbf{+2}\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Well-Travelled \extensionicons{\faIcon{cube}\hspace{0.3em}}}{4~\trans{reputation_label}}
 \templatequote{They spell it Vinci and pronounce it Vinchy; foreigners always spell better than they~pronounce.}{Mark Twain}
-{\small\raggedright languages~\textbf{+1}, Orientation~\textbf{+1}\par}
+{\small\raggedright Languages~\textbf{+1}, Orientation~\textbf{+1}\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Seasoned Camper \extensionicons{\faIcon{cube}\hspace{0.3em}}}{4~\trans{reputation_label}}
 \templatequote{Rainwater is the chief article of diet at~supper.}{Jerome K. Jerome}
-{\small\raggedright rest minimum roll~\textbf{-1}, Endurance~\textbf{+1}\par}
+{\small\raggedright Rest minimum roll~\textbf{-1}, Endurance~\textbf{+1}\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{In Therapy \extensionicons{\faIcon{spider}\hspace{0.3em}}}{20~\trans{reputation_label}}
 \templatequote{Aber Sie werden sich überzeugen, dass viel damit gewonnen ist, wenn es uns gelingt, Ihr hysterisches Elend in gemeines Unglück zu~verwandeln.}{Sigmund Freud}
-{\small\raggedright base stress~\textbf{-1}\par}
+{\small\raggedright Base stress~\textbf{-1}\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Client \extensionicons{\faIcon{eye}\hspace{0.3em}}}{6~\trans{reputation_label}}
 \templatequote{Patron: One who countenances, supports or protects. Commonly a wretch who supports with insolence, and is repaid in~flattery.}{Samuel Johnson}
-{\small\raggedright contacts~\textbf{+2}, Politics~\textbf{+1}\par}
+{\small\raggedright Contacts~\textbf{+2}, Politics~\textbf{+1}\par}
 \addvspace{0.5ex}{\small One of the contacts is a patron who protects the character and expects favours in return.\par}
 \endgroup
 
@@ -4820,21 +4869,21 @@ So kann er was~verzählen;}{Matthias Claudius}
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Freedman \extensionicons{\faIcon{eye}\hspace{0.3em}}}{5~\trans{reputation_label}}
 \templatequote{…left thirty million, and never paid heed to~philosophy.}{Trimalchio (Petronius, Satyricon)}
-{\small\raggedright contacts~\textbf{+1}, Conscientiousness~\textbf{+1}, Deception~\textbf{+1}\par}
+{\small\raggedright Contacts~\textbf{+1}, Conscientiousness~\textbf{+1}, Deception~\textbf{+1}\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Pilgrim \extensionicons{\faIcon{chess-rook}\hspace{0.3em}}}{6~\trans{reputation_label}}
 \templatequote{Ich bin dann mal~weg.}{Hape Kerkeling}
-{\small\raggedright languages~\textbf{+1}, Orientation~\textbf{+2}, Religion~\textbf{+1}\par}
+{\small\raggedright Languages~\textbf{+1}, Orientation~\textbf{+2}, Religion~\textbf{+1}\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Gene-Optimised \extensionicons{\faIcon{space-shuttle}\hspace{0.3em}\faIcon{broadcast-tower}\hspace{0.3em}}}{9~\trans{reputation_label}}
 \templatequote{Believe me, we have enough imperfection built in~already.}{Geneticist (Gattaca)}
-{\small\raggedright max health~\textbf{+2}, Resistance~\textbf{+1}, Strength~\textbf{+1}\par}
+{\small\raggedright Max health~\textbf{+2}, Resistance~\textbf{+1}, Strength~\textbf{+1}\par}
 \endgroup
 
 
@@ -4848,7 +4897,7 @@ So kann er was~verzählen;}{Matthias Claudius}
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Survivor \extensionicons{\faIcon{spider}\hspace{0.3em}}}{6~\trans{reputation_label}}
 \templatequote{I say we take off and nuke the entire site from orbit. It's the only way to be~sure.}{Ellen Ripley (Aliens)}
-{\small\raggedright max stress~\textbf{+1}, Courage~\textbf{+2}\par}
+{\small\raggedright Max stress~\textbf{+1}, Courage~\textbf{+2}\par}
 \endgroup
 
 
@@ -4871,21 +4920,21 @@ So kann er was~verzählen;}{Matthias Claudius}
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Salon Lion \extensionicons{\faIcon{umbrella}\hspace{0.3em}}}{7~\trans{reputation_label}}
 \templatequote{There is only one thing in the world worse than being talked about, and that is not being talked~about.}{Lord Henry (Oscar Wilde, Dorian Gray)}
-{\small\raggedright contacts~\textbf{+2}, Attractiveness~\textbf{+2}\par}
+{\small\raggedright Contacts~\textbf{+2}, Attractiveness~\textbf{+2}\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Chartist \extensionicons{\faIcon{umbrella}\hspace{0.3em}}}{7~\trans{reputation_label}}
 \templatequote{The House of Peers, throughout the war, / Did nothing in particular, / And did it very~well;}{Lord Mountararat (Gilbert \& Sullivan, Iolanthe)}
-{\small\raggedright contacts~\textbf{+1}, Politics~\textbf{+2}, Persuasion~\textbf{+1}\par}
+{\small\raggedright Contacts~\textbf{+1}, Politics~\textbf{+2}, Persuasion~\textbf{+1}\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Front-Line Veteran \extensionicons{\faIcon{flag}\hspace{0.3em}}}{8~\trans{reputation_label}}
 \templatequote{Nothing in life is so exhilarating as to be shot at without~result.}{Winston Churchill}
-{\small\raggedright max health~\textbf{+2}, Willpower~\textbf{+1}, Courage~\textbf{+1}\par}
+{\small\raggedright Max health~\textbf{+2}, Willpower~\textbf{+1}, Courage~\textbf{+1}\par}
 \addvspace{0.5ex}{\small The character automatically passes the first stress test of a fight.\par}
 \endgroup
 
@@ -4907,14 +4956,14 @@ So kann er was~verzählen;}{Matthias Claudius}
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Hippie \extensionicons{\faIcon{plane}\hspace{0.3em}}}{7~\trans{reputation_label}}
 \templatequote{Good morning! What we have in mind is breakfast in bed for four hundred~thousand.}{Wavy Gravy (Woodstock, 1969)}
-{\small\raggedright contacts~\textbf{+1}, Empathy~\textbf{+2}, Nature~\textbf{+1}\par}
+{\small\raggedright Contacts~\textbf{+1}, Empathy~\textbf{+2}, Nature~\textbf{+1}\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Civil Defence Volunteer \extensionicons{\faIcon{plane}\hspace{0.3em}}}{7~\trans{reputation_label}}
 \templatequote{There might not be any grown-ups around when the Bomb explodes. Then... you're on your~own.}{Duck and Cover (1951)}
-{\small\raggedright max health~\textbf{+1}, rest minimum roll~\textbf{-1}, First Aid~\textbf{+2}\par}
+{\small\raggedright Max health~\textbf{+1}, Rest minimum roll~\textbf{-1}, First Aid~\textbf{+2}\par}
 \endgroup
 
 
@@ -4951,7 +5000,7 @@ So kann er was~verzählen;}{Matthias Claudius}
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Plus Citizen \extensionicons{\faIcon{satellite-dish}\hspace{0.3em}}}{1~\trans{reputation_label}}
 \templatequote{Seit ich Plus habe, sehe ich die Fassaden am Jahnplatz zum ersten Mal. Sie sind~grau.}{Ein Plus-Bürger aus Bielefeld-Mitte}
-{\small\raggedright contacts~\textbf{+1}, Civic Score~\textbf{65}\par}
+{\small\raggedright Contacts~\textbf{+1}, Civic Score~\textbf{65}\par}
 \addvspace{0.5ex}{\small Your Civic Score is high enough for Plus, and you pay the annual fee. You start with a Civic Score of 65, which is four stars. Plus requires 60 points. You see the Net without advertising, except for notices from the Union and selected partner offers. You get faster appointments, a seat on the train, entry to the better clubs and know people in the Plus districts who owe you a favour (+1 contact).
 
 In return you have something to lose. The Vorsorge AG and WeKnow keep a close eye on Plus citizens. If you are seen doing something that does not fit your tier, such as a brawl or drinks with runners in a bar, your Civic Score drops. If it falls below 60, you are downgraded to Basis at once, and you keep paying the Plus fee until the end of the year.\par}
@@ -4961,7 +5010,7 @@ In return you have something to lose. The Vorsorge AG and WeKnow keep a close ey
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Premium Citizen \extensionicons{\faIcon{satellite-dish}\hspace{0.3em}}}{2~\trans{reputation_label}}
 \templatequote{Ihr Ausweis? Ich bitte Sie. Ihre Sterne sieht man~doch.}{Ordnungsdienst an der Schleuse Johannisberg}
-{\small\raggedright contacts~\textbf{+1}, Civic Score~\textbf{90}\par}
+{\small\raggedright Contacts~\textbf{+1}, Civic Score~\textbf{90}\par}
 \addvspace{0.5ex}{\small You are one of the few Premium citizens in OWL and start with a Civic Score of 90, which is five stars. Premium requires 85 points. You live behind private security gates where nobody has to show ID, are treated in private clinics and know people on boards and in offices (+1 contact). With authorities, the Ordnungsdienst and corporations your stars speak for you, as the Civic Score section of the rulebook describes for social tests.
 
 In return you are always visible. Cameras, drones and the Nachbarschaft tell your security service where you are, and anyone who sees a Premium citizen in a Basis district tells others. Kidnappers, blackmailers and runners know exactly what a Premium citizen is worth. If your Civic Score falls below 85, you are downgraded at once.\par}
@@ -4979,14 +5028,14 @@ But you no longer belong anywhere either. You cannot use the services in the Net
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Iron Stomach \extensionicons{\faIcon{dragon}\hspace{0.3em}\faIcon{flask}\hspace{0.3em}}}{6~\trans{reputation_label}}
-{\small\raggedright max health~\textbf{+1}, Resistance~\textbf{+3}\par}
+{\small\raggedright Max health~\textbf{+1}, Resistance~\textbf{+3}\par}
 \addvspace{0.5ex}{\small Over the years, your body has become accustomed to toxic substances. You can handle almost any botched potion or poisonous berry without immediate fatal consequences.\par}
 \endgroup
 
 
 \begingroup\setlength{\parskip}{0pt}%
 \compacthead{Explosive Event \extensionicons{\faIcon{dragon}\hspace{0.3em}\faIcon{flask}\hspace{0.3em}}}{6~\trans{reputation_label}}
-{\small\raggedright destiny dice~\textbf{+1}, Attractiveness~\textbf{-2}, Resistance~\textbf{+1}, Courage~\textbf{+1}\par}
+{\small\raggedright Destiny dice~\textbf{+1}, Attractiveness~\textbf{-2}, Resistance~\textbf{+1}, Courage~\textbf{+1}\par}
 \addvspace{0.5ex}{\small You survived a catastrophic alchemical accident. You're scarred from burns, but the gods (or sheer luck) spared your life.\par}
 \endgroup
 
