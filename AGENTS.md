@@ -80,7 +80,6 @@ sheets/                 charactersheet.tex and its building blocks (sheet-compon
 utils/                  i18n, world book switch, fonts, colours, headings, chapter page, title page
 appendix/templates/     Jinja2 templates, one per object type
 appendix/json/          API dumps (gitignored)
-appendix/rules.json     rule sentences, until phasesix.org delivers them
 appendix/latex/         rendered appendices (generated, committed)
 images/                 {world}-title.jpg, {world}-cover.jpg, {world}-background.jpg, chapters/{world}-{key}.jpg
                         appendix/{obj}/{name}.png, downloaded by ./build -u
@@ -159,7 +158,7 @@ Data on phasesix.org → `./build -u` → `appendix/json/{obj}_{world}_{lang}.js
   - Weapons, armour, weapon modifications, items and spell modifications are full-width tables (`appendixtables`, one `longtable` per category), with a legend of the short column titles on top. Keywords are matched to columns by their name, in German and English.
   - Templates, foes, vehicles and machinery start with `\compacthead`. Lineages keep the heading plate and their image. Vehicles and foes show their main values as a row of tiles (`valuepanel`).
   - Spells carry a seal in the colour of their variant. `\spellvariant` maps the variant's id on phasesix.org to colour and icon.
-- The descriptions of weapons, armour, weapon modifications and items are not printed, only their rules. These come from the field `rules`. As long as it is empty, the filter `rule_text` takes the rule sentences from `appendix/rules.json`, a hand-checked copy from the descriptions, by object type, language and name. Delete that file and its use in `build` when the site has all rules. `./build -a` warns about entries whose English rules are the same as the German ones, because the site may fall back to German.
+- The descriptions of weapons, armour, weapon modifications and items are not printed, only their rules. These come from the field `rules`. `./build -a` warns about entries whose English rules are the same as the German ones, because the site may fall back to German.
 - Free text from the API goes through the `markdown_to_latex` filter in `build`. It converts headings, bullet lists (`* ` or `- `, as `denseitemize`) and bold/italic/strike/code to LaTeX, escapes LaTeX special characters and removes every `"`.
 - The list of object types is `APPENDIX_OBJECTS` in `build`. `APPENDIX_WORLDS` limits some objects to certain worlds (e.g. `recipes` only for tirakan and phasesix). `API_WORLDS` maps a book id to the site's world filter (`sternlos` → `?world=project2070`); the filter returns every object that carries at least one of the world's extensions. Which appendices appear in each book is decided separately by the `\wbif` blocks in `document-body.tex`.
 - Lineage variants: a template carries `variant_of` (`{"id", "name"}` of its lineage, or null) and the lineage's base values under `lineage`. The `lineage_groups` filter in `build` groups the variants of a lineage, and `templates.tex` prints the lineage once with its rules (`lineage.rules`, Markdown or null) and base values, and the variants below it as `\subsubsection*`. A lineage whose only variant has the same name is printed as a single template.

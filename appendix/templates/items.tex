@@ -20,7 +20,7 @@
 <% if object.dice_roll_string %><% set _ = usage.append(object.dice_roll_string|replace("d", "W") if language == "de" else object.dice_roll_string|replace("d", "D")) %><% endif %>
 <% if object.usable_in_combat %><% set _ = usage.append("\\trans{in_combat_label}") %><% endif %>
 <% if object.brewing_effects and world in ["phasesix", "tirakan"] %><% set _ = usage.append(object.brewing_effects|join(", ")) %><% endif %>
-<< entry_name(object, world, ext_icons)|trim >> & << usage|join(", ") >> & << object.charges or "–" >> & << object.concealment >> & << object.weight >> & << object.price >> & << rarity(object, language)|trim >><< row_end(object|rule_text, 7)|trim >>
+<< entry_name(object, world, ext_icons)|trim >> & << usage|join(", ") >> & << object.charges or "–" >> & << object.concealment >> & << object.weight >> & << object.price >> & << rarity(object, language)|trim >><< row_end(object.rules, 7)|trim >>
 <% endfor %>
 \end{longtable}
 <% endif %>

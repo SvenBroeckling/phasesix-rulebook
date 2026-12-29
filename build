@@ -49,11 +49,6 @@ APPENDIX_WORLDS = {
 }
 ALL_WORLDS = ["tirakan", "nexus", "phasesix", "sternlos"]
 
-# Rule sentences of weapons, armour, weapon modifications and items, by object type,
-# language and name. The appendix prints only the rules, not the descriptions, and
-# phasesix.org has no separate field for them yet. A "rules" field in the data wins.
-APPENDIX_RULES = "appendix/rules.json"
-
 # World books whose world filter on phasesix.org has a different name.
 # ?world=project2070 returns what a character of the world Sternlos can use.
 API_WORLDS = {
@@ -873,9 +868,6 @@ def warn_untranslated_rules():
 
 
 def render_appendix():
-    with open(APPENDIX_RULES) as f:
-        collected_rules = json.load(f)
-
     def render(template, obj, language, world):
         with open(f"appendix/json/{obj}_{world}_{language}.json", "r") as f:
             data = json.load(f)
@@ -906,11 +898,6 @@ def render_appendix():
             path = appendix_image_path(item["image"], obj)
             return path if os.path.exists(path) else None
 
-        def rule_text(item):
-            rules = collected_rules.get(obj, {}).get(language, {})
-            return item.get("rules") or rules.get(item["name"], "")
-
-        environment.filters["rule_text"] = rule_text
         environment.filters["image_path"] = image_path
         environment.filters["image_credits"] = lambda categories: image_credits(
             categories, image_path

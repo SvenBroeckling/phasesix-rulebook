@@ -22,7 +22,7 @@
 <% for keyword in object.keywords %>
 <% if keyword.name in columns %><% set _ = values.update({keyword.name: keyword.value}) %><% else %><% set _ = other.append(short.get(keyword.name, keyword.name) ~ " " ~ keyword.value) %><% endif %>
 <% endfor %>
-<< entry_name(object, world, ext_icons)|trim >> & << object.attack_modes|join(", ") >><% for name in columns[:4] %> & << values[name]|default("–") >><% endfor %> & << other|join(", ") >> & << values[columns[4]]|default("–") >> & << object.weight >> & << object.price >> & << rarity(object, language)|trim >><< row_end(object|rule_text, 11)|trim >>
+<< entry_name(object, world, ext_icons)|trim >> & << object.attack_modes|join(", ") >><% for name in columns[:4] %> & << values[name]|default("–") >><% endfor %> & << other|join(", ") >> & << values[columns[4]]|default("–") >> & << object.weight >> & << object.price >> & << rarity(object, language)|trim >><< row_end(object.rules, 11)|trim >>
 <% endfor %>
 \end{longtable}
 <% endif %>

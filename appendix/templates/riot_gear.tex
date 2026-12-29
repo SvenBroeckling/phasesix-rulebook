@@ -18,7 +18,7 @@
 <% for group, modifiers in object.modifiers.items() %>
 <% if group != "knowledge_skills" %><% for name, value in modifiers.items() %><% set _ = other.append(name ~ " " ~ value) %><% endfor %><% endif %>
 <% endfor %>
-<< entry_name(object, world, ext_icons)|trim >> & << protection(object.protections)|trim >> & <% if object.shield_cover %><< object.shield_cover >>+<% else %>–<% endif %> & << object.encumbrance or "–" >> & << object.concealment or "–" >> & << other|join(", ") >> & << object.weight >> & << object.price >><< row_end(object|rule_text, 8)|trim >>
+<< entry_name(object, world, ext_icons)|trim >> & << protection(object.protections)|trim >> & <% if object.shield_cover %><< object.shield_cover >>+<% else %>–<% endif %> & << object.encumbrance or "–" >> & << object.concealment or "–" >> & << other|join(", ") >> & << object.weight >> & << object.price >><< row_end(object.rules, 8)|trim >>
 <% endfor %>
 \end{longtable}
 <% endif %>

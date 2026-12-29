@@ -15,7 +15,7 @@
 <% for object in category.objects %>
 <% set values = [] %>
 <% for keyword in object.keywords %><% set _ = values.append(keyword.name ~ " " ~ keyword.value) %><% endfor %>
-<< entry_name(object, world, ext_icons)|trim >> & << values|join(", ") >> & << object.price >><< row_end(object|rule_text, 3)|trim >>
+<< entry_name(object, world, ext_icons)|trim >> & << values|join(", ") >> & << object.price >><< row_end(object.rules, 3)|trim >>
 <% endfor %>
 \end{longtable}
 <% endif %>
