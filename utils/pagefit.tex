@@ -1,0 +1,42 @@
+% Makes the text area of a single chapter a little higher, so that its last few
+% lines do not end up on an almost empty page of their own. The page number, the
+% background and all other chapters stay as they are.
+% Usage: \pagefit{world}{file without .tex}{lines per column, decimals allowed}
+% After a change to a chapter or a new pull of the appendix data, look at the last
+% page of each chapter again and adapt the list. Two lines are the most that fits.
+\makeatletter
+\newcommand{\pagefit}[3]{\expandafter\gdef\csname pagefit@#1:#2\endcsname{#3}}
+\newlength{\pagefit@normalheight}
+\newcommand{\pagefit@setheight}[1]{%
+    \global\textheight=#1\relax
+    \global\@colht=\textheight
+    \global\@colroom=\textheight
+    \global\vsize=\textheight}
+% Both are used right after a \clearpage.
+\newcommand{\pagefitstart}[1]{%
+    \pagefit@normalheight=\textheight
+    \ifcsname pagefit@\wbidentifier:#1\endcsname
+        \pagefit@setheight{\dimexpr\textheight
+            +\csname pagefit@\wbidentifier:#1\endcsname\baselineskip\relax}%
+    \fi}
+\newcommand{\pagefitend}{\pagefit@setheight{\pagefit@normalheight}}
+\makeatother
+
+\pagefit{phasesix}{chapters/introduction_en}{1.5}
+\pagefit{phasesix}{chapters/create_de}{2}
+\pagefit{phasesix}{chapters/gear_de}{2}
+\pagefit{nexus}{chapters/wounds_de}{1.5}
+\pagefit{nexus}{appendix/latex/weapons_nexus_de}{2}
+\pagefit{nexus}{appendix/latex/weapons_nexus_en}{2}
+\pagefit{sternlos}{chapters/combat_de}{1}
+\pagefit{sternlos}{chapters/foes_de}{1.5}
+\pagefit{sternlos}{chapters/body_modifications_en}{1.5}
+\pagefit{sternlos}{appendix/latex/spells_sternlos_de}{1}
+\pagefit{sternlos}{appendix/latex/spells_sternlos_en}{1}
+\pagefit{tirakan}{chapters/gear_de}{2}
+\pagefit{tirakan}{chapters/wounds_de}{1.5}
+\pagefit{tirakan}{appendix/latex/templates_tirakan_de}{1}
+\pagefit{tirakan}{appendix/latex/weapons_tirakan_de}{2}
+\pagefit{tirakan}{appendix/latex/weapons_tirakan_en}{2}
+\pagefit{tirakan}{appendix/latex/recipes_tirakan_en}{1}
+\pagefit{tirakan}{appendix/latex/foes_tirakan_de}{2}
