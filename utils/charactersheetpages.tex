@@ -12,6 +12,8 @@
         \loop
             \clearpage
             \thispagestyle{empty}%
+            % sections.py leaves out the pages from this label on
+            \ifnum\charactersheetpage=1 \label{charactersheet}\fi
             \begin{tikzpicture}[remember picture, overlay]
                 \node at (current page.center) {%
                     \includegraphics[page=\the\charactersheetpage, width=\paperwidth, height=\paperheight]{\charactersheetpdf}%

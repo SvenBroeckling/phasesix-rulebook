@@ -4,3 +4,4 @@ output
 appendix/json
 logs
 icc
+__pycache__

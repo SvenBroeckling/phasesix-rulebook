@@ -22,6 +22,8 @@ import requests
 from jinja2 import Environment, FileSystemLoader
 from PIL import Image
 
+from sections import sections_path, write_sections
+
 LANGUAGES = ["de en"]
 MEDIA = ["online print"]
 IDS = ["phasesix nexus tirakan sternlos"]
@@ -244,6 +246,12 @@ def publish(id, language, report, debug=False):
     if not os.environ.get("API_KEY"):
         raise JobFailed("skipped: API key unavailable")
 
+    # Without the sections the platform would delete the ones it has, and the
+    # search would no longer find the rules.
+    sections = sections_path(f"{id}_{language}_online")
+    if not os.path.exists(sections):
+        raise JobFailed(f"skipped: {sections} missing, build the rulebook first")
+
     report("uploading rulebook")
     rulebook = upload_pdf(
         f"output/{id}_{language}_online.pdf",
@@ -254,6 +262,7 @@ def publish(id, language, report, debug=False):
             "language": language,
         },
         debug,
+        sections,
     )
     report("uploading character sheet")
     character_sheet = upload_pdf(
@@ -271,7 +280,7 @@ def publish(id, language, report, debug=False):
     return message
 
 
-def upload_pdf(pdf_path, data, debug=False):
+def upload_pdf(pdf_path, data, debug=False, sections=None):
     if debug:
         url = "http://localhost:8000/api/upload_rulebook"
     else:
@@ -283,6 +292,13 @@ def upload_pdf(pdf_path, data, debug=False):
     try:
         with open(pdf_path, "rb") as f:
             files = {"file": (os.path.basename(pdf_path), f, "application/pdf")}
+            if sections:
+                with open(sections, "rb") as sections_file:
+                    files["sections"] = (
+                        os.path.basename(sections),
+                        sections_file.read(),
+                        "application/json",
+                    )
             headers = {"Authorization": os.environ.get("API_KEY")}
             resp = requests.post(
                 url, data=data, files=files, headers=headers, timeout=120
@@ -293,7 +309,7 @@ def upload_pdf(pdf_path, data, debug=False):
     status = resp.status_code
     if 200 <= status < 300:
         return "uploaded"
-    return f"failed: HTTP {status}"
+    return f"failed: HTTP {status} {resp.text[:200]}"
 
 
 def preview_paths(id, language, media, character_sheets_only=False):
@@ -542,7 +558,12 @@ def build_rulebook(tex, id, language, media, report):
             report("texindy")
             build_index(tex, jobname, language)
 
-    return run_latex_passes(jobname, command, 3, report, after_pass)
+    outcome = run_latex_passes(jobname, command, 3, report, after_pass)
+    if media != "online":
+        return outcome
+    report("sections")
+    count = write_sections(jobname, API_WORLDS.get(id, id), language)
+    return f"{outcome}, {count} sections"
 
 
 def run_latex_passes(jobname, command, passes, report, after_pass=None):

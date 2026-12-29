@@ -56,6 +56,7 @@ uv run ./build --publish -i phasesix -l de       # upload the existing online ru
 - `--publish` uploads whatever is in `output/` to `/api/upload_rulebook`. It goes to the live site and is visible to players, so run it only when asked, and build first if the PDFs might be stale.
 - Outputs are `output/{id}_{lang}_{media}.pdf` and `output/charactersheet_{id}_{lang}_{media}.pdf`. `output/` and `logs/` are gitignored.
 - `--press` (short `-r`) needs the medium `print`. After the rulebook it writes two PDF/X-4 files in CMYK (ISO Coated v2) per variant: `output/press/{id}_{lang}_content.pdf`, the book block, and `output/press/{id}_{lang}_cover.pdf`, the hardcover jacket from `cover.tex`. See "Print files" below.
+- With every online rulebook, `sections.py` writes `output/{id}_{lang}_online.sections.json` for the search on phasesix.org: title, level, path, page and text of every heading in the chapters, without the appendices, the licence and the index. The titles come from the `.toc`, the texts from the finished PDF. `--publish` sends the file in the same request as the PDF, and the platform rejects it when its `pdf_sha256` belongs to another PDF. This step needs `pdfinfo` and `pdftotext` (poppler-utils) on the host, they are not in the container.
 - A wrong separator in `-i/-l/-m` is not rejected. `-l de,en` builds a bogus variant named `…_de,en_…`.
 - LaTeX runs in `nonstopmode`, so a broken document still runs to the end. `./build` shows one status line per job (stage, current page, elapsed time; one printed line per change when stdout is not a terminal). A job is marked failed when no PDF was written or the last pass's log contains LaTeX errors (`! ` lines), but the exit code stays 0. Two builds running at the same time overwrite each other's files in `logs/` and `output/`. To dig into a failure, check `logs/{jobname}.lualatex-N.log` (and `logs/{jobname}.texindy.log` for the index). `grep -l '^! ' logs/*.log` lists the logs with LaTeX errors.
 - All variants are compiled in parallel (one `lualatex` process per variant). Use `-i/-l/-m` to limit this while iterating.
@@ -71,6 +72,7 @@ uv run ./build --publish -i phasesix -l de       # upload the existing online ru
 
 ```
 build                   build script (Python, run with uv)
+sections.py             section list of an online book for the search, used by build
 main-online.tex         entry point, one-sided, chapters start on any page
 main-print.tex          entry point, two-sided, chapters start on right-hand pages, 3 mm bleed
 cover.tex               hardcover jacket: back cover, spine and front cover on one page
