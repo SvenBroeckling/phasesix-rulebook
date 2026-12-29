@@ -97,6 +97,35 @@
     \end{tabular}\par
 }
 
+% The figure of a lineage on the left and its values on the right, as one block
+% that does not break. In the narrow column beside the figure the group label
+% stands on a line of its own.
+% Usage: \begin{figurevalues}{image} \begin{sidevalues} \sidelabel{Skills} Shooting & +1\\ ... \end{sidevalues} \end{figurevalues}
+\newlength{\figurewidth}
+\setlength{\figurewidth}{26mm}
+\newenvironment{figurevalues}[1]{%
+    \par\nobreak\setlength{\parskip}{0pt}\noindent
+    % The images have an empty margin of 4 % of their height above and below.
+    \begin{minipage}[c]{\figurewidth}%
+        \sbox0{\includegraphics[width=\linewidth]{#1}}%
+        \raisebox{-0.035\ht0}[0.93\ht0][0pt]{\usebox0}%
+    \end{minipage}%
+    \hspace{2mm}%
+    \begin{minipage}[c]{\dimexpr\linewidth-\figurewidth-2mm\relax}%
+}{%
+    \end{minipage}\par\nobreak
+}
+\newcommand{\sidelabel}[1]{%
+    \multicolumn{2}{@{}l@{}}{\footnotesize\color{headingcolor}\textsc{\MakeLowercase{#1}}}\\}
+\newenvironment{sidevalues}{%
+    \small\settowidth{\valuewidth}{\textbf{+15}}%
+    \noindent
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr\linewidth-\valuewidth-2.4pt\relax}@{\hspace{2.4pt}}%
+        >{\raggedleft\arraybackslash}p{\valuewidth}@{}}%
+}{%
+    \end{tabular}\par
+}
+
 % Credits of the images in the appendix, printed in the license chapter. The
 % templates appendix redefines it if an image needs a credit.
 \newcommand{\imagecredits}{}

@@ -1,6 +1,6 @@
-<% from "appendix/templates/_macros.tex" import lineage_rows, icons %>
+<% from "appendix/templates/_macros.tex" import lineage_base, icons %>
 <# The values of a template: group label on the left, name and value on the right. #>
-<% macro template_values(modifiers) %>
+<% macro template_values(modifiers, env="templatevalues") %>
 <% set groups = [] %>
 <% for key in ["attributes", "skills", "knowledge", "aspects", "spell_origins"] %>
 <% if modifiers[key] %><% set _ = groups.append(key) %><% endif %>
@@ -9,10 +9,10 @@
 <% if key not in groups and key != "knowledge_skills" and modifiers[key] %><% set _ = groups.append(key) %><% endif %>
 <% endfor %>
 <% if groups %>
-\begin{templatevalues}
+\begin{<< env >>}
 <% for group in groups %>
 <% for name, value in modifiers[group].items() %>
-<% if loop.first %>\valuelabel{<% if group == "spell_origins" %>\trans{spell_origin_label}<% else %>\trans{modifier_group_<< group >>}<% endif %>}<% endif %> &
+<% if loop.first %><< "\\sidelabel" if env == "sidevalues" else "\\valuelabel" >>{<% if group == "spell_origins" %>\trans{spell_origin_label}<% else %>\trans{modifier_group_<< group >>}<% endif %>}<% endif %><< "" if env == "sidevalues" else " &" >>
 <% if group == "spell_origins" %>
     << name >> & \\
 <% elif group == "knowledge" and modifiers.knowledge_skills and modifiers.knowledge_skills[name] %>
@@ -28,16 +28,13 @@
     \noalign{\vskip 0.4ex}
 <% endif %>
 <% endfor %>
-\end{templatevalues}
+\end{<< env >>}
 <% endif %>
 <% endmacro %>
-<# Fixed order: image, marker, quote, rules, values, base values. The credit of an image is printed in the license chapter. #>
+<# Fixed order: marker, quote, image with the values beside it, base values, rules. The credit of an image is printed in the license chapter. #>
 <% macro template_body(object, group) %>
 <% set image = object|image_path %>
-<% if image %>
-{\centering\includegraphics[width=45mm]{<< image >>}\par}\nobreak
-
-<% endif %>
+\begingroup\setlength{\parskip}{0pt}%
 <% if object.is_mastery or object.npc_only %>
 \textit{<% if object.is_mastery %>\faIcon{crown}\hspace{0.3em}\trans{mastery_label}<% endif %><% if object.is_mastery and object.npc_only %>, <% endif %><% if object.npc_only %>\trans{npc_only_label}<% endif %>}\par\nobreak
 
@@ -46,23 +43,27 @@
 \templatequote{<< (object.quote|markdown_to_latex).rsplit(" ", 1)|join("~") >>}{<< (object.quote_author or "")|markdown_to_latex >>}
 
 <% endif %>
-<< object.rules|markdown_to_latex >>
-
+<% if image %>
+\begin{figurevalues}{<< image >>}
+<< template_values(object.modifiers, "sidevalues") >>
+\end{figurevalues}
+<% else %>
 << template_values(object.modifiers) >>
+<% endif %>
 <% if object.lineage and not group.lineage %>
-<% if object.lineage.rules %>
-<< object.lineage.rules|markdown_to_latex >>
+<< lineage_base(object.lineage, world)|trim >>
 
 <% endif %>
-\smallskip
-\begin{tabular}{@{}ll@{}}
-<< lineage_rows(object.lineage, world)|trim >>
-\end{tabular}
+<% if object.rules %>
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}<< object.rules|markdown_to_latex >>\par}
 <% endif %>
-
+<% if object.lineage and object.lineage.rules and not group.lineage %>
+\addvspace{0.8ex}{\small\setlength{\parskip}{0.5ex}<< object.lineage.rules|markdown_to_latex >>\par}
+<% endif %>
 \wbif{phasesix}{\par\nobreak
     <% for ext in object.extensions %>\faIcon{<< ext.icon|fa_icon >>}\hspace{0.5em}<% endfor %>
 }{}
+\par\endgroup
 <% endmacro %>
 <# All templates that are not a lineage: name and cost, quote, values in one line, rules. #>
 <% macro compact_entry(object) %>
@@ -100,6 +101,8 @@
 
 \begingroup
 \raggedcolumns
+% LaTeX restores \clubpenalty from \@clubpenalty after every heading.
+\widowpenalty=10000 \clubpenalty=10000 \csname @clubpenalty\endcsname=10000
 \begin{multicols}{2}
 
 <% for category in categories %>
@@ -122,9 +125,7 @@
 << group.lineage.rules|markdown_to_latex >>
 
 <% endif %>
-\begin{tabular}{@{}ll@{}}
-<< lineage_rows(group.lineage, world)|trim >>
-\end{tabular}
+<< lineage_base(group.lineage, world)|trim >>
 
 <% endif %>
 <% for object in group.objects %>

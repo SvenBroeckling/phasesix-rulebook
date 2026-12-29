@@ -32,45 +32,33 @@
 <% for ext in extensions %><% set icon = ext.icon if ext is mapping else ext_icons.get(ext) %><% if icon is string and icon != "9" %>\faIcon{<< icon|fa_icon >>}\hspace{0.5em}<% endif %><% endfor %>
 <% endmacro %>
 
-<% macro lineage_rows(lineage, world) %>
+<% macro lineage_base(lineage, world) %>
+<# The base values of a lineage as a row of tiles, the sockets as a line below. #>
 <% set s = lineage.sockets %>
-    \trans{max_wounds_label} & << lineage.max_health >>\\
+<% set tiles = [("max_wounds_label", lineage.max_health)] %>
 <% if world in ["phasesix", "nexus"] %>
-    \trans{max_stress_label} & << lineage.max_stress >>\\
-<% if lineage.base_stress %>
-    \trans{base_stress_label} & << lineage.base_stress >>\\
+<% set _ = tiles.append(("max_stress_label", lineage.max_stress)) %>
+<% if lineage.base_stress %><% set _ = tiles.append(("base_stress_label", lineage.base_stress)) %><% endif %>
 <% endif %>
-<% endif %>
-    \trans{evasion_label} & << lineage.evasion >>\\
-<% if world != "nexus" and lineage.max_arcana %>
-    \trans{max_arcana_label} & << lineage.max_arcana >>\\
-<% endif %>
-<% if lineage.protection %>
-    \trans{innate_protection_label} & << lineage.protection >>\\
-<% endif %>
-<% if lineage.minimum_roll and lineage.minimum_roll != 5 %>
-    \trans{minimum_roll_label} & << lineage.minimum_roll >>+\\
-<% endif %>
-<% if lineage.actions and lineage.actions != 2 %>
-    \trans{actions_label} & << lineage.actions >>\\
-<% endif %>
-    \trans{languages_label} & << lineage.languages >>\\
-    \trans{contacts_label} & << lineage.contacts >>\\
-    \trans{template_points_label} & << lineage.template_points >>\\
+<% set _ = tiles.append(("evasion_label", lineage.evasion)) %>
+<% if world != "nexus" and lineage.max_arcana %><% set _ = tiles.append(("max_arcana_label", lineage.max_arcana)) %><% endif %>
+<% if lineage.protection %><% set _ = tiles.append(("innate_protection_label", lineage.protection)) %><% endif %>
+<% if lineage.minimum_roll and lineage.minimum_roll != 5 %><% set _ = tiles.append(("minimum_roll_label", lineage.minimum_roll ~ "+")) %><% endif %>
+<% if lineage.actions and lineage.actions != 2 %><% set _ = tiles.append(("actions_label", lineage.actions)) %><% endif %>
+<% set _ = tiles.append(("languages_label", lineage.languages)) %>
+<% set _ = tiles.append(("contacts_label", lineage.contacts)) %>
+<% set _ = tiles.append(("template_points_label", lineage.template_points)) %>
+\begin{valuepanel}{<< tiles|length >>}
+<% for label, value in tiles %>
+    \valuetile{<< value >>}{\trans{<< label >>}}
+<% endfor %>
+\end{valuepanel}
 <% if world != "tirakan" and s %>
-<# Split over several rows, one row would be wider than the column. #>
-    \trans{socket_label} & \trans{head_label} << s.head >>, \trans{torso_label} << s.torso >>\\
+{\small\raggedright\noindent\valuelabel{\trans{socket_label}} \trans{head_label}~<< s.head >>, \trans{torso_label}~<< s.torso >>,
 <% if s.left_arm == s.right_arm and s.left_leg == s.right_leg %>
-    & \trans{arms_label} << s.left_arm >>, \trans{legs_label} << s.left_leg >>\\
-<% else %>
-    & \trans{left_arm_label} << s.left_arm >>\\
-    & \trans{right_arm_label} << s.right_arm >>\\
-    & \trans{left_leg_label} << s.left_leg >>\\
-    & \trans{right_leg_label} << s.right_leg >>\\
-<% endif %>
-<% if lineage.energy %>
-    \trans{energy_supply_label} & << lineage.energy >> mA\\
-<% endif %>
+\trans{arms_label}~<< s.left_arm >>, \trans{legs_label}~<< s.left_leg >><% else %>
+\trans{left_arm_label}~<< s.left_arm >>, \trans{right_arm_label}~<< s.right_arm >>, \trans{left_leg_label}~<< s.left_leg >>, \trans{right_leg_label}~<< s.right_leg >><% endif %>
+<% if lineage.energy %>, \trans{energy_supply_label}~<< lineage.energy >>~mA<% endif %>\par}
 <% endif %>
 <% endmacro %>
 
